@@ -18,7 +18,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Spazio/scienza: Jurij Gagarin, il primo uomo nello spazio (1961), 108 minuti.
 - [ ] Scienza: Archimede e "Eureka" nella vasca da bagno (la corona di Gerone).
 - [ ] Scienza: Marie Curie, unica persona con due Nobel in due scienze diverse; i suoi quaderni sono ancora radioattivi.
-- [ ] Miti da sfatare: i Vichinghi non avevano elmi con le corna.
+- [x] 2026-11-28 (per il 29/11) Miti da sfatare: i Vichinghi non avevano elmi con le corna.
 
 ## Già pubblicati
 - [x] ~2026-11-20 Il lago Nyos, il lago che uccise nel silenzio (1986, CO2) — 1.570 views
@@ -33,7 +33,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-25 Top 5 invenzioni romane che usi ancora: cemento, giornale (Acta Diurna), riscaldamento a pavimento (ipocausto), strade lastricate, calendario giuliano.
 - [ ] Top 5 misteri irrisolti: manoscritto Voynich, colonia di Roanoke, Mary Celeste, passo Dyatlov (teorie), meccanismo di Antikythera (come fu possibile).
 - [ ] Top 5 animali più antichi della Terra: spugne, meduse, limuli (~450 milioni di anni), squali, coccodrilli (presentare come lignaggi antichissimi).
-- [ ] Top 5 miti storici falsi: Napoleone basso, elmi vichinghi con le corna, "brioche" di Maria Antonietta, Colombo e la Terra piatta, Nerone che suona mentre Roma brucia.
+- [ ] Top 5 miti storici falsi (ATTENZIONE: Napoleone ed elmi vichinghi già fatti come Short singoli, sostituirli): Napoleone basso, elmi vichinghi con le corna, "brioche" di Maria Antonietta, Colombo e la Terra piatta, Nerone che suona mentre Roma brucia.
 - [ ] Top 5 luoghi abbandonati più inquietanti d'Italia: Craco (Basilicata), Consonno (Lombardia), Poveglia (Venezia), Balestrino (Liguria), Pentedattilo (Calabria).
 - [ ] Top 5 record del corpo umano: osso più forte (femore), muscolo più forte per dimensione (massetere), il cervello usa ~20% dell'energia, ~37 mila miliardi di cellule, lo stomaco rinnova il rivestimento in pochi giorni.
 - [ ] Top 5 armi antiche geniali: fuoco greco, balista, testuggine romana, artiglio di Archimede (manus ferrea, a Siracusa), arco lungo inglese.
@@ -113,7 +113,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 ## Curiosità (dal 28/11: almeno 3 a settimana; solo fatti verificati)
 - [ ] "Ciao" viene dal veneziano "s-ciavo", cioè "(sono vostro) schiavo": un saluto di cortesia.
 - [ ] Il taschino piccolo dei jeans serviva per l'orologio da tasca (Levi's, fine Ottocento).
-- [ ] Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
+- [x] 2026-11-28 (per il 29/11) Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
 - [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
 - [x] 2026-11-28 (extra) La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
 - [ ] Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
@@ -125,3 +125,5 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Il cuore umano batte circa 100.000 volte al giorno: oltre 2,5 miliardi di battiti in una vita.
 - [ ] Il caffè e le capre di Kaldi: la leggenda etiope sulla scoperta del caffè (presentarla come leggenda).
 - [ ] Perché lo starnuto non si fa a occhi aperti: riflesso automatico (sfatare il mito che "gli occhi schizzano fuori").
+
+- [x] 2026-11-28 (per il 29/11, foto NASA) Earthrise, Apollo 8, 24/12/1968: la foto della Terra che sorge dietro la Luna.

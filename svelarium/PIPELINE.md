@@ -56,10 +56,15 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 - Titolo YouTube/TikTok: "TOP 5 ... 🤯 #shorts". Stessi controlli di qualità e stesse regole sui fatti.
 
 ## Giorni già coperti (aggiornare a ogni consegna)
-- Fino a **martedì 1/12/2026** compreso: pacchetti `2026-11-25/`, `9_video_misti/` (26-28/11), `2026-11-29/`, `2026-11-30/`, `2026-12-01/` (TikTok già programmato). Extra 27/11 non programmati: `2026-11-27_extra/` (Roanoke, polpo).
+- 6 Short al giorno dal **29/11** (richiesta dell'utente). Stato:
+  - **29/11 COMPLETO**: YouTube = 3 caricati dall'utente + 3 miei (09:00 fulmine, 14:00 Earthrise, 18:00 Vichinghi); TikTok = 7.
+  - **30/11 e 1/12: MANCANO 3 Short ciascuno** (YouTube ha i 3 dell'utente, TikTok ne ha 4). La prossima esecuzione
+    (29/11) produce 3 Short per il 30/11 e 3 per l'1/12, da pubblicare su YouTube E TikTok alle **09:00, 14:00, 18:00**
+    (orari liberi: l'utente ha caricato i suoi su YouTube in altri orari). Il 30/11 è lunedì: uno dei 3 è l'ENIGMA? No: l'enigma
+    del 30/11 c'è già (aereo); fare curiosità, storia/mistero e spazio NASA, senza ripetere argomenti della settimana.
+  - Dal **2/12 (mercoledì)**: 6 Short completi al giorno secondo la tabella "6 SHORT AL GIORNO".
 - La compilation settimanale si fa nell'esecuzione che avviene **di domenica** (calendario reale), con gli Short della settimana.
-- La routine giornaliera produce per il **primo giorno non ancora coperto** (prossimo: mercoledì 2/12: 6 Short, con TOP 5 alle 16:00 e l'animato del mercoledì),
-  poi aggiorna questa riga. Se i giorni coperti sono già 3 o più avanti, produrre comunque per il primo giorno libero.
+- La routine produce per il **primo giorno non ancora completo**, poi aggiorna questa sezione.
 
 ## STILE IMMAGINI (dal 27/11, decisione dell'utente: "tutti nello stile del primo Short del Colosseo")
 Gli Short NON animati non usano più foto d'archivio/stampe (all'utente sembrano "noiosi, senza senso"): usano
