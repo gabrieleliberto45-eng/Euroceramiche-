@@ -79,8 +79,16 @@ ultimi 7 giorni in topics.md. Se una categoria si esaurisce, aggiungere argoment
 Costo: ~6-8 crediti a Short normale. Lo Short animato del giorno usa **3** clip animate (non 4) per stare nel budget
 (~22 crediti). Totale ~950 crediti/mese: se il saldo scende sotto 150 prima del rinnovo, fare animati solo lun-mer-ven.
 
-## Formato ANIMATO (dal 27/11, piace molto all'utente: "stile Colosseo con le persone che si muovono")
-Ogni giorno, da **lunedì a venerdì**, UNO dei 3 Short è animato (sabato e domenica tutti con immagini reali, per risparmiare crediti).
+## Priorità: YouTube Shorts (dal 28/11, decisione dell'utente: "mi interessano gli short")
+Dati: su YouTube quasi tutti fanno 1.200-2.400 views (record: Colosseo col tetto 3.501, immagini IA FERME con zoom);
+TikTok resta debole (70-250). L'animazione NON ha dimostrato di portare più views e costa ~3 volte tanto.
+Quindi: ottimizzare tutto per YouTube Shorts: gancio nella prima frase e titolo grande nel primo fotogramma,
+titoli YouTube con le formule che funzionano, argomenti forti (Roma/Colosseo, spazio, miti smentiti, misteri),
+durata 30-40 s con loop. TikTok si continua a programmare, ma è secondario.
+
+## Formato ANIMATO (dal 28/11: SOLO 1 A SETTIMANA, come prova)
+Un solo Short animato a settimana, il **mercoledì** (o il giorno con l'argomento più forte), poi confrontare le views
+con gli Short fermi dopo 3 giorni e annotarle in topics.md. Tutti gli altri Short: stile Colosseo con immagini IA ferme.
 Il tema ruota, NON solo Roma: lun storia (qualsiasi epoca: Egitto, Grecia, Medioevo, Vichinghi, Rinascimento, guerre...),
 mar misteri (navi fantasma, sparizioni, leggende), mer scienza/spazio (astronauti, missioni, scoperte storiche della scienza),
 gio storia (personaggi famosi), ven misteri o "miti da sfatare". Gli altri 2 Short del giorno restano a immagini reali.
