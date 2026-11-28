@@ -115,7 +115,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Il taschino piccolo dei jeans serviva per l'orologio da tasca (Levi's, fine Ottocento).
 - [ ] Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
 - [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
-- [ ] La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
+- [x] 2026-11-28 (extra) La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
 - [ ] Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
 - [ ] La Torre di Pisa pende da 800 anni; tra il 1990 e il 2001 è stata "raddrizzata" di circa 40 cm ed è stabile per secoli.
 - [ ] Le impronte digitali dei koala sono così simili alle nostre da poter confondere un esame al microscopio.
