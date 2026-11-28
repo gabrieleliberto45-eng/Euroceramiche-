@@ -96,6 +96,8 @@ Cosa funziona: un NUMERO enorme paragonato a qualcosa di familiare italiano (Mil
 lo spazio, le TOP 5, gli enigmi, i miti smentiti. Anche le foto reali NASA spettacolari vanno bene: usarle quando sono
 il punto forte (al massimo 1-2 a settimana), altrimenti ricostruzioni IA.
 
+## NON MANDARE FILE ALL'UTENTE (dal 28/11): pubblicare e basta, poi un breve riepilogo testuale (titoli e orari). Niente SendUserFile.
+
 ## 6 SHORT AL GIORNO, PUBBLICATI DA ME (dal 2/12, decisione dell'utente del 28/11)
 Da mercoledì 2/12 ogni esecuzione produce **6 Short** e li **pubblica io su YouTube E TikTok** via Metricool
 (brand 8287937; YouTube è collegato: youtubeData {title (≤ 70 caratteri, con " #shorts"), type "short", privacy "public",
