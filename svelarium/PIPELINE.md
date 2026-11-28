@@ -57,7 +57,7 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 
 ## Giorni già coperti (aggiornare a ogni consegna)
 - 6 Short al giorno dal **29/11** (richiesta dell'utente). Stato:
-  - **29/11 COMPLETO**: YouTube = 3 caricati dall'utente + 3 miei (09:00 fulmine, 14:00 Earthrise, 18:00 Vichinghi); TikTok = 7.
+  - **29/11 COMPLETO**: YouTube = 6 miei (09:00 fulmine, 10:30 otturazioni, 12:00 tramonto su Marte, 14:00 Earthrise, 16:00 Torre di Pisa, 18:00 Vichinghi; i 3 del pacchetto 29/11 l'utente li ha pubblicati il 28/11); TikTok = 7.
   - **30/11 e 1/12: MANCANO 3 Short ciascuno** (YouTube ha i 3 dell'utente, TikTok ne ha 4). La prossima esecuzione
     (29/11) produce 3 Short per il 30/11 e 3 per l'1/12, da pubblicare su YouTube E TikTok alle **09:00, 14:00, 18:00**
     (orari liberi: l'utente ha caricato i suoi su YouTube in altri orari). Il 30/11 è lunedì: uno dei 3 è l'ENIGMA? No: l'enigma

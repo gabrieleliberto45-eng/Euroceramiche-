@@ -73,7 +73,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-24 Il fuoco greco: arma bizantina (VII sec., attribuita a Callinico), bruciava sull'acqua, ricetta perduta.
 - [ ] I vetrai di Murano: dal 1291 fornaci spostate a Murano; ai maestri vetrai era vietato lasciare la Repubblica.
 - [ ] Damnatio memoriae: Geta cancellato da Caracalla (212 d.C.), volto rimosso dal tondo Severiano.
-- [ ] Il primo dentista: denti di ~13.000 anni fa al Riparo Fredian (Toscana) con cavità trattate e riempite di bitume (studio 2017).
+- [x] 2026-11-28 (per il 29/11) Il primo dentista: denti di ~13.000 anni fa al Riparo Fredian (Toscana) con cavità trattate e riempite di bitume (studio 2017).
 - [x] 2026-11-28 (per l'1/12) Ötzi: trovato nel 1991 al Similaun, ~5.300 anni, 61 tatuaggi, punta di freccia nella spalla sinistra.
 - [x] 2026-11-24 Le Vestali: sacerdotesse di Roma; se infrangevano il voto venivano sepolte vive.
 - [x] 2026-11-25 (per il 29/11) Gli acquedotti romani: l'Aqua Appia (312 a.C.) era quasi tutta sotterranea; pendenza minima calcolata.
@@ -117,7 +117,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
 - [x] 2026-11-28 (extra) La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
 - [ ] Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
-- [ ] La Torre di Pisa pende da 800 anni; tra il 1990 e il 2001 è stata "raddrizzata" di circa 40 cm ed è stabile per secoli.
+- [x] 2026-11-28 (per il 29/11) La Torre di Pisa pende da 800 anni; tra il 1990 e il 2001 è stata "raddrizzata" di circa 40 cm ed è stabile per secoli.
 - [ ] Le impronte digitali dei koala sono così simili alle nostre da poter confondere un esame al microscopio.
 - [ ] La forchetta arrivò a Venezia da Bisanzio intorno all'anno 1000 e fece scandalo (la principessa bizantina che mangiava con "un forcone d'oro").
 - [ ] Pizza Margherita: secondo la tradizione Raffaele Esposito la dedicò alla regina Margherita nel 1889 (presentarla come racconto tradizionale).
@@ -127,3 +127,4 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Perché lo starnuto non si fa a occhi aperti: riflesso automatico (sfatare il mito che "gli occhi schizzano fuori").
 
 - [x] 2026-11-28 (per il 29/11, foto NASA) Earthrise, Apollo 8, 24/12/1968: la foto della Terra che sorge dietro la Luna.
+- [x] 2026-11-28 (per il 29/11, foto NASA) Il tramonto blu su Marte (Curiosity, 2015).
