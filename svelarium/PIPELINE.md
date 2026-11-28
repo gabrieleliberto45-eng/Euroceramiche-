@@ -92,7 +92,7 @@ lo spazio, le TOP 5, gli enigmi, i miti smentiti. Anche le foto reali NASA spett
 il punto forte (al massimo 1-2 a settimana), altrimenti ricostruzioni IA.
 
 ## 6 SHORT AL GIORNO, PUBBLICATI DA ME (dal 2/12, decisione dell'utente del 28/11)
-Da martedì 2/12 ogni esecuzione produce **6 Short** e li **pubblica io su YouTube E TikTok** via Metricool
+Da mercoledì 2/12 ogni esecuzione produce **6 Short** e li **pubblica io su YouTube E TikTok** via Metricool
 (brand 8287937; YouTube è collegato: youtubeData {title (≤ 70 caratteri, con " #shorts"), type "short", privacy "public",
 madeForKids false, category "EDUCATION", tags [...], isAiGeneratedContent true se ci sono immagini IA}; il "text" è la
 descrizione YouTube). Un post separato per rete (YouTube e TikTok), stesso video. L'utente NON carica più nulla a mano.
@@ -108,7 +108,7 @@ Orari (analisi del 28/11: le uscite del mattino fanno ~40% in più; picco del pu
 Budget: ~4 Short IA (~7 cr) + 1-2 economici ≈ 30-32 crediti/giorno (~950/mese). Se il saldo scende sotto 200,
 sostituire uno Short IA con uno a foto reali (NASA/archivio) e avvisare l'utente. Animato: solo il mercoledì (+15 cr).
 Video già coperti a mano dall'utente su YouTube: tutto fino all'1/12 compreso (TikTok fino all'1/12 programmato da me
-alle 10:00, 12:00, 16:00, 19:00). Il primo giorno con 6 Short su entrambe le reti è **martedì 2/12**.
+alle 10:00, 12:00, 16:00, 19:00). Il primo giorno con 6 Short su entrambe le reti è **mercoledì 2/12**.
 
 ## CURIOSITÀ GENERALI (dal 28/11, richiesta dell'utente)
 Oltre a storia, mistero e scienza, il canale fa anche **curiosità in generale** (lingua, cibo, oggetti di tutti i giorni,
