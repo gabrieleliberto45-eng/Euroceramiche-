@@ -58,7 +58,7 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 ## Giorni già coperti (aggiornare a ogni consegna)
 - Fino a **martedì 1/12/2026** compreso: pacchetti `2026-11-25/`, `9_video_misti/` (26-28/11), `2026-11-29/`, `2026-11-30/`, `2026-12-01/` (TikTok già programmato). Extra 27/11 non programmati: `2026-11-27_extra/` (Roanoke, polpo).
 - La compilation settimanale si fa nell'esecuzione che avviene **di domenica** (calendario reale), con gli Short della settimana.
-- La routine giornaliera produce per il **primo giorno non ancora coperto** (prossimo: mercoledì 2/12, con TOP 5; animato = scienza/spazio),
+- La routine giornaliera produce per il **primo giorno non ancora coperto** (prossimo: mercoledì 2/12: 6 Short, con TOP 5 alle 16:00 e l'animato del mercoledì),
   poi aggiorna questa riga. Se i giorni coperti sono già 3 o più avanti, produrre comunque per il primo giorno libero.
 
 ## STILE IMMAGINI (dal 27/11, decisione dell'utente: "tutti nello stile del primo Short del Colosseo")
@@ -90,6 +90,25 @@ del Sistema Solare 2,9K, Yang Liwei 2,7K, enigma fiammifero 2,5K, Napoleone 2,3K
 Cosa funziona: un NUMERO enorme paragonato a qualcosa di familiare italiano (Milano-Napoli, l'Everest, lo stadio),
 lo spazio, le TOP 5, gli enigmi, i miti smentiti. Anche le foto reali NASA spettacolari vanno bene: usarle quando sono
 il punto forte (al massimo 1-2 a settimana), altrimenti ricostruzioni IA.
+
+## 6 SHORT AL GIORNO, PUBBLICATI DA ME (dal 2/12, decisione dell'utente del 28/11)
+Da martedì 2/12 ogni esecuzione produce **6 Short** e li **pubblica io su YouTube E TikTok** via Metricool
+(brand 8287937; YouTube è collegato: youtubeData {title (≤ 70 caratteri, con " #shorts"), type "short", privacy "public",
+madeForKids false, category "EDUCATION", tags [...], isAiGeneratedContent true se ci sono immagini IA}; il "text" è la
+descrizione YouTube). Un post separato per rete (YouTube e TikTok), stesso video. L'utente NON carica più nulla a mano.
+Orari (analisi del 28/11: le uscite del mattino fanno ~40% in più; picco del pubblico alle 16 e alle 10):
+| Ora | Slot |
+|---|---|
+| 09:00 | CURIOSITÀ (IA) |
+| 10:30 | STORIA (IA) |
+| 12:00 | SPAZIO con foto NASA reali spettacolari (costa ~1 credito: solo voce) |
+| 14:00 | MISTERO (IA) |
+| 16:00 | lun/gio ENIGMA, mer/sab TOP 5, altri giorni SCIENZA/natura/corpo umano (IA) |
+| 18:00 | CURIOSITÀ o MITO SMENTITO (IA, oppure foto reali se forti) |
+Budget: ~4 Short IA (~7 cr) + 1-2 economici ≈ 30-32 crediti/giorno (~950/mese). Se il saldo scende sotto 200,
+sostituire uno Short IA con uno a foto reali (NASA/archivio) e avvisare l'utente. Animato: solo il mercoledì (+15 cr).
+Video già coperti a mano dall'utente su YouTube: tutto fino all'1/12 compreso (TikTok fino all'1/12 programmato da me
+alle 10:00, 12:00, 16:00, 19:00). Il primo giorno con 6 Short su entrambe le reti è **martedì 2/12**.
 
 ## CURIOSITÀ GENERALI (dal 28/11, richiesta dell'utente)
 Oltre a storia, mistero e scienza, il canale fa anche **curiosità in generale** (lingua, cibo, oggetti di tutti i giorni,
