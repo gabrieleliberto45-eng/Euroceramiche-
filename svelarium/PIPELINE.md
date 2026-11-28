@@ -85,6 +85,17 @@ TikTok resta debole (70-250). L'animazione NON ha dimostrato di portare più vie
 Quindi: ottimizzare tutto per YouTube Shorts: gancio nella prima frase e titolo grande nel primo fotogramma,
 titoli YouTube con le formule che funzionano, argomenti forti (Roma/Colosseo, spazio, miti smentiti, misteri),
 durata 30-40 s con loop. TikTok si continua a programmare, ma è secondario.
+Dati YouTube del 28/11 (screenshot dell'utente): Olympus Mons "600 KM da Milano a Napoli" 4,3K (record), TOP 5 record
+del Sistema Solare 2,9K, Yang Liwei 2,7K, enigma fiammifero 2,5K, Napoleone 2,3K, fuoco greco 2,2K.
+Cosa funziona: un NUMERO enorme paragonato a qualcosa di familiare italiano (Milano-Napoli, l'Everest, lo stadio),
+lo spazio, le TOP 5, gli enigmi, i miti smentiti. Anche le foto reali NASA spettacolari vanno bene: usarle quando sono
+il punto forte (al massimo 1-2 a settimana), altrimenti ricostruzioni IA.
+
+## CURIOSITÀ GENERALI (dal 28/11, richiesta dell'utente)
+Oltre a storia, mistero e scienza, il canale fa anche **curiosità in generale** (lingua, cibo, oggetti di tutti i giorni,
+corpo umano, record, "perché..."). Almeno **3 Short a settimana** sono curiosità: a rotazione prendono il posto di uno dei
+tre slot (mai due curiosità lo stesso giorno). Argomenti nella sezione "Curiosità" di topics.md; solo fatti verificati,
+le leggende presentate come leggende.
 
 ## Formato ANIMATO (dal 28/11: SOLO 1 A SETTIMANA, come prova)
 Un solo Short animato a settimana, il **mercoledì** (o il giorno con l'argomento più forte), poi confrontare le views

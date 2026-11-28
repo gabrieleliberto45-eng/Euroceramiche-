@@ -109,3 +109,19 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Il cervello consuma circa il 20% dell'energia del corpo pesando il 2%.
 - [x] 2026-11-24 (dentro il video del Sole) Le stelle che vedi potrebbero non esistere più (la luce viaggia per anni/secoli).
 - [ ] Il Vesuvio oggi: il vulcano più sorvegliato al mondo; zona rossa con ~700.000 persone.
+
+## Curiosità (dal 28/11: almeno 3 a settimana; solo fatti verificati)
+- [ ] "Ciao" viene dal veneziano "s-ciavo", cioè "(sono vostro) schiavo": un saluto di cortesia.
+- [ ] Il taschino piccolo dei jeans serviva per l'orologio da tasca (Levi's, fine Ottocento).
+- [ ] Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
+- [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
+- [ ] La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
+- [ ] Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
+- [ ] La Torre di Pisa pende da 800 anni; tra il 1990 e il 2001 è stata "raddrizzata" di circa 40 cm ed è stabile per secoli.
+- [ ] Le impronte digitali dei koala sono così simili alle nostre da poter confondere un esame al microscopio.
+- [ ] La forchetta arrivò a Venezia da Bisanzio intorno all'anno 1000 e fece scandalo (la principessa bizantina che mangiava con "un forcone d'oro").
+- [ ] Pizza Margherita: secondo la tradizione Raffaele Esposito la dedicò alla regina Margherita nel 1889 (presentarla come racconto tradizionale).
+- [ ] L'Everest cresce ancora di qualche millimetro all'anno (spinta della placca indiana).
+- [ ] Il cuore umano batte circa 100.000 volte al giorno: oltre 2,5 miliardi di battiti in una vita.
+- [ ] Il caffè e le capre di Kaldi: la leggenda etiope sulla scoperta del caffè (presentarla come leggenda).
+- [ ] Perché lo starnuto non si fa a occhi aperti: riflesso automatico (sfatare il mito che "gli occhi schizzano fuori").
