@@ -137,6 +137,22 @@ svg.chart{width:100%;height:200px;display:block}
 .seg button.on{background:var(--acc);color:var(--acc-ink)}
 .mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-top:12px}
 .mg div{font-size:12px}.mg .bar{height:5px;margin-top:4px}
+.wk{padding:6px 14px}
+.wkr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wkr:first-child{border-top:0}
+.wkr>b{width:86px;flex:none;font-size:13px}
+.wkr span{display:block;font-weight:800}
+.wkr small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.wkr.rest span{color:var(--mut);font-weight:600}
+.wkr.now>b{color:var(--acc)}
+.wkr.now{background:linear-gradient(90deg,rgba(198,255,61,.08),transparent);margin:0 -14px;padding:10px 14px;border-radius:10px}
+.wu{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:13px;line-height:1.45}
+.wu b{display:block;margin-bottom:4px}
+.wu div{color:var(--mut);margin-top:4px}.wu div span{color:var(--txt);font-weight:700}
+.wuc h3{margin-bottom:2px}
+.wus{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.wus .chk{flex:none}
+.wus.done b{color:var(--mut);text-decoration:line-through}
 .exrow{display:flex;gap:12px;align-items:flex-start}
 .exi{position:relative;width:68px;height:68px;flex:none;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;border:1px solid var(--line)}
 .exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -205,6 +221,7 @@ const EQUIP = [
   ['dip','Parallele dip'],
   ['trx','TRX / anelli'],
   ['box','Step / box'],
+  ['treadmill','Tapis roulant'],
 ];
 const GOALS = {
   fat:   {n:'Dimagrire', d:'Perdere grasso mantenendo il muscolo'},
@@ -382,7 +399,7 @@ const EX = {
   ],
 };
 // Attrezzi che "Palestra completa" include
-const GYM_ALL = ['barbell','dumbbell','bench','pullup','kettlebell','bands','ezbar','cable','smith','dip','box'];
+const GYM_ALL = ['barbell','dumbbell','bench','pullup','kettlebell','bands','ezbar','cable','smith','dip','box','treadmill'];
 
 function haveEq(p){ const s=new Set(p.equipment||[]); if(s.has('gym')) GYM_ALL.forEach(x=>s.add(x)); return s; }
 const EX_BY_NAME = {}; Object.values(EX).forEach(l=>l.forEach(e=>{ if(!EX_BY_NAME[e.n]) EX_BY_NAME[e.n]=e; }));
@@ -415,9 +432,9 @@ const DAYS = {
   loA:{n:'Lower A', ex:[['squat','m'],['hinge','m'],['lunge','a'],['hamcurl','a'],['calves','a'],['core','a']]},
   upB:{n:'Upper B', ex:[['vpush','m'],['vpull','m'],['ipush','a'],['hpull','a'],['reardelt','a'],['triceps','a'],['biceps','a']]},
   loB:{n:'Lower B', ex:[['deadlift','m'],['lunge','m'],['glute','a'],['hamcurl','a'],['calves','a'],['core','a']]},
-  push:{n:'Push (petto, spalle, tricipiti)', ex:[['hpush','m'],['vpush','m'],['ipush','a'],['fly','a'],['lateral','a'],['triceps','a']]},
-  pull:{n:'Pull (schiena, bicipiti)', ex:[['vpull','m'],['hpull','m'],['deadlift','a'],['reardelt','a'],['biceps','a'],['core','a']]},
-  legs:{n:'Legs (gambe e glutei)', ex:[['squat','m'],['hinge','m'],['lunge','a'],['hamcurl','a'],['glute','a'],['calves','a']]},
+  push:{n:'Push', ex:[['hpush','m'],['vpush','m'],['ipush','a'],['fly','a'],['lateral','a'],['triceps','a']]},
+  pull:{n:'Pull', ex:[['vpull','m'],['hpull','m'],['deadlift','a'],['reardelt','a'],['biceps','a'],['core','a']]},
+  legs:{n:'Gambe', ex:[['squat','m'],['hinge','m'],['lunge','a'],['hamcurl','a'],['glute','a'],['calves','a']]},
 };
 const SPLITS = {
   2:{n:'Full Body 2x', d:['fullA','fullB']},
@@ -456,11 +473,46 @@ function buildPlan(p){
     });
     return {id:uid(), name:tpl.n, ex};
   });
-  const extra = p.goal==='fat' ? 'Chiudi ogni sessione con 10–15 min di cardio (camminata in salita, bici o finisher a circuito). Obiettivo 8–10k passi al giorno.' :
+  const tread = haveEq(p).has('treadmill');
+  const extra = p.goal==='fat' ? (tread?'Chiudi ogni sessione con 12–15 min di camminata in salita sul tapis roulant. Obiettivo 8–10k passi al giorno.':'Chiudi ogni sessione con 10–15 min di cardio (camminata veloce o finisher a circuito). Obiettivo 8–10k passi al giorno.') :
                 p.goal==='recomp' ? 'Aggiungi 2–3 camminate veloci da 30 min a settimana nei giorni liberi.' :
                 p.goal==='muscle' ? 'Concentrati sul sovraccarico progressivo: ogni settimana prova ad aggiungere una ripetizione o un po\' di carico.' :
                 'Sui fondamentali lavora lontano dal cedimento (1–2 ripetizioni di riserva). Riscaldamento progressivo prima delle serie pesanti.';
   return {created:today(), split:split.n, days, note:extra};
+}
+
+/* ---------------- SETTIMANA, RISCALDAMENTO ---------------- */
+const WD = ['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+const DEF_WEEK = {2:[0,3], 3:[0,2,4], 4:[0,1,3,4], 5:[0,1,2,4,5], 6:[0,1,2,3,4,5]};
+function schedule(p){ const w=(p.weekdays||[]).map(Number).sort((a,b)=>a-b); return w.length===p.days ? w : DEF_WEEK[p.days]; }
+const wdNow = () => (new Date().getDay()+6)%7;
+// giorno della scheda previsto per ogni giorno della settimana (-1 = riposo)
+function weekMap(){ const sch=schedule(S.profile); return WD.map((_,i)=>{ const k=sch.indexOf(i); return k<0?-1:k%S.plan.days.length; }); }
+function nextPlanned(){
+  const wm=weekMap(), wd=wdNow(), doneToday=S.sessions.some(s=>s.date===today());
+  for(let o=0;o<7;o++){ const w=(wd+o)%7; if(wm[w]<0 || (o===0&&doneToday)) continue; return {di:wm[w], wd:w, isToday:o===0, inDays:o}; }
+  return {di:0, wd:wd, isToday:false, inDays:0};
+}
+function dayFocus(d){ const g=[]; d.ex.forEach(e=>(PAT_GROUPS[e.pattern]||[]).forEach(x=>{ if(!g.includes(x)) g.push(x); })); return g.map(x=>GROUPS[x]); }
+const LOWER_P=['squat','hinge','deadlift','lunge','glute','hamcurl','calves'], UPPER_P=['hpush','hpull','vpush','vpull','ipush','fly','lateral','reardelt','biceps','triceps'];
+function warmup(day, p){
+  const eq=haveEq(p), tread=eq.has('treadmill');
+  const lower=day.ex.some(e=>LOWER_P.includes(e.pattern)), upper=day.ex.some(e=>UPPER_P.includes(e.pattern));
+  const st=[];
+  st.push(tread ? {k:'cardio', t:'Tapis roulant · 8 min', d:'2 min camminata a 5 km/h → 3 min camminata veloce a 6 km/h con pendenza 5–8% → 3 min corsa leggera a 7–8 km/h. Devi riuscire a parlare.', timer:480}
+                : {k:'cardio', t:'Cardio leggero · 5 min', d:'Corsa sul posto, jumping jack e skip leggeri per alzare il battito.', timer:300});
+  if(lower) st.push({k:'mobL', t:'Mobilità gambe e anche · 2 min', d:'10 slanci della gamba avanti-indietro e 10 laterali per lato, 10 rotazioni delle anche, 10 squat a corpo libero lenti.', timer:120});
+  if(upper) st.push({k:'mobU', t:'Mobilità spalle · 2 min', d:'10 circonduzioni delle braccia avanti e 10 indietro, 10 aperture del petto'+(eq.has('bands')?', 15 aperture con elastico (pull-apart)':'')+', 10 rotazioni del busto.', timer:120});
+  const m=day.ex.find(e=>e.role==='m')||day.ex[0];
+  if(m) st.push(m.bw ? {k:'ramp', t:'Serie di avvicinamento', d:`1 serie facile di ${m.name} a metà delle ripetizioni.`}
+                     : {k:'ramp', t:'Serie di avvicinamento', d:`${m.name}: 10 rip al 40–50% del carico di lavoro, 5 rip al 70%, 2–3 rip all'85%. Poi inizi le serie vere.`});
+  return st;
+}
+function cooldown(p){
+  const tread=haveEq(p).has('treadmill');
+  if(tread && (p.goal==='fat'||p.goal==='recomp')) return {k:'cool', t:'Cardio finale sul tapis roulant · 12–15 min', d:'Camminata in salita: pendenza 8–12% a 5–5,5 km/h. Brucia grasso senza togliere recupero alle gambe. Poi 3 min di allungamento.', timer:900};
+  if(tread) return {k:'cool', t:'Defaticamento · 5 min', d:'Camminata lenta sul tapis roulant a 4–5 km/h, poi 3–5 min di allungamento dei muscoli allenati.', timer:300};
+  return {k:'cool', t:'Defaticamento · 5 min', d:'3–5 min di allungamento dei muscoli allenati, respirazione lenta.', timer:300};
 }
 
 /* ---------------- NUTRIZIONE ---------------- */
@@ -535,7 +587,7 @@ function beep(){ try{ const a=new (window.AudioContext||window.webkitAudioContex
 let tab='home', obStep=0, draft={};
 function go(t){ tab=t; render(); window.scrollTo(0,0); }
 document.querySelectorAll('nav.tabs button[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
-$('#fab').onclick=()=>{ if(S.active) go('workout'); else startWorkout(S.nextDay % S.plan.days.length); };
+$('#fab').onclick=()=>{ if(S.active) go('workout'); else startWorkout(nextPlanned().di); };
 
 function render(){
   const app=$('#app');
@@ -576,7 +628,9 @@ function profileForm(p){
   <label class="f">Peso obiettivo kg</label><input type="number" id="target" inputmode="decimal" step="0.1" value="${p.target??''}" placeholder="75">
   <label class="f">Obiettivo</label>${chips('goal',Object.entries(GOALS).map(([k,v])=>[k,v.n]),p.goal)}
   <label class="f">Livello</label>${chips('level',Object.entries(LEVELS),p.level)}
-  <label class="f">Giorni a settimana</label>${chips('days',[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],p.days)}
+  <label class="f">Quante volte a settimana</label>${chips('days',[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],p.days)}
+  <label class="f">In quali giorni (facoltativo)</label>${chips('weekdays',WD.map((n,i)=>[String(i),n.slice(0,3)]),(p.weekdays||[]).map(String),true)}
+  <p class="small mut" style="margin:6px 0 0">Scegline tanti quante le volte a settimana. Se non scegli, uso giorni alterni (es. 3 volte = Lun, Mer, Ven).</p>
   <label class="f">Durata sessione</label>${chips('duration',[[30,'30 min'],[45,'45 min'],[60,'60 min'],[75,'75+ min']],p.duration)}
   <label class="f">Attrezzatura disponibile</label>
   <div class="eqgrid" data-chips="equipment" data-multi="1">${EQUIP.map(([k,l])=>`<div class="chip eqt ${(p.equipment||[]).includes(k)?'on':''}" data-v="${k}"><img src="img/eq/${k}.jpg" alt="" loading="lazy"><span>${esc(l)}</span><i>✓</i></div>`).join('')}</div>
@@ -589,6 +643,8 @@ function readForm(){
   if(miss.length){ toast('Compila tutti i campi'); return false; }
   if(draft.age<14||draft.age>90||draft.height<120||draft.height>230||draft.weight<35||draft.weight>250||draft.target<35||draft.target>250){ toast('Controlla i valori inseriti'); return false; }
   draft.equipment=draft.equipment||[];
+  draft.weekdays=(draft.weekdays||[]).map(String);
+  if(draft.weekdays.length && draft.weekdays.length!==draft.days){ toast(`Hai scelto ${draft.weekdays.length} giorni ma ti alleni ${draft.days} volte a settimana`); return false; }
   return true;
 }
 function onboarding(){
@@ -647,18 +703,22 @@ function viewHome(){
   const doneW=Math.min(1,Math.max(0,(startW-w)/(startW-p.target||1)));
   const pct = Math.abs(p.target-startW)<0.1 ? 100 : Math.round(doneW*100);
   const thisWeek=S.sessions.filter(s=>weekStart(s.date)===weekStart(today())).length;
-  const nd=S.plan.days[S.nextDay % S.plan.days.length];
+  const np=nextPlanned(), nd=S.plan.days[np.di], ndFocus=dayFocus(nd).slice(0,4).join(', ');
   const h=new Date().getHours(); const hi=h<5?'Buonanotte':h<12?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera';
   const dstr=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   // settimana
   const ws0=new Date(weekStart(today())), trained=new Set(S.sessions.map(s=>s.date));
   const weekHTML=[...'LMMGVSD'].map((l,i)=>{ const d=new Date(ws0); d.setDate(d.getDate()+i); const iso=d.toISOString().slice(0,10);
     const isT=iso===today(), on=trained.has(iso), future=iso>today();
-    return `<div class="d ${isT?'now':''}">${l}<b>${d.getDate()}</b><i class="${on?'on':(isT&&!on)||(future&&thisWeek<p.days)?'pl':''}"></i></div>`; }).join('');
+    const planned=schedule(p).includes(i);
+    return `<div class="d ${isT?'now':''}">${l}<b>${d.getDate()}</b><i class="${on?'on':planned&&!on&&iso>=today()?'pl':''}"></i></div>`; }).join('');
   // promemoria
   const ck=todayChecks(), wToday=S.weights.some(x=>x.d===today()), sToday=S.sessions.some(s=>s.date===today());
   const rems=[
-    {done:sToday, ic:IC.dumb, t:S.active?`In corso: ${S.active.name}`:sToday?'Allenamento completato':nd.name, s:S.active?'Tocca per riprendere':sToday?'Ottimo lavoro oggi 💪':`${nd.ex.length} esercizi · ~${p.duration} min`, on:S.active?"go('workout')":sToday?"go('progress')":`startWorkout(${S.nextDay % S.plan.days.length})`},
+    S.active ? {done:false, ic:IC.dumb, t:`In corso: ${S.active.name}`, s:'Tocca per riprendere', on:"go('workout')"}
+    : sToday ? {done:true, ic:IC.dumb, t:'Allenamento completato', s:'Ottimo lavoro oggi 💪', on:"go('progress')"}
+    : np.isToday ? {done:false, ic:IC.dumb, t:`Oggi: ${nd.name}`, s:`${ndFocus} · ~${p.duration} min`, on:`startWorkout(${np.di})`}
+    : {done:false, ic:IC.dumb, t:'Oggi riposo 😴', s:`Prossimo: ${WD[np.wd]} · ${nd.name} (${ndFocus}). Tocca per anticiparlo.`, on:`startWorkout(${np.di})`},
     {done:wToday, ic:IC.scale, t:'Registra il peso', s:wToday?`${w} kg registrati`:'A digiuno, appena sveglio', on:'askWeight()'},
     {done:!!ck.prot, ic:IC.egg, t:`Proteine: ${n.prot} g`, s:`${n.kcal} kcal · C ${n.carb} g · G ${n.fat} g`, on:"toggleCheck('prot')"},
     p.goal==='fat'||p.goal==='recomp'
@@ -957,11 +1017,17 @@ function viewPlan(){
   return `
   <h1>La tua scheda</h1>
   <p class="mut">${esc(pl.split)} · ${GOALS[p.goal].n} · ${p.days} giorni/sett · creata il ${fmtD(pl.created)}</p>
+  <h2>La tua settimana</h2>
+  <div class="card wk">${weekMap().map((di,i)=>{ const d=di>=0?pl.days[di]:null;
+    return `<div class="wkr ${i===wdNow()?'now':''} ${d?'':'rest'}"><b>${WD[i]}</b>${d?`<div><span>${esc(d.name)}</span><small>${esc(dayFocus(d).join(' · '))}</small></div>`:`<div><span>Riposo</span><small>${p.goal==='fat'||p.goal==='recomp'?'Camminata 30–40 min (o tapis roulant in salita)':'Recupero: dormi bene e cammina un po\''}</small></div>`}</div>`; }).join('')}
+  </div>
   <div class="card small" style="border-color:#2f3a12"><b class="acc">Consiglio del coach</b><br>${esc(pl.note)}</div>
-  ${pl.days.map((d,di)=>`
+  ${pl.days.map((d,di)=>{ const wds=weekMap().map((x,i)=>x===di?WD[i]:null).filter(Boolean); const wu=warmup(d,p), cd=cooldown(p); return `
     <div class="card">
-      <div class="day"><div><div class="tag">Giorno ${di+1}</div><h3 style="margin-top:6px">${esc(d.name)}</h3></div>
+      <div class="day"><div><div class="tag acc">${wds.join(' / ')||('Giorno '+(di+1))}</div><h3 style="margin-top:6px">${esc(d.name)}</h3>
+        <div class="small" style="margin-top:2px"><span class="mut">Allena:</span> ${esc(dayFocus(d).join(', '))}</div></div>
       <button class="btn pri sm" onclick="startWorkout(${di})">Inizia</button></div>
+      <div class="wu"><b>🔥 Riscaldamento</b>${wu.map(w=>`<div><span>${esc(w.t)}</span> — ${esc(w.d)}</div>`).join('')}</div>
       ${d.ex.map((e,ei)=>`<div class="ex exrow">
         ${exThumb(e.name)}
         <div style="flex:1;min-width:0">
@@ -971,7 +1037,8 @@ function viewPlan(){
         ${options(e.pattern,p).length>1?`<button class="swap" onclick="swapEx(${di},${ei})">Cambia esercizio</button>`:''}</div>
         </div>
       </div>`).join('')}
-    </div>`).join('')}
+      <div class="wu"><b>🧊 Fine allenamento</b><div><span>${esc(cd.t)}</span> — ${esc(cd.d)}</div></div>
+    </div>`; }).join('')}
   <button class="btn ghost block" onclick="if(confirm('Rigenerare la scheda? Lo storico resta salvato.')){S.plan=buildPlan(S.profile);S.nextDay=0;save();render();toast('Nuova scheda generata')}">Rigenera scheda</button>`;
 }
 function swapEx(di,ei){
@@ -996,9 +1063,13 @@ function viewWorkout(){
   return `
   <div class="row between"><button class="btn ghost sm" onclick="go('home')">← Indietro</button><span class="tag acc">${done}/${tot} serie</span></div>
   <h1 style="margin-top:14px">${esc(a.name)}</h1>
+  <p class="mut small" style="margin:0">${esc(dayFocus(a).join(' · '))}</p>
   <div class="bar" style="margin:10px 0 16px"><i style="width:${tot?done/tot*100:0}%"></i></div>
+  ${(()=>{ const day=S.plan.days[a.dayIdx]||{ex:a.ex}; const steps=warmup(day,S.profile); a.wu=a.wu||{};
+    return `<div class="card wuc"><h3>🔥 Riscaldamento</h3><p class="small mut" style="margin:0 0 6px">Prima di iniziare · ${esc(dayFocus(day).slice(0,4).join(', '))}</p>
+      ${steps.map(w=>`<div class="wus ${a.wu[w.k]?'done':''}"><button class="chk ${a.wu[w.k]?'on':''}" onclick="toggleWu('${w.k}')">✓</button><div><b>${esc(w.t)}</b><div class="small mut">${esc(w.d)}</div>${w.timer?`<button class="swap" onclick="Timer.start(${w.timer})">Avvia timer ${Math.round(w.timer/60)} min</button>`:''}</div></div>`).join('')}</div>`; })()}
   ${a.ex.map((e,ei)=>`
-  <div class="card">
+  <div class="card" data-ei="${ei}">
     <div class="exrow">${exThumb(e.name)}<div style="flex:1;min-width:0">
       <div class="row between"><h3>${esc(e.name)}</h3>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
       <div class="small mut">${e.sets.length} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
@@ -1012,13 +1083,15 @@ function viewWorkout(){
     </table>
     <div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="addSet(${ei})">+ Serie</button>${e.sets.length>1?`<button class="btn ghost sm" onclick="rmSet(${ei})">− Serie</button>`:''}</div>
   </div>`).join('')}
+  ${(()=>{ const c=cooldown(S.profile); a.wu=a.wu||{}; return `<div class="card wuc"><h3>🧊 Fine allenamento</h3><div class="wus ${a.wu.cool?'done':''}"><button class="chk ${a.wu.cool?'on':''}" onclick="toggleWu('cool')">✓</button><div><b>${esc(c.t)}</b><div class="small mut">${esc(c.d)}</div><button class="swap" onclick="Timer.start(${c.timer})">Avvia timer ${Math.round(c.timer/60)} min</button></div></div></div>`; })()}
   <button class="btn pri block" onclick="finishWorkout()">Termina e salva</button>
   <button class="btn danger block" style="margin-top:10px" onclick="if(confirm('Annullare l\\'allenamento senza salvare?')){S.active=null;Timer.stop();save();go('home')}">Annulla allenamento</button>`;
 }
+function toggleWu(k){ const a=S.active; a.wu=a.wu||{}; a.wu[k]=!a.wu[k]; save(); render(); }
 function setVal(ei,si,k,v){ S.active.ex[ei].sets[si][k]=v; save(); }
 function toggleSet(ei,si){
   // legge gli input correnti prima di segnare la serie
-  const row=document.querySelectorAll('.card')[ei].querySelectorAll('.sets tr')[si+1]; const ins=row.querySelectorAll('input');
+  const row=document.querySelector(`.card[data-ei="${ei}"]`).querySelectorAll('.sets tr')[si+1]; const ins=row.querySelectorAll('input');
   const s=S.active.ex[ei].sets[si]; s.kg=ins[0].value; s.reps=ins[1].value;
   if(!s.done && s.reps===''){ s.reps=String(S.active.ex[ei].hi); }
   s.done=!s.done;
