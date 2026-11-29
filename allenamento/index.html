@@ -76,6 +76,18 @@ svg.chart{width:100%;height:200px;display:block}
 .hidden{display:none!important}
 .steps{display:flex;gap:6px;margin:8px 0 16px}.steps i{flex:1;height:4px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--acc)}
 .swap{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;padding:0}
+.b3d{position:relative;height:380px;margin:-6px -6px 0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,rgba(198,255,61,.10),transparent 60%)}
+.b3d canvas{display:block;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.b3d .ov{position:absolute;background:rgba(11,11,12,.72);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 10px;pointer-events:none}
+.b3d .ov b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em}
+.b3d .ov span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.b3d .tl{top:10px;left:10px}.b3d .tr{top:10px;right:10px;text-align:right}.b3d .bl{bottom:10px;left:10px}.b3d .br{bottom:10px;right:10px;text-align:right}
+.b3d .msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px}
+.seg{display:flex;background:var(--card2);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-top:12px}
+.mg div{font-size:12px}.mg .bar{height:5px;margin-top:4px}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:50;font-weight:700;font-size:14px}
 </style>
 </head>
@@ -400,6 +412,7 @@ function render(){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab || (tab==='workout'&&b.dataset.t==='home')));
   app.innerHTML = ({home:viewHome, plan:viewPlan, progress:viewProgress, profile:viewProfile, workout:viewWorkout}[tab])();
   bindChips();
+  if($('#b3d')) Body3D.mount($('#b3d'), bodyParams());
 }
 
 /* ---------------- ONBOARDING ---------------- */
@@ -483,6 +496,7 @@ function viewHome(){
     <p class="mut small" style="margin:0 0 14px">${nd.ex.length} esercizi · ~${p.duration} min · ${nd.ex.map(e=>esc(e.name)).slice(0,3).join(', ')}…</p>
     <button class="btn pri block" onclick="startWorkout(${S.nextDay % S.plan.days.length})">Inizia allenamento</button>
   </div>`}
+  ${bodyCard()}
   <div class="grid3">
     <div class="stat"><b>${thisWeek}/${p.days}</b><span>Settimana</span></div>
     <div class="stat"><b>${weekStreak()}</b><span>Sett. di fila</span></div>
@@ -506,6 +520,186 @@ function viewHome(){
     <p class="small mut" style="margin:10px 0 0">Stime indicative (Mifflin-St Jeor). Regola di ±100–150 kcal se dopo 2 settimane il peso non va nella direzione giusta.</p>
   </div>`;
 }
+/* ---------------- CORPO 3D ---------------- */
+const PATTERN_OF = {}; Object.entries(EX).forEach(([k,l])=>l.forEach(e=>PATTERN_OF[e.n]=k));
+const GROUPS = {chest:'Petto', back:'Schiena', shoulders:'Spalle', arms:'Braccia', core:'Addome', glutes:'Glutei', legs:'Gambe'};
+const PAT_GROUPS = {
+  squat:['legs','glutes'], hinge:['legs','glutes','back'], deadlift:['back','legs','glutes'], lunge:['legs','glutes'],
+  glute:['glutes'], hamcurl:['legs'], calves:['legs'], hpush:['chest','shoulders','arms'], ipush:['chest','shoulders'],
+  vpush:['shoulders','arms'], hpull:['back','arms'], vpull:['back','arms'], fly:['chest'], lateral:['shoulders'],
+  reardelt:['shoulders','back'], biceps:['arms'], triceps:['arms'], core:['core'],
+};
+function muscleHeat(){
+  const from=new Date(); from.setDate(from.getDate()-7); const f=from.toISOString().slice(0,10);
+  const sets={}; Object.keys(GROUPS).forEach(g=>sets[g]=0);
+  S.sessions.filter(s=>s.date>f).forEach(s=>s.ex.forEach(e=>{
+    const n=e.sets.filter(x=>x.done).length; (PAT_GROUPS[e.pattern||PATTERN_OF[e.name]]||[]).forEach(g=>sets[g]+=n);
+  }));
+  const heat={}; Object.keys(sets).forEach(g=>heat[g]=Math.min(1,sets[g]/10)); // ~10 serie/settimana = pieno
+  return {sets,heat};
+}
+const bmiOf = kg => kg/((S.profile.height/100)**2);
+// grasso corporeo stimato (Deurenberg)
+const bfOf = kg => Math.max(4, 1.2*bmiOf(kg) + 0.23*S.profile.age - 10.8*(S.profile.sex==='m'?1:0) - 5.4);
+function shapeFor(kg, extraMusc){
+  const p=S.profile, bf=bfOf(kg), ref=p.sex==='m'?15:24;
+  return { fat: Math.max(-.35, Math.min(1.2, (bf-ref)/18)), musc: Math.min(1, S.sessions.length/60 + (extraMusc||0)), sex:p.sex };
+}
+let bodyMode='now';
+function bodyParams(){
+  const w=currentWeight(), t=S.profile.target;
+  return { shape: bodyMode==='now'? shapeFor(w) : shapeFor(t, .35), heat: bodyMode==='now'? muscleHeat().heat : Object.fromEntries(Object.keys(GROUPS).map(g=>[g,.85])) };
+}
+function setBodyMode(m){ bodyMode=m; render(); }
+function bodyCard(){
+  const p=S.profile, w=currentWeight(), kg = bodyMode==='now'? w : p.target;
+  const ws=[...S.weights].sort((a,b)=>a.d.localeCompare(b.d)); const d=w-(ws.length?ws[0].kg:w);
+  const {sets,heat}=muscleHeat();
+  return `<div class="card">
+    <div class="row between" style="margin-bottom:12px"><h3 style="margin:0">Il tuo corpo</h3>
+      <div class="seg" style="width:180px"><button class="${bodyMode==='now'?'on':''}" onclick="setBodyMode('now')">Oggi</button><button class="${bodyMode==='goal'?'on':''}" onclick="setBodyMode('goal')">Obiettivo</button></div></div>
+    <div class="b3d" id="b3d">
+      <div class="msg">Caricamento modello 3D…</div>
+      <div class="ov tl"><span>Peso</span><b>${kg} kg</b></div>
+      <div class="ov tr"><span>BMI</span><b>${bmiOf(kg).toFixed(1)}</b></div>
+      <div class="ov bl"><span>Grasso stimato</span><b>${bfOf(kg).toFixed(0)}%</b></div>
+      <div class="ov br"><span>${bodyMode==='now'?'Variazione':'Da perdere/prendere'}</span>${(()=>{const v=bodyMode==='now'?d:p.target-w; const good=bodyMode==='now'&&v!==0&&(v<0)===(p.target<(ws.length?ws[0].kg:w)); return `<b class="${good?'acc':''}">${v>0?'+':''}${v.toFixed(1)} kg</b>`;})()}</div>
+    </div>
+    ${bodyMode==='now'?`<div class="small mut" style="margin-top:12px">Muscoli allenati negli ultimi 7 giorni (serie)</div>
+    <div class="mg">${Object.entries(GROUPS).map(([g,n])=>`<div><div class="row between"><span>${n}</span><span class="mut">${sets[g]}</span></div><div class="bar"><i style="width:${heat[g]*100}%"></i></div></div>`).join('')}</div>`
+    :`<p class="small mut" style="margin:12px 0 0">Proiezione a ${p.target} kg con allenamento costante: meno grasso addominale, più massa su spalle, braccia e gambe.</p>`}
+  </div>`;
+}
+
+const Body3D = (()=>{
+  const URL3 = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+  let T, renderer, scene, camera, root, parts=[], raf=0, rotY=0, vel=0, drag=null, cur=null, goal=null, heat={}, loading;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+
+  function build(){
+    renderer = new T.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+    scene = new T.Scene();
+    camera = new T.PerspectiveCamera(32, 1, .1, 20); camera.position.set(0, 1.1, 3.7); camera.lookAt(0, .9, 0);
+    scene.add(new T.HemisphereLight(0xffffff, 0x222222, 1.1));
+    const key=new T.DirectionalLight(0xffffff, 1.6); key.position.set(2,3,3); scene.add(key);
+    const rim=new T.DirectionalLight(0xc6ff3d, 1.4); rim.position.set(-3,2,-3); scene.add(rim);
+    root = new T.Group(); scene.add(root);
+    const ring = new T.Mesh(new T.RingGeometry(.42,.46,64), new T.MeshBasicMaterial({color:0xc6ff3d, transparent:true, opacity:.55, side:T.DoubleSide}));
+    ring.rotation.x=-Math.PI/2; scene.add(ring);
+    const disc = new T.Mesh(new T.CircleGeometry(.42,64), new T.MeshBasicMaterial({color:0xc6ff3d, transparent:true, opacity:.06}));
+    disc.rotation.x=-Math.PI/2; disc.position.y=.001; scene.add(disc);
+
+    const sph=new T.SphereGeometry(1,40,28);
+    const cap=(r,l)=>new T.CapsuleGeometry(r,l,10,24);
+    // g = gruppo muscolare; s(shape) => [sx,sy,sz]; pos(shape) => [x,y,z]
+    const add=(geo,g,pos,s,rz=0)=>{
+      const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:0x3a3a40, roughness:.55, metalness:.1}));
+      m.rotation.z=rz; root.add(m); parts.push({m,g,pos,s});
+    };
+    const W=sh=>sh.sex==='m'?1:.88, H=sh=>sh.sex==='m'?1:1.12;           // spalle / fianchi per sesso
+    const M=sh=>1+.16*sh.musc, F=sh=>1+.3*Math.max(sh.fat,0)+.12*Math.min(sh.fat,0);
+    add(sph,null,()=>[0,1.69,.01],()=>[.1,.125,.11]);                                  // testa
+    add(cap(.048,.1),null,()=>[0,1.54,0],sh=>[1+.3*Math.max(sh.fat,0),1,1+.3*Math.max(sh.fat,0)]); // collo
+    buildTorso(W,H,M,F);
+    for(const x of [-1,1]){
+      add(sph,'shoulders',sh=>[x*.255*W(sh)*M(sh)**.5*F(sh)**.25,1.38,-.005],sh=>[.072*M(sh),.068*M(sh),.074*M(sh)].map(v=>v*F(sh)**.3));
+      add(cap(.05,.2),'arms',sh=>[x*.3*W(sh)*F(sh)**.3,1.17,0],sh=>[M(sh)**1.4*F(sh)**.5,1,M(sh)**1.4*F(sh)**.5],x*.12);
+      add(cap(.04,.22),'arms',sh=>[x*.335*W(sh)*F(sh)**.3,.91,.02],sh=>[M(sh)*F(sh)**.3,1,M(sh)*F(sh)**.3],x*.06);
+      add(sph,null,sh=>[x*.345*W(sh)*F(sh)**.3,.74,.03],()=>[.04,.05,.03]);
+      add(cap(.08,.3),'legs',sh=>[x*.1*H(sh)*F(sh)**.3,.6,0],sh=>[M(sh)*F(sh)**.6,1,M(sh)*F(sh)**.6],x*-.03);
+      add(cap(.055,.28),'legs',sh=>[x*.105*H(sh)*F(sh)**.3,.24,-.01],sh=>[M(sh)*F(sh)**.3,1,M(sh)*F(sh)**.3]);
+      add(sph,null,sh=>[x*.105*H(sh)*F(sh)**.3,.03,.04],()=>[.045,.03,.09]);
+    }
+    const el=renderer.domElement;
+    el.addEventListener('pointerdown',e=>{ drag={x:e.clientX}; vel=0; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; drag.x=e.clientX; rotY+=dx*.012; vel=dx*.012; });
+    const up=()=>drag=null; el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  }
+  /* Busto unico e liscio: anelli lungo l'altezza con profili (larghezza, profondità
+     davanti/dietro) che dipendono da grasso, muscoli e sesso. */
+  let torso=null;
+  const TR=36, TS=56, Y0=.8, Y1=1.5;
+  function spline(keys,y){
+    let i=0; while(i<keys.length-2 && y>keys[i+1][0]) i++;
+    const g=j=>keys[Math.max(0,Math.min(keys.length-1,j))][1];
+    const t=Math.min(1,Math.max(0,(y-keys[i][0])/(keys[i+1][0]-keys[i][0])));
+    const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    return .5*(2*p1+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t);
+  }
+  function buildTorso(W,H,M,F){
+    const n=(TR+1)*(TS+1), pos=new Float32Array(n*3), col=new Float32Array(n*3), reg=[], idx=[];
+    for(let j=0;j<=TR;j++) for(let i=0;i<=TS;i++){
+      const y=Y0+(Y1-Y0)*j/TR, c=Math.cos(i/TS*Math.PI*2), front=c>=0;
+      reg.push(front ? (y<.86?null : y<1.23?'core' : y<1.43?'chest' : null)
+                     : (y<1.0?'glutes' : y<1.44?'back' : null));
+    }
+    for(let j=0;j<TR;j++) for(let i=0;i<TS;i++){ const a=j*(TS+1)+i, b=a+TS+1; idx.push(a,b,a+1, b,b+1,a+1); }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.BufferAttribute(pos,3)); geo.setAttribute('color',new T.BufferAttribute(col,3)); geo.setIndex(idx);
+    const m=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true, roughness:.55, metalness:.1}));
+    root.add(m);
+    torso={m,geo,pos,col,reg,W,H,M,F,last:''};
+  }
+  function updateTorso(sh){
+    const {W,H,M,F}=torso, key=sh.fat.toFixed(4)+sh.musc.toFixed(4)+sh.sex;
+    if(key!==torso.last){
+      torso.last=key;
+      const fp=Math.max(sh.fat,0), fn=Math.min(sh.fat,0);
+      const Fb=1+.6*fp+.25*fn, Fw=1+.38*fp+.2*fn, w=W(sh), h=H(sh), m=M(sh), f=F(sh);
+      const WK=[[.8,.15*h*f**.5],[.92,.195*h*f**.6],[1.06,(sh.sex==='m'?.165:.145)*Fw],[1.2,.19*w*Fw**.6],[1.33,.225*w*m*f**.3],[1.42,.19*w*m],[1.47,.09],[1.5,.055]];
+      const DF=[[.8,.085],[.92,.1*f**.6],[1.06,.105*Fb],[1.2,.115*Fb**.7],[1.33,(sh.sex==='m'?.125:.14)*m],[1.42,.085],[1.47,.055],[1.5,.045]];
+      const DB=[[.8,.1],[.9,(.135*h)*f**.5*m**.5],[1.05,.095*f**.4],[1.2,.11*m*f**.3],[1.33,.12*m],[1.42,.09],[1.47,.055],[1.5,.045]];
+      const pos=torso.pos; let k=0;
+      for(let j=0;j<=TR;j++){
+        const y=Y0+(Y1-Y0)*j/TR, wy=spline(WK,y), df=spline(DF,y), db=spline(DB,y);
+        for(let i=0;i<=TS;i++){
+          const a=i/TS*Math.PI*2, sn=Math.sin(a), c=Math.cos(a);
+          pos[k++]=wy*Math.sign(sn)*Math.abs(sn)**.85; pos[k++]=y; pos[k++]=(c>=0?df:db)*Math.sign(c)*Math.abs(c)**.9;
+        }
+      }
+      torso.geo.attributes.position.needsUpdate=true; torso.geo.computeVertexNormals(); torso.geo.computeBoundingSphere();
+    }
+    const col=torso.col;
+    torso.reg.forEach((g,v)=>{ const hh=g?hs[g]||0:0; col[v*3]=lerp(.23,.78,hh); col[v*3+1]=lerp(.23,1,hh); col[v*3+2]=lerp(.25,.24,hh); });
+    torso.geo.attributes.color.needsUpdate=true;
+  }
+  const hs={};
+  function frame(){
+    const el=renderer.domElement;
+    if(!el.isConnected){ raf=0; return; }
+    raf=requestAnimationFrame(frame);
+    const box=el.parentElement.getBoundingClientRect();
+    if(box.width && (el.width!==Math.round(box.width*renderer.getPixelRatio()) || el.height!==Math.round(box.height*renderer.getPixelRatio()))){
+      renderer.setSize(box.width, box.height, false); camera.aspect=box.width/box.height; camera.updateProjectionMatrix();
+    }
+    for(const k of ['fat','musc']) cur[k]=lerp(cur[k],goal[k],.06); cur.sex=goal.sex;
+    if(!drag){ vel*=.95; rotY += .009 + vel; }
+    root.rotation.y=rotY;
+    for(const g in GROUPS) hs[g]=lerp(hs[g]||0, heat[g]||0, .08);
+    updateTorso(cur);
+    for(const p of parts){
+      const [x,y,z]=p.pos(cur), [sx,sy,sz]=p.s(cur);
+      p.m.position.set(x,y,z); p.m.scale.set(sx,sy,sz);
+      p.h = p.g ? hs[p.g] : 0;
+      p.m.material.color.setRGB(lerp(.23,.78,p.h), lerp(.23,1,p.h), lerp(.25,.24,p.h));
+      p.m.material.emissive.setRGB(.78*p.h*.25, p.h*.25, .24*p.h*.25);
+    }
+    renderer.render(scene,camera);
+  }
+  async function mount(holder, params){
+    goal={...params.shape}; heat=params.heat; if(!cur) cur={...goal};
+    try{ T = T || await (loading = loading || import(URL3)); }
+    catch(e){ const m=holder.querySelector('.msg'); if(m) m.textContent='Modello 3D non disponibile (serve connessione al primo avvio)'; loading=null; return; }
+    if(!holder.isConnected) return;
+    if(!renderer) build();
+    holder.querySelector('.msg')?.remove();
+    holder.prepend(renderer.domElement);
+    if(!raf) frame();
+  }
+  return {mount};
+})();
+
 function addWeight(v){
   const kg=parseFloat(String(v).replace(',','.')); if(!(kg>30&&kg<300)){ toast('Inserisci un peso valido'); return; }
   S.weights=S.weights.filter(x=>x.d!==today()); S.weights.push({d:today(),kg}); save(); render(); toast('Peso registrato');
@@ -589,7 +783,7 @@ function finishWorkout(){
   if(n < a.ex.reduce((t,e)=>t+e.sets.length,0) && !confirm('Alcune serie non sono segnate. Salvare comunque?')) return;
   const before=new Map(prs());
   const sess={id:a.id, date:a.date, name:a.name, mins:Math.round((Date.now()-a.start)/60000),
-    ex:a.ex.map(e=>({name:e.name, bw:e.bw, time:e.time, sets:e.sets.map(s=>({kg:s.kg===''?0:+s.kg, reps:+s.reps||0, done:s.done}))}))};
+    ex:a.ex.map(e=>({name:e.name, pattern:e.pattern, bw:e.bw, time:e.time, sets:e.sets.map(s=>({kg:s.kg===''?0:+s.kg, reps:+s.reps||0, done:s.done}))}))};
   S.sessions.push(sess); S.nextDay=(a.dayIdx+1)%S.plan.days.length; S.active=null; Timer.stop(); save();
   const newPR=prs().filter(([k,v])=>!before.has(k)||v.v>before.get(k).v+0.01).length;
   tab='progress'; render(); toast(newPR?`Allenamento salvato · ${newPR} nuovi record! 🔥`:'Allenamento salvato 💪');
