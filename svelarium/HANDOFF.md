@@ -5,7 +5,8 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 
 ## Canale
 - **Svelarium**, "ogni giorno un segreto svelato". Lingua: **italiano**. YouTube Shorts (priorità) + TikTok.
-- Temi: **STORIA, MISTERO, SCIENZA** (lo spazio è scienza) + **CURIOSITÀ in generale** (almeno 3 a settimana).
+- Temi: **STORIA e PREISTORIA**, **SCIENZA** (lo spazio è scienza) e **CURIOSITÀ in generale**; la proporzione tra scienza e
+  curiosità la scelgo in base a quale va meglio. Il mistero solo se rende.
 - Varietà: epoche, continenti, tipi di mistero diversi. Mai lo stesso tema o la stessa epoca due volte nella stessa settimana
   (controllare `topics.md`, dove si segnano gli argomenti usati).
 
@@ -34,12 +35,16 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 - Etichette: immagini IA → YouTube `isAiGeneratedContent: true`, TikTok `isAigc: true`. Foto reali + voce IA → false.
 - Controllo qualità obbligatorio (griglia fotogrammi) prima di pubblicare.
 
-## Slot giornalieri (3 al giorno)
+## Slot giornalieri (3 al giorno) — aggiornato il 29/11 su richiesta dell'utente
 | Ora | Slot |
 |---|---|
-| 10:00 | Storia o Mistero (lun/gio: Enigma, ma NON quello dell'aereo, che non piace) |
-| 12:00 | Spazio/Scienza (foto NASA quando possibile); mer/sab: Top 5 |
-| 16:00 | Curiosità o Mito smentito |
+| 10:00 | **STORIA o PREISTORIA** (sempre: epoche e luoghi diversi; lun/gio può essere un Enigma, ma NON quello dell'aereo) |
+| 12:00 | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (spazio con foto NASA quando possibile; mer/sab: Top 5) |
+| 16:00 | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (anche miti smentiti) |
+Regola di scelta: ogni settimana confronto le views medie degli Short di scienza e di curiosità (Metricool) e do più slot
+alla categoria che rende di più (es. se curiosità > scienza: 12:00 scienza, 16:00 curiosità + un giorno in più di curiosità).
+All'inizio (nessun dato ancora): alternare, un giorno scienza+curiosità, il giorno dopo curiosità+scienza.
+Il mistero non ha più uno slot fisso: si usa solo se i dati mostrano che rende (nella storia ci può stare un mistero storico).
 
 ## LIBERTÀ DI MIGLIORARE (regola dell'utente)
 Posso **migliorare e cambiare lo stile dei video in base a quello che performa meglio**: argomenti, titoli, ganci, durata,
@@ -67,7 +72,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   12:00 Pilastri, 16:00 Vichinghi); 1/12 (10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan); 2/12 (10:00 otturazioni,
   12:00 Earthrise, **16:00 VUOTO: da riempire per primo**).
 - TikTok programmato fino al 3/12 (2/12 ore 16:00 vuoto, da riempire con lo stesso Short del 2/12 YouTube).
-- **Prossimo giorno YouTube da produrre: 3/12** (giovedì: 10:00 Enigma, 12:00 spazio, 16:00 curiosità); su TikTok il 4/12.
+- **Prossimo giorno YouTube da produrre: 3/12** (giovedì: 10:00 storia/preistoria o Enigma, 12:00 scienza/spazio, 16:00 curiosità); su TikTok il 4/12.
 - Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente
   se usarli su YouTube.
 - Saldo Higgsfield al 29/11: circa 620 crediti.
@@ -75,4 +80,5 @@ e va comunicato all'utente in una riga nel riepilogo.
 ## Diario dei cambiamenti
 - 27/11: stile "ricostruzioni IA tipo Colosseo" per tutti; foto d'archivio solo ogni tanto.
 - 28/11: priorità YouTube Shorts; animati solo 1 a settimana; aggiunte le curiosità; pubblico io anche su YouTube; niente file all'utente.
+- 29/11: temi = storia/preistoria + scienza o curiosità scelte in base ai dati (richiesta dell'utente).
 - 29/11: 6 Short al giorno erano troppi per il canale giovane → **3 al giorno alle 10, 12, 16**. Tolto l'enigma dell'aereo.
