@@ -59,7 +59,7 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 - **YouTube** (3 al giorno, 10:00/12:00/16:00 salvo i giorni dell'utente):
   - 29/11: fulmine 09:00 (già uscito), tramonto su Marte 12:00, Torre di Pisa 16:00.
   - 30/11: programmati da me: 10:00 Colosseo buchi, 12:00 Pilastri, 16:00 Vichinghi (l'enigma dell'aereo NON piace all'utente: tolto, messo in bozza).
-  - 1/12: DA VERIFICARE con l'utente (Ötzi, tardigrado, faro: caricati da lui o no?).
+  - 1/12: programmati da me: 10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan.
   - 2/12: otturazioni 10:00, Earthrise 12:00. **16:00 VUOTO: da riempire per primo** (curiosità IA; anche su TikTok 2/12 16:00, che è vuoto).
   - **Prossimo giorno da produrre: giovedì 3/12** (10:00 ENIGMA, 12:00 spazio/scienza, 16:00 curiosità).
 - **TikTok** (3 al giorno, 10:00/12:00/16:00): pieno fino al 3/12 (29/11 fulmine, Trevi, Baia; 30/11 Roanoke, Colosseo, enigma;
