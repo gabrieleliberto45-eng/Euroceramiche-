@@ -55,6 +55,9 @@ nav.tabs button.on{color:var(--acc)}
 nav.tabs button.on svg{filter:drop-shadow(0 0 6px rgba(198,255,61,.6))}
 nav.tabs .fab{flex:0 0 58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-ink);padding:0;justify-content:center;transform:translateY(-14px);box-shadow:0 0 0 5px var(--bg),0 0 26px rgba(198,255,61,.55)}
 nav.tabs .fab svg{width:26px;height:26px}
+body.nl-badge nav.tabs{bottom:calc(74px + var(--safe-b))}
+body.nl-badge .timer{bottom:calc(158px + var(--safe-b))}
+body.nl-badge{padding-bottom:calc(160px + var(--safe-b))}
 /* --- home --- */
 .wrap.wide{max-width:1100px}
 .kick{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
@@ -1037,6 +1040,9 @@ function importData(f){
 }
 
 refreshMyBody().finally(render);
+// Se l'hosting aggiunge un badge in basso a destra, alza la barra di navigazione per non coprirla
+(function(){ const chk=()=>{ const f=document.getElementById('nl-badge-frame'); const cs=f&&getComputedStyle(f); const on=!!f && cs.display!=='none' && cs.visibility!=='hidden' && f.getBoundingClientRect().height>0; document.body.classList.toggle('nl-badge',on); };
+  new MutationObserver(chk).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']}); setTimeout(chk,500); setTimeout(chk,2500); })();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
