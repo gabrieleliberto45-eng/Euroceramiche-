@@ -666,6 +666,22 @@ function bodyParams(){
   return { mode: bodyMode, shape: bodyMode==='now'? shapeFor(w) : shapeFor(t, .35), heat: bodyMode==='now'? muscleHeat().heat : Object.fromEntries(Object.keys(GROUPS).map(g=>[g,.85])) };
 }
 function setBodyMode(m){ bodyMode=m; render(); }
+/* ---- Corpo 3D personale: file .glb salvati solo sul dispositivo (IndexedDB) ---- */
+const MyBody = {
+  db(){ return new Promise((res,rej)=>{ const r=indexedDB.open('forgia-files',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  async get(k){ try{ const d=await this.db(); return await new Promise(res=>{ const q=d.transaction('f').objectStore('f').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }catch(e){ return null; } },
+  async set(k,v){ const d=await this.db(); await new Promise((res,rej)=>{ const t=d.transaction('f','readwrite'); v==null? t.objectStore('f').delete(k) : t.objectStore('f').put(v,k); t.oncomplete=res; t.onerror=()=>rej(t.error); }); },
+};
+let myBodyHave={now:false, goal:false};
+async function refreshMyBody(){ myBodyHave={now:!!(await MyBody.get('now')), goal:!!(await MyBody.get('goal'))}; }
+async function uploadMyBody(slot, file){
+  if(!file) return;
+  if(!/\.glb$/i.test(file.name)){ toast('Serve un file .glb'); return; }
+  try{ await MyBody.set(slot, file); Body3D.forget('me-'+slot); await refreshMyBody(); render(); toast('Corpo 3D salvato su questo dispositivo'); }
+  catch(e){ toast('Impossibile salvare il file'); }
+}
+async function removeMyBody(slot){ await MyBody.set(slot,null); Body3D.forget('me-'+slot); await refreshMyBody(); render(); }
+
 const Body3D = (()=>{
   // Corpi realistici (generati con Higgsfield: immagine -> modello 3D Meshy)
   const REAL = { heavy:'models/body-heavy.glb', mid:'models/body-mid.glb', fit:'models/body-fit.glb' };
@@ -770,14 +786,19 @@ const Body3D = (()=>{
     torso.geo.attributes.color.needsUpdate=true;
   }
   function tierFor(params){
+    if(params.mode==='goal' && myBodyHave.goal) return 'me-goal';
+    if(params.mode!=='goal' && myBodyHave.now) return 'me-now';
+    if(params.mode==='goal' && myBodyHave.now) return 'me-now';
     if(params.shape.sex!=='m') return null;            // modelli realistici solo maschili per ora
     if(params.mode==='goal') return 'fit';
     const f=params.shape.fat; return f>.55?'heavy' : f>.05?'mid' : 'fit';
   }
-  function loadReal(tier){
+  async function loadReal(tier){
     if(real[tier]) return;
     real[tier]={obj:null, fade:0};
-    new GLTFLoader().load(REAL[tier], g=>{
+    let url=REAL[tier];
+    if(tier.startsWith('me-')){ const f=await MyBody.get(tier.slice(3)); if(!f){ delete real[tier]; return; } url=URL.createObjectURL(f); }
+    new GLTFLoader().load(url, g=>{
       const o=g.scene, box=new T.Box3().setFromObject(o), size=box.getSize(new T.Vector3()), c=box.getCenter(new T.Vector3());
       const k=1.8/size.y; o.scale.setScalar(k); o.position.set(-c.x*k, -box.min.y*k, -c.z*k);
       const wrap=new T.Group(); wrap.add(o); wrap.visible=false;
@@ -834,7 +855,8 @@ const Body3D = (()=>{
     wantTier = tierFor(params); if(wantTier) loadReal(wantTier);
     if(!raf) frame();
   }
-  return {mount};
+  function forget(tier){ const r=real[tier]; if(r&&r.obj){ root.remove(r.obj); } delete real[tier]; }
+  return {mount, forget};
 })();
 
 function addWeight(v){
@@ -982,6 +1004,13 @@ function viewProfile(){
   <p class="mut">Modifica i dati e rigenera la scheda quando cambiano obiettivi o attrezzatura.</p>
   ${profileForm(draft)}
   <button class="btn pri block" style="margin-top:20px" onclick="saveProfile()">Salva e rigenera scheda</button>
+  <h2>Il tuo corpo 3D</h2>
+  <div class="card">
+    <p class="small mut" style="margin-top:0">Carica i file .glb del tuo corpo: sostituiscono il modello generico nella home. Restano solo su questo dispositivo, non vengono caricati da nessuna parte (non sono inclusi nel backup).</p>
+    ${[['now','Corpo di oggi'],['goal','Corpo obiettivo']].map(([k,l])=>`
+    <div class="list-i" style="align-items:center"><div><b>${l}</b><div class="small ${myBodyHave[k]?'acc':'mut'}">${myBodyHave[k]?'✓ Caricato':'Non caricato'}</div></div>
+      <div class="row">${myBodyHave[k]?`<button class="btn ghost sm" onclick="removeMyBody('${k}')">Rimuovi</button>`:''}<label class="btn pri sm">${myBodyHave[k]?'Sostituisci':'Carica'}<input type="file" accept=".glb,model/gltf-binary" class="hidden" onchange="uploadMyBody('${k}',this.files[0])"></label></div></div>`).join('')}
+  </div>
   <h2>Backup dati</h2>
   <div class="card">
     <p class="small mut" style="margin-top:0">I dati sono salvati solo su questo dispositivo. Esporta un backup per non perderli o per spostarli su un altro telefono.</p>
@@ -1007,7 +1036,7 @@ function importData(f){
   r.readAsText(f);
 }
 
-render();
+refreshMyBody().finally(render);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
