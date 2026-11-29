@@ -70,12 +70,13 @@ e va comunicato all'utente in una riga nel riepilogo.
 ## Stato attuale (aggiornare a ogni esecuzione)
 - YouTube programmato: 29/11 (09:00 fulmine, 12:00 tramonto su Marte, 16:00 Torre di Pisa); 30/11 (10:00 Colosseo buchi,
   12:00 Pilastri, 16:00 Vichinghi); 1/12 (10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan); 2/12 (10:00 otturazioni,
-  12:00 Earthrise, **16:00 VUOTO: da riempire per primo**).
-- TikTok programmato fino al 3/12 (2/12 ore 16:00 vuoto, da riempire con lo stesso Short del 2/12 YouTube).
-- **Prossimo giorno YouTube da produrre: 3/12** (giovedì: 10:00 storia/preistoria o Enigma, 12:00 scienza/spazio, 16:00 curiosità); su TikTok il 4/12.
-- Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente
-  se usarli su YouTube.
-- Saldo Higgsfield al 29/11: circa 620 crediti.
+  12:00 Earthrise, 16:00 "Ciao" = schiavo); 3/12 (10:00 piramidi non schiavi, 12:00 Io 400 vulcani, 16:00 taschino jeans).
+- TikTok programmato fino al 4/12 (4/12: piramidi, Io, jeans).
+- **Prossimo giorno YouTube da produrre: venerdì 4/12** (10:00 storia/preistoria, 12:00 curiosità, 16:00 scienza: alternare);
+  su TikTok il 5/12.
+- Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente.
+- Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
+- Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).
 
 ## Diario dei cambiamenti
 - 27/11: stile "ricostruzioni IA tipo Colosseo" per tutti; foto d'archivio solo ogni tanto.

@@ -4,7 +4,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 
 ## ANIMATI (lun-ven, uno al giorno, temi vari: scegliere quello del giorno)
 - [x] 2026-11-27 (prova) L'atleta più pagato della storia: l'auriga Diocle, 35 milioni di sesterzi (storia, Roma).
-- [ ] Storia: la costruzione delle piramidi di Giza: operai pagati (birra e pane), non schiavi (scoperte del villaggio degli operai).
+- [x] 2026-11-29 (per il 3/12, statico) Storia: la costruzione delle piramidi di Giza: operai pagati (birra e pane), non schiavi (scoperte del villaggio degli operai).
 - [ ] Storia: i Vichinghi arrivarono in America 500 anni prima di Colombo (L'Anse aux Meadows, ~1000 d.C.).
 - [ ] Storia: Cleopatra visse più vicina all'iPhone che alle piramidi (piramidi ~2560 a.C., Cleopatra 69-30 a.C.).
 - [ ] Storia: Leonardo da Vinci scriveva al contrario (scrittura speculare) e progettò macchine volanti.
@@ -111,8 +111,8 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Il Vesuvio oggi: il vulcano più sorvegliato al mondo; zona rossa con ~700.000 persone.
 
 ## Curiosità (dal 28/11: almeno 3 a settimana; solo fatti verificati)
-- [ ] "Ciao" viene dal veneziano "s-ciavo", cioè "(sono vostro) schiavo": un saluto di cortesia.
-- [ ] Il taschino piccolo dei jeans serviva per l'orologio da tasca (Levi's, fine Ottocento).
+- [x] 2026-11-29 (per il 2/12) "Ciao" viene dal veneziano "s-ciavo", cioè "(sono vostro) schiavo": un saluto di cortesia.
+- [x] 2026-11-29 (per il 3/12) Il taschino piccolo dei jeans serviva per l'orologio da tasca (Levi's, fine Ottocento).
 - [x] 2026-11-28 (per il 29/11) Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
 - [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
 - [x] 2026-11-28 (extra) La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
@@ -128,3 +128,4 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 
 - [x] 2026-11-28 (per il 29/11, foto NASA) Earthrise, Apollo 8, 24/12/1968: la foto della Terra che sorge dietro la Luna.
 - [x] 2026-11-28 (per il 29/11, foto NASA) Il tramonto blu su Marte (Curiosity, 2015).
+- [x] 2026-11-29 (per il 3/12, foto NASA) Io, luna di Giove: oltre 400 vulcani attivi, riscaldamento mareale.
