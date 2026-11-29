@@ -71,9 +71,10 @@ e va comunicato all'utente in una riga nel riepilogo.
 - YouTube programmato: 29/11 (09:00 fulmine, 12:00 tramonto su Marte, 16:00 Torre di Pisa); 30/11 (10:00 Colosseo buchi,
   12:00 Pilastri, 16:00 Vichinghi); 1/12 (10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan); 2/12 (10:00 otturazioni,
   12:00 Earthrise, 16:00 "Ciao" = schiavo); 3/12 (10:00 piramidi non schiavi, 12:00 Io 400 vulcani, 16:00 taschino jeans).
-- TikTok programmato fino al 4/12 (4/12: piramidi, Io, jeans).
-- **Prossimo giorno YouTube da produrre: venerdì 4/12** (10:00 storia/preistoria, 12:00 curiosità, 16:00 scienza: alternare);
-  su TikTok il 5/12.
+  4/12 (10:00 Annibale 37 elefanti, 12:00 carote viola, 16:00 squali prima degli alberi).
+- TikTok programmato fino al 5/12 (5/12: Annibale, carote, squali).
+- **Prossimo giorno YouTube da produrre: sabato 5/12** (10:00 storia/preistoria, 12:00 Top 5 o scienza, 16:00 curiosità);
+  su TikTok il 6/12.
 - Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente.
 - Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
 - Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).

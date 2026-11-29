@@ -8,7 +8,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Storia: i Vichinghi arrivarono in America 500 anni prima di Colombo (L'Anse aux Meadows, ~1000 d.C.).
 - [ ] Storia: Cleopatra visse più vicina all'iPhone che alle piramidi (piramidi ~2560 a.C., Cleopatra 69-30 a.C.).
 - [ ] Storia: Leonardo da Vinci scriveva al contrario (scrittura speculare) e progettò macchine volanti.
-- [ ] Storia: Annibale attraversò le Alpi con gli elefanti (218 a.C.).
+- [x] 2026-11-29 (per il 4/12, statico) Storia: Annibale attraversò le Alpi con gli elefanti (218 a.C.).
 - [ ] Storia: la Grande Guerra e la tregua di Natale del 1914 (soldati che giocano a calcio).
 - [ ] (Roanoke usato statico il 27/11: per l'animato scegliere altro) Misteri: la Mary Celeste animata? (già fatta statica: scegliere altro) -> la colonia perduta di Roanoke, CROATOAN.
 - [ ] Misteri: il volo 19 nel Triangolo delle Bermuda (1945) e cosa dicono davvero i dati.
@@ -104,7 +104,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Le banane sono leggermente radioattive (potassio-40).
 - [x] 2026-11-24 Il Sole che vedi ha 8 minuti: la luce impiega ~8 min 20 s ad arrivare.
 - [ ] Il DNA di una cellula, srotolato, è lungo circa 2 metri.
-- [ ] Gli squali esistono da prima degli alberi (~450 milioni di anni vs ~385).
+- [x] 2026-11-29 (per il 4/12) Gli squali esistono da prima degli alberi (~450 milioni di anni vs ~385).
 - [ ] La Torre Eiffel d'estate si allunga di circa 15 cm per la dilatazione termica.
 - [ ] Il cervello consuma circa il 20% dell'energia del corpo pesando il 2%.
 - [x] 2026-11-24 (dentro il video del Sole) Le stelle che vedi potrebbero non esistere più (la luce viaggia per anni/secoli).
@@ -116,7 +116,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-28 (per il 29/11) Un fulmine raggiunge circa 30.000 °C: circa cinque volte la superficie del Sole (~5.500 °C).
 - [ ] Nello spazio gli astronauti si allungano di qualche centimetro (la colonna vertebrale si distende); al ritorno tornano come prima.
 - [x] 2026-11-28 (extra) La Fossa delle Marianne è profonda quasi 11 km: l'Everest ci sparirebbe dentro con oltre 2 km d'acqua sopra.
-- [ ] Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
+- [x] 2026-11-29 (per il 4/12) Le carote erano viola e gialle: quelle arancioni si diffusero dal XVI-XVII secolo nei Paesi Bassi (il legame con la casa d'Orange è una tradizione, non provato).
 - [x] 2026-11-28 (per il 29/11) La Torre di Pisa pende da 800 anni; tra il 1990 e il 2001 è stata "raddrizzata" di circa 40 cm ed è stabile per secoli.
 - [ ] Le impronte digitali dei koala sono così simili alle nostre da poter confondere un esame al microscopio.
 - [ ] La forchetta arrivò a Venezia da Bisanzio intorno all'anno 1000 e fece scandalo (la principessa bizantina che mangiava con "un forcone d'oro").
