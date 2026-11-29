@@ -137,6 +137,26 @@ svg.chart{width:100%;height:200px;display:block}
 .seg button.on{background:var(--acc);color:var(--acc-ink)}
 .mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-top:12px}
 .mg div{font-size:12px}.mg .bar{height:5px;margin-top:4px}
+.exrow{display:flex;gap:12px;align-items:flex-start}
+.exi{position:relative;width:68px;height:68px;flex:none;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;border:1px solid var(--line)}
+.exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.exi img.b{animation:exflip 2.4s infinite steps(1)}
+@keyframes exflip{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + var(--safe-b));width:100%;max-width:640px;max-height:92vh;overflow:auto}
+@media (min-width:700px){.modal{align-items:center}.modal .sheet{border-radius:20px}}
+.exbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.exbig figure{margin:0;background:#fff;border-radius:12px;overflow:hidden}
+.exbig img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.exbig figcaption{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#333;padding:6px 8px}
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.chip.eqt{position:relative;border-radius:14px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--card2)}
+.chip.eqt img{width:100%;aspect-ratio:1;object-fit:cover;display:block;opacity:.75;transition:opacity .2s}
+.chip.eqt span{padding:7px 8px;font-size:12px;line-height:1.2;font-weight:700}
+.chip.eqt i{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid #666;font-style:normal;font-size:12px;font-weight:900;display:grid;place-items:center;color:transparent}
+.chip.eqt.on{background:var(--card2);color:var(--txt);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 18px rgba(198,255,61,.25)}
+.chip.eqt.on img{opacity:1}
+.chip.eqt.on i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:50;font-weight:700;font-size:14px}
 </style>
 </head>
@@ -172,13 +192,19 @@ function toast(m){ const t=document.createElement('div'); t.className='toast'; t
 
 /* ---------------- ATTREZZATURA ---------------- */
 const EQUIP = [
-  ['gym','Palestra completa (macchine e cavi)'],
+  ['gym','Palestra completa'],
   ['barbell','Bilanciere + rack'],
   ['dumbbell','Manubri'],
-  ['bench','Panca'],
+  ['bench','Panca regolabile'],
   ['pullup','Sbarra trazioni'],
   ['kettlebell','Kettlebell'],
   ['bands','Elastici'],
+  ['ezbar','Bilanciere EZ'],
+  ['cable','Cavi / carrucola'],
+  ['smith','Multipower (Smith)'],
+  ['dip','Parallele dip'],
+  ['trx','TRX / anelli'],
+  ['box','Step / box'],
 ];
 const GOALS = {
   fat:   {n:'Dimagrire', d:'Perdere grasso mantenendo il muscolo'},
@@ -189,139 +215,194 @@ const GOALS = {
 const LEVELS = {beg:'Principiante (< 6 mesi)', int:'Intermedio (6 mesi – 2 anni)', adv:'Avanzato (> 2 anni)'};
 
 /* ---------------- DATABASE ESERCIZI ----------------
-   req: attrezzi tutti necessari. lower: true = gambe (incremento carico maggiore). bw: corpo libero (senza kg)  */
+   req: attrezzi tutti necessari · lower: gambe (incremento carico maggiore) · bw: corpo libero
+   img: id foto in free-exercise-db (pubblico dominio) · tip: consiglio di esecuzione  */
 const EX = {
   squat:[
-    {n:'Squat con bilanciere', req:['barbell'], lower:1},
-    {n:'Hack squat / Leg press', req:['gym'], lower:1},
-    {n:'Goblet squat con manubrio', req:['dumbbell'], lower:1},
-    {n:'Goblet squat con kettlebell', req:['kettlebell'], lower:1},
-    {n:'Squat con elastico', req:['bands'], lower:1},
-    {n:'Squat a corpo libero (tempo 3-1-1)', req:[], lower:1, bw:1},
+    {n:'Squat con bilanciere', req:['barbell'], lower:1, img:'Barbell_Squat', tip:'Petto alto, scendi con le anche indietro fino a cosce parallele, ginocchia in linea con le punte.'},
+    {n:'Squat al multipower', req:['smith'], lower:1, img:'Smith_Machine_Squat', tip:'Piedi leggermente avanti rispetto al bilanciere, scendi controllato e spingi dai talloni.'},
+    {n:'Leg press', req:['gym'], lower:1, img:'Leg_Press', tip:'Schiena e glutei sempre appoggiati, non bloccare le ginocchia in alto.'},
+    {n:'Hack squat', req:['gym'], lower:1, img:'Hack_Squat', tip:'Spalle sotto i cuscinetti, scendi profondo senza staccare i talloni.'},
+    {n:'Goblet squat con manubrio', req:['dumbbell'], lower:1, img:'Goblet_Squat', tip:'Manubrio al petto, gomiti tra le ginocchia, busto dritto.'},
+    {n:'Goblet squat con kettlebell', req:['kettlebell'], lower:1, img:'Goblet_Squat', tip:'Kettlebell tenuto dalle maniglie al petto, scendi tra le gambe mantenendo il petto alto.'},
+    {n:'Squat con elastico', req:['bands'], lower:1, img:'Box_Squat_with_Bands', tip:'Elastico sotto i piedi e sulle spalle: la tensione aumenta salendo, spingi fino in fondo.'},
+    {n:'Squat a corpo libero (tempo 3-1-1)', req:[], lower:1, bw:1, img:'Bodyweight_Squat', tip:'3 secondi in discesa, 1 di pausa in basso, risali in 1 secondo.'},
   ],
   hinge:[
-    {n:'Stacco rumeno con bilanciere', req:['barbell'], lower:1},
-    {n:'Stacco rumeno con manubri', req:['dumbbell'], lower:1},
-    {n:'Kettlebell swing', req:['kettlebell'], lower:1},
-    {n:'Good morning con elastico', req:['bands'], lower:1},
-    {n:'Stacco a una gamba a corpo libero', req:[], lower:1, bw:1},
+    {n:'Stacco rumeno con bilanciere', req:['barbell'], lower:1, img:'Romanian_Deadlift', tip:'Ginocchia leggermente flesse, spingi le anche indietro, bilanciere vicino alle gambe, schiena neutra.'},
+    {n:'Stacco rumeno con manubri', req:['dumbbell'], lower:1, img:'Stiff-Legged_Dumbbell_Deadlift', tip:'Manubri lungo le cosce, scendi finché senti tirare i femorali, poi spingi le anche avanti.'},
+    {n:'Stacco rumeno al multipower', req:['smith'], lower:1, img:'Smith_Machine_Stiff-Legged_Deadlift', tip:'Movimento di anca, non di schiena: busto in avanti con la schiena piatta.'},
+    {n:'Pull-through ai cavi', req:['cable'], lower:1, img:'Cable_Deadlifts', tip:'Di spalle al cavo basso, corda tra le gambe, spingi le anche avanti e strizza i glutei.'},
+    {n:'Kettlebell swing', req:['kettlebell'], lower:1, img:'One-Arm_Kettlebell_Swings', tip:'La spinta viene dalle anche, non dalle braccia: il kettlebell sale fino al petto.'},
+    {n:'Good morning con elastico', req:['bands'], lower:1, img:'Band_Good_Morning', tip:'Elastico sotto i piedi e dietro il collo, piega le anche con la schiena dritta.'},
+    {n:'Stacco a una gamba a corpo libero', req:[], lower:1, bw:1, img:'Kettlebell_One-Legged_Deadlift', tip:'In equilibrio su una gamba, l\'altra va indietro mentre il busto scende: bacino dritto.'},
   ],
   deadlift:[
-    {n:'Stacco da terra', req:['barbell'], lower:1},
-    {n:'Stacco con manubri', req:['dumbbell'], lower:1},
-    {n:'Stacco sumo con kettlebell', req:['kettlebell'], lower:1},
-    {n:'Hip hinge con elastico', req:['bands'], lower:1},
-    {n:'Ponte glutei a una gamba', req:[], lower:1, bw:1},
+    {n:'Stacco da terra', req:['barbell'], lower:1, img:'Barbell_Deadlift', tip:'Bilanciere sopra metà piede, schiena neutra, spingi il pavimento con le gambe e chiudi con le anche.'},
+    {n:'Stacco con manubri', req:['dumbbell'], lower:1, img:'Stiff-Legged_Dumbbell_Deadlift', tip:'Manubri ai lati dei piedi, schiena dritta, sali spingendo con le gambe.'},
+    {n:'Stacco sumo con kettlebell', req:['kettlebell'], lower:1, img:'Sumo_Deadlift', tip:'Piedi larghi e punte fuori, kettlebell al centro, sali con il petto alto.'},
+    {n:'Hip hinge con elastico', req:['bands'], lower:1, img:'Deadlift_with_Bands', tip:'Elastico sotto i piedi, piega le anche e risali contraendo i glutei.'},
+    {n:'Ponte glutei a una gamba', req:[], lower:1, bw:1, img:'Single_Leg_Glute_Bridge', tip:'Spingi col tallone, bacino dritto, 1 secondo di contrazione in alto.'},
   ],
   lunge:[
-    {n:'Affondi bulgari con manubri', req:['dumbbell'], lower:1},
-    {n:'Affondi con bilanciere', req:['barbell'], lower:1},
-    {n:'Leg extension', req:['gym'], lower:1},
-    {n:'Affondi bulgari con kettlebell', req:['kettlebell'], lower:1},
-    {n:'Affondi bulgari a corpo libero', req:[], lower:1, bw:1},
+    {n:'Affondi bulgari con manubri', req:['dumbbell'], lower:1, img:'Split_Squat_with_Dumbbells', tip:'Piede dietro su una panca, scendi in verticale, ginocchio davanti sopra la caviglia.'},
+    {n:'Affondi con bilanciere', req:['barbell'], lower:1, img:'Barbell_Lunge', tip:'Passo lungo, ginocchio posteriore vicino a terra, busto dritto.'},
+    {n:'Split squat al multipower', req:['smith'], lower:1, img:'Smith_Single-Leg_Split_Squat', tip:'Piede avanti lontano dal bilanciere, scendi in verticale lungo le guide.'},
+    {n:'Step-up con manubri', req:['box','dumbbell'], lower:1, img:'Dumbbell_Step_Ups', tip:'Tutto il piede sul box, sali spingendo con la gamba davanti senza slanci.'},
+    {n:'Step-up sul box', req:['box'], lower:1, bw:1, img:'Step-up_with_Knee_Raise', tip:'Sali con una gamba e porta l\'altro ginocchio al petto, scendi controllato.'},
+    {n:'Split squat al TRX', req:['trx'], lower:1, bw:1, img:'Suspended_Split_Squat', tip:'Piede dietro nella cinghia, scendi sulla gamba davanti mantenendo l\'equilibrio.'},
+    {n:'Leg extension', req:['gym'], lower:1, img:'Leg_Extensions', tip:'Estendi le gambe fino in fondo, pausa di 1 secondo, scendi lento.'},
+    {n:'Affondi bulgari con kettlebell', req:['kettlebell'], lower:1, img:'Split_Squats', tip:'Kettlebell al petto, piede dietro rialzato, scendi profondo.'},
+    {n:'Affondi bulgari a corpo libero', req:[], lower:1, bw:1, img:'Split_Squats', tip:'Piede dietro su una sedia, scendi lento: quando diventa facile aggiungi uno zaino.'},
   ],
   glute:[
-    {n:'Hip thrust con bilanciere', req:['barbell','bench'], lower:1},
-    {n:'Hip thrust con manubrio', req:['dumbbell','bench'], lower:1},
-    {n:'Hip thrust alla macchina', req:['gym'], lower:1},
-    {n:'Ponte glutei con elastico', req:['bands'], lower:1, bw:1},
-    {n:'Ponte glutei a una gamba', req:[], lower:1, bw:1},
+    {n:'Hip thrust con bilanciere', req:['barbell','bench'], lower:1, img:'Barbell_Hip_Thrust', tip:'Scapole sulla panca, mento basso, spingi le anche in alto e strizza i glutei.'},
+    {n:'Hip thrust al multipower', req:['smith','bench'], lower:1, img:'Smith_Machine_Hip_Raise', tip:'Bilanciere guidato sulle anche (con imbottitura), stessa esecuzione dell\'hip thrust.'},
+    {n:'Hip thrust con manubrio', req:['dumbbell','bench'], lower:1, img:'Barbell_Hip_Thrust', tip:'Manubrio sulle anche, spingi dai talloni, 1 secondo di contrazione in alto.'},
+    {n:'Hip thrust alla macchina', req:['gym'], lower:1, img:'Barbell_Glute_Bridge', tip:'Spingi dai talloni, non inarcare la zona lombare.'},
+    {n:'Ponte glutei con elastico', req:['bands'], lower:1, bw:1, img:'Hip_Lift_with_Band', tip:'Elastico sopra le ginocchia, spingile in fuori mentre sali.'},
+    {n:'Ponte glutei a una gamba', req:[], lower:1, bw:1, img:'Single_Leg_Glute_Bridge', tip:'Spingi col tallone, bacino dritto, 1 secondo di contrazione in alto.'},
   ],
   hamcurl:[
-    {n:'Leg curl', req:['gym'], lower:1},
-    {n:'Leg curl con manubrio', req:['dumbbell','bench'], lower:1},
-    {n:'Leg curl con elastico', req:['bands'], lower:1},
-    {n:'Nordic curl (assistito)', req:[], lower:1, bw:1},
+    {n:'Leg curl', req:['gym'], lower:1, img:'Lying_Leg_Curls', tip:'Bacino premuto sul pad, porta i talloni ai glutei e scendi lento.'},
+    {n:'Leg curl al TRX', req:['trx'], lower:1, bw:1, img:'Ball_Leg_Curl', tip:'Talloni nelle cinghie, bacino alto, porta i talloni verso i glutei.'},
+    {n:'Leg curl con manubrio', req:['dumbbell','bench'], lower:1, img:'Lying_Leg_Curls', tip:'Prono sulla panca, manubrio tra i piedi, movimento lento e controllato.'},
+    {n:'Leg curl con elastico', req:['bands'], lower:1, img:'Seated_Band_Hamstring_Curl', tip:'Elastico fissato davanti, porta il tallone sotto la sedia contro resistenza.'},
+    {n:'Nordic curl (assistito)', req:[], lower:1, bw:1, img:'Natural_Glute_Ham_Raise', tip:'Piedi bloccati, scendi in avanti il più lentamente possibile, aiutati con le mani.'},
   ],
   calves:[
-    {n:'Calf raise alla macchina', req:['gym'], lower:1},
-    {n:'Calf raise con manubri', req:['dumbbell'], lower:1},
-    {n:'Calf raise a una gamba', req:[], lower:1, bw:1},
+    {n:'Calf raise alla macchina', req:['gym'], lower:1, img:'Standing_Calf_Raises', tip:'Massima escursione: talloni giù in allungamento, poi in punta con pausa.'},
+    {n:'Calf raise al multipower', req:['smith'], lower:1, img:'Smith_Machine_Calf_Raise', tip:'Avampiedi su un rialzo, sali in punta e scendi lento.'},
+    {n:'Calf raise con manubri', req:['dumbbell'], lower:1, img:'Standing_Dumbbell_Calf_Raise', tip:'Su un gradino, sali in punta e pausa di 1 secondo.'},
+    {n:'Calf raise a una gamba', req:[], lower:1, bw:1, img:'Standing_Calf_Raises', tip:'Su un gradino, una gamba alla volta, appoggiati al muro per l\'equilibrio.'},
   ],
   hpush:[
-    {n:'Panca piana con bilanciere', req:['barbell','bench']},
-    {n:'Panca piana con manubri', req:['dumbbell','bench']},
-    {n:'Chest press', req:['gym']},
-    {n:'Floor press con manubri', req:['dumbbell']},
-    {n:'Floor press con kettlebell', req:['kettlebell']},
-    {n:'Spinte con elastico', req:['bands']},
-    {n:'Piegamenti (push-up)', req:[], bw:1},
+    {n:'Panca piana con bilanciere', req:['barbell','bench'], img:'Barbell_Bench_Press_-_Medium_Grip', tip:'Scapole addotte, piedi a terra, bilanciere a metà petto, gomiti a circa 45°.'},
+    {n:'Panca piana con manubri', req:['dumbbell','bench'], img:'Dumbbell_Bench_Press', tip:'Scendi finché i manubri arrivano ai lati del petto, spingi in alto convergendo.'},
+    {n:'Panca piana al multipower', req:['smith','bench'], img:'Smith_Machine_Bench_Press', tip:'Panca posizionata in modo che il bilanciere scenda a metà petto.'},
+    {n:'Chest press', req:['gym'], img:'Leverage_Chest_Press', tip:'Maniglie all\'altezza del petto, spingi senza staccare le scapole dallo schienale.'},
+    {n:'Chest press ai cavi', req:['cable'], img:'Standing_Cable_Chest_Press', tip:'In piedi, un piede avanti, spingi le maniglie davanti al petto.'},
+    {n:'Floor press con manubri', req:['dumbbell'], img:'Dumbbell_Floor_Press', tip:'Sdraiato a terra, i gomiti toccano il pavimento: pausa e spingi.'},
+    {n:'Floor press con kettlebell', req:['kettlebell'], img:'One-Arm_Kettlebell_Floor_Press', tip:'Sdraiato a terra, kettlebell sul dorso del polso, spingi in verticale.'},
+    {n:'Piegamenti al TRX', req:['trx'], bw:1, img:'Suspended_Push-Up', tip:'Corpo rigido come una tavola: più ti inclini, più è difficile.'},
+    {n:'Dip (versione petto)', req:['dip'], bw:1, img:'Dips_-_Chest_Version', tip:'Busto inclinato in avanti, scendi finché le spalle sono sotto i gomiti.'},
+    {n:'Spinte con elastico', req:['bands'], img:'Bench_Press_-_With_Bands', tip:'Elastico dietro la schiena, spingi in avanti come in panca.'},
+    {n:'Piegamenti (push-up)', req:[], bw:1, img:'Pushups', tip:'Corpo in linea, petto fino a terra, gomiti a 45°. Troppo facile? Piedi rialzati.'},
   ],
   ipush:[
-    {n:'Panca inclinata con manubri', req:['dumbbell','bench']},
-    {n:'Panca inclinata con bilanciere', req:['barbell','bench']},
-    {n:'Chest press inclinata', req:['gym']},
-    {n:'Piegamenti declinati (piedi rialzati)', req:[], bw:1},
+    {n:'Panca inclinata con manubri', req:['dumbbell','bench'], img:'Incline_Dumbbell_Press', tip:'Schienale a 30°, manubri ai lati della parte alta del petto.'},
+    {n:'Panca inclinata con bilanciere', req:['barbell','bench'], img:'Barbell_Incline_Bench_Press_-_Medium_Grip', tip:'Schienale a 30°, il bilanciere scende sulla parte alta del petto.'},
+    {n:'Panca inclinata al multipower', req:['smith','bench'], img:'Smith_Machine_Incline_Bench_Press', tip:'Panca inclinata sotto le guide, il bilanciere scende sotto le clavicole.'},
+    {n:'Chest press inclinata', req:['gym'], img:'Leverage_Incline_Chest_Press', tip:'Spingi in alto e in avanti, scapole ferme.'},
+    {n:'Chest press inclinata ai cavi', req:['cable'], img:'Incline_Cable_Chest_Press', tip:'Cavi bassi, spingi in alto e in avanti.'},
+    {n:'Piegamenti declinati (piedi rialzati)', req:[], bw:1, img:'Push-Ups_With_Feet_Elevated', tip:'Piedi su una sedia o un box, petto verso terra, corpo rigido.'},
   ],
   vpush:[
-    {n:'Military press con bilanciere', req:['barbell']},
-    {n:'Shoulder press con manubri', req:['dumbbell']},
-    {n:'Shoulder press alla macchina', req:['gym']},
-    {n:'Press con kettlebell', req:['kettlebell']},
-    {n:'Lento con elastico', req:['bands']},
-    {n:'Pike push-up', req:[], bw:1},
+    {n:'Military press con bilanciere', req:['barbell'], img:'Standing_Military_Press', tip:'In piedi, glutei e addome contratti, spingi sopra la testa e porta la testa avanti in alto.'},
+    {n:'Shoulder press con manubri', req:['dumbbell'], img:'Dumbbell_Shoulder_Press', tip:'Seduto con lo schienale verticale, manubri all\'altezza delle orecchie, spingi in alto.'},
+    {n:'Shoulder press al multipower', req:['smith'], img:'Smith_Machine_Overhead_Shoulder_Press', tip:'Seduto sotto le guide, il bilanciere scende davanti al mento.'},
+    {n:'Shoulder press alla macchina', req:['gym'], img:'Leverage_Shoulder_Press', tip:'Maniglie all\'altezza delle spalle, spingi senza inarcare la schiena.'},
+    {n:'Shoulder press ai cavi', req:['cable'], img:'Cable_Shoulder_Press', tip:'Cavi bassi ai lati, spingi in verticale.'},
+    {n:'Press con kettlebell', req:['kettlebell'], img:'Two-Arm_Kettlebell_Military_Press', tip:'Kettlebell in posizione rack, spingi in verticale ruotando il polso.'},
+    {n:'Lento con elastico', req:['bands'], img:'Shoulder_Press_-_With_Bands', tip:'Elastico sotto i piedi, spingi sopra la testa.'},
+    {n:'Pike push-up', req:[], bw:1, img:'Handstand_Push-Ups', tip:'Bacino in alto a V, la testa scende tra le mani. Avanzato: piedi rialzati.'},
   ],
   hpull:[
-    {n:'Rematore con bilanciere', req:['barbell']},
-    {n:'Pulley basso', req:['gym']},
-    {n:'Rematore con manubrio', req:['dumbbell']},
-    {n:'Rematore con kettlebell', req:['kettlebell']},
-    {n:'Rematore con elastico', req:['bands']},
-    {n:'Rematore inverso alla sbarra', req:['pullup'], bw:1},
-    {n:'Rematore inverso sotto il tavolo', req:[], bw:1},
+    {n:'Rematore con bilanciere', req:['barbell'], img:'Bent_Over_Barbell_Row', tip:'Busto a 45°, schiena dritta, tira il bilanciere all\'ombelico e chiudi le scapole.'},
+    {n:'Pulley basso', req:['cable'], img:'Seated_Cable_Rows', tip:'Petto alto, tira la maniglia all\'addome, non dondolare con il busto.'},
+    {n:'Rematore al multipower', req:['smith'], img:'Smith_Machine_Bent_Over_Row', tip:'Busto inclinato, tira il bilanciere verso l\'ombelico lungo le guide.'},
+    {n:'Rematore con manubrio', req:['dumbbell'], img:'One-Arm_Dumbbell_Row', tip:'Mano e ginocchio sulla panca, tira il gomito verso l\'anca.'},
+    {n:'Rematore al TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Corpo rigido inclinato, tira il petto verso le maniglie. Più ti inclini, più è difficile.'},
+    {n:'Rematore con kettlebell', req:['kettlebell'], img:'One-Arm_Kettlebell_Row', tip:'Busto inclinato, tira il kettlebell all\'anca.'},
+    {n:'Rematore con elastico', req:['bands'], img:'Seated_Cable_Rows', tip:'Elastico fissato davanti, tira i gomiti indietro chiudendo le scapole.'},
+    {n:'Rematore inverso alla sbarra', req:['pullup'], bw:1, img:'Inverted_Row', tip:'Sbarra bassa, corpo rigido, tira il petto alla sbarra.'},
+    {n:'Rematore inverso sotto il tavolo', req:[], bw:1, img:'Inverted_Row', tip:'Sotto un tavolo robusto, aggrappati al bordo e tira il petto verso l\'alto.'},
   ],
   vpull:[
-    {n:'Trazioni alla sbarra', req:['pullup'], bw:1},
-    {n:'Lat machine', req:['gym']},
-    {n:'Lat pulldown con elastico', req:['bands']},
-    {n:'Pullover con manubrio', req:['dumbbell','bench']},
-    {n:'Rematore con manubrio (presa larga)', req:['dumbbell']},
-    {n:'Superman + Y-T-W a terra', req:[], bw:1},
+    {n:'Trazioni alla sbarra', req:['pullup'], bw:1, img:'Pullups', tip:'Presa poco più larga delle spalle, tira il petto alla sbarra, scendi fino a braccia tese.'},
+    {n:'Lat machine', req:['cable'], img:'Wide-Grip_Lat_Pulldown', tip:'Tira la barra al petto alto portando i gomiti verso i fianchi, busto fermo.'},
+    {n:'Lat pulldown con elastico', req:['bands'], img:'Band_Assisted_Pull-Up', tip:'Elastico fissato in alto, tira i gomiti verso i fianchi.'},
+    {n:'Trazioni agli anelli/TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Anelli alti: tirati su con il corpo verticale. Più facile: piedi a terra.'},
+    {n:'Pullover con manubrio', req:['dumbbell','bench'], img:'Bent-Arm_Dumbbell_Pullover', tip:'Sdraiato sulla panca, porta il manubrio dietro la testa e torna sopra il petto.'},
+    {n:'Rematore con manubrio (presa larga)', req:['dumbbell'], img:'Bent_Over_Two-Dumbbell_Row', tip:'Gomiti larghi, tira verso il petto basso.'},
+    {n:'Superman + Y-T-W a terra', req:[], bw:1, img:'Superman', tip:'A pancia in giù, solleva petto e braccia formando le lettere Y, T e W.'},
   ],
   fly:[
-    {n:'Croci ai cavi', req:['gym']},
-    {n:'Croci con manubri', req:['dumbbell','bench']},
-    {n:'Croci con elastico', req:['bands']},
-    {n:'Piegamenti presa larga', req:[], bw:1},
+    {n:'Croci ai cavi', req:['cable'], img:'Cable_Crossover', tip:'Gomiti leggermente flessi, porta le mani davanti al petto come in un abbraccio.'},
+    {n:'Pectoral machine', req:['gym'], img:'Butterfly', tip:'Avvicina i gomiti davanti al petto e strizza 1 secondo.'},
+    {n:'Croci con manubri', req:['dumbbell','bench'], img:'Dumbbell_Flyes', tip:'Gomiti morbidi, scendi finché senti allungare il petto.'},
+    {n:'Croci con elastico', req:['bands'], img:'Cross_Over_-_With_Bands', tip:'Elastico dietro di te, chiudi le braccia davanti al petto.'},
+    {n:'Piegamenti presa larga', req:[], bw:1, img:'Push-Up_Wide', tip:'Mani più larghe delle spalle, scendi lento.'},
   ],
   lateral:[
-    {n:'Alzate laterali con manubri', req:['dumbbell']},
-    {n:'Alzate laterali ai cavi', req:['gym']},
-    {n:'Alzate laterali con elastico', req:['bands']},
-    {n:'Alzate laterali con kettlebell', req:['kettlebell']},
-    {n:'Plank con tocco spalle', req:[], bw:1},
+    {n:'Alzate laterali con manubri', req:['dumbbell'], img:'Side_Lateral_Raise', tip:'Gomiti morbidi, alza fino all\'altezza delle spalle guidando con i gomiti, scendi lento.'},
+    {n:'Alzate laterali ai cavi', req:['cable'], img:'Cable_Seated_Lateral_Raise', tip:'Cavo basso dal lato opposto, alza fino all\'altezza della spalla.'},
+    {n:'Alzate laterali con elastico', req:['bands'], img:'Lateral_Raise_-_With_Bands', tip:'Elastico sotto i piedi, alza le braccia di lato.'},
+    {n:'Tirate al mento con bilanciere EZ', req:['ezbar'], img:'Upright_Barbell_Row', tip:'Presa media, tira fino al petto alto con i gomiti in alto: non oltre le spalle.'},
+    {n:'Alzate laterali con kettlebell', req:['kettlebell'], img:'Side_Lateral_Raise', tip:'Kettlebell leggero, movimento lento e controllato.'},
+    {n:'Plank con tocco spalle', req:[], bw:1, img:'Plank', tip:'In plank alto, tocca la spalla opposta senza ruotare il bacino.'},
   ],
   reardelt:[
-    {n:'Face pull ai cavi', req:['gym']},
-    {n:'Face pull con elastico', req:['bands']},
-    {n:'Alzate posteriori con manubri', req:['dumbbell']},
-    {n:'Y-T-W a terra', req:[], bw:1},
+    {n:'Face pull ai cavi', req:['cable'], img:'Face_Pull', tip:'Corda all\'altezza del viso, tira verso la fronte aprendo i gomiti.'},
+    {n:'Reverse pec deck', req:['gym'], img:'Reverse_Machine_Flyes', tip:'Apri le braccia all\'indietro, focus sulla parte posteriore della spalla.'},
+    {n:'Face pull con elastico', req:['bands'], img:'Band_Pull_Apart', tip:'Elastico davanti, aprilo verso il petto chiudendo le scapole.'},
+    {n:'Alzate posteriori al TRX', req:['trx'], bw:1, img:'Reverse_Flyes', tip:'Inclinato indietro, apri le braccia a T tirando il corpo su.'},
+    {n:'Alzate posteriori con manubri', req:['dumbbell'], img:'Seated_Bent-Over_Rear_Delt_Raise', tip:'Busto piegato in avanti, apri le braccia di lato con i gomiti morbidi.'},
+    {n:'Y-T-W a terra', req:[], bw:1, img:'Superman', tip:'A pancia in giù, braccia a Y, poi T, poi W: 2 secondi di tenuta ciascuna.'},
   ],
   biceps:[
-    {n:'Curl con manubri', req:['dumbbell']},
-    {n:'Curl con bilanciere', req:['barbell']},
-    {n:'Curl ai cavi', req:['gym']},
-    {n:'Curl con kettlebell', req:['kettlebell']},
-    {n:'Curl con elastico', req:['bands']},
-    {n:'Chin-up (presa supina)', req:['pullup'], bw:1},
-    {n:'Curl isometrico con asciugamano', req:[], bw:1},
+    {n:'Curl con manubri', req:['dumbbell'], img:'Dumbbell_Bicep_Curl', tip:'Gomiti fermi ai fianchi, sali ruotando il palmo verso l\'alto, scendi in 2–3 secondi.'},
+    {n:'Curl con bilanciere EZ', req:['ezbar'], img:'EZ-Bar_Curl', tip:'Presa sulle curve interne, gomiti fermi, niente slanci con la schiena.'},
+    {n:'Curl con bilanciere', req:['barbell'], img:'Barbell_Curl', tip:'Presa alla larghezza delle spalle, gomiti fermi.'},
+    {n:'Curl ai cavi', req:['cable'], img:'Standing_Biceps_Cable_Curl', tip:'Cavo basso, tensione costante: strizza in alto.'},
+    {n:'Curl a martello', req:['dumbbell'], img:'Hammer_Curls', tip:'Palmi uno verso l\'altro, lavora anche l\'avambraccio.'},
+    {n:'Curl al TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Inclinato indietro, palmi in su, porta le mani verso la fronte piegando solo i gomiti.'},
+    {n:'Curl con kettlebell', req:['kettlebell'], img:'Dumbbell_Bicep_Curl', tip:'Tieni il kettlebell dalla maniglia, gomiti fermi.'},
+    {n:'Curl con elastico', req:['bands'], img:'Close-Grip_EZ-Bar_Curl_with_Band', tip:'Elastico sotto i piedi, sali lento e scendi ancora più lento.'},
+    {n:'Chin-up (presa supina)', req:['pullup'], bw:1, img:'Chin-Up', tip:'Palmi verso di te, tira il mento sopra la sbarra.'},
+    {n:'Curl isometrico con asciugamano', req:[], bw:1, img:'Dumbbell_Bicep_Curl', tip:'Asciugamano sotto il piede, tira con forza a 90° per 20–30 secondi.'},
   ],
   triceps:[
-    {n:'Pushdown ai cavi', req:['gym']},
-    {n:'French press con manubri', req:['dumbbell','bench']},
-    {n:'Estensioni sopra la testa con manubrio', req:['dumbbell']},
-    {n:'Estensioni con elastico', req:['bands']},
-    {n:'Dip tra panche/sedie', req:[], bw:1},
+    {n:'Pushdown ai cavi', req:['cable'], img:'Triceps_Pushdown', tip:'Gomiti incollati ai fianchi, estendi completamente e risali lento.'},
+    {n:'Dip alle parallele', req:['dip'], bw:1, img:'Dips_-_Triceps_Version', tip:'Busto verticale, scendi fino a 90° di gomito, spingi in alto.'},
+    {n:'Skull crusher con bilanciere EZ', req:['ezbar','bench'], img:'EZ-Bar_Skullcrusher', tip:'Sdraiato, braccia ferme, porta la barra verso la fronte piegando solo i gomiti.'},
+    {n:'Panca presa stretta al multipower', req:['smith','bench'], img:'Smith_Machine_Close-Grip_Bench_Press', tip:'Mani alla larghezza delle spalle, gomiti vicini al corpo.'},
+    {n:'French press con manubri', req:['dumbbell','bench'], img:'Lying_Dumbbell_Tricep_Extension', tip:'Sdraiato, gomiti fermi verso il soffitto, scendi ai lati della testa.'},
+    {n:'Estensioni sopra la testa con manubrio', req:['dumbbell'], img:'Dumbbell_One-Arm_Triceps_Extension', tip:'Manubrio dietro la testa, gomiti stretti, estendi verso l\'alto.'},
+    {n:'Estensioni con elastico', req:['bands'], img:'Band_Skull_Crusher', tip:'Elastico fissato in alto, estendi i gomiti verso il basso.'},
+    {n:'Dip tra panche/sedie', req:[], bw:1, img:'Bench_Dips', tip:'Mani sul bordo dietro di te, scendi fino a 90° e spingi.'},
   ],
   core:[
-    {n:'Hanging leg raise', req:['pullup'], bw:1},
-    {n:'Crunch ai cavi', req:['gym']},
-    {n:'Plank (secondi)', req:[], bw:1, time:1},
-    {n:'Dead bug', req:[], bw:1},
+    {n:'Hanging leg raise', req:['pullup'], bw:1, img:'Hanging_Leg_Raise', tip:'Appeso alla sbarra, porta le ginocchia (o le gambe tese) al petto senza dondolare.'},
+    {n:'Knee raise alle parallele', req:['dip'], bw:1, img:'Hanging_Leg_Raise', tip:'In appoggio sulle braccia, porta le ginocchia al petto arrotondando la schiena.'},
+    {n:'Crunch ai cavi', req:['cable'], img:'Cable_Crunch', tip:'In ginocchio, corda dietro la testa, arrotola il busto verso il basso.'},
+    {n:'Pike al TRX', req:['trx'], bw:1, img:'Suspended_Fallout', tip:'Piedi nelle cinghie in plank, alza il bacino portando i piedi verso le mani.'},
+    {n:'Plank (secondi)', req:[], bw:1, time:1, img:'Plank', tip:'Gomiti sotto le spalle, corpo in linea, glutei e addome contratti. Respira.'},
+    {n:'Dead bug', req:[], bw:1, img:'Dead_Bug', tip:'Schiena premuta a terra, allunga braccio e gamba opposti lentamente.'},
   ],
 };
+// Attrezzi che "Palestra completa" include
+const GYM_ALL = ['barbell','dumbbell','bench','pullup','kettlebell','bands','ezbar','cable','smith','dip','box'];
 
-function haveEq(p){ const s=new Set(p.equipment||[]); if(s.has('gym')) ['barbell','dumbbell','bench','pullup','kettlebell','bands'].forEach(x=>s.add(x)); return s; }
+function haveEq(p){ const s=new Set(p.equipment||[]); if(s.has('gym')) GYM_ALL.forEach(x=>s.add(x)); return s; }
+const EX_BY_NAME = {}; Object.values(EX).forEach(l=>l.forEach(e=>{ if(!EX_BY_NAME[e.n]) EX_BY_NAME[e.n]=e; }));
+const exInfo = name => EX_BY_NAME[name] || {};
+// miniatura animata: alterna la foto di inizio e fine movimento
+function exThumb(name, big){
+  const i=exInfo(name).img; if(!i) return '';
+  return `<div class="exi ${big?'big':''}" onclick="event.stopPropagation();showEx(${esc(JSON.stringify(name))})"><img src="img/ex/${i}_0.jpg" alt="" loading="lazy"><img src="img/ex/${i}_1.jpg" alt="" loading="lazy" class="b"></div>`;
+}
+function showEx(name){
+  const e=exInfo(name), m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="sheet" onclick="event.stopPropagation()">
+    <div class="row between"><h3 style="margin:0">${esc(name)}</h3><button class="btn ghost sm" onclick="this.closest('.modal').remove()">Chiudi</button></div>
+    ${e.img?`<div class="exbig"><figure><img src="img/ex/${e.img}_0.jpg" alt=""><figcaption>Inizio</figcaption></figure><figure><img src="img/ex/${e.img}_1.jpg" alt=""><figcaption>Fine</figcaption></figure></div>`:''}
+    ${e.tip?`<div class="hint" style="margin-top:12px"><b>Come si fa:</b> ${esc(e.tip)}</div>`:''}
+    <p class="small mut" style="margin:10px 0 0">Attrezzi: ${e.req&&e.req.length? e.req.map(r=>esc((EQUIP.find(q=>q[0]===r)||[r,r])[1])).join(' + ') : 'corpo libero'}</p>
+    <p class="small mut" style="margin:6px 0 0;font-size:11px">Foto: Free Exercise DB (pubblico dominio).</p>
+  </div>`;
+  m.onclick=()=>m.remove(); document.body.appendChild(m);
+}
 function options(pattern, p){ const s=haveEq(p); return EX[pattern].filter(e=>e.req.every(r=>s.has(r))); }
 
 /* ---------------- STRUTTURA SPLIT ---------------- */
@@ -477,8 +558,10 @@ function bindChips(){
   document.querySelectorAll('[data-chips]').forEach(box=>{
     box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
       const name=box.dataset.chips, multi=!!box.dataset.multi, v=c.dataset.v;
-      const tgt = tab==='profile' && S.profile ? draft : draft;
-      if(multi){ const arr=tgt[name]||[]; tgt[name]= arr.includes(v)? arr.filter(x=>x!==v) : [...arr,v]; c.classList.toggle('on'); }
+      const tgt = draft;
+      if(multi){ const arr=tgt[name]||[]; tgt[name]= arr.includes(v)? arr.filter(x=>x!==v) : [...arr,v]; c.classList.toggle('on');
+        if(name==='equipment' && v==='gym' && tgt[name].includes('gym')){ tgt[name]=['gym']; box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.v==='gym')); } 
+        else if(name==='equipment' && v!=='gym' && tgt[name].includes('gym')){ tgt[name]=tgt[name].filter(x=>x!=='gym'); box.querySelector('[data-v=gym]').classList.remove('on'); } }
       else { tgt[name]=isNaN(+v)?v:+v; box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); }
     });
   });
@@ -495,7 +578,8 @@ function profileForm(p){
   <label class="f">Livello</label>${chips('level',Object.entries(LEVELS),p.level)}
   <label class="f">Giorni a settimana</label>${chips('days',[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],p.days)}
   <label class="f">Durata sessione</label>${chips('duration',[[30,'30 min'],[45,'45 min'],[60,'60 min'],[75,'75+ min']],p.duration)}
-  <label class="f">Attrezzatura disponibile</label>${chips('equipment',EQUIP,p.equipment,true)}
+  <label class="f">Attrezzatura disponibile</label>
+  <div class="eqgrid" data-chips="equipment" data-multi="1">${EQUIP.map(([k,l])=>`<div class="chip eqt ${(p.equipment||[]).includes(k)?'on':''}" data-v="${k}"><img src="img/eq/${k}.jpg" alt="" loading="lazy"><span>${esc(l)}</span><i>✓</i></div>`).join('')}</div>
   <p class="small mut">Nessuna selezione = solo corpo libero.</p>`;
 }
 function readForm(){
@@ -878,10 +962,14 @@ function viewPlan(){
     <div class="card">
       <div class="day"><div><div class="tag">Giorno ${di+1}</div><h3 style="margin-top:6px">${esc(d.name)}</h3></div>
       <button class="btn pri sm" onclick="startWorkout(${di})">Inizia</button></div>
-      ${d.ex.map((e,ei)=>`<div class="ex">
+      ${d.ex.map((e,ei)=>`<div class="ex exrow">
+        ${exThumb(e.name)}
+        <div style="flex:1;min-width:0">
         <div class="row between"><span class="name">${esc(e.name)}</span>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
-        <div class="row between small mut" style="margin-top:4px"><span>${e.sets} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</span>
+        <div class="small mut" style="margin-top:4px">${e.sets} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
+        <div class="row" style="margin-top:6px;gap:14px"><button class="swap" onclick="showEx(${esc(JSON.stringify(e.name))})">Come si fa</button>
         ${options(e.pattern,p).length>1?`<button class="swap" onclick="swapEx(${di},${ei})">Cambia esercizio</button>`:''}</div>
+        </div>
       </div>`).join('')}
     </div>`).join('')}
   <button class="btn ghost block" onclick="if(confirm('Rigenerare la scheda? Lo storico resta salvato.')){S.plan=buildPlan(S.profile);S.nextDay=0;save();render();toast('Nuova scheda generata')}">Rigenera scheda</button>`;
@@ -911,8 +999,10 @@ function viewWorkout(){
   <div class="bar" style="margin:10px 0 16px"><i style="width:${tot?done/tot*100:0}%"></i></div>
   ${a.ex.map((e,ei)=>`
   <div class="card">
-    <div class="row between"><h3>${esc(e.name)}</h3>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
-    <div class="small mut">${e.sets.length} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
+    <div class="exrow">${exThumb(e.name)}<div style="flex:1;min-width:0">
+      <div class="row between"><h3>${esc(e.name)}</h3>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
+      <div class="small mut">${e.sets.length} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
+      <button class="swap" style="margin-top:6px" onclick="showEx(${esc(JSON.stringify(e.name))})">Come si fa</button></div></div>
     <div class="hint">${esc(e.hint)}</div>
     <table class="sets"><tr><th>Serie</th><th>${e.bw?'Zavorra kg':'Kg'}</th><th>${e.time?'Sec':'Rip'}</th><th></th></tr>
     ${e.sets.map((s,si)=>`<tr class="${s.done?'done':''}"><td><b>${si+1}</b></td>
