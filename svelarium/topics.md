@@ -44,7 +44,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Tre stanze: una in fiamme, una con assassini armati, una con leoni che non mangiano da tre anni. Quale scegli? (i leoni: dopo tre anni sono morti)
 - [x] 2026-11-24 Il padre di Maria ha cinque figlie: Lala, Lele, Lili, Lolo. Come si chiama la quinta? (Maria)
 - [ ] In una gara superi il secondo. In che posizione sei? (secondo)
-- [x] 2026-11-27 (per il 30/11) Un aereo cade esattamente sul confine tra Italia e Francia. Dove seppelliscono i sopravvissuti? (i sopravvissuti non si seppelliscono)
+- [x] (NON PIACE all'utente, tolto) Un aereo cade esattamente sul confine tra Italia e Francia. Dove seppelliscono i sopravvissuti? (i sopravvissuti non si seppelliscono)
 - [ ] Più ne togli, più diventa grande. Cos'è? (un buco)
 - [ ] Quanti mesi hanno 28 giorni? (tutti)
 - [ ] Cosa si rompe appena lo nomini? (il silenzio)
