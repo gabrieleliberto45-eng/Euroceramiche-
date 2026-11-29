@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>FORGIA – Allenamento</title>
 <link rel="manifest" href="manifest.json">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -603,8 +604,8 @@ function viewHome(){
     <div class="seg"><button class="${bodyMode==='now'?'on':''}" onclick="setBodyMode('now')">Oggi</button><button class="${bodyMode==='goal'?'on':''}" onclick="setBodyMode('goal')">Obiettivo</button></div>
     <div class="b3d" id="b3d">
       <div class="msg">Caricamento modello 3D…</div>
-      ${metric('c1','Peso', bodyMode==='now'?w:p.target,'kg', bodyMode==='now'?dW:p.target-w, dW!=null&&(lose?dW<0:dW>0), wVals)}
-      ${metric('c2','Grasso', bfOf(bodyMode==='now'?w:p.target).toFixed(0),'%', bodyMode==='now'?dBf:bfOf(p.target)-bfOf(w), dBf!=null&&dBf<0, bfVals)}
+      ${metric('c1','Peso', bodyMode==='now'?w:p.target,'kg', bodyMode==='now'?dW:p.target-w, bodyMode==='goal'?true:dW!=null&&(lose?dW<0:dW>0), wVals)}
+      ${metric('c2','Grasso', bfOf(bodyMode==='now'?w:p.target).toFixed(0),'%', bodyMode==='now'?dBf:bfOf(p.target)-bfOf(w), bodyMode==='goal'?bfOf(p.target)<bfOf(w):dBf!=null&&dBf<0, bfVals)}
       ${metric('c3','Allenam.', thisWeek,'/'+p.days, cnt.length>1?cnt[cnt.length-1]-cnt[cnt.length-2]:null, cnt[cnt.length-1]>=cnt[cnt.length-2], cnt)}
       ${metric('c4','Volume', vol[vol.length-1].toFixed(1),'t', vol[vol.length-1]-vol[vol.length-2], vol[vol.length-1]>=vol[vol.length-2], vol)}
     </div>
@@ -662,23 +663,27 @@ function shapeFor(kg, extraMusc){
 let bodyMode='now';
 function bodyParams(){
   const w=currentWeight(), t=S.profile.target;
-  return { shape: bodyMode==='now'? shapeFor(w) : shapeFor(t, .35), heat: bodyMode==='now'? muscleHeat().heat : Object.fromEntries(Object.keys(GROUPS).map(g=>[g,.85])) };
+  return { mode: bodyMode, shape: bodyMode==='now'? shapeFor(w) : shapeFor(t, .35), heat: bodyMode==='now'? muscleHeat().heat : Object.fromEntries(Object.keys(GROUPS).map(g=>[g,.85])) };
 }
 function setBodyMode(m){ bodyMode=m; render(); }
 const Body3D = (()=>{
-  const URL3 = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
-  let T, renderer, scene, camera, root, rings=[], parts=[], raf=0, rotY=0, vel=0, drag=null, cur=null, goal=null, heat={}, loading;
+  // Corpi realistici (generati con Higgsfield: immagine -> modello 3D Meshy)
+  const REAL = { heavy:'models/body-heavy.glb', mid:'models/body-mid.glb', fit:'models/body-fit.glb' };
+  let T, GLTFLoader, renderer, scene, camera, root, manq, real={}, wantTier=null, rings=[], parts=[], raf=0, rotY=0, vel=0, drag=null, cur=null, goal=null, heat={}, loading;
   const lerp=(a,b,t)=>a+(b-a)*t;
 
   function build(){
     renderer = new T.WebGLRenderer({antialias:true, alpha:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     scene = new T.Scene();
     camera = new T.PerspectiveCamera(32, 1, .1, 20); camera.position.set(0, 1.25, 4.3); camera.lookAt(0, .93, 0);
     scene.add(new T.HemisphereLight(0xffffff, 0x222222, 1.1));
     const key=new T.DirectionalLight(0xffffff, 1.6); key.position.set(2,3,3); scene.add(key);
     const rim=new T.DirectionalLight(0xc6ff3d, 1.4); rim.position.set(-3,2,-3); scene.add(rim);
     root = new T.Group(); scene.add(root);
+    manq = new T.Group(); root.add(manq);
+    const front=new T.DirectionalLight(0xfff4e8, 1.1); front.position.set(0,1.5,4); scene.add(front);
     // anelli luminosi attorno al corpo
     for(const [y,r] of [[1.9,.3],[1.36,.44],[.97,.4],[.5,.33],[.02,.46]]){
       const g=new T.Group(); g.position.y=y;
@@ -695,7 +700,7 @@ const Body3D = (()=>{
     // g = gruppo muscolare; s(shape) => [sx,sy,sz]; pos(shape) => [x,y,z]
     const add=(geo,g,pos,s,rz=0)=>{
       const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:0x3a3a40, roughness:.55, metalness:.1}));
-      m.rotation.z=rz; root.add(m); parts.push({m,g,pos,s});
+      m.rotation.z=rz; manq.add(m); parts.push({m,g,pos,s});
     };
     const W=sh=>sh.sex==='m'?1:.88, H=sh=>sh.sex==='m'?1:1.12;           // spalle / fianchi per sesso
     const M=sh=>1+.16*sh.musc, F=sh=>1+.3*Math.max(sh.fat,0)+.12*Math.min(sh.fat,0);
@@ -738,7 +743,7 @@ const Body3D = (()=>{
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.BufferAttribute(pos,3)); geo.setAttribute('color',new T.BufferAttribute(col,3)); geo.setIndex(idx);
     const m=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true, roughness:.55, metalness:.1}));
-    root.add(m);
+    manq.add(m);
     torso={m,geo,pos,col,reg,W,H,M,F,last:''};
   }
   function updateTorso(sh){
@@ -764,6 +769,34 @@ const Body3D = (()=>{
     torso.reg.forEach((g,v)=>{ const hh=g?hs[g]||0:0; col[v*3]=lerp(.23,.78,hh); col[v*3+1]=lerp(.23,1,hh); col[v*3+2]=lerp(.25,.24,hh); });
     torso.geo.attributes.color.needsUpdate=true;
   }
+  function tierFor(params){
+    if(params.shape.sex!=='m') return null;            // modelli realistici solo maschili per ora
+    if(params.mode==='goal') return 'fit';
+    const f=params.shape.fat; return f>.55?'heavy' : f>.05?'mid' : 'fit';
+  }
+  function loadReal(tier){
+    if(real[tier]) return;
+    real[tier]={obj:null, fade:0};
+    new GLTFLoader().load(REAL[tier], g=>{
+      const o=g.scene, box=new T.Box3().setFromObject(o), size=box.getSize(new T.Vector3()), c=box.getCenter(new T.Vector3());
+      const k=1.8/size.y; o.scale.setScalar(k); o.position.set(-c.x*k, -box.min.y*k, -c.z*k);
+      const wrap=new T.Group(); wrap.add(o); wrap.visible=false;
+      o.traverse(m=>{ if(m.isMesh){ m.material.transparent=true; m.material.opacity=0; } });
+      root.add(wrap); real[tier].obj=wrap;
+    }, undefined, ()=>{ real[tier].failed=true; });
+  }
+  function updateReal(){
+    let anyShown=false;
+    for(const k in real){
+      const r=real[k]; if(!r.obj) continue;
+      const target = k===wantTier ? 1 : 0;
+      r.fade = lerp(r.fade, target, .07); if(Math.abs(r.fade-target)<.01) r.fade=target;
+      r.obj.visible = r.fade>0;
+      r.obj.traverse(m=>{ if(m.isMesh){ m.material.opacity=r.fade; m.material.transparent=r.fade<1; m.material.depthWrite=r.fade>.5; } });
+      if(k===wantTier && r.fade>.02) anyShown=true;
+    }
+    manq.visible = !anyShown;
+  }
   const hs={};
   function frame(){
     const el=renderer.domElement;
@@ -779,6 +812,7 @@ const Body3D = (()=>{
     const tt=performance.now()/1000;
     rings.forEach((r,i)=>{ r.g.position.y=r.y+Math.sin(tt*1.2+i*1.3)*.012; const pu=.5+.5*Math.sin(tt*2+i*.9); r.glow.material.opacity=.1+.12*pu; r.core.material.opacity=.7+.3*pu; });
     for(const g in GROUPS) hs[g]=lerp(hs[g]||0, heat[g]||0, .08);
+    updateReal();
     updateTorso(cur);
     for(const p of parts){
       const [x,y,z]=p.pos(cur), [sx,sy,sz]=p.s(cur);
@@ -791,12 +825,13 @@ const Body3D = (()=>{
   }
   async function mount(holder, params){
     goal={...params.shape}; heat=params.heat; if(!cur) cur={...goal};
-    try{ T = T || await (loading = loading || import(URL3)); }
+    try{ if(!T){ const [a,b] = await (loading = loading || Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js')])); T=a; GLTFLoader=b.GLTFLoader; } }
     catch(e){ const m=holder.querySelector('.msg'); if(m) m.textContent='Modello 3D non disponibile (serve connessione al primo avvio)'; loading=null; return; }
     if(!holder.isConnected) return;
     if(!renderer) build();
     holder.querySelector('.msg')?.remove();
     holder.prepend(renderer.domElement);
+    wantTier = tierFor(params); if(wantTier) loadReal(wantTier);
     if(!raf) frame();
   }
   return {mount};
