@@ -56,15 +56,16 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 - Titolo YouTube/TikTok: "TOP 5 ... 🤯 #shorts". Stessi controlli di qualità e stesse regole sui fatti.
 
 ## Giorni già coperti (aggiornare a ogni consegna)
-- 6 Short al giorno dal **29/11** (richiesta dell'utente). Stato:
-  - **29/11 COMPLETO**: YouTube = 6 miei (09:00 fulmine, 10:30 otturazioni, 12:00 tramonto su Marte, 14:00 Earthrise, 16:00 Torre di Pisa, 18:00 Vichinghi; i 3 del pacchetto 29/11 l'utente li ha pubblicati il 28/11); TikTok = 7.
-  - **30/11 e 1/12: MANCANO 3 Short ciascuno** (YouTube ha i 3 dell'utente, TikTok ne ha 4). La prossima esecuzione
-    (29/11) produce 3 Short per il 30/11 e 3 per l'1/12, da pubblicare su YouTube E TikTok alle **09:00, 14:00, 18:00**
-    (orari liberi: l'utente ha caricato i suoi su YouTube in altri orari). Il 30/11 è lunedì: uno dei 3 è l'ENIGMA? No: l'enigma
-    del 30/11 c'è già (aereo); fare curiosità, storia/mistero e spazio NASA, senza ripetere argomenti della settimana.
-  - Dal **2/12 (mercoledì)**: 6 Short completi al giorno secondo la tabella "6 SHORT AL GIORNO".
-- La compilation settimanale si fa nell'esecuzione che avviene **di domenica** (calendario reale), con gli Short della settimana.
-- La routine produce per il **primo giorno non ancora completo**, poi aggiorna questa sezione.
+- **YouTube** (3 al giorno, 10:00/12:00/16:00 salvo i giorni dell'utente):
+  - 29/11: fulmine 09:00 (già uscito), tramonto su Marte 12:00, Torre di Pisa 16:00.
+  - 30/11 e 1/12: i 3 Short caricati dall'utente (completi, non aggiungere nulla).
+  - 2/12: otturazioni 10:00, Earthrise 12:00, Vichinghi 16:00.
+  - **Prossimo giorno da produrre: giovedì 3/12** (10:00 ENIGMA, 12:00 spazio/scienza, 16:00 curiosità).
+- **TikTok** (3 al giorno, 10:00/12:00/16:00): pieno fino al 3/12 (29/11 fulmine, Trevi, Baia; 30/11 Roanoke, Colosseo, enigma;
+  1/12 polpo, Ötzi, faro; 2/12 Marianne, Earthrise, Vichinghi; 3/12 Encelado, Pilastri, tardigrado).
+  Gli Short prodotti per YouTube il giorno D vanno su TikTok il giorno D+1 (primo: 4/12).
+- La compilation settimanale si fa nell'esecuzione che avviene **di domenica**.
+- La routine produce per il **primo giorno YouTube non ancora coperto**, poi aggiorna questa sezione.
 
 ## STILE IMMAGINI (dal 27/11, decisione dell'utente: "tutti nello stile del primo Short del Colosseo")
 Gli Short NON animati non usano più foto d'archivio/stampe (all'utente sembrano "noiosi, senza senso"): usano
@@ -98,24 +99,20 @@ il punto forte (al massimo 1-2 a settimana), altrimenti ricostruzioni IA.
 
 ## NON MANDARE FILE ALL'UTENTE (dal 28/11): pubblicare e basta, poi un breve riepilogo testuale (titoli e orari). Niente SendUserFile.
 
-## 6 SHORT AL GIORNO, PUBBLICATI DA ME (dal 2/12, decisione dell'utente del 28/11)
-Da mercoledì 2/12 ogni esecuzione produce **6 Short** e li **pubblica io su YouTube E TikTok** via Metricool
-(brand 8287937; YouTube è collegato: youtubeData {title (≤ 70 caratteri, con " #shorts"), type "short", privacy "public",
-madeForKids false, category "EDUCATION", tags [...], isAiGeneratedContent true se ci sono immagini IA}; il "text" è la
-descrizione YouTube). Un post separato per rete (YouTube e TikTok), stesso video. L'utente NON carica più nulla a mano.
-Orari (analisi del 28/11: le uscite del mattino fanno ~40% in più; picco del pubblico alle 16 e alle 10):
+## 3 SHORT AL GIORNO NEGLI ORARI FORTI, PUBBLICATI DA ME (dal 29/11, decisione dell'utente: 6 erano troppi)
+Ogni esecuzione produce **3 Short** e li **pubblica io** via Metricool (brand 8287937; YouTube collegato:
+youtubeData {title (≤ 70 caratteri, con " #shorts"), type "short", privacy "public", madeForKids false, category "EDUCATION",
+tags [...], isAiGeneratedContent true se ci sono immagini IA}; il "text" è la descrizione YouTube). Un post separato per rete.
+Orari forti (analisi del 28/11: le uscite del mattino fanno ~40% in più; picco del pubblico alle 10 e alle 16; 12 forte anche su TikTok):
 | Ora | Slot |
 |---|---|
-| 09:00 | CURIOSITÀ (IA) |
-| 10:30 | STORIA (IA) |
-| 12:00 | SPAZIO con foto NASA reali spettacolari (costa ~1 credito: solo voce) |
-| 14:00 | MISTERO (IA) |
-| 16:00 | lun/gio ENIGMA, mer/sab TOP 5, altri giorni SCIENZA/natura/corpo umano (IA) |
-| 18:00 | CURIOSITÀ o MITO SMENTITO (IA, oppure foto reali se forti) |
-Budget: ~4 Short IA (~7 cr) + 1-2 economici ≈ 30-32 crediti/giorno (~950/mese). Se il saldo scende sotto 200,
-sostituire uno Short IA con uno a foto reali (NASA/archivio) e avvisare l'utente. Animato: solo il mercoledì (+15 cr).
-Video già coperti a mano dall'utente su YouTube: tutto fino all'1/12 compreso (TikTok fino all'1/12 programmato da me
-alle 10:00, 12:00, 16:00, 19:00). Il primo giorno con 6 Short su entrambe le reti è **mercoledì 2/12**.
+| 10:00 | STORIA o MISTERO (IA) — lun/gio: ENIGMA |
+| 12:00 | SPAZIO/SCIENZA (mar/ven/dom: foto NASA reali spettacolari, costa ~1 credito) — mer/sab: TOP 5 |
+| 16:00 | CURIOSITÀ o MITO SMENTITO (IA) |
+Animato: solo uno a settimana, il mercoledì (in uno dei 3 slot). Budget ~20 crediti/giorno.
+**Sfasamento YouTube/TikTok:** gli Short nuovi escono su YouTube il giorno D e su TikTok il giorno D+1, agli stessi orari
+(TikTok è già pieno fino al 3/12 con gli Short vecchi).
+Dopo 7 giorni confrontare le views medie per Short con la settimana dei 3 al giorno precedente.
 
 ## CURIOSITÀ GENERALI (dal 28/11, richiesta dell'utente)
 Oltre a storia, mistero e scienza, il canale fa anche **curiosità in generale** (lingua, cibo, oggetti di tutti i giorni,
