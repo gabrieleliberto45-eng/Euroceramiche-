@@ -58,7 +58,8 @@ Quando il giorno di pubblicazione (il giorno DOPO l'esecuzione) è **mercoledì 
 ## Giorni già coperti (aggiornare a ogni consegna)
 - **YouTube** (3 al giorno, 10:00/12:00/16:00 salvo i giorni dell'utente):
   - 29/11: fulmine 09:00 (già uscito), tramonto su Marte 12:00, Torre di Pisa 16:00.
-  - 30/11 e 1/12: i 3 Short caricati dall'utente (completi, non aggiungere nulla).
+  - 30/11: programmati da me (l'utente non li aveva caricati): 10:00 Colosseo buchi, 12:00 Pilastri, 16:00 enigma aereo.
+  - 1/12: DA VERIFICARE con l'utente (Ötzi, tardigrado, faro: caricati da lui o no?).
   - 2/12: otturazioni 10:00, Earthrise 12:00, Vichinghi 16:00.
   - **Prossimo giorno da produrre: giovedì 3/12** (10:00 ENIGMA, 12:00 spazio/scienza, 16:00 curiosità).
 - **TikTok** (3 al giorno, 10:00/12:00/16:00): pieno fino al 3/12 (29/11 fulmine, Trevi, Baia; 30/11 Roanoke, Colosseo, enigma;
