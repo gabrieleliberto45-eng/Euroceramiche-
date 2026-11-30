@@ -518,7 +518,9 @@ function buildPlan(p){
   const days = split.d.map((k,i)=>{
     const tpl = DAYS[k];
     const ex = tpl.ex.slice(0,maxEx).map(([pat,role])=>{
-      const opts = options(pat,p);
+      let opts = options(pat,p);
+      // complementari: prima manubri ed elastici, il bilanciere/multipower solo se non c'è altro
+      if(role==='a'){ const sc=e=>(e.req.some(r=>r==='barbell'||r==='smith')?2:0)-(UPPER_P.includes(pat)&&pat!=='vpull'&&e.req.includes('tubes')?1:0); opts=[...opts].sort((x,y)=>sc(x)-sc(y)); }
       const ci = counts[pat]=(counts[pat]??-1)+1;
       // stessa scheda ripetuta (PPL 2x): seconda volta usa la variante successiva se c'è
       // alterna la variante, ma non scendere a corpo libero se hai un'opzione con carico
