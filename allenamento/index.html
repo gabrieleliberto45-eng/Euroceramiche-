@@ -1123,7 +1123,7 @@ async function importBodyCode(code){
   try{
     let n=0;
     for(const [slot,file] of [['now','oggi'],['goal','obiettivo']]){
-      const r=await fetch(`p/${code}/${file}.glb`, {cache:'no-store'});
+      const r=await fetch(`https://forgia-allenamento.netlify.app/p/${code}/${file}.glb`, {cache:'no-store'});
       if(!r.ok) continue;
       const b=await r.blob(); if(b.size<1000) continue;
       const fl=new File([b], file+'.glb', {type:'model/gltf-binary'}); await MyBody.set(slot, fl); Body3D.forget('me-'+slot); Cloud.uploadBody(slot,fl); n++;
