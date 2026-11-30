@@ -72,9 +72,12 @@ e va comunicato all'utente in una riga nel riepilogo.
   12:00 Pilastri, 16:00 Vichinghi); 1/12 (10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan); 2/12 (10:00 otturazioni,
   12:00 Earthrise, 16:00 "Ciao" = schiavo); 3/12 (10:00 piramidi non schiavi, 12:00 Io 400 vulcani, 16:00 taschino jeans).
   4/12 (10:00 Annibale 37 elefanti, 12:00 carote viola, 16:00 squali prima degli alberi).
-- TikTok programmato fino al 5/12 (5/12: Annibale, carote, squali).
-- **Prossimo giorno YouTube da produrre: sabato 5/12** (10:00 storia/preistoria, 12:00 Top 5 o scienza, 16:00 curiosità);
-  su TikTok il 6/12.
+  5/12 (10:00 Uomo di Altamura, 12:00 TOP 5 scoperte per sbaglio, 16:00 cuore 100.000 battiti).
+- TikTok programmato fino al 6/12 (6/12: Altamura, Top 5 scoperte, cuore).
+- **Prossimo giorno YouTube da produrre: domenica 6/12** (10:00 storia/preistoria, 12:00 scienza/spazio con foto NASA, 16:00 curiosità);
+  su TikTok il 7/12. Domenica 6/12: anche la compilation settimanale.
+- ATTENZIONE CREDITI: tra il 29/11 sera e il 30/11 mattina il saldo è sceso da 557 a 254 senza mie generazioni
+  (forse uso dell'utente su Higgsfield). Avvisato l'utente. Sotto 200: risparmio (foto NASA/reali, meno immagini IA).
 - Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente.
 - Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
 - Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).

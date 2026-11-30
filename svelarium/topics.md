@@ -37,7 +37,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] Top 5 luoghi abbandonati più inquietanti d'Italia: Craco (Basilicata), Consonno (Lombardia), Poveglia (Venezia), Balestrino (Liguria), Pentedattilo (Calabria).
 - [ ] Top 5 record del corpo umano: osso più forte (femore), muscolo più forte per dimensione (massetere), il cervello usa ~20% dell'energia, ~37 mila miliardi di cellule, lo stomaco rinnova il rivestimento in pochi giorni.
 - [ ] Top 5 armi antiche geniali: fuoco greco, balista, testuggine romana, artiglio di Archimede (manus ferrea, a Siracusa), arco lungo inglese.
-- [ ] Top 5 scoperte fatte per sbaglio: penicillina (Fleming 1928), forno a microonde (Spencer 1945), raggi X (Röntgen 1895), Post-it (3M), vulcanizzazione della gomma (Goodyear).
+- [x] 2026-11-30 (per il 5/12) Top 5 scoperte fatte per sbaglio: penicillina (Fleming 1928), forno a microonde (Spencer 1945), raggi X (Röntgen 1895), Post-it (3M), vulcanizzazione della gomma (Goodyear).
 
 ## Enigmi (lunedì e giovedì) — risposta tra parentesi, da fissare nei commenti il giorno dopo
 - [ ] Un uomo guarda una foto e dice: "Non ho fratelli né sorelle, ma il padre di quest'uomo è il figlio di mio padre." Chi c'è nella foto? (suo figlio)
@@ -122,10 +122,11 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [ ] La forchetta arrivò a Venezia da Bisanzio intorno all'anno 1000 e fece scandalo (la principessa bizantina che mangiava con "un forcone d'oro").
 - [ ] Pizza Margherita: secondo la tradizione Raffaele Esposito la dedicò alla regina Margherita nel 1889 (presentarla come racconto tradizionale).
 - [ ] L'Everest cresce ancora di qualche millimetro all'anno (spinta della placca indiana).
-- [ ] Il cuore umano batte circa 100.000 volte al giorno: oltre 2,5 miliardi di battiti in una vita.
+- [x] 2026-11-30 (per il 5/12) Il cuore umano batte circa 100.000 volte al giorno: oltre 2,5 miliardi di battiti in una vita.
 - [ ] Il caffè e le capre di Kaldi: la leggenda etiope sulla scoperta del caffè (presentarla come leggenda).
 - [ ] Perché lo starnuto non si fa a occhi aperti: riflesso automatico (sfatare il mito che "gli occhi schizzano fuori").
 
 - [x] 2026-11-28 (per il 29/11, foto NASA) Earthrise, Apollo 8, 24/12/1968: la foto della Terra che sorge dietro la Luna.
 - [x] 2026-11-28 (per il 29/11, foto NASA) Il tramonto blu su Marte (Curiosity, 2015).
 - [x] 2026-11-29 (per il 3/12, foto NASA) Io, luna di Giove: oltre 400 vulcani attivi, riscaldamento mareale.
+- [x] 2026-11-30 (per il 5/12) L'Uomo di Altamura: Neanderthal nella grotta di Lamalunga, scoperto nel 1993, DNA estratto nel 2015.
