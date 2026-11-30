@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>FORGIA – Allenamento</title>
 <link rel="manifest" href="manifest.json">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","@supabase/supabase-js":"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm"}}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
@@ -202,7 +202,7 @@ svg.chart{width:100%;height:200px;display:block}
   <button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Oggi</button>
   <button data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h11v16H8zM5 8v12h11"/><path d="M11 9h5M11 13h5"/></svg>Scheda</button>
   <button class="fab" id="fab" aria-label="Allenati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></button>
-  <button data-t="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>Cibo</button>
+  <button data-t="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>Calorie</button>
   <button data-t="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>Progressi</button>
   <button data-t="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Profilo</button>
 </nav>
@@ -220,7 +220,7 @@ const uid = () => Math.random().toString(36).slice(2,10);
 
 let S = load();
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('Impossibile salvare i dati'); } }
+function save(){ S._ts=Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('Impossibile salvare i dati'); } if(typeof Cloud!=='undefined') Cloud.schedule(); }
 function fresh(){ return { profile:null, plan:null, weights:[], sessions:[], active:null, nextDay:0, swaps:{} }; }
 if(!S) S = fresh();
 
@@ -673,8 +673,16 @@ function onboarding(){
       <div class="tag acc">Il tuo coach in tasca</div>
       <h1 style="font-size:48px;margin-top:14px">Forgia<br>il tuo<br><span class="acc">fisico.</span></h1>
       <p class="mut" style="font-size:18px">Schede costruite su peso, obiettivi e attrezzatura che hai davvero. Registra ogni serie, segui i progressi, aumenta i carichi al momento giusto.</p>
-      <button class="btn pri block" style="margin-top:24px" onclick="obStep=1;render()">Crea la mia scheda</button>
-      <p class="small mut" style="text-align:center;margin-top:12px">I dati restano solo su questo dispositivo.</p>
+      <button class="btn pri block" style="margin-top:24px" onclick="authMode='signup';obStep='auth';render()">Registrati e crea la scheda</button>
+      <button class="btn ghost block" style="margin-top:10px" onclick="authMode='login';obStep='auth';render()">Ho già un account · Accedi</button>
+      <p class="small mut" style="text-align:center;margin-top:14px">Con l'account profilo, allenamenti, peso e calorie restano salvati online e li ritrovi su ogni telefono. <button class="swap" onclick="obStep=1;render()">Continua senza account</button></p>
+    </div>`;
+  if(obStep==='auth') return `
+    <div style="padding-top:8vh">
+      <button class="btn ghost sm" onclick="obStep=0;render()">← Indietro</button>
+      <h1 style="margin-top:18px">${authMode==='signup'?'Crea il tuo account':'Bentornato'}</h1>
+      <p class="mut">${authMode==='signup'?'Ogni allenamento verrà salvato nel tuo account.':'Accedi per ritrovare scheda, allenamenti e progressi.'}</p>
+      <div class="card" style="margin-top:16px">${authForm()}</div>
     </div>`;
   return `
     <div class="steps"><i class="on"></i><i class="on"></i></div>
@@ -690,6 +698,110 @@ function finishOnboarding(){
   S.plan=buildPlan(S.profile); S.nextDay=0;
   save(); tab='plan'; render(); toast('Scheda creata!');
   try{ const c=sessionStorage.getItem('forgia.code'); if(c){ sessionStorage.removeItem('forgia.code'); importBodyCode(c); } }catch(e){}
+}
+
+/* ---------------- ACCOUNT E SINCRONIZZAZIONE (Supabase) ----------------
+   Ogni salvataggio viene inviato al tuo account (dopo ~1 s); fine allenamento = invio immediato.
+   La chiave qui sotto è pubblica per natura: i dati sono protetti dalle regole RLS (ognuno vede solo i suoi). */
+const SB_URL='https://hbaxeuzjgffgdmjsxnim.supabase.co', SB_KEY='sb_publishable_UINvO2TJ1Db0pCfXYZ8VTw_oIuIUjMM';
+const Cloud = {
+  sb:null, user:null, timer:null, lastSync:null, err:null, ready:false,
+  async init(){
+    try{
+      const {createClient}=await import('@supabase/supabase-js');
+      this.sb=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'forgia.auth'}});
+      const {data}=await this.sb.auth.getSession(); this.user=data.session?.user||null;
+      this.ready=true;
+      if(this.user){ await this.pull(); }
+    }catch(e){ this.err='Connessione assente: i dati restano sul telefono e si sincronizzano appena torni online.'; }
+    render();
+  },
+  async signUp(email,pw){
+    const {error}=await this.sb.auth.signUp({email,password:pw});
+    if(error) throw error;
+    return this.signIn(email,pw);
+  },
+  async signIn(email,pw){
+    const {data,error}=await this.sb.auth.signInWithPassword({email,password:pw});
+    if(error) throw error;
+    this.user=data.user; await this.pull();
+  },
+  async signOut(){
+    await this.push(); await this.sb.auth.signOut(); this.user=null;
+    S=fresh(); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    await MyBody.set('now',null).catch(()=>{}); await MyBody.set('goal',null).catch(()=>{});
+    Body3D.forget('me-now'); Body3D.forget('me-goal'); await refreshMyBody();
+  },
+  // Al login: se nel cloud c'è qualcosa di più recente lo scarico, altrimenti carico i dati del telefono
+  async pull(){
+    const {data,error}=await this.sb.from('forgia_state').select('data').eq('user_id',this.user.id).maybeSingle();
+    if(error){ this.err='Sincronizzazione non riuscita, riprovo più tardi.'; return; }
+    const remote=data&&data.data;
+    if(remote && remote.profile && (!S.profile || (remote._ts||0) > (S._ts||0))){
+      S={...fresh(),...remote}; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    } else if(S.profile){ await this.push(); }
+    await this.syncBodies();
+    this.lastSync=Date.now(); this.err=null;
+  },
+  schedule(){ if(!this.user) return; clearTimeout(this.timer); this.timer=setTimeout(()=>this.push(),1000); },
+  async push(){
+    if(!this.user||!this.sb) return; clearTimeout(this.timer); this.timer=null;
+    try{
+      const {error}=await this.sb.from('forgia_state').upsert({user_id:this.user.id, data:S, updated_at:new Date().toISOString()});
+      if(error) throw error; this.lastSync=Date.now(); this.err=null;
+    }catch(e){ this.err='Ultimo salvataggio online non riuscito: riprovo al prossimo.'; }
+    const el=document.getElementById('syncst'); if(el) el.innerHTML=syncText();
+  },
+  async syncBodies(){
+    try{
+      const {data:list}=await this.sb.storage.from('bodies').list(this.user.id);
+      const have=new Set((list||[]).map(f=>f.name));
+      for(const slot of ['now','goal']){
+        const local=await MyBody.get(slot), path=`${this.user.id}/${slot}.glb`;
+        if(local && !have.has(slot+'.glb')) await this.sb.storage.from('bodies').upload(path, local, {upsert:true, contentType:'model/gltf-binary'});
+        else if(!local && have.has(slot+'.glb')){
+          const {data:blob,error}=await this.sb.storage.from('bodies').download(path);
+          if(!error && blob){ await MyBody.set(slot, new File([blob], slot+'.glb', {type:'model/gltf-binary'})); Body3D.forget('me-'+slot); }
+        }
+      }
+      await refreshMyBody();
+    }catch(e){}
+  },
+  async uploadBody(slot,file){ if(!this.user) return; try{ await this.sb.storage.from('bodies').upload(`${this.user.id}/${slot}.glb`, file, {upsert:true, contentType:'model/gltf-binary'}); }catch(e){} },
+  async removeBody(slot){ if(!this.user) return; try{ await this.sb.storage.from('bodies').remove([`${this.user.id}/${slot}.glb`]); }catch(e){} },
+};
+function syncText(){
+  if(!Cloud.user) return 'Non sei collegato: i dati sono solo su questo telefono.';
+  if(Cloud.err) return '⚠️ '+Cloud.err;
+  return Cloud.lastSync ? `✓ Salvato nel tuo account alle ${new Date(Cloud.lastSync).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}` : 'Collegato';
+}
+function authErr(e){
+  const m=String(e&&e.message||e);
+  if(/invalid login/i.test(m)) return 'Email o password errati';
+  if(/already registered|already been registered/i.test(m)) return 'Questa email è già registrata: usa "Accedi"';
+  if(/password/i.test(m)&&/6/.test(m)) return 'La password deve avere almeno 6 caratteri';
+  if(/email/i.test(m)&&/invalid/i.test(m)) return 'Email non valida';
+  if(/fetch|network/i.test(m)) return 'Nessuna connessione';
+  return m;
+}
+let authMode='signup';
+function authForm(){
+  return `<div class="seg" style="margin-bottom:12px"><button class="${authMode==='signup'?'on':''}" onclick="authMode='signup';render()">Registrati</button><button class="${authMode==='login'?'on':''}" onclick="authMode='login';render()">Accedi</button></div>
+    <label class="f" style="margin-top:0">Email</label><input type="email" id="au_e" autocomplete="email" placeholder="tu@email.it">
+    <label class="f">Password</label><input type="password" id="au_p" autocomplete="${authMode==='signup'?'new-password':'current-password'}" placeholder="almeno 6 caratteri">
+    <button class="btn pri block" style="margin-top:14px" id="au_btn" onclick="doAuth()">${authMode==='signup'?'Crea account':'Accedi'}</button>`;
+}
+async function doAuth(){
+  const e=($('#au_e').value||'').trim(), p=$('#au_p').value||'';
+  if(!e||!p){ toast('Inserisci email e password'); return; }
+  if(!Cloud.ready){ toast('Nessuna connessione: riprova tra poco'); return; }
+  const b=$('#au_btn'); b.disabled=true; b.textContent='Attendi…';
+  try{
+    if(authMode==='signup') await Cloud.signUp(e,p); else await Cloud.signIn(e,p);
+    toast(authMode==='signup'?'Account creato: i tuoi dati sono al sicuro ✓':'Bentornato! Dati sincronizzati ✓');
+    if(!S.profile) obStep=1; else tab='home';
+    render();
+  }catch(err){ toast(authErr(err)); b.disabled=false; b.textContent=authMode==='signup'?'Crea account':'Accedi'; }
 }
 
 /* ---------------- HOME ---------------- */
@@ -741,7 +853,7 @@ function viewHome(){
     : np.isToday ? {done:false, ic:IC.dumb, t:`Oggi: ${nd.name}`, s:`${ndFocus} · ~${p.duration} min`, on:`startWorkout(${np.di})`}
     : {done:false, ic:IC.dumb, t:'Oggi riposo 😴', s:`Prossimo: ${WD[np.wd]} · ${nd.name} (${ndFocus}). Tocca per anticiparlo.`, on:`startWorkout(${np.di})`},
     {done:wToday, ic:IC.scale, t:'Registra il peso', s:wToday?`${w} kg registrati`:'A digiuno, appena sveglio', on:'askWeight()'},
-    (()=>{ const ft=dayTotals(today()); return {done:ft.p>=n.prot*0.95, ic:IC.egg, t:`Proteine: ${Math.round(ft.p)} / ${n.prot} g`, s:`${Math.round(ft.kcal)} / ${n.kcal} kcal · tocca per il diario`, on:"foodDay=today();go('food')"}; })(),
+    (()=>{ const ft=dayTotals(today()); return {done:ft.kcal>=n.kcal*0.9, ic:IC.egg, t:`Calorie: ${Math.round(ft.kcal)} / ${n.kcal} kcal`, s:ft.kcal?`Ne rimangono ${Math.max(0,n.kcal-Math.round(ft.kcal))} · tocca per aggiungere`:'Tocca per segnare quello che mangi', on:"foodDay=today();go('food')"}; })(),
     p.goal==='fat'||p.goal==='recomp'
       ? {done:!!ck.steps, ic:IC.walk, t:'8.000–10.000 passi', s:'Il cardio più semplice per bruciare grasso', on:"toggleCheck('steps')"}
       : {done:!!ck.water, ic:IC.drop, t:'Acqua: 2,5–3 L', s:'Idratazione per forza e recupero', on:"toggleCheck('water')"},
@@ -792,9 +904,10 @@ function viewHome(){
       <div class="row" style="margin-top:12px"><input type="number" step="0.1" inputmode="decimal" id="qw" placeholder="Peso di oggi (kg)"><button class="btn pri" onclick="addWeight($('#qw').value)">Salva</button></div>
     </div>
     <div class="card">
-      ${(()=>{ const ft=dayTotals(today()); return `<div class="row between"><h3 style="margin:0">Mangiato oggi</h3><button class="btn pri sm" onclick="foodDay=today();go('food')">+ Cibo</button></div>
+      ${(()=>{ const ft=dayTotals(today()); return `<div class="row between"><h3 style="margin:0">Calorie di oggi</h3><button class="btn pri sm" onclick="foodDay=today();go('food')">+ Calorie</button></div>
       <div style="margin-top:8px"><b style="font-size:28px">${Math.round(ft.kcal)}</b> <span class="mut">/ ${n.kcal} kcal</span></div>
-      <div style="margin-top:8px">${macroBar('Proteine',ft.p,n.prot,'g')}${macroBar('Carboidrati',ft.c,n.carb,'g')}${macroBar('Grassi',ft.f,n.fat,'g')}</div>
+      <div class="bar" style="margin-top:10px;height:10px"><i style="width:${Math.min(100,ft.kcal/n.kcal*100)}%"></i></div>
+      <p class="small mut" style="margin:10px 0 0">Consiglio: almeno ${n.prot} g di proteine al giorno.</p>
       <p class="small mut" style="margin:10px 0 0">Obiettivi stimati (TDEE ${n.tdee} kcal). Regola di ±100–150 kcal se dopo 2 settimane il peso non si muove.</p>`; })()}
     </div>
   </div>`;
@@ -866,26 +979,37 @@ function viewFood(){
   S.water=S.water||{}; const wtr=S.water[foodDay]||0;
   const days=[...Array(7)].map((_,i)=>shiftDay(today(),i-6));
   const mx=Math.max(n.kcal*1.25,...days.map(d=>dayTotals(d).kcal));
+  const over=t.kcal>n.kcal*1.05;
   return `
-  <div class="row between"><h1 style="margin:0">Cibo</h1></div>
+  <h1 style="margin:0">Calorie</h1>
   <div class="daynav"><button onclick="foodDay=shiftDay(foodDay,-1);render()">‹</button><b>${esc(lbl)}</b><button ${isToday?'disabled':''} onclick="foodDay=shiftDay(foodDay,1);render()">›</button></div>
   <div class="card hero">
     <div class="row between" style="align-items:flex-end">
-      <div><div class="small mut">Calorie</div><b style="font-size:34px;letter-spacing:-.03em">${Math.round(t.kcal)}</b><span class="mut"> / ${n.kcal} kcal</span></div>
-      <div style="text-align:right"><div class="small mut">${left>=0?'Rimangono':'Oltre di'}</div><b style="font-size:22px" class="${left>=0?'acc':''}">${Math.abs(left)}</b></div>
+      <div><div class="small mut">Mangiate</div><b style="font-size:40px;letter-spacing:-.03em">${Math.round(t.kcal)}</b><span class="mut"> / ${n.kcal} kcal</span></div>
+      <div style="text-align:right"><div class="small mut">${left>=0?'Rimangono':'Oltre di'}</div><b style="font-size:24px" class="${left>=0?'acc':''}" ${over?'style="color:var(--warn)"':''}>${Math.abs(left)}</b></div>
     </div>
-    <div class="bar" style="margin:10px 0 14px;height:10px"><i style="width:${Math.min(100,t.kcal/n.kcal*100)}%;${t.kcal>n.kcal*1.08?'background:var(--warn)':''}"></i></div>
-    ${macroBar('Proteine',t.p,n.prot,'g')}${macroBar('Carboidrati',t.c,n.carb,'g')}${macroBar('Grassi',t.f,n.fat,'g')}
+    <div class="bar" style="margin:12px 0 4px;height:12px"><i style="width:${Math.min(100,t.kcal/n.kcal*100)}%;${over?'background:var(--warn)':''}"></i></div>
   </div>
+  <div class="card">
+    <b>Aggiungi calorie</b>
+    <div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="qk" placeholder="kcal" style="flex:1;font-size:22px;font-weight:800"><button class="btn pri" onclick="quickKcal($('#qk').value)">Aggiungi</button></div>
+    <div class="chips" style="margin-top:10px">${[100,200,300,500,800].map(v=>`<div class="chip" onclick="quickKcal(${v})">+${v}</div>`).join('')}</div>
+    <input type="text" id="qn" placeholder="Nota facoltativa (es. pranzo, spuntino)" style="margin-top:10px">
+  </div>
+  ${items.length?`<div class="card">${items.map(x=>`<div class="list-i"><div><b>${Math.round(x.kcal)} kcal</b><div class="small mut">${x.t?x.t+' · ':''}${esc(x.name)}</div></div><button class="swap" onclick="delFood('${x.id}')">elimina</button></div>`).join('')}</div>`:''}
   <div class="card row between"><div><b>💧 Acqua</b><div class="small mut">${wtr} bicchieri · ${r1(wtr*0.25)} L di 2,5–3 L</div></div>
     <div class="row"><button class="btn ghost sm" onclick="addWater(-1)">−</button><button class="btn pri sm" onclick="addWater(1)">+ 1</button></div></div>
-  ${MEALS.map(([k,l,ic])=>{ const li=items.filter(x=>x.meal===k), mt=li.reduce((a,x)=>a+x.kcal,0), mp=li.reduce((a,x)=>a+x.p,0);
-    return `<div class="card meal"><div class="row between"><div><b>${ic} ${l}</b><div class="small mut">${Math.round(mt)} kcal · ${Math.round(mp)} g proteine</div></div><button class="btn pri sm" onclick="openAddFood('${k}')">+ Aggiungi</button></div>
-      ${li.map(x=>`<div class="fi"><div><span>${esc(x.name)}</span><small>${x.g?x.g+' g · ':''}P ${r1(x.p)} · C ${r1(x.c)} · G ${r1(x.f)}</small></div><div class="row"><b>${Math.round(x.kcal)}</b><button class="swap" onclick="delFood('${x.id}')">✕</button></div></div>`).join('')}
-    </div>`; }).join('')}
   <h2>Ultimi 7 giorni</h2>
-  <div class="card"><div class="wkbars">${days.map(d=>{ const k=dayTotals(d).kcal; return `<div><i style="height:calc((100% - 20px) * ${(k/mx).toFixed(3)});${k>n.kcal*1.08?'background:var(--warn)':''}" title="${Math.round(k)} kcal"></i><span>${'LMMGVSD'[(new Date(d+'T12:00:00').getDay()+6)%7]}</span></div>`; }).join('')}<em style="bottom:calc(20px + (100% - 20px) * ${(n.kcal/mx).toFixed(3)})"></em></div>
-    <p class="small mut" style="margin:8px 0 0">La linea è il tuo obiettivo: ${n.kcal} kcal · ${n.prot} g proteine. Media 7 giorni: ${Math.round(days.reduce((a,d)=>a+dayTotals(d).kcal,0)/7)} kcal, ${Math.round(days.reduce((a,d)=>a+dayTotals(d).p,0)/7)} g proteine.</p></div>`;
+  <div class="card"><div class="wkbars">${days.map(d=>{ const k=dayTotals(d).kcal; return `<div><i style="height:calc((100% - 20px) * ${(k/mx).toFixed(3)});${k>n.kcal*1.05?'background:var(--warn)':''}" title="${Math.round(k)} kcal"></i><span>${'LMMGVSD'[(new Date(d+'T12:00:00').getDay()+6)%7]}</span></div>`; }).join('')}<em style="bottom:calc(20px + (100% - 20px) * ${(n.kcal/mx).toFixed(3)})"></em></div>
+    <p class="small mut" style="margin:8px 0 0">Linea tratteggiata = il tuo obiettivo di ${n.kcal} kcal. Media 7 giorni: ${Math.round(days.reduce((a,d)=>a+dayTotals(d).kcal,0)/7)} kcal.</p></div>
+  <p class="small mut" style="text-align:center">Non sai le calorie di un piatto? <button class="swap" onclick="openAddFood('spuntini')">Cercalo nell'elenco alimenti</button></p>`;
+}
+function quickKcal(v){
+  const k=Math.round(parseFloat(String(v).replace(',','.'))); if(!(k>0&&k<10000)){ toast('Inserisci le calorie'); return; }
+  const note=(document.getElementById('qn')?.value||'').trim();
+  const now=new Date(), tm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  dayFoods(foodDay).push({id:uid(), meal:'quick', name:note||'Calorie', g:0, kcal:k, p:0, c:0, f:0, t:foodDay===today()?tm:''});
+  save(); render(); toast(`+${k} kcal`);
 }
 function addWater(n){ S.water=S.water||{}; S.water[foodDay]=Math.max(0,(S.water[foodDay]||0)+n); save(); render(); }
 function delFood(id){ S.food[foodDay]=dayFoods(foodDay).filter(x=>x.id!==id); save(); render(); }
@@ -990,7 +1114,7 @@ async function refreshMyBody(){ myBodyHave={now:!!(await MyBody.get('now')), goa
 async function uploadMyBody(slot, file){
   if(!file) return;
   if(!/\.glb$/i.test(file.name)){ toast('Serve un file .glb'); return; }
-  try{ await MyBody.set(slot, file); Body3D.forget('me-'+slot); await refreshMyBody(); render(); toast('Corpo 3D salvato su questo dispositivo'); }
+  try{ await MyBody.set(slot, file); Body3D.forget('me-'+slot); await refreshMyBody(); render(); toast(Cloud.user?'Corpo 3D salvato nel tuo account':'Corpo 3D salvato su questo dispositivo'); Cloud.uploadBody(slot,file); }
   catch(e){ toast('Impossibile salvare il file'); }
 }
 async function importBodyCode(code){
@@ -1002,13 +1126,13 @@ async function importBodyCode(code){
       const r=await fetch(`p/${code}/${file}.glb`, {cache:'no-store'});
       if(!r.ok) continue;
       const b=await r.blob(); if(b.size<1000) continue;
-      await MyBody.set(slot, new File([b], file+'.glb', {type:'model/gltf-binary'})); Body3D.forget('me-'+slot); n++;
+      const fl=new File([b], file+'.glb', {type:'model/gltf-binary'}); await MyBody.set(slot, fl); Body3D.forget('me-'+slot); Cloud.uploadBody(slot,fl); n++;
     }
     if(!n){ toast('Codice non valido'); return; }
     await refreshMyBody(); tab='home'; render(); toast('Il tuo corpo 3D è pronto 💪');
   }catch(e){ toast('Download non riuscito, riprova con la connessione'); }
 }
-async function removeMyBody(slot){ await MyBody.set(slot,null); Body3D.forget('me-'+slot); await refreshMyBody(); render(); }
+async function removeMyBody(slot){ Cloud.removeBody(slot); await MyBody.set(slot,null); Body3D.forget('me-'+slot); await refreshMyBody(); render(); }
 
 const Body3D = (()=>{
   // Corpi realistici (generati con Higgsfield: immagine -> modello 3D Meshy)
@@ -1293,6 +1417,7 @@ function finishWorkout(){
   S.sessions.push(sess); S.nextDay=(a.dayIdx+1)%S.plan.days.length; S.active=null; Timer.stop(); save();
   const newPR=prs().filter(([k,v])=>!before.has(k)||v.v>before.get(k).v+0.01).length;
   tab='progress'; render(); toast(newPR?`Allenamento salvato · ${newPR} nuovi record! 🔥`:'Allenamento salvato 💪');
+  if(Cloud.user) Cloud.push().then(()=>{ if(!Cloud.err) toast('Allenamento salvato nel tuo account ✓'); });
 }
 
 /* ---------------- PROGRESSI ---------------- */
@@ -1351,6 +1476,10 @@ function viewProfile(){
   <p class="mut">Modifica i dati e rigenera la scheda quando cambiano obiettivi o attrezzatura.</p>
   ${profileForm(draft)}
   <button class="btn pri block" style="margin-top:20px" onclick="saveProfile()">Salva e rigenera scheda</button>
+  <h2>Account</h2>
+  <div class="card">${Cloud.user?`<div class="row between"><div><b>${esc(Cloud.user.email)}</b><div class="small acc" id="syncst">${syncText()}</div></div></div>
+    <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="Cloud.push().then(()=>{toast('Sincronizzato ✓');render()})">Sincronizza ora</button><button class="btn ghost" onclick="if(confirm('Uscire? I dati restano nel tuo account.')){Cloud.signOut().then(()=>{obStep=0;render()})}">Esci</button></div>`
+    : `<p class="small mut" style="margin-top:0">Registrati per salvare tutto online: lo ritrovi anche cambiando telefono. I dati che hai già vengono caricati nel tuo account.</p>${authForm()}`}</div>
   <h2>Il tuo corpo 3D</h2>
   <div class="card">
     <label class="f" style="margin-top:0">Codice corpo personale</label>
@@ -1366,7 +1495,7 @@ function viewProfile(){
     <p class="small mut" style="margin-top:0">I dati sono salvati solo su questo dispositivo. Esporta un backup per non perderli o per spostarli su un altro telefono.</p>
     <div class="grid2"><button class="btn ghost" onclick="exportData()">Esporta</button><label class="btn ghost">Importa<input type="file" accept="application/json" class="hidden" onchange="importData(this.files[0])"></label></div>
   </div>
-  <button class="btn danger block" onclick="if(confirm('Cancellare TUTTI i dati? Operazione irreversibile.')){S=fresh();save();obStep=0;draft={};render()}">Cancella tutti i dati</button>
+  <button class="btn danger block" onclick="if(confirm('Cancellare TUTTI i dati'+(Cloud.user?' anche dal tuo account':'')+'? Operazione irreversibile.')){S=fresh();save();obStep=0;draft={};render()}">Cancella tutti i dati</button>
   <p class="small mut" style="text-align:center;margin-top:20px">Le indicazioni sono generali e non sostituiscono il parere di un medico o di un professionista.</p>`;
 }
 function saveProfile(){
@@ -1386,7 +1515,8 @@ function importData(f){
   r.readAsText(f);
 }
 
-refreshMyBody().finally(()=>{ render();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden' && Cloud.timer) Cloud.push(); });
+refreshMyBody().finally(()=>{ render(); Cloud.init();
   const m=location.hash.match(/corpo=([a-z0-9]+)/i);
   if(m){ history.replaceState(null,'',location.pathname); if(S.profile) importBodyCode(m[1]); else { try{ sessionStorage.setItem('forgia.code',m[1]); }catch(e){} toast('Crea il profilo: poi il tuo corpo si carica da solo'); } }
 });
