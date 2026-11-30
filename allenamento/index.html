@@ -255,6 +255,7 @@ const EQUIP = [
   ['pullup','Sbarra trazioni'],
   ['kettlebell','Kettlebell'],
   ['bands','Elastici'],
+  ['tubes','Elastici con maniglie (alla sbarra)'],
   ['ezbar','Bilanciere EZ'],
   ['cable','Cavi / carrucola'],
   ['smith','Multipower (Smith)'],
@@ -339,6 +340,7 @@ const EX = {
     {n:'Panca piana al multipower', req:['smith','bench'], img:'Smith_Machine_Bench_Press', tip:'Panca posizionata in modo che il bilanciere scenda a metà petto.'},
     {n:'Chest press', req:['gym'], img:'Leverage_Chest_Press', tip:'Maniglie all\'altezza del petto, spingi senza staccare le scapole dallo schienale.'},
     {n:'Chest press ai cavi', req:['cable'], img:'Standing_Cable_Chest_Press', tip:'In piedi, un piede avanti, spingi le maniglie davanti al petto.'},
+    {n:'Spinte con elastico (di spalle alla sbarra)', req:['tubes'], img:'Standing_Cable_Chest_Press', tip:'Elastico agganciato alla sbarra, di spalle e un passo avanti: spingi le maniglie davanti al petto e leggermente verso il basso.'},
     {n:'Floor press con manubri', req:['dumbbell'], img:'Dumbbell_Floor_Press', tip:'Sdraiato a terra, i gomiti toccano il pavimento: pausa e spingi.'},
     {n:'Floor press con kettlebell', req:['kettlebell'], img:'One-Arm_Kettlebell_Floor_Press', tip:'Sdraiato a terra, kettlebell sul dorso del polso, spingi in verticale.'},
     {n:'Piegamenti al TRX', req:['trx'], bw:1, img:'Suspended_Push-Up', tip:'Corpo rigido come una tavola: più ti inclini, più è difficile.'},
@@ -360,6 +362,7 @@ const EX = {
     {n:'Shoulder press al multipower', req:['smith'], img:'Smith_Machine_Overhead_Shoulder_Press', tip:'Seduto sotto le guide, il bilanciere scende davanti al mento.'},
     {n:'Shoulder press alla macchina', req:['gym'], img:'Leverage_Shoulder_Press', tip:'Maniglie all\'altezza delle spalle, spingi senza inarcare la schiena.'},
     {n:'Shoulder press ai cavi', req:['cable'], img:'Cable_Shoulder_Press', tip:'Cavi bassi ai lati, spingi in verticale.'},
+    {n:'Lento con elastico e maniglie', req:['tubes'], img:'Shoulder_Press_-_With_Bands', tip:'Stacca l\'elastico e mettilo sotto i piedi: maniglie alle spalle, spingi sopra la testa.'},
     {n:'Press con kettlebell', req:['kettlebell'], img:'Two-Arm_Kettlebell_Military_Press', tip:'Kettlebell in posizione rack, spingi in verticale ruotando il polso.'},
     {n:'Lento con elastico', req:['bands'], img:'Shoulder_Press_-_With_Bands', tip:'Elastico sotto i piedi, spingi sopra la testa.'},
     {n:'Pike push-up', req:[], bw:1, img:'Handstand_Push-Ups', tip:'Bacino in alto a V, la testa scende tra le mani. Avanzato: piedi rialzati.'},
@@ -367,6 +370,7 @@ const EX = {
   hpull:[
     {n:'Rematore con bilanciere', req:['barbell'], img:'Bent_Over_Barbell_Row', tip:'Busto a 45°, schiena dritta, tira il bilanciere all\'ombelico e chiudi le scapole.'},
     {n:'Pulley basso', req:['cable'], img:'Seated_Cable_Rows', tip:'Petto alto, tira la maniglia all\'addome, non dondolare con il busto.'},
+    {n:'Rematore con elastico e maniglie', req:['tubes'], img:'Seated_Cable_Rows', tip:'Seduto a terra, elastico attorno ai piedi: tira le maniglie all\'addome chiudendo le scapole.'},
     {n:'Rematore al multipower', req:['smith'], img:'Smith_Machine_Bent_Over_Row', tip:'Busto inclinato, tira il bilanciere verso l\'ombelico lungo le guide.'},
     {n:'Rematore con manubrio', req:['dumbbell'], img:'One-Arm_Dumbbell_Row', tip:'Mano e ginocchio sulla panca, tira il gomito verso l\'anca.'},
     {n:'Rematore al TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Corpo rigido inclinato, tira il petto verso le maniglie. Più ti inclini, più è difficile.'},
@@ -378,6 +382,7 @@ const EX = {
   vpull:[
     {n:'Trazioni alla sbarra', req:['pullup'], bw:1, img:'Pullups', tip:'Presa poco più larga delle spalle, tira il petto alla sbarra, scendi fino a braccia tese.'},
     {n:'Lat machine', req:['cable'], img:'Wide-Grip_Lat_Pulldown', tip:'Tira la barra al petto alto portando i gomiti verso i fianchi, busto fermo.'},
+    {n:'Lat pulldown con elastico alla sbarra', req:['tubes'], img:'Wide-Grip_Lat_Pulldown', tip:'In ginocchio sotto la sbarra, maniglie in alto: tira i gomiti verso i fianchi e chiudi le scapole.'},
     {n:'Lat pulldown con elastico', req:['bands'], img:'Band_Assisted_Pull-Up', tip:'Elastico fissato in alto, tira i gomiti verso i fianchi.'},
     {n:'Trazioni agli anelli/TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Anelli alti: tirati su con il corpo verticale. Più facile: piedi a terra.'},
     {n:'Pullover con manubrio', req:['dumbbell','bench'], img:'Bent-Arm_Dumbbell_Pullover', tip:'Sdraiato sulla panca, porta il manubrio dietro la testa e torna sopra il petto.'},
@@ -386,6 +391,7 @@ const EX = {
   ],
   fly:[
     {n:'Croci ai cavi', req:['cable'], img:'Cable_Crossover', tip:'Gomiti leggermente flessi, porta le mani davanti al petto come in un abbraccio.'},
+    {n:'Croci con elastico alla sbarra', req:['tubes'], img:'Cross_Over_-_With_Bands', tip:'Di spalle alla sbarra, un passo avanti: con i gomiti morbidi chiudi le braccia davanti al petto dall\'alto verso il basso.'},
     {n:'Pectoral machine', req:['gym'], img:'Butterfly', tip:'Avvicina i gomiti davanti al petto e strizza 1 secondo.'},
     {n:'Croci con manubri', req:['dumbbell','bench'], img:'Dumbbell_Flyes', tip:'Gomiti morbidi, scendi finché senti allungare il petto.'},
     {n:'Croci con elastico', req:['bands'], img:'Cross_Over_-_With_Bands', tip:'Elastico dietro di te, chiudi le braccia davanti al petto.'},
@@ -394,6 +400,7 @@ const EX = {
   lateral:[
     {n:'Alzate laterali con manubri', req:['dumbbell'], img:'Side_Lateral_Raise', tip:'Gomiti morbidi, alza fino all\'altezza delle spalle guidando con i gomiti, scendi lento.'},
     {n:'Alzate laterali ai cavi', req:['cable'], img:'Cable_Seated_Lateral_Raise', tip:'Cavo basso dal lato opposto, alza fino all\'altezza della spalla.'},
+    {n:'Alzate laterali con elastico e maniglie', req:['tubes'], img:'Lateral_Raise_-_With_Bands', tip:'Elastico sotto i piedi, alza le maniglie di lato fino alle spalle e scendi lento.'},
     {n:'Alzate laterali con elastico', req:['bands'], img:'Lateral_Raise_-_With_Bands', tip:'Elastico sotto i piedi, alza le braccia di lato.'},
     {n:'Tirate al mento con bilanciere EZ', req:['ezbar'], img:'Upright_Barbell_Row', tip:'Presa media, tira fino al petto alto con i gomiti in alto: non oltre le spalle.'},
     {n:'Alzate laterali con kettlebell', req:['kettlebell'], img:'Side_Lateral_Raise', tip:'Kettlebell leggero, movimento lento e controllato.'},
@@ -401,6 +408,7 @@ const EX = {
   ],
   reardelt:[
     {n:'Face pull ai cavi', req:['cable'], img:'Face_Pull', tip:'Corda all\'altezza del viso, tira verso la fronte aprendo i gomiti.'},
+    {n:'Face pull con elastico alla sbarra', req:['tubes'], img:'Face_Pull', tip:'Arretra finché l\'elastico è teso all\'altezza del viso: tira le maniglie verso la fronte aprendo i gomiti.'},
     {n:'Reverse pec deck', req:['gym'], img:'Reverse_Machine_Flyes', tip:'Apri le braccia all\'indietro, focus sulla parte posteriore della spalla.'},
     {n:'Face pull con elastico', req:['bands'], img:'Band_Pull_Apart', tip:'Elastico davanti, aprilo verso il petto chiudendo le scapole.'},
     {n:'Alzate posteriori al TRX', req:['trx'], bw:1, img:'Reverse_Flyes', tip:'Inclinato indietro, apri le braccia a T tirando il corpo su.'},
@@ -412,6 +420,8 @@ const EX = {
     {n:'Curl con bilanciere EZ', req:['ezbar'], img:'EZ-Bar_Curl', tip:'Presa sulle curve interne, gomiti fermi, niente slanci con la schiena.'},
     {n:'Curl con bilanciere', req:['barbell'], img:'Barbell_Curl', tip:'Presa alla larghezza delle spalle, gomiti fermi.'},
     {n:'Curl ai cavi', req:['cable'], img:'Standing_Biceps_Cable_Curl', tip:'Cavo basso, tensione costante: strizza in alto.'},
+    {n:'Curl con elastico e maniglie', req:['tubes'], img:'Standing_Biceps_Cable_Curl', tip:'Elastico sotto i piedi, gomiti fermi ai fianchi: porta le maniglie alle spalle e scendi lento.'},
+    {n:'Curl alto alla sbarra', req:['tubes'], img:'High_Cable_Curls', tip:'Elastico agganciato in alto, braccia aperte all\'altezza delle spalle: porta le maniglie verso le orecchie.'},
     {n:'Curl a martello', req:['dumbbell'], img:'Hammer_Curls', tip:'Palmi uno verso l\'altro, lavora anche l\'avambraccio.'},
     {n:'Curl al TRX', req:['trx'], bw:1, img:'Suspended_Row', tip:'Inclinato indietro, palmi in su, porta le mani verso la fronte piegando solo i gomiti.'},
     {n:'Curl con kettlebell', req:['kettlebell'], img:'Dumbbell_Bicep_Curl', tip:'Tieni il kettlebell dalla maniglia, gomiti fermi.'},
@@ -421,6 +431,8 @@ const EX = {
   ],
   triceps:[
     {n:'Pushdown ai cavi', req:['cable'], img:'Triceps_Pushdown', tip:'Gomiti incollati ai fianchi, estendi completamente e risali lento.'},
+    {n:'Pushdown con elastico alla sbarra', req:['tubes'], img:'Triceps_Pushdown', tip:'Di fronte alla sbarra, gomiti incollati ai fianchi: spingi le maniglie verso il basso fino a braccia distese.'},
+    {n:'Estensioni sopra la testa con elastico', req:['tubes'], img:'Cable_Rope_Overhead_Triceps_Extension', tip:'Di spalle alla sbarra, maniglie dietro la testa: estendi le braccia in avanti tenendo i gomiti fermi.'},
     {n:'Dip alle parallele', req:['dip'], bw:1, img:'Dips_-_Triceps_Version', tip:'Busto verticale, scendi fino a 90° di gomito, spingi in alto.'},
     {n:'Skull crusher con bilanciere EZ', req:['ezbar','bench'], img:'EZ-Bar_Skullcrusher', tip:'Sdraiato, braccia ferme, porta la barra verso la fronte piegando solo i gomiti.'},
     {n:'Panca presa stretta al multipower', req:['smith','bench'], img:'Smith_Machine_Close-Grip_Bench_Press', tip:'Mani alla larghezza delle spalle, gomiti vicini al corpo.'},
@@ -433,6 +445,7 @@ const EX = {
     {n:'Hanging leg raise', req:['pullup'], bw:1, img:'Hanging_Leg_Raise', tip:'Appeso alla sbarra, porta le ginocchia (o le gambe tese) al petto senza dondolare.'},
     {n:'Knee raise alle parallele', req:['dip'], bw:1, img:'Hanging_Leg_Raise', tip:'In appoggio sulle braccia, porta le ginocchia al petto arrotondando la schiena.'},
     {n:'Crunch ai cavi', req:['cable'], img:'Cable_Crunch', tip:'In ginocchio, corda dietro la testa, arrotola il busto verso il basso.'},
+    {n:'Crunch in ginocchio con elastico', req:['tubes'], img:'Cable_Crunch', tip:'In ginocchio sotto la sbarra, maniglie vicino alla testa: arrotola il busto verso le ginocchia.'},
     {n:'Pike al TRX', req:['trx'], bw:1, img:'Suspended_Fallout', tip:'Piedi nelle cinghie in plank, alza il bacino portando i piedi verso le mani.'},
     {n:'Plank (secondi)', req:[], bw:1, time:1, img:'Plank', tip:'Gomiti sotto le spalle, corpo in linea, glutei e addome contratti. Respira.'},
     {n:'Dead bug', req:[], bw:1, img:'Dead_Bug', tip:'Schiena premuta a terra, allunga braccio e gamba opposti lentamente.'},
@@ -465,7 +478,10 @@ function showEx(name){
   </div>`;
   m.onclick=()=>m.remove(); document.body.appendChild(m);
 }
-function options(pattern, p){ const s=haveEq(p); return EX[pattern].filter(e=>e.req.every(r=>s.has(r))); }
+function options(pattern, p){ const s=haveEq(p);
+  // gli elastici con maniglie valgono anche come elastici per squat e stacchi (in piedi sull'elastico)
+  if(s.has('tubes') && ['squat','hinge','deadlift'].includes(pattern)) s.add('bands');
+  return EX[pattern].filter(e=>e.req.every(r=>s.has(r))); }
 
 /* ---------------- STRUTTURA SPLIT ---------------- */
 // m = fondamentale, a = complementare
