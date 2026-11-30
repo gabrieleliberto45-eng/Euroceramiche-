@@ -192,6 +192,8 @@ svg.chart{width:100%;height:200px;display:block}
 .gl{display:grid;gap:12px;margin-top:12px}.gl b{color:var(--acc)}.gl p{margin:3px 0 0;font-size:13px;color:var(--mut);line-height:1.45}.gl em{color:var(--txt);font-style:normal;font-weight:700}
 @media (min-width:900px){.gl{grid-template-columns:1fr 1fr;gap:14px 28px}}
 .steps-ol,.err-ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.steps-ol li{margin-bottom:4px}.err-ul li{color:var(--warn);margin-bottom:2px}.err-ul li span{color:var(--txt)}
+.dm{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.dm .chk{flex:none;width:34px;height:34px}.dm:not(.on) b{color:var(--mut)}
 .exrow{display:flex;gap:12px;align-items:flex-start}
 .exi{position:relative;width:68px;height:68px;flex:none;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;border:1px solid var(--line)}
 .exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -659,6 +661,7 @@ function render(){
   $('#tabs').classList.remove('hidden');
   app.classList.toggle('wide', !!S.profile);
   document.querySelectorAll('nav.tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab || (tab==='workout'&&b.dataset.t==='home')));
+  if(S.diet){ const a=applyDiet(today()), b=(tab==='food'&&foodDay)?applyDiet(foodDay):false; if(a||b) save(); }
   app.innerHTML = ({home:viewHome, plan:viewPlan, food:viewFood, progress:viewProgress, profile:viewProfile, workout:viewWorkout}[tab])();
   bindChips();
   if($('#b3d')) Body3D.mount($('#b3d'), bodyParams());
@@ -945,7 +948,7 @@ function viewHome(){
     : np.isToday ? {done:false, ic:IC.dumb, t:`Oggi: ${nd.name}`, s:`${ndFocus} · ~${p.duration} min`, on:`startWorkout(${np.di})`}
     : {done:false, ic:IC.dumb, t:'Oggi riposo 😴', s:`Prossimo: ${WD[np.wd]} · ${nd.name} (${ndFocus}). Tocca per anticiparlo.`, on:`startWorkout(${np.di})`},
     {done:wToday, ic:IC.scale, t:'Registra il peso', s:wToday?`${w} kg registrati`:'A digiuno, appena sveglio', on:'askWeight()'},
-    (()=>{ const ft=dayTotals(today()); return {done:ft.kcal>=n.kcal*0.9, ic:IC.egg, t:`Calorie: ${Math.round(ft.kcal)} / ${n.kcal} kcal`, s:ft.kcal?`Ne rimangono ${Math.max(0,n.kcal-Math.round(ft.kcal))} · tocca per aggiungere`:'Tocca per segnare quello che mangi', on:"foodDay=today();go('food')"}; })(),
+    (()=>{ const ft=dayTotals(today()), n=dayTarget(today()); return {done:ft.kcal>=n.kcal*0.9, ic:IC.egg, t:`Calorie: ${Math.round(ft.kcal)} / ${n.kcal} kcal`, s:n.diet?`Proteine ${Math.round(ft.p)} / ${n.prot} g · dieta segnata in automatico`:ft.kcal?`Ne rimangono ${Math.max(0,n.kcal-Math.round(ft.kcal))} · tocca per aggiungere`:'Tocca per segnare quello che mangi', on:"foodDay=today();go('food')"}; })(),
     p.goal==='fat'||p.goal==='recomp'
       ? {done:!!ck.steps, ic:IC.walk, t:'8.000–10.000 passi', s:'Il cardio più semplice per bruciare grasso', on:"toggleCheck('steps')"}
       : {done:!!ck.water, ic:IC.drop, t:'Acqua: 2,5–3 L', s:'Idratazione per forza e recupero', on:"toggleCheck('water')"},
@@ -996,11 +999,12 @@ function viewHome(){
       <div class="row" style="margin-top:12px"><input type="number" step="0.1" inputmode="decimal" id="qw" placeholder="Peso di oggi (kg)"><button class="btn pri" onclick="addWeight($('#qw').value)">Salva</button></div>
     </div>
     <div class="card">
-      ${(()=>{ const ft=dayTotals(today()); return `<div class="row between"><h3 style="margin:0">Calorie di oggi</h3><button class="btn pri sm" onclick="foodDay=today();go('food')">+ Calorie</button></div>
+      ${(()=>{ const ft=dayTotals(today()), n=dayTarget(today()); return `<div class="row between"><h3 style="margin:0">Calorie di oggi</h3><button class="btn pri sm" onclick="foodDay=today();go('food')">+ Calorie</button></div>
       <div style="margin-top:8px"><b style="font-size:28px">${Math.round(ft.kcal)}</b> <span class="mut">/ ${n.kcal} kcal</span></div>
       <div class="bar" style="margin-top:10px;height:10px"><i style="width:${Math.min(100,ft.kcal/n.kcal*100)}%"></i></div>
-      <p class="small mut" style="margin:10px 0 0">Consiglio: almeno ${n.prot} g di proteine al giorno.</p>
-      <p class="small mut" style="margin:10px 0 0">Obiettivi stimati (TDEE ${n.tdee} kcal). Regola di ±100–150 kcal se dopo 2 settimane il peso non si muove.</p>`; })()}
+      ${n.diet?`<div style="margin-top:8px">${macroBar('Proteine',ft.p,n.prot,'g')}${macroBar('Carboidrati',ft.c,n.carb,'g')}${macroBar('Grassi',ft.f,n.fat,'g')}</div><p class="small mut" style="margin:10px 0 0">Obiettivi dalla tua dieta di ${WD[wdOf(today())]}.</p>`
+      :`<p class="small mut" style="margin:10px 0 0">Consiglio: almeno ${n.prot} g di proteine al giorno.</p>
+      <p class="small mut" style="margin:10px 0 0">Obiettivi stimati (TDEE ${n.tdee} kcal). Regola di ±100–150 kcal se dopo 2 settimane il peso non si muove.</p>`}`; })()}
     </div>
   </div>`;
 }
@@ -1063,9 +1067,29 @@ function macroBar(label, val, target, unit){
   const pct=target?Math.min(100,val/target*100):0, over=target&&val>target*1.08;
   return `<div class="mb"><div class="row between"><span>${label}</span><span><b>${Math.round(val)}</b><span class="mut"> / ${target} ${unit}</span></span></div><div class="bar"><i style="width:${pct}%;${over?'background:var(--warn)':''}"></i></div></div>`;
 }
+/* ---- Dieta del nutrizionista: pasti per giorno della settimana, contati in automatico ---- */
+const wdOf = d => (new Date(d+'T12:00:00').getDay()+6)%7;
+function dietDay(d){ return S.diet ? S.diet.days.find(x=>x.wd===wdOf(d)) : null; }
+function dayTarget(d){
+  const n=nutrition(S.profile), dd=dietDay(d);
+  return dd ? {...n, kcal:dd.tot.kcal, prot:dd.tot.p, carb:dd.tot.c, fat:dd.tot.f, diet:true} : n;
+}
+function applyDiet(d){
+  if(!S.diet || S.diet.auto===false || d<S.diet.start || d>today()) return false;
+  S.dietApplied=S.dietApplied||{}; if(S.dietApplied[d]) return false;
+  const dd=dietDay(d); if(!dd) return false;
+  dd.meals.forEach((m,i)=>dayFoods(d).push({id:uid(), meal:'diet', dk:i, name:`${m.meal}: ${m.text}`, g:0, kcal:m.kcal, p:m.p, c:m.c, f:m.f, t:''}));
+  S.dietApplied[d]=1; return true;
+}
+function toggleDietMeal(i){
+  const items=dayFoods(foodDay), idx=items.findIndex(x=>x.dk===i);
+  if(idx>=0) items.splice(idx,1);
+  else { const m=dietDay(foodDay).meals[i]; items.push({id:uid(), meal:'diet', dk:i, name:`${m.meal}: ${m.text}`, g:0, kcal:m.kcal, p:m.p, c:m.c, f:m.f, t:''}); }
+  S.dietApplied=S.dietApplied||{}; S.dietApplied[foodDay]=1; save(); render();
+}
 function viewFood(){
-  const p=S.profile, n=nutrition(p); foodDay=foodDay||today();
-  const t=dayTotals(foodDay), items=dayFoods(foodDay), left=n.kcal-Math.round(t.kcal);
+  const p=S.profile; foodDay=foodDay||today(); const n=dayTarget(foodDay), dd=dietDay(foodDay);
+  const t=dayTotals(foodDay), allItems=dayFoods(foodDay), items=allItems.filter(x=>x.dk==null), left=n.kcal-Math.round(t.kcal);
   const isToday=foodDay===today();
   const lbl=isToday?'Oggi':foodDay===shiftDay(today(),-1)?'Ieri':new Date(foodDay+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'short'});
   S.water=S.water||{}; const wtr=S.water[foodDay]||0;
@@ -1082,9 +1106,13 @@ function viewFood(){
       <div style="text-align:right"><div class="small mut">${left>=0?'Rimangono':'Oltre di'}</div><b style="font-size:24px" class="${left>=0?'acc':''}" ${over?'style="color:var(--warn)"':''}>${Math.abs(left)}</b></div>
     </div>
     <div class="bar" style="margin:12px 0 4px;height:12px"><i style="width:${Math.min(100,t.kcal/n.kcal*100)}%;${over?'background:var(--warn)':''}"></i></div>
+    ${dd?`<div style="margin-top:8px">${macroBar('Proteine',t.p,n.prot,'g')}${macroBar('Carboidrati',t.c,n.carb,'g')}${macroBar('Grassi',t.f,n.fat,'g')}</div>`:''}
   </div>
+  ${dd?`<div class="card"><div class="row between"><b>🥗 La tua dieta · ${WD[wdOf(foodDay)]}</b><span class="small mut">${dd.tot.kcal} kcal</span></div>
+    ${dd.meals.map((m,i)=>{ const on=allItems.some(x=>x.dk===i); return `<div class="dm ${on?'on':''}" onclick="toggleDietMeal(${i})"><span class="chk ${on?'on':''}">✓</span><div><b>${esc(m.meal)}</b> <span class="mut">· ${m.kcal} kcal · P ${m.p} g</span><div class="small mut">${esc(m.text)}</div></div></div>`; }).join('')}
+    <p class="small mut" style="margin:10px 0 0">I pasti della dieta vengono segnati da soli ogni giorno: togli la spunta se non li hai mangiati, e aggiungi sotto le calorie extra.</p></div>`:''}
   <div class="card">
-    <b>Aggiungi calorie</b>
+    <b>${dd?'Calorie extra (fuori dieta)':'Aggiungi calorie'}</b>
     <div class="row" style="margin-top:10px"><input type="number" inputmode="numeric" id="qk" placeholder="kcal" style="flex:1;font-size:22px;font-weight:800"><button class="btn pri" onclick="quickKcal($('#qk').value)">Aggiungi</button></div>
     <div class="chips" style="margin-top:10px">${[100,200,300,500,800].map(v=>`<div class="chip" onclick="quickKcal(${v})">+${v}</div>`).join('')}</div>
     <input type="text" id="qn" placeholder="Nota facoltativa (es. pranzo, spuntino)" style="margin-top:10px">
@@ -1585,6 +1613,14 @@ function viewProfile(){
   ${profileForm(draft)}
   <button class="btn pri block" style="margin-top:20px" onclick="saveProfile()">Salva e rigenera scheda</button>
   </div><div>
+  <h2>La tua dieta</h2>
+  <div class="card">${S.diet?`<b>${esc(S.diet.name)}</b>
+    <div class="small mut" style="margin-top:4px">Media al giorno: ${S.diet.avg.kcal} kcal · P ${S.diet.avg.p} g · C ${S.diet.avg.c} g · G ${S.diet.avg.f} g</div>
+    ${S.diet.days.map(d=>`<div class="list-i small"><span>${WD[d.wd]}</span><span><b>${d.tot.kcal} kcal</b> <span class="mut">· P ${d.tot.p} · C ${d.tot.c} · G ${d.tot.f}</span></span></div>`).join('')}
+    <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" ${S.diet.auto!==false?'checked':''} onchange="S.diet.auto=this.checked;save();render()" style="width:20px;height:20px"> Segna in automatico i pasti della dieta ogni giorno</label>
+    <p class="small mut" style="margin:8px 0 0">Valori stimati dalle grammature della dieta con tabelle nutrizionali medie.</p>
+    <button class="swap" style="margin-top:8px" onclick="if(confirm('Rimuovere la dieta? Le calorie già segnate restano.')){delete S.diet;save();render()}">Rimuovi dieta</button>`
+    : `<p class="small mut" style="margin:0">Nessuna dieta caricata: gli obiettivi sono stimati dal tuo profilo.</p>`}</div>
   <h2>Account</h2>
   <div class="card">${Cloud.user?`<div class="row between"><div><b>${esc(Cloud.user.email)}</b><div class="small acc" id="syncst">${syncText()}</div></div></div>
     <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="Cloud.push().then(()=>{toast('Sincronizzato ✓');render()})">Sincronizza ora</button><button class="btn ghost" onclick="if(confirm('Uscire? I dati restano nel tuo account.')){Cloud.signOut().then(()=>{obStep=0;render()})}">Esci</button></div>`
