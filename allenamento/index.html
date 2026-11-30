@@ -61,7 +61,21 @@ body.nl-badge{padding-bottom:calc(160px + var(--safe-b))}
 body.nl-badge .modal .sheet{padding-bottom:calc(96px + var(--safe-b))}
 body.nl-badge .flist{max-height:44vh}
 /* --- home --- */
-.wrap.wide{max-width:1100px}
+.wrap.wide{max-width:1180px}
+h2.dk{display:none}
+@media (min-width:900px){
+  .wrap{padding:28px 32px}
+  .pl-top{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+  .pl-top h2.dk{display:block}.pl-top h2.dk+.card b.acc{display:none}
+  .pl-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;align-items:start;margin-top:12px}
+  .pl-days>.card{margin:0}
+  .wo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start;margin-bottom:16px}
+  .wo-grid>.card{margin:0}
+  .fd-grid,.pr-grid,.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .fd-grid>div>.card:first-child,.pf-grid>div>h2:first-child,.pr-grid>div>h2:first-child{margin-top:0}
+  .pr-grid>div>.grid2:first-child{margin-top:0!important}
+  .timer{max-width:520px}
+}
 .kick{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .hello{font-size:34px;text-transform:none;letter-spacing:-.035em;margin:6px 0 2px}
 .week{display:flex;gap:6px;margin:16px 0}
@@ -172,6 +186,12 @@ svg.chart{width:100%;height:200px;display:block}
 .wkbars i{display:block;width:100%;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:2px}
 .wkbars span{font-size:11px;color:var(--mut);font-weight:700}
 .wkbars em{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}
+.expl{margin-top:4px;line-height:1.3}.expl b{display:block;font-size:15px;color:var(--acc)}.expl span{font-size:12px;color:var(--mut)}
+.eff{margin-top:10px;color:var(--txt);opacity:.9;line-height:1.4}
+.guide summary{cursor:pointer;list-style:none}.guide summary::-webkit-details-marker{display:none}
+.gl{display:grid;gap:12px;margin-top:12px}.gl b{color:var(--acc)}.gl p{margin:3px 0 0;font-size:13px;color:var(--mut);line-height:1.45}.gl em{color:var(--txt);font-style:normal;font-weight:700}
+@media (min-width:900px){.gl{grid-template-columns:1fr 1fr;gap:14px 28px}}
+.steps-ol,.err-ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.steps-ol li{margin-bottom:4px}.err-ul li{color:var(--warn);margin-bottom:2px}.err-ul li span{color:var(--txt)}
 .exrow{display:flex;gap:12px;align-items:flex-start}
 .exi{position:relative;width:68px;height:68px;flex:none;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;border:1px solid var(--line)}
 .exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -434,7 +454,12 @@ function showEx(name){
   m.innerHTML=`<div class="sheet" onclick="event.stopPropagation()">
     <div class="row between"><h3 style="margin:0">${esc(name)}</h3><button class="btn ghost sm" onclick="this.closest('.modal').remove()">Chiudi</button></div>
     ${e.img?`<div class="exbig"><figure><img src="img/ex/${e.img}_0.jpg" alt=""><figcaption>Inizio</figcaption></figure><figure><img src="img/ex/${e.img}_1.jpg" alt=""><figcaption>Fine</figcaption></figure></div>`:''}
-    ${e.tip?`<div class="hint" style="margin-top:12px"><b>Come si fa:</b> ${esc(e.tip)}</div>`:''}
+    ${(()=>{ const pi=PAT_INFO[PATTERN_OF[name]]||{}; return `
+    ${pi.mus?`<p class="small" style="margin:12px 0 0"><span class="mut">Muscoli:</span> <b>${esc(pi.mus)}</b></p>`:''}
+    ${e.tip?`<div class="hint" style="margin-top:10px"><b>Il consiglio chiave:</b> ${esc(e.tip)}</div>`:''}
+    ${pi.steps?`<h3 style="margin:14px 0 6px">Esecuzione passo passo</h3><ol class="steps-ol">${pi.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+    ${pi.err?`<h3 style="margin:12px 0 6px">Errori da evitare</h3><ul class="err-ul">${pi.err.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <p class="small mut" style="margin:10px 0 0">Respirazione: espira nello sforzo, inspira al ritorno. Ritmo: 2–3 s in discesa, 1 s in salita.</p>`; })()}
     <p class="small mut" style="margin:10px 0 0">Attrezzi: ${e.req&&e.req.length? e.req.map(r=>esc((EQUIP.find(q=>q[0]===r)||[r,r])[1])).join(' + ') : 'corpo libero'}</p>
     <p class="small mut" style="margin:6px 0 0;font-size:11px">Foto: Free Exercise DB (pubblico dominio).</p>
   </div>`;
@@ -613,7 +638,7 @@ function render(){
   const app=$('#app');
   if(!S.profile){ $('#tabs').classList.add('hidden'); app.innerHTML=onboarding(); bindChips(); return; }
   $('#tabs').classList.remove('hidden');
-  app.classList.toggle('wide', tab==='home');
+  app.classList.toggle('wide', !!S.profile);
   document.querySelectorAll('nav.tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab || (tab==='workout'&&b.dataset.t==='home')));
   app.innerHTML = ({home:viewHome, plan:viewPlan, food:viewFood, progress:viewProgress, profile:viewProfile, workout:viewWorkout}[tab])();
   bindChips();
@@ -714,7 +739,9 @@ const Cloud = {
       this.ready=true;
       if(this.user){ await this.pull(); }
     }catch(e){ this.err='Connessione assente: i dati restano sul telefono e si sincronizzano appena torni online.'; }
-    render();
+    // ridisegno solo se serve, senza cancellare un modulo che stai compilando
+    const typing = !S.profile ? obStep!==0 : tab==='profile';
+    if(this.user || !typing) render();
   },
   async signUp(email,pw){
     const {error}=await this.sb.auth.signUp({email,password:pw});
@@ -802,6 +829,52 @@ async function doAuth(){
     if(!S.profile) obStep=1; else tab='home';
     render();
   }catch(err){ toast(authErr(err)); b.disabled=false; b.textContent=authMode==='signup'?'Crea account':'Accedi'; }
+}
+
+/* ---------------- SPIEGAZIONI: serie, ripetizioni, esecuzione ---------------- */
+const PAT_INFO = {
+  squat:{mus:'Quadricipiti, glutei, interno coscia, addome', steps:['Piedi alla larghezza delle spalle, punte leggermente in fuori.','Inspira, contrai l\'addome e scendi portando le anche indietro e in basso.','Scendi almeno fino a cosce parallele al pavimento, ginocchia nella direzione delle punte.','Spingi con tutto il piede (soprattutto i talloni) e risali espirando.'], err:['Ginocchia che cadono verso l\'interno','Talloni che si staccano da terra','Schiena che si arrotonda in basso']},
+  hinge:{mus:'Femorali (dietro coscia), glutei, lombari', steps:['In piedi, ginocchia leggermente piegate e ferme per tutto il movimento.','Spingi le anche indietro come per chiudere una porta col sedere: il busto si inclina in avanti.','Scendi con la schiena dritta finché senti tirare dietro le cosce.','Torna su spingendo le anche in avanti e stringendo i glutei.'], err:['Piegare le ginocchia come in uno squat','Arrotondare la schiena','Iperestendere la schiena in alto']},
+  deadlift:{mus:'Glutei, femorali, schiena, avambracci', steps:['Peso vicino agli stinchi, piedi sotto i fianchi.','Afferra il peso, petto alto e schiena piatta, spalle sopra il peso.','Spingi il pavimento con le gambe tenendo il peso vicino al corpo.','In alto stringi i glutei senza inclinarti indietro, poi riscendi controllando.'], err:['Schiena curva','Peso lontano dal corpo','Strappare il peso da terra di scatto']},
+  lunge:{mus:'Quadricipiti, glutei, equilibrio', steps:['Mettiti in posizione divaricata, busto dritto.','Scendi in verticale finché il ginocchio dietro sfiora terra.','Il ginocchio davanti resta sopra la caviglia, non oltre le punte di molto.','Spingi con la gamba davanti per risalire. Completa tutte le ripetizioni e cambia gamba.'], err:['Busto che cade in avanti','Ginocchio davanti che va verso l\'interno','Passo troppo corto']},
+  glute:{mus:'Glutei, femorali', steps:['Schiena (o scapole) appoggiata, piedi a terra alla larghezza delle anche.','Mento leggermente verso il petto, addome contratto.','Spingi dai talloni e alza il bacino finché il corpo è dritto dalle spalle alle ginocchia.','Stringi i glutei 1 secondo in alto, poi scendi lento.'], err:['Inarcare la zona lombare in alto','Spingere con le punte','Scendere troppo velocemente']},
+  hamcurl:{mus:'Femorali (dietro coscia)', steps:['Posizionati in modo che il ginocchio sia l\'unico punto che si piega.','Porta i talloni verso i glutei contraendo il dietro coscia.','Pausa di 1 secondo in contrazione.','Torna giù lentamente in 2–3 secondi.'], err:['Alzare il bacino','Usare lo slancio','Fare movimenti a metà']},
+  calves:{mus:'Polpacci', steps:['Avampiedi su un rialzo, talloni liberi.','Scendi con i talloni sotto il livello del gradino per allungare.','Sali sulle punte il più in alto possibile.','Pausa 1 secondo in alto, scendi lento.'], err:['Rimbalzare in basso','Movimento troppo corto']},
+  hpush:{mus:'Petto, spalle anteriori, tricipiti', steps:['Scapole strette e "nelle tasche posteriori", piedi ben piantati.','Scendi in 2–3 secondi portando il peso verso metà petto, gomiti a circa 45° dal busto.','Tocca (o quasi) il petto senza rimbalzare.','Spingi in alto espirando fino a braccia distese.'], err:['Gomiti larghi a 90° (stress sulle spalle)','Sedere che si stacca dalla panca','Rimbalzo sul petto']},
+  ipush:{mus:'Parte alta del petto, spalle anteriori, tricipiti', steps:['Schienale inclinato a circa 30°.','Scapole indietro, il peso scende verso la parte alta del petto.','Gomiti a circa 45°, discesa controllata.','Spingi in alto e leggermente verso il viso.'], err:['Inclinazione troppo alta (diventa spalle)','Schiena troppo inarcata']},
+  vpush:{mus:'Spalle, tricipiti, parte alta del petto', steps:['Pesi all\'altezza delle spalle, polsi sopra i gomiti.','Contrai glutei e addome per non inarcare la schiena.','Spingi in verticale sopra la testa fino a braccia distese.','Scendi controllando fino all\'altezza del mento.'], err:['Inarcare la schiena','Spingere in avanti invece che in alto','Usare le gambe per dare slancio (se non previsto)']},
+  hpull:{mus:'Dorsali, parte centrale della schiena, bicipiti', steps:['Busto stabile, schiena dritta.','Tira portando i gomiti indietro e vicino al corpo.','Chiudi le scapole a fine movimento, pausa 1 secondo.','Distendi le braccia lentamente sentendo allungare la schiena.'], err:['Tirare solo con le braccia','Dondolare il busto','Alzare le spalle verso le orecchie']},
+  vpull:{mus:'Dorsali, bicipiti, avambracci', steps:['Braccia distese, spalle basse e lontane dalle orecchie.','Tira portando i gomiti verso i fianchi, il petto va verso la sbarra/maniglia.','Arriva con il mento sopra la sbarra (o la barra al petto).','Scendi controllato fino a braccia distese.'], err:['Mezze ripetizioni','Slanci con le gambe','Spalle alzate']},
+  fly:{mus:'Petto', steps:['Braccia aperte con i gomiti leggermente piegati (e fermi).','Apri finché senti allungare il petto, senza dolore alle spalle.','Chiudi le braccia davanti al petto come in un abbraccio.','Stringi il petto 1 secondo, poi riapri lento.'], err:['Piegare e stendere i gomiti (diventa una spinta)','Aprire troppo']},
+  lateral:{mus:'Deltoidi laterali (spalle larghe)', steps:['In piedi, leggera inclinazione in avanti, gomiti morbidi.','Alza le braccia di lato guidando con i gomiti.','Fermati all\'altezza delle spalle.','Scendi lentamente in 2–3 secondi.'], err:['Usare pesi troppo pesanti e slanci','Alzare le spalle verso le orecchie']},
+  reardelt:{mus:'Deltoidi posteriori, parte alta della schiena', steps:['Busto inclinato o maniglie all\'altezza del viso.','Apri le braccia all\'indietro tenendo i gomiti alti.','Stringi le scapole a fine movimento.','Torna lento senza perdere la tensione.'], err:['Tirare con i bicipiti','Usare troppo peso']},
+  biceps:{mus:'Bicipiti, avambracci', steps:['Gomiti fermi ai fianchi.','Piega le braccia portando il peso verso le spalle.','Stringi in alto 1 secondo.','Scendi lentamente fino a braccia quasi distese.'], err:['Dondolare con la schiena','Portare i gomiti in avanti','Scendere a metà']},
+  triceps:{mus:'Tricipiti (dietro del braccio)', steps:['Gomiti fermi: si muove solo l\'avambraccio.','Estendi completamente il braccio.','Stringi il tricipite 1 secondo.','Torna lento fino a sentire allungare.'], err:['Gomiti che si aprono','Usare le spalle o il busto']},
+  core:{mus:'Addominali, core', steps:['Bacino in posizione neutra, addome contratto come se dovessi ricevere un pugno.','Movimento lento e controllato, senza slanci.','Espira nella fase di sforzo.','Mantieni la zona lombare stabile (non deve inarcarsi).'], err:['Trattenere il respiro','Usare lo slancio','Inarcare la zona lombare']},
+};
+const fmtRest = s => s>=60 ? (s%60 ? `${Math.floor(s/60)} min ${s%60} s` : `${s/60} min`) : `${s} s`;
+function exPlain(e){
+  const u=e.time?'secondi':'ripetizioni', n=e.sets?.length??e.sets;
+  return `<div class="expl"><b>${n} serie × ${e.lo}–${e.hi} ${u}</b><span>riposa ${fmtRest(e.rest)} tra una serie e l'altra</span></div>`;
+}
+function effortText(e){
+  if(e.time) return `Tieni la posizione ${e.lo}–${e.hi} secondi per ogni serie. Quando arrivi a ${e.hi} s in tutte, rendilo più difficile.`;
+  if(e.bw) return `Fai ${e.lo}–${e.hi} ripetizioni pulite. Se ne fai più di ${e.hi} facilmente, scegli una variante più difficile o aggiungi peso (zaino).`;
+  return `Scegli un peso con cui fai almeno ${e.lo} ripetizioni pulite ma non più di ${e.hi}: le ultime 1–2 devono essere dure.`;
+}
+function musclesOf(e){ return (PAT_INFO[e.pattern||PATTERN_OF[e.name]]||{}).mus||''; }
+function guideHTML(){
+  return `<details class="card guide"><summary><b>📖 Come leggere la scheda</b><span class="small mut"> · tocca per aprire</span></summary>
+    <div class="gl">
+      <div><b>Ripetizione (rip)</b><p>Un movimento completo: per esempio scendere e risalire una volta nello squat.</p></div>
+      <div><b>Serie</b><p>Un gruppo di ripetizioni fatte di fila, senza fermarti. <em>"4 serie × 8–10"</em> = fai 8–10 ripetizioni, riposi, e ripeti in tutto 4 volte.</p></div>
+      <div><b>Recupero</b><p>La pausa tra due serie dello stesso esercizio. Quando spunti ✓ una serie, il timer parte da solo. Finite tutte le serie passi all'esercizio dopo.</p></div>
+      <div><b>Il range (es. 8–10)</b><p>Scegli un peso con cui fai <u>almeno</u> il numero più basso e <u>non più</u> del più alto. Le ultime 1–2 ripetizioni devono essere faticose, ma con tecnica pulita.</p></div>
+      <div><b>Quando aumentare il peso</b><p>Se in tutte le serie arrivi al numero più alto (es. 10), la volta dopo aumenta: +2,5 kg per petto, spalle e braccia, +5 kg per le gambe, e riparti dal numero più basso. L'app te lo suggerisce sopra ogni esercizio.</p></div>
+      <div><b>Esercizi "Base"</b><p>I principali, che muovono più muscoli insieme. Si fanno per primi, con più recupero. Gli altri completano il lavoro.</p></div>
+      <div><b>Kg con i manubri</b><p>Scrivi il peso di <u>un</u> manubrio (es. due da 12 kg → 12).</p></div>
+      <div><b>Velocità</b><p>Scendi in 2–3 secondi, sali in 1 secondo. Espira nello sforzo, inspira al ritorno.</p></div>
+    </div></details>`;
 }
 
 /* ---------------- HOME ---------------- */
@@ -983,6 +1056,7 @@ function viewFood(){
   return `
   <h1 style="margin:0">Calorie</h1>
   <div class="daynav"><button onclick="foodDay=shiftDay(foodDay,-1);render()">‹</button><b>${esc(lbl)}</b><button ${isToday?'disabled':''} onclick="foodDay=shiftDay(foodDay,1);render()">›</button></div>
+  <div class="fd-grid"><div>
   <div class="card hero">
     <div class="row between" style="align-items:flex-end">
       <div><div class="small mut">Mangiate</div><b style="font-size:40px;letter-spacing:-.03em">${Math.round(t.kcal)}</b><span class="mut"> / ${n.kcal} kcal</span></div>
@@ -997,12 +1071,14 @@ function viewFood(){
     <input type="text" id="qn" placeholder="Nota facoltativa (es. pranzo, spuntino)" style="margin-top:10px">
   </div>
   ${items.length?`<div class="card">${items.map(x=>`<div class="list-i"><div><b>${Math.round(x.kcal)} kcal</b><div class="small mut">${x.t?x.t+' · ':''}${esc(x.name)}</div></div><button class="swap" onclick="delFood('${x.id}')">elimina</button></div>`).join('')}</div>`:''}
+  </div><div>
   <div class="card row between"><div><b>💧 Acqua</b><div class="small mut">${wtr} bicchieri · ${r1(wtr*0.25)} L di 2,5–3 L</div></div>
     <div class="row"><button class="btn ghost sm" onclick="addWater(-1)">−</button><button class="btn pri sm" onclick="addWater(1)">+ 1</button></div></div>
   <h2>Ultimi 7 giorni</h2>
   <div class="card"><div class="wkbars">${days.map(d=>{ const k=dayTotals(d).kcal; return `<div><i style="height:calc((100% - 20px) * ${(k/mx).toFixed(3)});${k>n.kcal*1.05?'background:var(--warn)':''}" title="${Math.round(k)} kcal"></i><span>${'LMMGVSD'[(new Date(d+'T12:00:00').getDay()+6)%7]}</span></div>`; }).join('')}<em style="bottom:calc(20px + (100% - 20px) * ${(n.kcal/mx).toFixed(3)})"></em></div>
     <p class="small mut" style="margin:8px 0 0">Linea tratteggiata = il tuo obiettivo di ${n.kcal} kcal. Media 7 giorni: ${Math.round(days.reduce((a,d)=>a+dayTotals(d).kcal,0)/7)} kcal.</p></div>
-  <p class="small mut" style="text-align:center">Non sai le calorie di un piatto? <button class="swap" onclick="openAddFood('spuntini')">Cercalo nell'elenco alimenti</button></p>`;
+  <p class="small mut" style="text-align:center">Non sai le calorie di un piatto? <button class="swap" onclick="openAddFood('spuntini')">Cercalo nell'elenco alimenti</button></p>
+  </div></div>`;
 }
 function quickKcal(v){
   const k=Math.round(parseFloat(String(v).replace(',','.'))); if(!(k>0&&k<10000)){ toast('Inserisci le calorie'); return; }
@@ -1322,11 +1398,15 @@ function viewPlan(){
   return `
   <h1>La tua scheda</h1>
   <p class="mut">${esc(pl.split)} · ${GOALS[p.goal].n} · ${p.days} giorni/sett · creata il ${fmtD(pl.created)}</p>
+  <div class="pl-top"><div>
   <h2>La tua settimana</h2>
   <div class="card wk">${weekMap().map((di,i)=>{ const d=di>=0?pl.days[di]:null;
     return `<div class="wkr ${i===wdNow()?'now':''} ${d?'':'rest'}"><b>${WD[i]}</b>${d?`<div><span>${esc(d.name)}</span><small>${esc(dayFocus(d).join(' · '))}</small></div>`:`<div><span>Riposo</span><small>${p.goal==='fat'||p.goal==='recomp'?'Camminata 30–40 min (o tapis roulant in salita)':'Recupero: dormi bene e cammina un po\''}</small></div>`}</div>`; }).join('')}
   </div>
-  <div class="card small" style="border-color:#2f3a12"><b class="acc">Consiglio del coach</b><br>${esc(pl.note)}</div>
+  </div><div><h2 class="dk">Consiglio del coach</h2>
+  <div class="card small" style="border-color:#2f3a12"><b class="acc">Consiglio del coach</b><br>${esc(pl.note)}</div></div></div>
+  ${guideHTML()}
+  <div class="pl-days">
   ${pl.days.map((d,di)=>{ const wds=weekMap().map((x,i)=>x===di?WD[i]:null).filter(Boolean); const wu=warmup(d,p), cd=cooldown(p); return `
     <div class="card">
       <div class="day"><div><div class="tag acc">${wds.join(' / ')||('Giorno '+(di+1))}</div><h3 style="margin-top:6px">${esc(d.name)}</h3>
@@ -1336,15 +1416,16 @@ function viewPlan(){
       ${d.ex.map((e,ei)=>`<div class="ex exrow">
         ${exThumb(e.name)}
         <div style="flex:1;min-width:0">
-        <div class="row between"><span class="name">${esc(e.name)}</span>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
-        <div class="small mut" style="margin-top:4px">${e.sets} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
+        <div class="row between"><span class="name">${esc(e.name)}</span>${e.role==='m'?'<span class="tag acc" title="Esercizio principale: fallo per primo, con più recupero">Base</span>':''}</div>
+        ${exPlain(e)}<div class="small mut" style="margin-top:4px">Lavora: ${esc(musclesOf(e))}</div>
         <div class="row" style="margin-top:6px;gap:14px"><button class="swap" onclick="showEx(${esc(JSON.stringify(e.name))})">Come si fa</button>
         ${options(e.pattern,p).length>1?`<button class="swap" onclick="swapEx(${di},${ei})">Cambia esercizio</button>`:''}</div>
         </div>
       </div>`).join('')}
       <div class="wu"><b>🧊 Fine allenamento</b><div><span>${esc(cd.t)}</span> — ${esc(cd.d)}</div></div>
     </div>`; }).join('')}
-  <button class="btn ghost block" onclick="if(confirm('Rigenerare la scheda? Lo storico resta salvato.')){S.plan=buildPlan(S.profile);S.nextDay=0;save();render();toast('Nuova scheda generata')}">Rigenera scheda</button>`;
+  </div>
+  <button class="btn ghost block" style="margin-top:16px" onclick="if(confirm('Rigenerare la scheda? Lo storico resta salvato.')){S.plan=buildPlan(S.profile);S.nextDay=0;save();render();toast('Nuova scheda generata')}">Rigenera scheda</button>`;
 }
 function swapEx(di,ei){
   const e=S.plan.days[di].ex[ei]; const opts=options(e.pattern,S.profile);
@@ -1369,18 +1450,21 @@ function viewWorkout(){
   <div class="row between"><button class="btn ghost sm" onclick="go('home')">← Indietro</button><span class="tag acc">${done}/${tot} serie</span></div>
   <h1 style="margin-top:14px">${esc(a.name)}</h1>
   <p class="mut small" style="margin:0">${esc(dayFocus(a).join(' · '))}</p>
+  <div style="margin-top:12px">${guideHTML()}</div>
   <div class="bar" style="margin:10px 0 16px"><i style="width:${tot?done/tot*100:0}%"></i></div>
   ${(()=>{ const day=S.plan.days[a.dayIdx]||{ex:a.ex}; const steps=warmup(day,S.profile); a.wu=a.wu||{};
     return `<div class="card wuc"><h3>🔥 Riscaldamento</h3><p class="small mut" style="margin:0 0 6px">Prima di iniziare · ${esc(dayFocus(day).slice(0,4).join(', '))}</p>
       ${steps.map(w=>`<div class="wus ${a.wu[w.k]?'done':''}"><button class="chk ${a.wu[w.k]?'on':''}" onclick="toggleWu('${w.k}')">✓</button><div><b>${esc(w.t)}</b><div class="small mut">${esc(w.d)}</div>${w.timer?`<button class="swap" onclick="Timer.start(${w.timer})">Avvia timer ${Math.round(w.timer/60)} min</button>`:''}</div></div>`).join('')}</div>`; })()}
+  <div class="wo-grid">
   ${a.ex.map((e,ei)=>`
   <div class="card" data-ei="${ei}">
     <div class="exrow">${exThumb(e.name)}<div style="flex:1;min-width:0">
-      <div class="row between"><h3>${esc(e.name)}</h3>${e.role==='m'?'<span class="tag acc">Base</span>':''}</div>
-      <div class="small mut">${e.sets.length} × ${e.lo}–${e.hi} ${e.time?'sec':'rip'} · recupero ${e.rest}s</div>
+      <div class="row between"><h3>${esc(e.name)}</h3>${e.role==='m'?'<span class="tag acc" title="Esercizio principale: fallo per primo, con più recupero">Base</span>':''}</div>
+      ${exPlain(e)}<div class="small mut" style="margin-top:4px">Lavora: ${esc(musclesOf(e))}</div>
       <button class="swap" style="margin-top:6px" onclick="showEx(${esc(JSON.stringify(e.name))})">Come si fa</button></div></div>
+    <div class="small eff">💪 ${esc(effortText(e))}</div>
     <div class="hint">${esc(e.hint)}</div>
-    <table class="sets"><tr><th>Serie</th><th>${e.bw?'Zavorra kg':'Kg'}</th><th>${e.time?'Sec':'Rip'}</th><th></th></tr>
+    <table class="sets"><tr><th>Serie</th><th>${e.bw?'Zavorra kg':'Kg'}</th><th>${e.time?'Secondi':'Ripetizioni'}</th><th>Fatta</th></tr>
     ${e.sets.map((s,si)=>`<tr class="${s.done?'done':''}"><td><b>${si+1}</b></td>
       <td><input type="number" inputmode="decimal" step="0.5" value="${s.kg}" placeholder="${e.bw?'0':'kg'}" onchange="setVal(${ei},${si},'kg',this.value)"></td>
       <td><input type="number" inputmode="numeric" value="${s.reps}" placeholder="${e.hi}" onchange="setVal(${ei},${si},'reps',this.value)"></td>
@@ -1388,6 +1472,7 @@ function viewWorkout(){
     </table>
     <div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="addSet(${ei})">+ Serie</button>${e.sets.length>1?`<button class="btn ghost sm" onclick="rmSet(${ei})">− Serie</button>`:''}</div>
   </div>`).join('')}
+  </div>
   ${(()=>{ const c=cooldown(S.profile); a.wu=a.wu||{}; return `<div class="card wuc"><h3>🧊 Fine allenamento</h3><div class="wus ${a.wu.cool?'done':''}"><button class="chk ${a.wu.cool?'on':''}" onclick="toggleWu('cool')">✓</button><div><b>${esc(c.t)}</b><div class="small mut">${esc(c.d)}</div><button class="swap" onclick="Timer.start(${c.timer})">Avvia timer ${Math.round(c.timer/60)} min</button></div></div></div>`; })()}
   <button class="btn pri block" onclick="finishWorkout()">Termina e salva</button>
   <button class="btn danger block" style="margin-top:10px" onclick="if(confirm('Annullare l\\'allenamento senza salvare?')){S.active=null;Timer.stop();save();go('home')}">Annulla allenamento</button>`;
@@ -1446,6 +1531,7 @@ function viewProgress(){
   const pr=prs();
   return `
   <h1>Progressi</h1>
+  <div class="pr-grid"><div>
   <div class="grid2" style="margin-top:12px">
     <div class="stat"><b>${delta>0?'+':''}${delta.toFixed(1)} kg</b><span>Variazione peso</span></div>
     <div class="stat"><b>${(vol/1000).toFixed(1)} t</b><span>Volume sollevato</span></div>
@@ -1455,14 +1541,16 @@ function viewProgress(){
     <div class="row" style="margin-top:12px"><input type="date" id="wd" value="${today()}" style="flex:1.2"><input type="number" step="0.1" inputmode="decimal" id="wk" placeholder="kg" style="flex:1"><button class="btn pri" onclick="addWeightAt()">+</button></div>
     ${ws.length?`<div style="margin-top:10px">${ws.slice().reverse().slice(0,6).map(w=>`<div class="list-i small"><span class="mut">${fmtD(w.d)}</span><span><b>${w.kg} kg</b> <button class="swap" onclick="delWeight('${w.d}')">elimina</button></span></div>`).join('')}</div>`:''}
   </div>
-  <h2>Record personali</h2>
+  </div><div>
+  <h2 class="dk0">Record personali</h2>
   <div class="card">${pr.length? pr.slice(0,10).map(([n,v])=>`<div class="list-i"><span>${esc(n)}</span><span class="small"><b>${v.kg} kg × ${v.reps}</b> <span class="mut">· 1RM ~${Math.round(v.v)}</span></span></div>`).join('') : '<p class="mut small" style="margin:0">Completa un allenamento con carichi per vedere i tuoi record.</p>'}</div>
   <h2>Storico allenamenti</h2>
   ${S.sessions.length? S.sessions.slice().reverse().slice(0,30).map(s=>`
   <details class="card"><summary class="row between" style="cursor:pointer;list-style:none"><div><b>${esc(s.name)}</b><div class="small mut">${fmtD(s.date)} · ${s.mins} min · ${Math.round(sessionVolume(s))} kg volume</div></div><span class="mut">▾</span></summary>
     <div style="margin-top:10px">${s.ex.filter(e=>e.sets.some(x=>x.done)).map(e=>`<div class="list-i small"><span>${esc(e.name)}</span><span class="mut">${e.sets.filter(x=>x.done).map(x=>(x.kg?x.kg+'×':'')+x.reps).join(' · ')}</span></div>`).join('')}
     <button class="swap" style="margin-top:8px" onclick="delSession('${s.id}')">Elimina allenamento</button></div>
-  </details>`).join('') : '<div class="card mut small">Nessun allenamento ancora. Il primo è il più importante.</div>'}`;
+  </details>`).join('') : '<div class="card mut small">Nessun allenamento ancora. Il primo è il più importante.</div>'}
+  </div></div>`;
 }
 function addWeightAt(){ const d=$('#wd').value||today(), kg=parseFloat($('#wk').value); if(!(kg>30&&kg<300)){toast('Inserisci un peso valido');return;} S.weights=S.weights.filter(x=>x.d!==d); S.weights.push({d,kg}); save(); render(); }
 function delWeight(d){ if(S.weights.length<=1){toast('Serve almeno una misurazione');return;} S.weights=S.weights.filter(x=>x.d!==d); save(); render(); }
@@ -1474,8 +1562,10 @@ function viewProfile(){
   return `
   <h1>Profilo</h1>
   <p class="mut">Modifica i dati e rigenera la scheda quando cambiano obiettivi o attrezzatura.</p>
+  <div class="pf-grid"><div>
   ${profileForm(draft)}
   <button class="btn pri block" style="margin-top:20px" onclick="saveProfile()">Salva e rigenera scheda</button>
+  </div><div>
   <h2>Account</h2>
   <div class="card">${Cloud.user?`<div class="row between"><div><b>${esc(Cloud.user.email)}</b><div class="small acc" id="syncst">${syncText()}</div></div></div>
     <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="Cloud.push().then(()=>{toast('Sincronizzato ✓');render()})">Sincronizza ora</button><button class="btn ghost" onclick="if(confirm('Uscire? I dati restano nel tuo account.')){Cloud.signOut().then(()=>{obStep=0;render()})}">Esci</button></div>`
@@ -1496,7 +1586,8 @@ function viewProfile(){
     <div class="grid2"><button class="btn ghost" onclick="exportData()">Esporta</button><label class="btn ghost">Importa<input type="file" accept="application/json" class="hidden" onchange="importData(this.files[0])"></label></div>
   </div>
   <button class="btn danger block" onclick="if(confirm('Cancellare TUTTI i dati'+(Cloud.user?' anche dal tuo account':'')+'? Operazione irreversibile.')){S=fresh();save();obStep=0;draft={};render()}">Cancella tutti i dati</button>
-  <p class="small mut" style="text-align:center;margin-top:20px">Le indicazioni sono generali e non sostituiscono il parere di un medico o di un professionista.</p>`;
+  <p class="small mut" style="text-align:center;margin-top:20px">Le indicazioni sono generali e non sostituiscono il parere di un medico o di un professionista.</p>
+  </div></div>`;
 }
 function saveProfile(){
   if(!readForm()) return;
