@@ -791,6 +791,8 @@ const Cloud = {
     } else if(S.profile){ await this.push(); }
     await this.syncBodies();
     this.lastSync=Date.now(); this.err=null;
+    // aggiornamento del corpo 3D preparato per te: si scarica da solo una volta
+    if(S.bodyImport){ const c=S.bodyImport; delete S.bodyImport; save(); setTimeout(()=>importBodyCode(c),300); }
   },
   schedule(){ if(!this.user) return; clearTimeout(this.timer); this.timer=setTimeout(()=>this.push(),1000); },
   async push(){
