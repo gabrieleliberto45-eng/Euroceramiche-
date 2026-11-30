@@ -242,7 +242,7 @@ const uid = () => Math.random().toString(36).slice(2,10);
 
 let S = load();
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
-function save(){ S._ts=Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('Impossibile salvare i dati'); } if(typeof Cloud!=='undefined') Cloud.schedule(); }
+function save(){ S._ts=Math.max(Date.now(),(S._ts||0)+1); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast('Impossibile salvare i dati'); } if(typeof Cloud!=='undefined') Cloud.schedule(); }
 function fresh(){ return { profile:null, plan:null, weights:[], sessions:[], active:null, nextDay:0, swaps:{} }; }
 if(!S) S = fresh();
 
@@ -798,10 +798,25 @@ const Cloud = {
   async push(){
     if(!this.user||!this.sb) return; clearTimeout(this.timer); this.timer=null;
     try{
+      // non cancellare ciò che è stato aggiunto all'account da un altro dispositivo (es. dieta, nuovo corpo 3D)
+      const {data:cur}=await this.sb.from('forgia_state').select('data').eq('user_id',this.user.id).maybeSingle();
+      const R=cur&&cur.data;
+      if(R){
+        if((R._ts||0) > (S._ts||0) && R.profile){ S={...fresh(),...R}; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} this.afterRemote(); return; }
+        let changed=false;
+        for(const k of ['diet','bodyImport','dietApplied']) if(R[k]!==undefined && S[k]===undefined){ S[k]=R[k]; changed=true; }
+        if(changed){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+      }
       const {error}=await this.sb.from('forgia_state').upsert({user_id:this.user.id, data:S, updated_at:new Date().toISOString()});
       if(error) throw error; this.lastSync=Date.now(); this.err=null;
     }catch(e){ this.err='Ultimo salvataggio online non riuscito: riprovo al prossimo.'; }
     const el=document.getElementById('syncst'); if(el) el.innerHTML=syncText();
+  },
+  afterRemote(){
+    this.lastSync=Date.now(); this.err=null;
+    if(S.bodyImport){ const c=S.bodyImport; delete S.bodyImport; save(); setTimeout(()=>importBodyCode(c),300); }
+    const typing = tab==='profile' || tab==='workout';
+    if(!typing) render();
   },
   async syncBodies(){
     try{
@@ -1663,7 +1678,11 @@ function importData(f){
   r.readAsText(f);
 }
 
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden' && Cloud.timer) Cloud.push(); });
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden' && Cloud.timer) Cloud.push();
+  // quando riapri l'app dallo sfondo, scarica gli aggiornamenti dal tuo account
+  if(document.visibilityState==='visible' && Cloud.user && !Cloud.timer) Cloud.pull().then(()=>{ if(tab!=='profile'&&tab!=='workout') render(); });
+});
 refreshMyBody().finally(()=>{ render(); Cloud.init();
   const m=location.hash.match(/corpo=([a-z0-9]+)/i);
   if(m){ history.replaceState(null,'',location.pathname); if(S.profile) importBodyCode(m[1]); else { try{ sessionStorage.setItem('forgia.code',m[1]); }catch(e){} toast('Crea il profilo: poi il tuo corpo si carica da solo'); } }
