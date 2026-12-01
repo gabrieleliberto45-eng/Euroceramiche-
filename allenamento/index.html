@@ -97,22 +97,23 @@ h2.dk{display:none}
 .ri.done .tx b{color:var(--mut);text-decoration:line-through}
 .stage{position:relative;margin:18px -16px 0;padding:0 12px}
 .stage .seg{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;width:190px}
-.stage .b3d{height:min(560px,128vw);margin:0;background:radial-gradient(ellipse at 50% 55%,rgba(198,255,61,.11),transparent 58%)}
+.stage .b3d{height:min(640px,152vw);margin:0;background:radial-gradient(ellipse at 50% 55%,rgba(198,255,61,.11),transparent 58%)}
 .mc{position:absolute;width:112px;background:rgba(20,20,22,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #2c2c31;border-radius:16px;padding:9px 10px 6px;z-index:2;pointer-events:none}
 .mc .l{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .mc .l i{width:16px;height:16px;border-radius:50%;background:rgba(198,255,61,.15);display:grid;place-items:center}
 .mc .l i:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 6px var(--acc)}
 .mc .v{font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:4px;line-height:1}
 .mc .v small{font-size:12px;color:var(--mut);font-weight:700;margin-left:2px}
-.mc .dl{font-size:11px;font-weight:800;margin-top:2px}.mc .dl.up{color:var(--acc)}.mc .dl.dn{color:var(--warn)}.mc .dl.nt{color:var(--mut)}
+.mc .dl{font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc .dl.up{color:var(--acc)}.mc .dl.dn{color:var(--warn)}.mc .dl.nt{color:var(--mut)}
 .mc svg{width:100%;height:26px;display:block;margin-top:2px;overflow:visible}
+.mc.c5{left:12px;top:calc(50% - 30px)}.mc.c6{right:12px;top:calc(50% - 30px)}
 .mc.c1{left:12px;top:58px}.mc.c2{right:12px;top:58px}.mc.c3{left:12px;bottom:18px}.mc.c4{right:12px;bottom:18px}
 .cap{text-align:center;font-size:12px;color:var(--mut);margin-top:-6px}
 .home-grid{display:grid;gap:12px;margin-top:16px}
 @media (min-width:900px){
   .home-top{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
   .stage{margin:12px 0 0}.stage .b3d{height:600px}
-  .mc{width:160px}.mc.c1,.mc.c3{left:8%}.mc.c2,.mc.c4{right:8%}.mc.c1,.mc.c2{top:90px}.mc.c3,.mc.c4{bottom:60px}
+  .mc{width:160px}.mc.c1,.mc.c3{left:8%}.mc.c2,.mc.c4{right:8%}.mc.c5{left:4%}.mc.c6{right:4%}.mc.c1,.mc.c2{top:90px}.mc.c3,.mc.c4{bottom:60px}
   .home-grid{grid-template-columns:repeat(3,1fr)}
   .home-grid h2{margin-top:0}
 }
@@ -934,10 +935,20 @@ function spark(vals){
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d} L${W} ${H} L0 ${H}Z" fill="rgba(198,255,61,.10)"/><path d="${d}" fill="none" stroke="#c6ff3d" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${l[0]}" cy="${l[1]}" r="2.6" fill="#c6ff3d"/></svg>`;
 }
 function metric(cls,label,val,unit,delta,good,vals){
+  if(typeof delta==='string') return `<div class="mc ${cls}"><div class="l"><i></i>${label}</div><div class="v">${val}<small>${unit||''}</small></div><div class="dl ${good==null?'nt':good?'up':'dn'}">${delta}</div>${spark(vals)}</div>`;
   const dcls = delta==null||Math.abs(delta)<1e-9 ? 'nt' : (good?'up':'dn');
   const dtx = delta==null ? '&nbsp;' : (delta>0?'▲ ':delta<0?'▼ ':'')+Math.abs(delta).toFixed(Math.abs(delta)<10&&delta%1?1:0)+(['kg','%','t'].includes(unit)?' '+unit:'');
   return `<div class="mc ${cls}"><div class="l"><i></i>${label}</div><div class="v">${val}<small>${unit||''}</small></div><div class="dl ${dcls}">${dtx}</div>${spark(vals)}</div>`;
 }
+// Idratazione: media degli ultimi 7 giorni (solo i giorni in cui hai segnato l'acqua) rispetto all'obiettivo per il tuo peso
+function hydration(){
+  const w=currentWeight(), goalL=Math.max(2.5, Math.round(w*0.035*10)/10);
+  const days=[...Array(7)].map((_,i)=>shiftDay(today(),i-6)), W=S.water||{};
+  const vals=days.map(d=>(W[d]||0)*0.25), logged=vals.filter((v,i)=>W[days[i]]!=null && W[days[i]]>0);
+  const avg=logged.length? logged.reduce((a,b)=>a+b,0)/logged.length : null;
+  return {goalL, avg, pct: avg==null?null:Math.round(avg/goalL*100), vals};
+}
+function bmiCat(b){ return b<18.5?'Sottopeso': b<25?'Normopeso': b<30?'Sovrappeso':'Obesità'; }
 function todayChecks(){ S.checks=S.checks||{}; return S.checks[today()]=S.checks[today()]||{}; }
 function toggleCheck(k){ const c=todayChecks(); c[k]=!c[k]; save(); render(); }
 function askWeight(){ const v=prompt('Peso di oggi (kg)', currentWeight()); if(v!=null) addWeight(v); }
@@ -1000,6 +1011,8 @@ function viewHome(){
       ${metric('c2','Grasso', bfOf(bodyMode==='now'?w:p.target).toFixed(0),'%', bodyMode==='now'?dBf:bfOf(p.target)-bfOf(w), bodyMode==='goal'?bfOf(p.target)<bfOf(w):dBf!=null&&dBf<0, bfVals)}
       ${metric('c3','Allenam.', thisWeek,'/'+p.days, cnt.length>1?cnt[cnt.length-1]-cnt[cnt.length-2]:null, cnt[cnt.length-1]>=cnt[cnt.length-2], cnt)}
       ${metric('c4','Volume', vol[vol.length-1].toFixed(1),'t', vol[vol.length-1]-vol[vol.length-2], vol[vol.length-1]>=vol[vol.length-2], vol)}
+      ${(()=>{ const h=hydration(); return metric('c5','Idratazione', h.avg==null?'–':h.avg.toFixed(1),'L', h.avg==null?'segna l\'acqua':`${h.pct}% di ${h.goalL} L`, h.avg==null?null:h.pct>=90, h.vals); })()}
+      ${(()=>{ const kg=bodyMode==='now'?w:p.target, b=bmiOf(kg); return metric('c6','Altezza/peso', b.toFixed(1),'BMI', bmiCat(b), b>=18.5&&b<25, ws.slice(-12).map(x=>bmiOf(x.kg))); })()}
     </div>
     <p class="cap">${bodyMode==='now'?`BMI ${bmiOf(w).toFixed(1)} · obiettivo ${p.target} kg · ${pct}% del percorso`:`Proiezione a ${p.target} kg · BMI ${bmiOf(p.target).toFixed(1)} · più massa magra`}</p>
   </section>
