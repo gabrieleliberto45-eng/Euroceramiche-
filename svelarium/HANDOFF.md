@@ -78,11 +78,9 @@ e va comunicato all'utente in una riga nel riepilogo.
   su TikTok il 7/12. Domenica 6/12: anche la compilation settimanale.
 - 1/12: PRODUZIONE FERMA: saldo Higgsfield 52 crediti (< 60). Sceso da 233 (30/11 sera) a 52 senza mie generazioni:
   il conto Higgsfield è condiviso con altre sessioni dell'utente (es. Riskly News usa Higgsfield per le copertine). Riprendere
-  quando l'utente ricarica o rinnova i crediti. Alternativa a costo zero: pubblicare su YouTube Roanoke, polpo, Fossa delle Marianne
-  (se l'utente conferma che non li ha già caricati).
+  quando l'utente ricarica o rinnova i crediti. Roanoke, polpo e Fossa delle Marianne sono GIÀ su YouTube (caricati dall'utente): non ripubblicarli.
 - ATTENZIONE CREDITI: tra il 29/11 sera e il 30/11 mattina il saldo è sceso da 557 a 254 senza mie generazioni
   (forse uso dell'utente su Higgsfield). Avvisato l'utente. Sotto 200: risparmio (foto NASA/reali, meno immagini IA).
-- Short pronti non ancora su YouTube (forse): Roanoke, polpo, Fossa delle Marianne (già su TikTok). Chiedere all'utente.
 - Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
 - Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).
 
