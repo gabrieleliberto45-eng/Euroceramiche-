@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Finanze Personali</title>
+<meta name="description" content="Foglio di calcolo in italiano per Excel e Google Sheets: budget, debiti, fondo di emergenza, patrimonio netto e simulatore PAC in un solo file.">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#14213d;--muted:#5b6478;--line:#e3e7ef;--accent:#1f3a5f;--accent2:#2e7d32;--warn:#f9a825}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--card:#18202b;--ink:#e8edf5;--muted:#9aa6b8;--line:#2a3442;--accent:#8fb3e0;--accent2:#7cc884}}
+:root[data-theme="dark"]{--bg:#0f141c;--card:#18202b;--ink:#e8edf5;--muted:#9aa6b8;--line:#2a3442;--accent:#8fb3e0;--accent2:#7cc884}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 32px;text-align:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:18px 0 12px;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:680px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px;font-size:17px}
+.btn:hover{filter:brightness(1.1)}
+.small{font-size:14px;color:var(--muted);margin-top:10px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:36px auto 0;max-width:820px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left}
+.kpi b{display:block;font-size:20px}
+.kpi span{font-size:12px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:18px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--accent);opacity:.85;border-radius:4px 4px 0 0}
+.bars div:nth-child(even){background:var(--warn);opacity:.8}
+section{padding:48px 0}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.pain{max-width:680px;margin:0 auto}
+.pain li{margin:8px 0}
+.price{max-width:440px;margin:0 auto;text-align:center;background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:28px}
+.price .old{text-decoration:line-through;color:var(--muted);font-size:20px}
+.price .now{font-size:48px;font-weight:800;line-height:1}
+.price ul{text-align:left;padding-left:20px;margin:20px 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px auto;max-width:720px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
+footer{padding:32px 0 48px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="tag">Excel · Google Sheets · In italiano</span>
+  <h1>Le tue finanze, finalmente chiare. In un solo file.</h1>
+  <p class="lead">Budget, debiti, fondo di emergenza, patrimonio netto e piano di investimento: inserisci le spese e la dashboard fa tutto il resto.</p>
+  <!-- Sostituisci # con il link di checkout (Gumroad, Lemon Squeezy, Payhip...) -->
+  <a class="btn" href="#acquista">Scarica il Sistema — € 12</a>
+  <p class="small">Prezzo di lancio · Download immediato · Nessun abbonamento</p>
+  <div class="mock" aria-label="Anteprima della dashboard">
+    <div class="kpis">
+      <div class="kpi"><span>Entrate dell'anno</span><b>€ 25.740</b></div>
+      <div class="kpi"><span>Tasso di risparmio</span><b>21,4%</b></div>
+      <div class="kpi"><span>Patrimonio netto</span><b>€ 14.200</b></div>
+      <div class="kpi"><span>Fondo di emergenza</span><b>4,2 mesi</b></div>
+    </div>
+    <div class="bars" aria-hidden="true">
+      <div style="height:80%"></div><div style="height:62%"></div><div style="height:78%"></div><div style="height:66%"></div><div style="height:82%"></div><div style="height:58%"></div><div style="height:80%"></div><div style="height:71%"></div><div style="height:85%"></div><div style="height:60%"></div><div style="height:79%"></div><div style="height:64%"></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>Ti riconosci?</h2>
+  <ul class="pain">
+    <li>A fine mese non sai dove siano finiti i soldi.</li>
+    <li>Vorresti risparmiare, ma non sai quanto puoi mettere da parte davvero.</li>
+    <li>Hai uno o più debiti e non sai quale estinguere per primo.</li>
+    <li>Pensi di investire, ma non sai se puoi permettertelo né quanto potrebbe rendere.</li>
+    <li>Hai provato app di budget, ma erano complicate, in inglese o a pagamento ogni mese.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Cosa c'è dentro</h2>
+  <div class="grid">
+    <div class="card"><h3>📊 Dashboard</h3><p>8 indicatori chiave, riepilogo mese per mese e grafico. Si aggiorna da sola.</p></div>
+    <div class="card"><h3>🧾 Registro movimenti</h3><p>Fino a 1.000 transazioni con categorie a tendina. 10 secondi per spesa.</p></div>
+    <div class="card"><h3>🎯 Budget per categoria</h3><p>23 categorie pronte e modificabili. Le categorie in cui sfori diventano rosse.</p></div>
+    <div class="card"><h3>🔓 Piano debiti</h3><p>Mesi per estinguere, interessi totali e priorità con il metodo valanga.</p></div>
+    <div class="card"><h3>🛟 Fondo di emergenza</h3><p>Quanti mesi sei coperto e quanto manca all'obiettivo.</p></div>
+    <div class="card"><h3>📈 Simulatore PAC</h3><p>Quanto può crescere un investimento mensile in 40 anni, anche al netto dell'inflazione.</p></div>
+    <div class="card"><h3>🧮 Patrimonio netto</h3><p>Tutto ciò che possiedi meno tutto ciò che devi, in un numero.</p></div>
+    <div class="card"><h3>💼 Entrate extra</h3><p>Divide i guadagni dei progetti tra tasse, reinvestimento, investimenti e un premio per te.</p></div>
+    <div class="card"><h3>📘 Istruzioni ed esempio</h3><p>Guida rapida e un mese già compilato: parti in 15 minuti.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="acquista">
+  <h2>Un solo pagamento. Tuo per sempre.</h2>
+  <div class="price">
+    <div class="old">€ 19</div>
+    <div class="now">€ 12</div>
+    <p class="small">Prezzo di lancio per i primi 50 acquirenti</p>
+    <ul>
+      <li>File Excel (.xlsx) + link per Google Sheets</li>
+      <li>10 fogli collegati, oltre 4.000 formule</li>
+      <li>Istruzioni ed esempio compilato</li>
+      <li>Aggiornamenti gratuiti dell'edizione annuale</li>
+      <li>Garanzia: rimborso entro 14 giorni se non ti è utile</li>
+    </ul>
+    <!-- Sostituisci # con il link di checkout -->
+    <a class="btn" href="#">Acquista e scarica ora</a>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>Domande frequenti</h2>
+  <details><summary>Mi serve Excel?</summary><p>No. Funziona con Microsoft Excel e con Google Sheets, che è gratuito: ricevi anche il link per copiarlo nel tuo Google Drive.</p></details>
+  <details><summary>Devo essere bravo con i fogli di calcolo?</summary><p>No. Compili solo le celle gialle; tutto il resto si calcola da solo. Le istruzioni sono nel file.</p></details>
+  <details><summary>Funziona dal telefono?</summary><p>Sì, con l'app Google Sheets puoi registrare le spese dal telefono. Per la dashboard è più comodo un computer o un tablet.</p></details>
+  <details><summary>I miei dati sono al sicuro?</summary><p>Il file resta sul tuo computer o nel tuo Google Drive. Nessuno, noi compresi, può vedere i tuoi dati.</p></details>
+  <details><summary>È una consulenza finanziaria?</summary><p>No. È uno strumento per organizzare le tue finanze. Le proiezioni di investimento usano rendimenti ipotetici e non sono garantite.</p></details>
+</section>
+
+<footer class="wrap">
+  Prodotto digitale: nessun oggetto verrà spedito. · Termini di vendita · Privacy
+</footer>
+</body>
+</html>
