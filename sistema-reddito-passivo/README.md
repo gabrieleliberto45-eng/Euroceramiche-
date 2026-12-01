@@ -18,6 +18,8 @@ Questo non è un elenco di idee: è un **sistema** con quattro motori che girano
 
 **Regola d'oro:** una sola nuova fonte di reddito alla volta finché non supera la soglia di validazione. Il fallimento più comune non è scegliere l'idea sbagliata, è aprirne cinque contemporaneamente.
 
+> 📦 Approfondimento: [Strategia degli Asset Digitali](prodotti-digitali.md) — roadmap, prezzi, marketing, consegna e manutenzione di ogni prodotto digitale.
+
 > ⚠️ Le cifre sono stime prudenziali basate su benchmark di mercato, non garanzie. Fisco e previdenza vanno sempre verificati con un commercialista: le norme (regime forfettario, bonus edilizi, contributi INPS) cambiano ogni anno.
 
 ---
