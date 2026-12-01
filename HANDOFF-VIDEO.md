@@ -47,14 +47,15 @@ Ultimo aggiornamento: 29/11/2026.
   - Impostazioni: `generate_image_batch`, modello `gpt_image_2_6`, `quality: high`, `resolution: 2k`, `background: transparent`, `output_format: png`, circa **2 crediti/immagine**.
   - Prompt tipo: "Product cutout photo of …, straight front view at eye level, entire object visible and centered, soft light, photorealistic, isolated on a fully transparent background, no floor, no shadow, no text".
 - **Niente video Higgsfield** (circa 80 crediti per clip) senza chiedere.
-- Crediti usati finora: circa **28** su 925 iniziali.
+- Crediti: al 01/12/2026 ne restano circa **53**. Un video AI costa 35 crediti a 720p (80 a 1080p), quindi ormai è fuori budget.
 - **Rete:**
   - Download risultati consentito da `d8j0ntlcm91z4.cloudfront.net`: scarica con `curl` nell'ambiente "ld ceramiche".
   - Il **caricamento** su Higgsfield (`upload.higgsfield.ai`) è stato **negato** dal cliente: non caricare file.
 - **Mobili già generati**, riutilizzabili gratis (in `scratchpad/cin2/`, `scratchpad/mgc/`, `scratchpad/cine/`):
   - divano bouclé avorio, poltrona pelle cognac, tavolino travertino, lampada ad arco ottone, ulivo;
   - tavolo pranzo rovere + 4 sedie, sospensione vetro ambrato, madia rovere scuro, quadro astratto (`art.jpg`), tenda lino;
-  - letto bouclé, comodino noce con lampada, panca bouclé, sospensione rattan.
+  - letto bouclé, comodino noce con lampada, panca bouclé, sospensione rattan;
+  - lampadario ad anello in ottone (`ring.png`), scultura bronzo su piedistallo (`sculpt.png`), coppia di poltrone in velluto smeraldo (`velvet.png`), vaso nero con pampas (`vase.png`), in `scratchpad/mgc/`.
   - File `.png` già ritagliati, max 1400 px. Gli originali sono in `scratchpad/hf_dl*`.
 
 ## 4. Catalogo e immagini
@@ -150,6 +151,8 @@ Ultimo aggiornamento: 29/11/2026.
   - **pavimento protagonista 15 s**.
 - **Diamond Smeraldo:** glow 3D.
 - **S1 Grey:** cinematografico giornata.
+- **Onix Gold:** "La luce dentro la pietra" (v2 con ingresso cinematografico: lampo da lente + lastra che ruota in 3D + raggi di luce, `dia/og2.js`).
+- **Black Gold:** SPOT cinematografico 20 s (`mgc/spot.js` + `MG2.cine` in `mg2d.js`). È il formato di riferimento per gli spot.
 - **Catalogo PDF:** `cat/Catalogo-Euroceramiche-2026.pdf` (52 pagine) e piano reel di 36 giorni in `cat/piano-reel-36-giorni.md`.
 
 ## 7. In attesa dal cliente
