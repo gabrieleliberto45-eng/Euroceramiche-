@@ -96,6 +96,11 @@ e va comunicato all'utente in una riga nel riepilogo.
   preistoria poco nota (otturazioni 574), maschera peste, tramonto su Marte.
 - TikTok: quasi tutto 200-350 views, tranne Earthrise 4.513: anche lì la foto NASA vera vince.
 
+- SOLO gli Short pubblicati da me (YouTube, dati Metricool al 4/12, aggiornati fino al 2/12): 10:00 → fulmine 2.168,
+  Colosseo buchi 2.652, otturazioni 574 (media ~1.800); 12:00 → Earthrise 4.475 (93 like), Marte 1.130 (media ~2.800);
+  16:00 → Pisa 1.523, Vichinghi 1.262, Ciao 967 (media ~1.250, la peggiore). Enigma pecore dell'utente alle 19:32: 3.057.
+  TikTok (miei): Earthrise 4.513, Baia 889, tutti gli altri 220-360 a qualunque ora.
+
 ## Diario dei cambiamenti
 - 4/12: dai dati, il terzo slot passa dalle **16:00 alle 19:00** (fascia serale più costante, 16 la più debole); a mezzogiorno
   sempre foto NASA vere quando possibile; storia: preferire Roma/Pompei/grandi miti; enigmi logici ammessi (non l'aereo).
