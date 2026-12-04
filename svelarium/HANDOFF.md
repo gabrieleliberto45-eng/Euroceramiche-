@@ -40,7 +40,7 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 |---|---|
 | 10:00 | **STORIA o PREISTORIA** (sempre: epoche e luoghi diversi; lun/gio può essere un Enigma, ma NON quello dell'aereo) |
 | 12:00 | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (spazio con foto NASA quando possibile; mer/sab: Top 5) |
-| 16:00 | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (anche miti smentiti) |
+| 19:00 (era 16:00) | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (anche miti smentiti) |
 Regola di scelta: ogni settimana confronto le views medie degli Short di scienza e di curiosità (Metricool) e do più slot
 alla categoria che rende di più (es. se curiosità > scienza: 12:00 scienza, 16:00 curiosità + un giorno in più di curiosità).
 All'inizio (nessun dato ancora): alternare, un giorno scienza+curiosità, il giorno dopo curiosità+scienza.
@@ -76,6 +76,9 @@ e va comunicato all'utente in una riga nel riepilogo.
 - TikTok programmato fino al 6/12 (6/12: Altamura, Top 5 scoperte, cuore).
 - **Prossimo giorno YouTube da produrre: domenica 6/12** (10:00 storia/preistoria, 12:00 scienza/spazio con foto NASA, 16:00 curiosità);
   su TikTok il 7/12. Domenica 6/12: anche la compilation settimanale.
+- 4/12: saldo ancora 52,3 → produzione ancora ferma (routine del 2, 3 e 4/12 saltate). Tutti i post fino al 4/12 risultano
+  PUBLISHED su Metricool; 5/12 YouTube e 5-6/12 TikTok in attesa. NB: Ötzi e tardigrado sono usciti 2 volte su YouTube
+  (28/11 caricati dall'utente, 1/12 da me): non cancellare, ma controllare sempre i titoli già su YouTube prima di programmare.
 - 1/12: PRODUZIONE FERMA: saldo Higgsfield 52 crediti (< 60). Sceso da 233 (30/11 sera) a 52 senza mie generazioni:
   il conto Higgsfield è condiviso con altre sessioni dell'utente (es. Riskly News usa Higgsfield per le copertine). Riprendere
   quando l'utente ricarica o rinnova i crediti. Roanoke, polpo e Fossa delle Marianne sono GIÀ su YouTube (caricati dall'utente): non ripubblicarli.
@@ -84,7 +87,18 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
 - Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).
 
+## Analisi dati del 4/12 (YouTube, views per fascia oraria, ora di Roma)
+- 12-13: media ~2.550 (Olympus Mons 4.827, Earthrise 4.475, Pompei 3.644) → la fascia migliore, soprattutto con FOTO NASA vere.
+- 9-10: media ~2.180 (Colosseo tetto 4.241, Colosseo buchi 2.652).
+- 18-21: media ~2.070, la più costante (mai sotto 1.260; enigma pecore 3.057).
+- 14-17: media ~1.930, la più debole (Pisa 1.523, Vichinghi 1.262, Ciao 967).
+- Argomenti top: foto NASA vere, Roma/Colosseo/Pompei, enigmi logici, miti smentiti famosi. Deboli: etimologia (Ciao),
+  preistoria poco nota (otturazioni 574), maschera peste, tramonto su Marte.
+- TikTok: quasi tutto 200-350 views, tranne Earthrise 4.513: anche lì la foto NASA vera vince.
+
 ## Diario dei cambiamenti
+- 4/12: dai dati, il terzo slot passa dalle **16:00 alle 19:00** (fascia serale più costante, 16 la più debole); a mezzogiorno
+  sempre foto NASA vere quando possibile; storia: preferire Roma/Pompei/grandi miti; enigmi logici ammessi (non l'aereo).
 - 27/11: stile "ricostruzioni IA tipo Colosseo" per tutti; foto d'archivio solo ogni tanto.
 - 28/11: priorità YouTube Shorts; animati solo 1 a settimana; aggiunte le curiosità; pubblico io anche su YouTube; niente file all'utente.
 - 29/11: temi = storia/preistoria + scienza o curiosità scelte in base ai dati (richiesta dell'utente).
