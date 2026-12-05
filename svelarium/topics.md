@@ -52,6 +52,9 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-24 Un contadino ha 17 pecore. Tutte tranne 9 scappano. Quante ne restano? (9)
 
 ## Spazio e notizie scientifiche (foto NASA reali; verificare sempre la notizia prima di scriverla)
+- [x] 2026-12-05 (YT 6/12) Grande Macchia Rossa di Giove: più grande della Terra, venti >600 km/h, si restringe (Juno 2017).
+- [x] 2026-12-05 (YT 7/12) L'impronta famosa sulla Luna è di Buzz Aldrin, non di Armstrong (Apollo 11, 1969).
+- [x] 2026-12-05 (YT 8/12) Il cuore di Plutone (Tombaugh Regio), New Horizons 14/7/2015; ceneri di Tombaugh a bordo.
 - [x] 2026-11-24 Voyager 1 (a un giorno-luce, notizia NASA 17/11/2026): l'oggetto umano più lontano, lanciato nel 1977, oltre 24 miliardi di km; ha ancora il Golden Record a bordo.
 - [x] 2026-11-24 (dentro Top 5 Sistema Solare) Su Venere un giorno dura più di un anno (243 giorni terrestri di rotazione contro 225 di rivoluzione).
 - [x] 2026-11-23 (extra) Olympus Mons su Marte: vulcano alto circa 22 km, quasi tre volte l'Everest.

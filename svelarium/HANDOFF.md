@@ -12,14 +12,13 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 
 ## Cosa fare a ogni esecuzione (routine giornaliera, ore 11:23)
 1. Leggere questo file e la sezione "Stato attuale" qui sotto.
-2. Controllare il saldo Higgsfield: sotto 60 crediti fermarsi e avvisare l'utente.
-3. Produrre **3 Short** per il primo giorno YouTube libero (vedi "Stato attuale").
-4. **Pubblicarli io** via Metricool: YouTube il giorno D, TikTok il giorno D+1, sempre alle **10:00, 12:00, 16:00** (ora di Roma).
-5. **NON mandare file all'utente** (niente SendUserFile): l'utente vuole solo che pubblichi. Alla fine un breve riepilogo
-   testuale in italiano: titoli, orari, crediti spesi, saldo.
-6. Segnare gli argomenti in `topics.md`, aggiornare "Stato attuale" qui sotto, commit e push sul ramo `claude/modest-mayer-6y798h`.
-7. La **domenica**: anche la compilation settimanale (compile.py), pubblicata su YouTube come video normale 16:9.
-8. Una volta a settimana: analisi delle visualizzazioni (Metricool) e adattamento dello stile (vedi sotto).
+2. Controllare il saldo Higgsfield. Gli Short con FOTO NASA vere usano Higgsfield solo per la voce (~2,5 crediti):
+   si possono fare finché il saldo è sopra 10. Immagini IA solo con saldo sopra 60.
+3. Produrre **1 Short** per il primo giorno YouTube libero (vedi "Stato attuale"); se la coda copre già 5+ giorni, saltare.
+4. **Pubblicarlo io** via Metricool: YouTube giorno D alle **12:00**; TikTok il primo giorno TikTok libero alle 12:00.
+5. **NON mandare file all'utente** (niente SendUserFile). Alla fine un breve riepilogo testuale in italiano.
+6. Segnare gli argomenti in `topics.md`, aggiornare "Stato attuale", commit e push sul ramo `claude/modest-mayer-6y798h`.
+7. Una volta a settimana: analisi visualizzazioni (Metricool) e adattamento (vedi sotto).
 
 ## Formato degli Short
 - **30-40 secondi**, voce ElevenLabs "Julian" su Higgsfield, **loop** senza saluto finale (l'ultima frase si ricollega alla prima,
@@ -35,16 +34,12 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 - Etichette: immagini IA → YouTube `isAiGeneratedContent: true`, TikTok `isAigc: true`. Foto reali + voce IA → false.
 - Controllo qualità obbligatorio (griglia fotogrammi) prima di pubblicare.
 
-## Slot giornalieri (3 al giorno) — aggiornato il 29/11 su richiesta dell'utente
-| Ora | Slot |
-|---|---|
-| 10:00 | **STORIA o PREISTORIA** (sempre: epoche e luoghi diversi; lun/gio può essere un Enigma, ma NON quello dell'aereo) |
-| 12:00 | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (spazio con foto NASA quando possibile; mer/sab: Top 5) |
-| 19:00 (era 16:00) | **SCIENZA o CURIOSITÀ**, scelta in base a quale va meglio (anche miti smentiti) |
-Regola di scelta: ogni settimana confronto le views medie degli Short di scienza e di curiosità (Metricool) e do più slot
-alla categoria che rende di più (es. se curiosità > scienza: 12:00 scienza, 16:00 curiosità + un giorno in più di curiosità).
-All'inizio (nessun dato ancora): alternare, un giorno scienza+curiosità, il giorno dopo curiosità+scienza.
-Il mistero non ha più uno slot fisso: si usa solo se i dati mostrano che rende (nella storia ci può stare un mistero storico).
+## Slot giornaliero (dal 5/12, richiesta dell'utente: 1 Short al giorno nell'orario che rende di più)
+- **1 Short al giorno alle 12:00** su YouTube e 1 al giorno alle 12:00 su TikTok.
+- Tema: **SPAZIO / pianeti / Sistema Solare con FOTO NASA vere** (i più visti: Olympus Mons 4.827, Earthrise 4.475;
+  l'utente lo ha confermato). Ogni tanto (max 1 su 4) storia forte (Roma/Colosseo/Pompei) o enigma.
+- Orario: le 12 sono la stima migliore ma non è certo (pochi dati, e a mezzogiorno erano usciti proprio gli Short NASA).
+  Se l'utente approva, fare una prova alternando 12:00 e 19:00 con Short di spazio e confrontare dopo 7 giorni.
 
 ## LIBERTÀ DI MIGLIORARE (regola dell'utente)
 Posso **migliorare e cambiare lo stile dei video in base a quello che performa meglio**: argomenti, titoli, ganci, durata,
@@ -68,24 +63,14 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Budget: ~20 crediti al giorno con 3 Short (piano ~1.010 crediti/mese).
 
 ## Stato attuale (aggiornare a ogni esecuzione)
-- YouTube programmato: 29/11 (09:00 fulmine, 12:00 tramonto su Marte, 16:00 Torre di Pisa); 30/11 (10:00 Colosseo buchi,
-  12:00 Pilastri, 16:00 Vichinghi); 1/12 (10:00 Ötzi, 12:00 tardigrado, 16:00 faro Flannan); 2/12 (10:00 otturazioni,
-  12:00 Earthrise, 16:00 "Ciao" = schiavo); 3/12 (10:00 piramidi non schiavi, 12:00 Io 400 vulcani, 16:00 taschino jeans).
-  4/12 (10:00 Annibale 37 elefanti, 12:00 carote viola, 16:00 squali prima degli alberi).
-  5/12 (10:00 Uomo di Altamura, 12:00 TOP 5 scoperte per sbaglio, 16:00 cuore 100.000 battiti).
-- TikTok programmato fino al 6/12 (6/12: Altamura, Top 5 scoperte, cuore).
-- **Prossimo giorno YouTube da produrre: domenica 6/12** (10:00 storia/preistoria, 12:00 scienza/spazio con foto NASA, 16:00 curiosità);
-  su TikTok il 7/12. Domenica 6/12: anche la compilation settimanale.
-- 4/12: saldo ancora 52,3 → produzione ancora ferma (routine del 2, 3 e 4/12 saltate). Tutti i post fino al 4/12 risultano
-  PUBLISHED su Metricool; 5/12 YouTube e 5-6/12 TikTok in attesa. NB: Ötzi e tardigrado sono usciti 2 volte su YouTube
-  (28/11 caricati dall'utente, 1/12 da me): non cancellare, ma controllare sempre i titoli già su YouTube prima di programmare.
-- 1/12: PRODUZIONE FERMA: saldo Higgsfield 52 crediti (< 60). Sceso da 233 (30/11 sera) a 52 senza mie generazioni:
-  il conto Higgsfield è condiviso con altre sessioni dell'utente (es. Riskly News usa Higgsfield per le copertine). Riprendere
-  quando l'utente ricarica o rinnova i crediti. Roanoke, polpo e Fossa delle Marianne sono GIÀ su YouTube (caricati dall'utente): non ripubblicarli.
-- ATTENZIONE CREDITI: tra il 29/11 sera e il 30/11 mattina il saldo è sceso da 557 a 254 senza mie generazioni
-  (forse uso dell'utente su Higgsfield). Avvisato l'utente. Sotto 200: risparmio (foto NASA/reali, meno immagini IA).
-- Compilation settimanale del 29/11: programmata su YouTube 29/11 ore 18:00 (9 Short, 6:30 min).
-- Saldo Higgsfield al 29/11 dopo la produzione: vedi riepilogo (580 crediti).
+- Coda YouTube (tutti alle 12:00): 5/12 Top 5 scoperte, 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
+  8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti.
+- Coda TikTok (tutti alle 12:00): 5/12 carote, 6/12 Top 5, 7/12 Giove, 8/12 impronta, 9/12 Plutone, 10/12 Annibale,
+  11/12 squali, 12/12 Altamura, 13/12 cuore.
+- **Prossimo giorno YouTube libero: 11/12** (TikTok: 14/12). Saldo Higgsfield 44,65 al 5/12 (3 voci = ~7,7 crediti).
+- Ötzi e tardigrado sono usciti 2 volte su YouTube (28/11 utente, 1/12 io): controllare i titoli prima di programmare.
+- Idee spazio pronte (foto NASA): anelli di Saturno che spariscono (Cassini), Terra vista da Saturno 2013,
+  Apollo 13, Gagarin 108 minuti, astronauti si allungano nello spazio, Venere (Magellan), Europa e il suo oceano.
 
 ## Analisi dati del 4/12 (YouTube, views per fascia oraria, ora di Roma)
 - 12-13: media ~2.550 (Olympus Mons 4.827, Earthrise 4.475, Pompei 3.644) → la fascia migliore, soprattutto con FOTO NASA vere.
@@ -102,6 +87,8 @@ e va comunicato all'utente in una riga nel riepilogo.
   TikTok (miei): Earthrise 4.513, Baia 889, tutti gli altri 220-360 a qualunque ora.
 
 ## Diario dei cambiamenti
+- 5/12: su richiesta dell'utente **1 Short al giorno alle 12:00**, tema spazio con foto NASA (non serve Higgsfield
+  per le immagini). Spostati i post già programmati per averne uno al giorno.
 - 4/12: dai dati, il terzo slot passa dalle **16:00 alle 19:00** (fascia serale più costante, 16 la più debole); a mezzogiorno
   sempre foto NASA vere quando possibile; storia: preferire Roma/Pompei/grandi miti; enigmi logici ammessi (non l'aereo).
 - 27/11: stile "ricostruzioni IA tipo Colosseo" per tutti; foto d'archivio solo ogni tanto.
