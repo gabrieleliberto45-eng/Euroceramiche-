@@ -63,11 +63,11 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Budget: ~20 crediti al giorno con 3 Short (piano ~1.010 crediti/mese).
 
 ## Stato attuale (aggiornare a ogni esecuzione)
-- Coda YouTube (tutti alle 12:00): 5/12 Top 5 scoperte, 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
-  8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti.
+- Coda YouTube (tutti alle 12:00): 5/12 QUANTO PESERESTI SU GIOVE (primo con lo stile nuovo), 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
+  8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti, 11/12 Top 5 scoperte per sbaglio.
 - Coda TikTok (tutti alle 12:00): 5/12 carote, 6/12 Top 5, 7/12 Giove, 8/12 impronta, 9/12 Plutone, 10/12 Annibale,
-  11/12 squali, 12/12 Altamura, 13/12 cuore.
-- **Prossimo giorno YouTube libero: 11/12** (TikTok: 14/12). Saldo Higgsfield 44,65 al 5/12 (3 voci = ~7,7 crediti).
+  11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove.
+- **Prossimo giorno YouTube libero: 12/12** (TikTok: 15/12). Saldo Higgsfield 44,65 al 5/12 (3 voci = ~7,7 crediti).
 - Ötzi e tardigrado sono usciti 2 volte su YouTube (28/11 utente, 1/12 io): controllare i titoli prima di programmare.
 - Idee spazio pronte (foto NASA): anelli di Saturno che spariscono (Cassini), Terra vista da Saturno 2013,
   Apollo 13, Gagarin 108 minuti, astronauti si allungano nello spazio, Venere (Magellan), Europa e il suo oceano.
@@ -96,6 +96,7 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 5/12: stile nuovo da SUBITO (richiesta utente): titolo a domanda/"E se", chi guarda protagonista ("tu"), foto NASA.
 - 5/12: su richiesta dell'utente **1 Short al giorno alle 12:00**, tema spazio con foto NASA (non serve Higgsfield
   per le immagini). Spostati i post già programmati per averne uno al giorno.
 - 4/12: dai dati, il terzo slot passa dalle **16:00 alle 19:00** (fascia serale più costante, 16 la più debole); a mezzogiorno

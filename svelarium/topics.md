@@ -52,6 +52,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-24 Un contadino ha 17 pecore. Tutte tranne 9 scappano. Quante ne restano? (9)
 
 ## Spazio e notizie scientifiche (foto NASA reali; verificare sempre la notizia prima di scriverla)
+- [x] 2026-12-05 (YT 5/12) Quanto peseresti su Luna/Marte/Plutone/Giove/Sole con 70 kg (gravità superficiale).
 - [x] 2026-12-05 (YT 6/12) Grande Macchia Rossa di Giove: più grande della Terra, venti >600 km/h, si restringe (Juno 2017).
 - [x] 2026-12-05 (YT 7/12) L'impronta famosa sulla Luna è di Buzz Aldrin, non di Armstrong (Apollo 11, 1969).
 - [x] 2026-12-05 (YT 8/12) Il cuore di Plutone (Tombaugh Regio), New Horizons 14/7/2015; ceneri di Tombaugh a bordo.
