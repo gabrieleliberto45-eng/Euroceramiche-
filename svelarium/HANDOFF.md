@@ -86,6 +86,15 @@ e va comunicato all'utente in una riga nel riepilogo.
   16:00 → Pisa 1.523, Vichinghi 1.262, Ciao 967 (media ~1.250, la peggiore). Enigma pecore dell'utente alle 19:32: 3.057.
   TikTok (miei): Earthrise 4.513, Baia 889, tutti gli altri 220-360 a qualunque ora.
 
+## Analisi canali di spazio/scienza italiani (5/12, pagine pubbliche YouTube)
+- Orari dei concorrenti NON ricavabili (le pagine pubbliche danno solo la data). Studi generali (Buffer 1,8M video,
+  Adobe): Shorts migliori 16-19, venerdì e weekend. I nostri dati: spazio alle 12 meglio (pochi casi).
+- Stile che rende: titolo-DOMANDA o "cosa succederebbe se" (Geopop "Se smettessimo di lavarci i denti" 451K;
+  Link4Universe "Perché Plutone non è più un pianeta?" 156K, "Come gli alieni leggerebbero i nostri messaggi?" 155K),
+  MITI SMENTITI/bufale (Geopop 214K, "diamanti NON sono rari" 223K), confronti di scala che coinvolgono "TU"
+  ("Se voi foste grandi come un acaro" 92K), rompicapi (monete 178K). Notizie/eventi del cielo (Superluna, Leonidi): 2-4K.
+- Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
+
 ## Diario dei cambiamenti
 - 5/12: su richiesta dell'utente **1 Short al giorno alle 12:00**, tema spazio con foto NASA (non serve Higgsfield
   per le immagini). Spostati i post già programmati per averne uno al giorno.
