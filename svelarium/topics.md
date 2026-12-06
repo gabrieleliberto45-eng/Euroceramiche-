@@ -52,6 +52,15 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-24 Un contadino ha 17 pecore. Tutte tranne 9 scappano. Quante ne restano? (9)
 
 ## Spazio e notizie scientifiche (foto NASA reali; verificare sempre la notizia prima di scriverla)
+### Richieste dell'utente (6/12): Musk/SpaceX, Sistema Solare, viaggio della luce, tempi di viaggio, viaggi spaziali
+- [ ] Quanto ci metteresti ad arrivare su MARTE? (~7 mesi; Perseverance 203 giorni; finestre ogni 26 mesi; piano Starship)
+- [ ] Quanto ci metteresti A PIEDI fino alla Luna? (384.400 km a 5 km/h = quasi 9 anni senza fermarti; la luce: 1,3 s)
+- [ ] Quanto ci metteresti per arrivare alla stella più vicina? (Proxima Centauri 4,24 anni luce; alla velocità di Voyager ~75.000 anni)
+- [ ] Un messaggio da Marte arriva dopo 3-22 minuti: per questo i rover guidano da soli.
+- [ ] Starship di SpaceX: il razzo più grande mai costruito (~120 m, due Torri di Pisa; booster ripreso al volo dalla torre, 13/10/2024).
+      Foto SpaceX su Flickr sono CC BY-NC: NON usarle. Usare foto NASA (lanci Crew Dragon/Falcon 9 da KSC, pubblico dominio).
+- [ ] SpaceX riusa i razzi: il primo stadio del Falcon 9 torna e atterra in piedi (verificare record di riutilizzi con WebSearch).
+- [ ] Se il Sole sparisse, te ne accorgeresti solo dopo 8 minuti (anche la gravità viaggia alla velocità della luce).
 - [x] 2026-12-05 (YT 5/12) Quanto peseresti su Luna/Marte/Plutone/Giove/Sole con 70 kg (gravità superficiale).
 - [x] 2026-12-05 (YT 6/12) Grande Macchia Rossa di Giove: più grande della Terra, venti >600 km/h, si restringe (Juno 2017).
 - [x] 2026-12-05 (YT 7/12) L'impronta famosa sulla Luna è di Buzz Aldrin, non di Armstrong (Apollo 11, 1969).

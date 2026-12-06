@@ -69,6 +69,8 @@ e va comunicato all'utente in una riga nel riepilogo.
   11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove.
 - **Prossimo giorno YouTube libero: 12/12** (TikTok: 15/12). Saldo Higgsfield 44,65 al 5/12 (3 voci = ~7,7 crediti).
 - Ötzi e tardigrado sono usciti 2 volte su YouTube (28/11 utente, 1/12 io): controllare i titoli prima di programmare.
+- PRIORITÀ TEMI (richiesta utente 6/12): Musk/SpaceX, Sistema Solare, come viaggia la luce, quanto tempo serve,
+  viaggi spaziali (lista in topics.md). Sempre titolo a domanda + "tu".
 - Idee spazio pronte (foto NASA): anelli di Saturno che spariscono (Cassini), Terra vista da Saturno 2013,
   Apollo 13, Gagarin 108 minuti, astronauti si allungano nello spazio, Venere (Magellan), Europa e il suo oceano.
 
