@@ -102,6 +102,10 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 9/12: decisione dell'utente: **invito a iscriversi SÌ** (obiettivo 500 iscritti per il Programma partner, ora ~205),
+  **video lunghi NO**. Dal prossimo Short: penultima frase della voce breve, es. "Se ti piacciono questi segreti, iscriviti."
+  (max 6 parole, prima della frase finale che chiude il loop) + in descrizione "👉 Iscriviti a Svelarium". Gli Short già
+  in coda non si rifanno. Dopo 7-10 giorni confrontare iscritti guadagnati con/senza invito (Metricool) e decidere se tenerlo.
 - 5/12: stile nuovo da SUBITO (richiesta utente): titolo a domanda/"E se", chi guarda protagonista ("tu"), foto NASA.
 - 5/12: su richiesta dell'utente **1 Short al giorno alle 12:00**, tema spazio con foto NASA (non serve Higgsfield
   per le immagini). Spostati i post già programmati per averne uno al giorno.
