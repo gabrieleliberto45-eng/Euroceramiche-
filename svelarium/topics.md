@@ -55,7 +55,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 ### Richieste dell'utente (6/12): Musk/SpaceX, Sistema Solare, viaggio della luce, tempi di viaggio, viaggi spaziali
 - [x] (YT 12/12, TT 15/12) Quanto ci metteresti ad arrivare su MARTE? (~7 mesi; Perseverance 203 giorni; finestre ogni 26 mesi; piano Starship)
 - [x] (YT 13/12, TT 16/12) Quanto ci metteresti A PIEDI fino alla Luna? (384.400 km a 5 km/h = quasi 9 anni senza fermarti; la luce: 1,3 s)
-- [ ] Quanto ci metteresti per arrivare alla stella più vicina? (Proxima Centauri 4,24 anni luce; alla velocità di Voyager ~75.000 anni)
+- [x] (YT 14/12, TT 17/12) Quanto ci metteresti per arrivare alla stella più vicina? (Proxima Centauri 4,24 anni luce; alla velocità di Voyager ~75.000 anni)
 - [ ] Un messaggio da Marte arriva dopo 3-22 minuti: per questo i rover guidano da soli.
 - [ ] Starship di SpaceX: il razzo più grande mai costruito (~120 m, due Torri di Pisa; booster ripreso al volo dalla torre, 13/10/2024).
       Foto SpaceX su Flickr sono CC BY-NC: NON usarle. Usare foto NASA (lanci Crew Dragon/Falcon 9 da KSC, pubblico dominio).

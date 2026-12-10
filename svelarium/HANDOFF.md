@@ -65,11 +65,13 @@ e va comunicato all'utente in una riga nel riepilogo.
 ## Stato attuale (aggiornare a ogni esecuzione)
 - Coda YouTube (tutti alle 12:00): 5/12 QUANTO PESERESTI SU GIOVE (primo con lo stile nuovo), 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
   8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti, 11/12 Top 5 scoperte per sbaglio,
-  12/12 Quanto ci metteresti ad arrivare su MARTE (uuid -1132893774389229504), 13/12 a PIEDI fino alla Luna (uuid 2690882506055107963).
+  12/12 Quanto ci metteresti ad arrivare su MARTE (uuid -1132893774389229504), 13/12 a PIEDI fino alla Luna (uuid 2690882506055107963),
+  14/12 stella più vicina/Proxima (uuid -684215271035418424, PRIMO con invito a iscriversi nella voce).
 - Coda TikTok (tutti alle 12:00): 5/12 carote, 6/12 Top 5, 7/12 Giove, 8/12 impronta, 9/12 Plutone, 10/12 Annibale,
-  11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113).
-- **Prossimo giorno YouTube libero: 14/12** (TikTok: 17/12). Saldo Higgsfield 35,2 al 9/12 (~2,5-3,5 crediti a voce).
-- 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: stella più vicina (Proxima) oppure messaggio da Marte/rover che guidano da soli.
+  11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492).
+- **Prossimo giorno YouTube libero: 15/12** (TikTok: 18/12). Saldo Higgsfield 31,6 al 10/12 (~3,5 crediti a voce).
+- 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
+- Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
 - Trucco: un'immagine NASA piccola (es. Terra vista da Marte 657 px) si mette su una tela nera 1440x2560 con ffmpeg pad,
   così resta un "puntino" nitido invece di uno zoom sgranato.
 - Ötzi e tardigrado sono usciti 2 volte su YouTube (28/11 utente, 1/12 io): controllare i titoli prima di programmare.
