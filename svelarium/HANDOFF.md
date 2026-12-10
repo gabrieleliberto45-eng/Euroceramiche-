@@ -37,7 +37,7 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 ## Slot giornaliero (dal 5/12, richiesta dell'utente: 1 Short al giorno nell'orario che rende di più)
 - **1 Short al giorno alle 12:00** su YouTube e 1 al giorno alle 12:00 su TikTok.
 - Tema: **SPAZIO / pianeti / Sistema Solare con FOTO NASA vere** (i più visti: Olympus Mons 4.827, Earthrise 4.475;
-  l'utente lo ha confermato). Ogni tanto (max 1 su 4) storia forte (Roma/Colosseo/Pompei) o enigma.
+  l'utente lo ha confermato). SOLO spazio/pianeti/Sistema Solare/SpaceX (regola utente 10/12), nessun'altra categoria.
 - Orario: le 12 sono la stima migliore ma non è certo (pochi dati, e a mezzogiorno erano usciti proprio gli Short NASA).
   Se l'utente approva, fare una prova alternando 12:00 e 19:00 con Short di spazio e confrontare dopo 7 giorni.
 
@@ -104,6 +104,8 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 10/12: richiesta utente: **SOLO spazio, pianeti, Sistema Solare, SpaceX** — nessun'altra categoria (niente storia, enigmi,
+  corpo umano, animali). Sostituisce la regola "max 1 su 4 storia/enigma". SpaceX solo con foto NASA (KSC/NASA HQ), mai Flickr SpaceX.
 - 9/12: decisione dell'utente: **invito a iscriversi SÌ** (obiettivo 500 iscritti per il Programma partner, ora ~205),
   **video lunghi NO**. Dal prossimo Short: penultima frase della voce breve, es. "Se ti piacciono questi segreti, iscriviti."
   (max 6 parole, prima della frase finale che chiude il loop) + in descrizione "👉 Iscriviti a Svelarium". Gli Short già
