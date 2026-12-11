@@ -86,6 +86,15 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Idee spazio pronte (foto NASA): anelli di Saturno che spariscono (Cassini), Terra vista da Saturno 2013,
   Apollo 13, Gagarin 108 minuti, astronauti si allungano nello spazio, Venere (Magellan), Europa e il suo oceano.
 
+## Analisi dati dell'11/12 (YouTube, Short dal 20/11 all'8/12, dati Metricool)
+- Iscritti 216 (147 il 30/11): ~6 al giorno. Circa 150.000 views totali, 97% dal feed Shorts, 1,7% dalla ricerca.
+- Record assoluto: "Quanto PESERESTI su Giove?" 25.720 views, 344 like (5/12). Poi "Questa foto NON doveva esistere" 7.181,
+  Macchia Rossa 5.618, Olympus Mons 4.844, Colosseo tetto 4.450, Pompei 4.000. Lo spazio rende più della media.
+- Formato vincente: domanda personale con "TU" + numero confrontabile ("quanto peseresti"). Ripeterlo in serie.
+- Punto debole: durata media vista 9-21 s su Short di 35-40 s (~35-45%). Provare Short da 25-30 s.
+- Gli enigmi fanno molti commenti (25, 19, 10): negli Short di spazio chiudere con una domanda nei commenti (testo/primo commento).
+- Alcuni video hanno come titolo solo una data ("22 novembre 2026", "23 novembre", "25 novembre"): da rinominare a mano in YouTube Studio.
+
 ## Analisi dati del 4/12 (YouTube, views per fascia oraria, ora di Roma)
 - 12-13: media ~2.550 (Olympus Mons 4.827, Earthrise 4.475, Pompei 3.644) → la fascia migliore, soprattutto con FOTO NASA vere.
 - 9-10: media ~2.180 (Colosseo tetto 4.241, Colosseo buchi 2.652).
