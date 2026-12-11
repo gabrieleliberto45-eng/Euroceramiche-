@@ -145,7 +145,7 @@ gio storia (personaggi famosi), ven misteri o "miti da sfatare". Gli altri 2 Sho
 2. Leggere `topics.md`: scegliere il primo argomento **non usato** per ciascuna categoria (storia, misteri, scienza).
    Se una categoria è esaurita, aggiungere nuovi argomenti solidi alla lista prima di procedere.
 3. Per ciascun argomento scrivere il testo nel **formato corto con loop** (dal 23/11):
-   - **30-40 secondi** (~85-110 parole), 10-12 frasi brevi: una scena ogni 2-3 s. (Dati canale 24/11: i migliori
+   - **25-30 secondi** dal 21/12 (~65-80 parole), 8-10 frasi brevi: una scena ogni 2-3 s (prima 30-40 s). (Dati canale 24/11: i migliori
      sono di 45-55 s con 30-38 s di visione media; spazio/scienza e "fatto smentito" rendono di più);
    - prima frase = gancio fortissimo, e il **titolo grande è già nel primo fotogramma**;
    - **niente saluto finale** ("Seguimi su Svelarium" NO): l'ultima frase deve ricollegarsi alla prima

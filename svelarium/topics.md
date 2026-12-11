@@ -53,6 +53,16 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 
 ## Spazio e notizie scientifiche (foto NASA reali; verificare sempre la notizia prima di scriverla)
 ### Richieste dell'utente (6/12): Musk/SpaceX, Sistema Solare, viaggio della luce, tempi di viaggio, viaggi spaziali
+### SERIE "Quanto… TU?" (dall'11/12, formato del record Giove 25.720 views; 25-30 s; verificare i numeri)
+- [ ] Quanti ANNI avresti su Marte? (anno marziano 687 giorni: chi ha 30 anni ne ha ~16; su Mercurio ~124, su Giove ~2,5)
+- [ ] Quanto in ALTO salteresti sulla Luna? (gravità 1/6: un salto di 50 cm diventa ~3 m; Apollo 16, John Young)
+- [ ] Quanto dureresti nello spazio SENZA tuta? (circa 15 s cosciente, ~2 minuti per sopravvivere; NASA)
+- [ ] Quanto pagheresti per andare nello spazio? (biglietti turismo spaziale; verificare prezzi attuali con WebSearch)
+- [ ] Quanto veloce stai andando ADESSO? (Terra ~1.670 km/h all'equatore, ~1.300 in Italia; 107.000 km/h attorno al Sole)
+- [ ] Quanti Soli vedresti da Kepler-16b? (pianeta con due soli, NASA Kepler) / quanto è grande il Sole da Marte
+- [ ] Quanto ci metteresti a fare il giro della Terra in orbita? (ISS: 90 minuti, 16 albe al giorno)
+- [ ] Quanti PIANETI come la Terra entrano in Giove? (~1.300) e nel Sole (~1,3 milioni)
+- [ ] Quanto freddo/caldo farebbe su… (Mercurio +430/-180 °C in un giorno)
 - [x] (YT 12/12, TT 15/12) Quanto ci metteresti ad arrivare su MARTE? (~7 mesi; Perseverance 203 giorni; finestre ogni 26 mesi; piano Starship)
 - [x] (YT 13/12, TT 16/12) Quanto ci metteresti A PIEDI fino alla Luna? (384.400 km a 5 km/h = quasi 9 anni senza fermarti; la luce: 1,3 s)
 - [x] (YT 14/12, TT 17/12) Quanto ci metteresti per arrivare alla stella più vicina? (Proxima Centauri 4,24 anni luce; alla velocità di Voyager ~75.000 anni)

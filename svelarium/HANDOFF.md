@@ -21,7 +21,8 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 7. Una volta a settimana: analisi visualizzazioni (Metricool) e adattamento (vedi sotto).
 
 ## Formato degli Short
-- **30-40 secondi**, voce ElevenLabs "Julian" su Higgsfield, **loop** senza saluto finale (l'ultima frase si ricollega alla prima,
+- **25-30 secondi** (dal 21/12, ~65-80 parole, 8-10 frasi brevi; prima erano 30-40 s ma la visione media era 9-21 s),
+  voce ElevenLabs "Julian" su Higgsfield, **loop** senza saluto finale (l'ultima frase si ricollega alla prima,
   l'ultima scena riusa la prima immagine e il primo titolo).
 - **Gancio fortissimo** nella prima frase, **titolo grande già nel primo fotogramma**.
 - Funzionano: numeri enormi paragonati a cose italiane familiari ("600 km, da Milano a Napoli"), spazio, Top 5,
@@ -73,7 +74,7 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Coda TikTok (tutti alle 12:00): 5/12 carote, 6/12 Top 5, 7/12 Giove, 8/12 impronta, 9/12 Plutone, 10/12 Annibale,
   11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492),
   18/12 messaggio Marte (3505301230292324109), 19/12 Venere (3734825616094020858), 20/12 Falcon 9 (-3782275426695299015),
-  21/12 Sole (-5686392496386454278), 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
+  21/12 Sole (-5686392496386454278) [12/12 e 13/12 vuoti: Altamura e cuore messi in bozza], 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
 - **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 21,25 all'11/12 (~3,5 crediti a voce).
   Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
@@ -119,6 +120,15 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 11/12: analisi dati + via libera dell'utente a tutte le migliorie (sempre e solo spazio/pianeti/Sistema Solare/SpaceX):
+  1) **Short da 25-30 s** (~65-80 parole). Atempo massimo 1.1: se la voce supera 30 s, accorciare il testo, non accelerare.
+  2) **Serie "Quanto… TU?"** (formato del record Giove 25.720 views): domanda personale + numero confrontabile,
+     titolo "Quanto/Quanti … su X? + emoji + #shorts". Alternare: 4 Short su 7 della serie, 3 "fatto incredibile" spazio/SpaceX.
+  3) **Gancio nei primi 2 s**: la prima frase È la domanda del titolo, poi subito il numero sorpresa entro i 5 s.
+  4) **Commenti**: descrizione YouTube e testo TikTok chiudono con una domanda semplice a cui si risponde con un numero
+     o una parola ("Tu quanto peseresti? 👇"); stessa domanda anche in firstCommentText.
+  5) Invito a iscriversi resta (penultima frase, breve: "Iscriviti per il prossimo segreto.").
+  6) Tolti dalla coda TikTok (messi in BOZZA su Metricool, recuperabili) Altamura 12/12 e cuore 13/12: non sono spazio.
 - 10/12: richiesta utente: **SOLO spazio, pianeti, Sistema Solare, SpaceX** — nessun'altra categoria (niente storia, enigmi,
   corpo umano, animali). Sostituisce la regola "max 1 su 4 storia/enigma". SpaceX solo con foto NASA (KSC/NASA HQ), mai Flickr SpaceX.
 - 9/12: decisione dell'utente: **invito a iscriversi SÌ** (obiettivo 500 iscritti per il Programma partner, ora ~205),
