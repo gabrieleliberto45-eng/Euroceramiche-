@@ -128,6 +128,10 @@ e va comunicato all'utente in una riga nel riepilogo.
   4) **Commenti**: descrizione YouTube e testo TikTok chiudono con una domanda semplice a cui si risponde con un numero
      o una parola ("Tu quanto peseresti? 👇"); stessa domanda anche in firstCommentText.
   5) Invito a iscriversi resta (penultima frase, breve: "Iscriviti per il prossimo segreto.").
+  7) Applicato SUBITO (richiesta utente 11/12): i 9 Short YouTube 12-20/12 e i TikTok 15-23/12 sostituiti con versioni
+     da 24-27,5 s fatte con `trim.py` (taglia frasi dalla voce già fatta, 0 crediti; spec in specs/*_corto.py).
+     Descrizioni con domanda a risposta facile (SÌ/NO o un numero) e firstCommentText su YouTube (Metricool lo accetta).
+     Trucco utile anche in futuro: se uno Short viene lungo, `python3 -I trim.py SPEC VOICE WORDS 1,2,4,... OUTDIR </dev/null`.
   6) Tolti dalla coda TikTok (messi in BOZZA su Metricool, recuperabili) Altamura 12/12 e cuore 13/12: non sono spazio.
 - 10/12: richiesta utente: **SOLO spazio, pianeti, Sistema Solare, SpaceX** — nessun'altra categoria (niente storia, enigmi,
   corpo umano, animali). Sostituisce la regola "max 1 su 4 storia/enigma". SpaceX solo con foto NASA (KSC/NASA HQ), mai Flickr SpaceX.
