@@ -66,10 +66,16 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Coda YouTube (tutti alle 12:00): 5/12 QUANTO PESERESTI SU GIOVE (primo con lo stile nuovo), 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
   8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti, 11/12 Top 5 scoperte per sbaglio,
   12/12 Quanto ci metteresti ad arrivare su MARTE (uuid -1132893774389229504), 13/12 a PIEDI fino alla Luna (uuid 2690882506055107963),
-  14/12 stella più vicina/Proxima (uuid -684215271035418424, PRIMO con invito a iscriversi nella voce).
+  14/12 stella più vicina/Proxima (uuid -684215271035418424, PRIMO con invito a iscriversi nella voce),
+  15/12 messaggio da MARTE (uuid 3746795459902328813), 16/12 VENERE giorno > anno (uuid -8690569980184016688),
+  17/12 Falcon 9 riusato (uuid -1126561247685819857), 18/12 SOLE sparisse (uuid -22168651970427782),
+  19/12 SATURNO perde gli anelli (uuid -7981699153497145081), 20/12 più ALTO nello spazio (uuid 6478756596435798435).
 - Coda TikTok (tutti alle 12:00): 5/12 carote, 6/12 Top 5, 7/12 Giove, 8/12 impronta, 9/12 Plutone, 10/12 Annibale,
-  11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492).
-- **Prossimo giorno YouTube libero: 15/12** (TikTok: 18/12). Saldo Higgsfield 31,6 al 10/12 (~3,5 crediti a voce).
+  11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492),
+  18/12 messaggio Marte (3505301230292324109), 19/12 Venere (3734825616094020858), 20/12 Falcon 9 (-3782275426695299015),
+  21/12 Sole (-5686392496386454278), 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
+- **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 21,25 all'11/12 (~3,5 crediti a voce).
+  Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
 - Trucco: un'immagine NASA piccola (es. Terra vista da Marte 657 px) si mette su una tela nera 1440x2560 con ffmpeg pad,

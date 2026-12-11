@@ -56,11 +56,14 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] (YT 12/12, TT 15/12) Quanto ci metteresti ad arrivare su MARTE? (~7 mesi; Perseverance 203 giorni; finestre ogni 26 mesi; piano Starship)
 - [x] (YT 13/12, TT 16/12) Quanto ci metteresti A PIEDI fino alla Luna? (384.400 km a 5 km/h = quasi 9 anni senza fermarti; la luce: 1,3 s)
 - [x] (YT 14/12, TT 17/12) Quanto ci metteresti per arrivare alla stella più vicina? (Proxima Centauri 4,24 anni luce; alla velocità di Voyager ~75.000 anni)
-- [ ] Un messaggio da Marte arriva dopo 3-22 minuti: per questo i rover guidano da soli.
+- [x] (YT 16/12, TT 19/12) Su quale pianeta un GIORNO dura più di un ANNO? Venere (Magellan), Short dedicato.
+- [x] (YT 19/12, TT 22/12) SATURNO sta perdendo i suoi ANELLI (pioggia di anelli, Cassini).
+- [x] (YT 20/12, TT 23/12) Quanto diventeresti più ALTO nello spazio? (astronauti si allungano, ISS)
+- [x] (YT 15/12, TT 18/12) Un messaggio da Marte arriva dopo 3-22 minuti: per questo i rover guidano da soli.
 - [ ] Starship di SpaceX: il razzo più grande mai costruito (~120 m, due Torri di Pisa; booster ripreso al volo dalla torre, 13/10/2024).
       Foto SpaceX su Flickr sono CC BY-NC: NON usarle. Usare foto NASA (lanci Crew Dragon/Falcon 9 da KSC, pubblico dominio).
-- [ ] SpaceX riusa i razzi: il primo stadio del Falcon 9 torna e atterra in piedi (verificare record di riutilizzi con WebSearch).
-- [ ] Se il Sole sparisse, te ne accorgeresti solo dopo 8 minuti (anche la gravità viaggia alla velocità della luce).
+- [x] (YT 17/12, TT 20/12) SpaceX riusa i razzi: il primo stadio del Falcon 9 torna e atterra in piedi (verificare record di riutilizzi con WebSearch).
+- [x] (YT 18/12, TT 21/12) Se il Sole sparisse, te ne accorgeresti solo dopo 8 minuti (anche la gravità viaggia alla velocità della luce).
 - [x] 2026-12-05 (YT 5/12) Quanto peseresti su Luna/Marte/Plutone/Giove/Sole con 70 kg (gravità superficiale).
 - [x] 2026-12-05 (YT 6/12) Grande Macchia Rossa di Giove: più grande della Terra, venti >600 km/h, si restringe (Juno 2017).
 - [x] 2026-12-05 (YT 7/12) L'impronta famosa sulla Luna è di Buzz Aldrin, non di Armstrong (Apollo 11, 1969).
