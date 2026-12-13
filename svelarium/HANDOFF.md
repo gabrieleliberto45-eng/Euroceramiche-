@@ -75,7 +75,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492),
   18/12 messaggio Marte (3505301230292324109), 19/12 Venere (3734825616094020858), 20/12 Falcon 9 (-3782275426695299015),
   21/12 Sole (-5686392496386454278) [12/12 e 13/12 vuoti: Altamura e cuore messi in bozza], 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
-- **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 21,25 all'11/12 (~3,5 crediti a voce).
+- **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 8,5 al 13/12 (~3,5 crediti a voce; 12,75 spesi per il pilota "Leo nel tempo").
   Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
@@ -148,3 +148,10 @@ e va comunicato all'utente in una riga nel riepilogo.
 - 28/11: priorità YouTube Shorts; animati solo 1 a settimana; aggiunte le curiosità; pubblico io anche su YouTube; niente file all'utente.
 - 29/11: temi = storia/preistoria + scienza o curiosità scelte in base ai dati (richiesta dell'utente).
 - 29/11: 6 Short al giorno erano troppi per il canale giovane → **3 al giorno alle 10, 12, 16**. Tolto l'enigma dell'aereo.
+
+## Pilota "Leo nel tempo" (13/12) - NON per Svelarium
+- Idea dell'utente: viaggiatore del tempo (ragazzo con felpa verde e zaino) che interagisce con epoche passate.
+- Spec: specs/2026-12-13_leo_egitto.py (Giza 2560 a.C., 29 s). Personaggio di riferimento: job Higgsfield
+  54b55f0f-046a-4b66-ab7c-d072643048a4 (passarlo in medias role image_references per tenerlo coerente).
+- Video: https://d2ol7oe51mr4n9.cloudfront.net/user_3MT4qmaPpgvSNd8nkqRNcId7PBM/1d71576d-5e26-4f08-80a5-afe5ce4c007d.mp4
+- Non programmato: aspetta la decisione dell'utente (nuovo canale o no). Contenuto IA -> etichette IA true.
