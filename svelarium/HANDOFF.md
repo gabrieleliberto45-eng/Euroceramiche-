@@ -76,7 +76,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   18/12 messaggio Marte (3505301230292324109), 19/12 Venere (3734825616094020858), 20/12 Falcon 9 (-3782275426695299015),
   21/12 Sole (-5686392496386454278) [12/12 e 13/12 vuoti: Altamura e cuore messi in bozza], 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
 - **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 4,5 al 13/12 (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
-  Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12.
+  Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12. 14/12: produzione saltata (coda 15-20/12), 0 crediti.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
 - Trucco: un'immagine NASA piccola (es. Terra vista da Marte 657 px) si mette su una tela nera 1440x2560 con ffmpeg pad,
