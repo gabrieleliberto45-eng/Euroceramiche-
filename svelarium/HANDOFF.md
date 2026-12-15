@@ -168,3 +168,8 @@ e va comunicato all'utente in una riga nel riepilogo.
 - 15/12, su richiesta dell'utente ("magari anche gli orari"): Metricool best time YouTube = picco alle 16:00 tutti i giorni
   (mar-gio ~12.000 contro ~9.000 alle 12:00); TikTok = picchi alle 10, 12 e 18. Spostati tutti i post in coda:
   YouTube 16-20/12 alle 16:00, TikTok 16-23/12 alle 18:00 (il 15/12 era già uscito alle 12:00). Confrontare dopo 7 giorni.
+- 15/12, richiesta dell'utente: Short-notizia "Le NUOVE banconote in euro" (BCE 14/12, Fiumi e uccelli) uscito alle 16:15
+  YouTube (uuid -5280457414206863345) e 16:20 TikTok (uuid 6966987978200139901). Spec specs/2026-12-15_banconote.py.
+  Foto uccelli da iNaturalist (API api.inaturalist.org, photo_license=cc0,cc-by: ottima fonte libera; Wikimedia Commons dà 429).
+  Saldo Higgsfield dopo la voce: circa 1 credito. SERVE RICARICA per lo Short del 21/12.
+- Confrontare: notizie di attualità (banconote) contro spazio. Se le notizie vanno bene, proporre 1 notizia a settimana.
