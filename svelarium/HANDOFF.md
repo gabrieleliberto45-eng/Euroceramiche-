@@ -15,7 +15,7 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 2. Controllare il saldo Higgsfield. Gli Short con FOTO NASA vere usano Higgsfield solo per la voce (~2,5 crediti):
    si possono fare finché il saldo è sopra 10. Immagini IA solo con saldo sopra 60.
 3. Produrre **1 Short** per il primo giorno YouTube libero (vedi "Stato attuale"); se la coda copre già 5+ giorni, saltare.
-4. **Pubblicarlo io** via Metricool: YouTube giorno D alle **12:00**; TikTok il primo giorno TikTok libero alle 12:00.
+4. **Pubblicarlo io** via Metricool: YouTube giorno D alle **16:00**; TikTok il primo giorno TikTok libero alle **18:00** (orari cambiati il 15/12).
 5. **NON mandare file all'utente** (niente SendUserFile). Alla fine un breve riepilogo testuale in italiano.
 6. Segnare gli argomenti in `topics.md`, aggiornare "Stato attuale", commit e push sul ramo `claude/modest-mayer-6y798h`.
 7. Una volta a settimana: analisi visualizzazioni (Metricool) e adattamento (vedi sotto).
@@ -36,7 +36,7 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 - Controllo qualità obbligatorio (griglia fotogrammi) prima di pubblicare.
 
 ## Slot giornaliero (dal 5/12, richiesta dell'utente: 1 Short al giorno nell'orario che rende di più)
-- **1 Short al giorno alle 12:00** su YouTube e 1 al giorno alle 12:00 su TikTok.
+- **1 Short al giorno alle 16:00** su YouTube e 1 al giorno alle 18:00 su TikTok (dal 16/12; prima 12:00).
 - Tema: **SPAZIO / pianeti / Sistema Solare con FOTO NASA vere** (i più visti: Olympus Mons 4.827, Earthrise 4.475;
   l'utente lo ha confermato). SOLO spazio/pianeti/Sistema Solare/SpaceX (regola utente 10/12), nessun'altra categoria.
 - Orario: le 12 sono la stima migliore ma non è certo (pochi dati, e a mezzogiorno erano usciti proprio gli Short NASA).
@@ -165,3 +165,6 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Ipotesi: 3 Short di fila con lo stesso schema "Quanto ci metteresti…" (Marte, Luna, Proxima). Non mettere più di 1 Short della
   stessa serie ogni 2-3 giorni; alternare con temi "wow" visivi (Giove 30k, foto Terra 7k, tempesta 6,8k).
 - Consiglio dato all'utente: non cancellare gli Short lenti (non aiuta il canale e a volte ripartono dopo giorni).
+- 15/12, su richiesta dell'utente ("magari anche gli orari"): Metricool best time YouTube = picco alle 16:00 tutti i giorni
+  (mar-gio ~12.000 contro ~9.000 alle 12:00); TikTok = picchi alle 10, 12 e 18. Spostati tutti i post in coda:
+  YouTube 16-20/12 alle 16:00, TikTok 16-23/12 alle 18:00 (il 15/12 era già uscito alle 12:00). Confrontare dopo 7 giorni.
