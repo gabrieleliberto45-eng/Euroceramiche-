@@ -1,7 +1,8 @@
 # Notizia 14/12/2026: la BCE sceglie il design delle nuove banconote (tema "Fiumi e uccelli", Atelier Goppel-Toperngpong).
 # Fonti: Adnkronos 14/12, greenMe 15/12 (10 € martin pescatore, 20 € gruccioni, 50 € cicogna bianca; quasi 10 milioni di voti;
 # circolazione inizio anni Trenta; le attuali restano valide). Fuori dalla regola "solo spazio": richiesto dall'utente.
-# Foto: iNaturalist CC BY / CC0 (crediti nella descrizione). Nessuna immagine di banconote.
+# v2 (richiesta utente): bozzetti BCE interi e non modificati su sfondo scuro, con scritta 'Bozzetto della BCE (proposta grafica) - Fonte: BCE'
+# (condizioni BCE: solo uso informativo/giornalistico, niente modifiche, citare la BCE). Foto uccelli iNaturalist CC BY/CC0. Immagini in IMG=img2.
 LINES = [
     (1, "Ieri l'Europa ha scelto le nuove banconote in euro.", "Ieri l'Europa ha scelto | le nuove banconote in euro.", 0),
     (2, "Per la prima volta dal duemiladue cambia tutto: il tema sono fiumi e uccelli.",
@@ -26,7 +27,7 @@ HEAD = {
     8: [("ISCRIVITI", 140, "r"), ("ogni giorno un segreto", 66, "w")],
     9: [("E TU?", 170, "c"), ("quale uccello?", 86, "w")],
 }
-SCENE_IMG = {1: (1, .66, .5, 1.0, 1.15), 2: (2, .58, .5), 3: (3, .69, .5, 1.0, 1.15), 4: (4, .58, .5, 1.0, 1.15),
-             5: (5, .68, .5), 6: (6, .42, .5), 7: (7, .5, .5, 1.0, 1.12), 8: (8, 1.0, .5), 9: (1, .66, .5, 1.15, 1.0)}
+SCENE_IMG = {1: (1, .5, .5), 2: (2, .58, .5), 3: (3, .5, .5), 4: (4, .5, .5), 5: (5, .5, .5),
+             6: (6, .5, .5), 7: (7, .5, .5), 8: (1, .5, .5), 9: (8, .66, .5, 1.0, 1.15)}
 SONG = "output012.mp3"
 TAIL = 0.25
