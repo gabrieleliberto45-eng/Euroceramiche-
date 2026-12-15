@@ -158,3 +158,10 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Prova animata: minimax_hailuo variant minimax-2.3-fast, 6 s, 768p, start_image = immagine della scena -> 4 crediti a clip,
   resa buona (si gira, sorride, faccia coerente). Clip: job d1540a36-5022-46af-94ca-46a5d1f0d7d2.
   Video completo animato = 7 clip = ~28 crediti: serve una ricarica.
+
+## 15/12 - Short cancellati dall'utente
+- L'utente ha cancellato gli ultimi 2 Short YouTube (probabilmente 13/12 Luna "a piedi" e 14/12 Proxima, serie "Quanto ci metteresti")
+  perché avevano ~7 visualizzazioni in 2 giorni. Le versioni TikTok sono ancora in coda (16 e 17/12).
+- Ipotesi: 3 Short di fila con lo stesso schema "Quanto ci metteresti…" (Marte, Luna, Proxima). Non mettere più di 1 Short della
+  stessa serie ogni 2-3 giorni; alternare con temi "wow" visivi (Giove 30k, foto Terra 7k, tempesta 6,8k).
+- Consiglio dato all'utente: non cancellare gli Short lenti (non aiuta il canale e a volte ripartono dopo giorni).
