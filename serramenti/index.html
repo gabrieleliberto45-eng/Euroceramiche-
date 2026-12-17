@@ -83,15 +83,45 @@ tfoot td{font-weight:600;border-bottom:0}
 .bar{display:flex;height:18px;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--surface-2) 0 4px,#e3d9cc 4px 8px)}
 .bar i{display:block;height:100%;background:var(--accent);opacity:.85;border-right:2px solid var(--surface);font-style:normal;color:#fff;font-size:10px;line-height:18px;padding-left:3px;overflow:hidden;white-space:nowrap}
 .quote-item{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.quote-item svg{width:200px;height:200px}
+.quote-item svg{width:200px;height:200px}.quote-item .imgs{display:grid;gap:6px;align-content:start}
 .totals{margin-left:auto;max-width:340px}
 .totals td{border:0;padding:3px 0}
 .totals tr.grand td{font-size:18px;font-weight:700;border-top:2px solid var(--ink);padding-top:8px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .print-head{display:none}
+.wiz{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.wiz-top{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wiz-pos{display:flex;gap:6px}.wiz-pos select{width:auto;min-width:200px}
+.steps{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.steps button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--ink-3)}
+.steps span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:600}
+.steps button.done{color:var(--ink-2)}.steps button.done span{background:var(--ink-2);border-color:var(--ink-2);color:var(--surface)}
+.steps button[aria-current=step]{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.steps button[aria-current=step] span{background:var(--accent);border-color:var(--accent);color:#fff}
+.wiz-body{display:grid;grid-template-columns:430px 1fr;min-height:0}
+.wiz-form{overflow:auto;padding:16px;background:var(--surface);border-right:1px solid var(--line)}
+.wiz-form h2{margin-bottom:4px}.wiz-form .lead{color:var(--ink-3);margin:0 0 14px;font-size:13px}
+.wiz-prev{position:relative;min-height:380px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(31,27,22,.035) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(31,27,22,.035) 23px 24px)}
+.wiz-prev.render{background:#e9e4dc}
+#wiz-prev>svg{position:absolute;inset:16px;top:54px;width:calc(100% - 32px);height:calc(100% - 70px)}
+.wiz-tools{position:absolute;top:10px;left:16px;right:16px;display:flex;gap:8px;justify-content:flex-end;z-index:1;flex-wrap:wrap}
+.wiz-tools .seg button{white-space:nowrap;padding:6px 12px}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.result{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.result h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.result .big{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.result table td,.result table th{padding:4px 6px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:6px}
+.sw{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:6px;cursor:pointer;font-size:11px;text-align:center;line-height:1.25}
+.sw i{display:block;height:38px;border-radius:6px;margin-bottom:5px;border:1px solid rgba(0,0,0,.12)}
+.sw[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.sw.wood i{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.0) 0 3px,rgba(0,0,0,.14) 3px 4px,rgba(255,255,255,.06) 4px 7px)}
 
 @media (max-width:1000px){
-  .editor{grid-template-columns:1fr;height:auto}
+  .editor,.wiz-body{grid-template-columns:1fr;height:auto}
+  .wiz{height:auto}.wiz-prev{min-height:440px;order:-1}.steps{margin-left:0}
+  .wiz-nav{position:sticky;bottom:0}#wiz-sum{display:none}
   main{height:auto}.view.active{height:auto}
   .col{border-right:0;border-bottom:1px solid var(--line)}
   .canvas .stage{min-height:360px}
@@ -114,7 +144,8 @@ tfoot td{font-weight:600;border-bottom:0}
     <div><h1>Progettazione serramenti</h1><div class="muted" style="font-size:12px" id="hdr-commessa">Nuova commessa</div></div>
   </div>
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-view="editor" aria-selected="true">Disegno</button>
+    <button class="tab" role="tab" data-view="wiz" aria-selected="true">Configuratore</button>
+    <button class="tab" role="tab" data-view="editor">Disegno tecnico</button>
     <button class="tab" role="tab" data-view="commessa">Commessa</button>
     <button class="tab" role="tab" data-view="taglio">Distinta di taglio</button>
     <button class="tab" role="tab" data-view="materiali">Vetri e ferramenta</button>
@@ -131,7 +162,26 @@ tfoot td{font-weight:600;border-bottom:0}
 
 <main>
   <!-- ===================== EDITOR ===================== -->
-  <section class="view active" id="view-editor">
+  <section class="view active" id="view-wiz">
+    <div class="wiz">
+      <div class="wiz-top">
+        <div class="wiz-pos"><select id="wiz-pos" aria-label="Serramento"></select><button class="btn btn--sm" id="wiz-new">+ Nuovo serramento</button></div>
+        <ol class="steps" id="steps">
+          <li><button data-step="0"><span>1</span>Misure</button></li>
+          <li><button data-step="1"><span>2</span>Vetri e fermavetri</button></li>
+          <li><button data-step="2"><span>3</span>Colore</button></li>
+          <li><button data-step="3"><span>4</span>Render</button></li>
+        </ol>
+      </div>
+      <div class="wiz-body">
+        <div class="wiz-form" id="wiz-form"></div>
+        <div class="wiz-prev"><div class="wiz-tools" id="wiz-tools"></div><div id="wiz-prev"></div></div>
+      </div>
+      <div class="wiz-nav"><button class="btn" id="wiz-back">← Indietro</button><span class="muted" id="wiz-sum"></span><button class="btn btn--accent" id="wiz-next">Avanti →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-editor">
     <div class="editor">
       <aside class="col">
         <h3>Posizioni</h3>
@@ -213,13 +263,13 @@ tfoot td{font-weight:600;border-bottom:0}
 const MATERIALI = { pvc:"PVC", alu:"Alluminio a taglio termico", legno:"Legno", legnoalu:"Legno-alluminio" };
 
 const DEFAULT_SISTEMI = [
-  { id:"pvc70",  mat:"pvc",      nome:"PVC 70 – 5 camere",            wt:62, wa:78, sovr:8,  sede:14, uf:1.30, kgm:1.6, maxL:1300, maxH:2400, maxKg:100, sald:3 },
-  { id:"pvc82",  mat:"pvc",      nome:"PVC 82 – 7 camere",            wt:66, wa:82, sovr:8,  sede:15, uf:1.00, kgm:1.9, maxL:1400, maxH:2500, maxKg:120, sald:3 },
-  { id:"alu65",  mat:"alu",      nome:"Alluminio TT 65",              wt:52, wa:70, sovr:6,  sede:12, uf:2.20, kgm:1.5, maxL:1400, maxH:2600, maxKg:130, sald:0 },
-  { id:"alu75",  mat:"alu",      nome:"Alluminio TT 75 alto isolamento", wt:55, wa:74, sovr:6, sede:13, uf:1.60, kgm:1.8, maxL:1500, maxH:2800, maxKg:150, sald:0 },
-  { id:"leg68",  mat:"legno",    nome:"Legno lamellare 68",           wt:56, wa:80, sovr:12, sede:14, uf:1.40, kgm:2.0, maxL:1200, maxH:2400, maxKg:100, sald:0 },
-  { id:"leg78",  mat:"legno",    nome:"Legno lamellare 78",           wt:60, wa:84, sovr:12, sede:15, uf:1.20, kgm:2.3, maxL:1300, maxH:2500, maxKg:120, sald:0 },
-  { id:"la80",   mat:"legnoalu", nome:"Legno-alluminio 80",           wt:62, wa:86, sovr:12, sede:15, uf:1.25, kgm:2.6, maxL:1300, maxH:2600, maxKg:130, sald:0 }
+  { id:"pvc70",  mat:"pvc",      nome:"PVC 70 – 5 camere",            wt:62, wa:78, sovr:8,  sede:14, uf:1.30, kgm:1.6, maxL:1300, maxH:2400, maxKg:100, sald:3, battuta:50 },
+  { id:"pvc82",  mat:"pvc",      nome:"PVC 82 – 7 camere",            wt:66, wa:82, sovr:8,  sede:15, uf:1.00, kgm:1.9, maxL:1400, maxH:2500, maxKg:120, sald:3, battuta:62 },
+  { id:"alu65",  mat:"alu",      nome:"Alluminio TT 65",              wt:52, wa:70, sovr:6,  sede:12, uf:2.20, kgm:1.5, maxL:1400, maxH:2600, maxKg:130, sald:0, battuta:46 },
+  { id:"alu75",  mat:"alu",      nome:"Alluminio TT 75 alto isolamento", wt:55, wa:74, sovr:6, sede:13, uf:1.60, kgm:1.8, maxL:1500, maxH:2800, maxKg:150, sald:0, battuta:54 },
+  { id:"leg68",  mat:"legno",    nome:"Legno lamellare 68",           wt:56, wa:80, sovr:12, sede:14, uf:1.40, kgm:2.0, maxL:1200, maxH:2400, maxKg:100, sald:0, battuta:46 },
+  { id:"leg78",  mat:"legno",    nome:"Legno lamellare 78",           wt:60, wa:84, sovr:12, sede:15, uf:1.20, kgm:2.3, maxL:1300, maxH:2500, maxKg:120, sald:0, battuta:52 },
+  { id:"la80",   mat:"legnoalu", nome:"Legno-alluminio 80",           wt:62, wa:86, sovr:12, sede:15, uf:1.25, kgm:2.6, maxL:1300, maxH:2600, maxKg:130, sald:0, battuta:50 }
 ];
 
 const TIPI = {
@@ -235,12 +285,12 @@ const TIPI = {
 };
 
 const VETRI = [
-  { id:"d4164",  nome:"4 / 16 Ar / 4 basso emissivo",              ug:1.1, spess:8,    stratif:false, camere:1 },
-  { id:"d33164", nome:"33.1 / 16 Ar / 4 BE (sicurezza 1 lato)",   ug:1.1, spess:10.4, stratif:true,  camere:1 },
-  { id:"d33133", nome:"33.1 / 14 Ar / 33.1 BE (sicurezza 2 lati)",ug:1.1, spess:12.8, stratif:true,  camere:1 },
-  { id:"dsol",   nome:"4 / 16 Ar / 4 selettivo controllo solare", ug:1.0, spess:8,    stratif:false, camere:1 },
-  { id:"t4",     nome:"4 / 12 Ar / 4 / 12 Ar / 4 BE (triplo)",     ug:0.7, spess:12,   stratif:false, camere:2 },
-  { id:"t33",    nome:"33.1 / 12 Ar / 4 / 12 Ar / 33.1 BE (triplo)",ug:0.6,spess:16.8, stratif:true,  camere:2 }
+  { id:"d4164", pacco:24,  nome:"4 / 16 Ar / 4 basso emissivo",              ug:1.1, spess:8,    stratif:false, camere:1 },
+  { id:"d33164", pacco:26, nome:"33.1 / 16 Ar / 4 BE (sicurezza 1 lato)",   ug:1.1, spess:10.4, stratif:true,  camere:1 },
+  { id:"d33133", pacco:27, nome:"33.1 / 14 Ar / 33.1 BE (sicurezza 2 lati)",ug:1.1, spess:12.8, stratif:true,  camere:1 },
+  { id:"dsol", pacco:24,   nome:"4 / 16 Ar / 4 selettivo controllo solare", ug:1.0, spess:8,    stratif:false, camere:1 },
+  { id:"t4", pacco:36,     nome:"4 / 12 Ar / 4 / 12 Ar / 4 BE (triplo)",     ug:0.7, spess:12,   stratif:false, camere:2 },
+  { id:"t33", pacco:41,    nome:"33.1 / 12 Ar / 4 / 12 Ar / 33.1 BE (triplo)",ug:0.6,spess:16.8, stratif:true,  camere:2 }
 ];
 
 const CANALINE = { alu:{ nome:"Alluminio", psi:[0.08,0.08] }, warm:{ nome:"Warm edge", psi:[0.04,0.035] } };
@@ -250,8 +300,19 @@ const COLORI = [
   { id:"crema",   nome:"Avorio RAL 1013",        hex:"#e8dfc8", sup:10 },
   { id:"antr",    nome:"Grigio antracite RAL 7016", hex:"#3a4045", sup:15 },
   { id:"marrone", nome:"Testa di moro RAL 8017", hex:"#4a3530", sup:15 },
-  { id:"noce",    nome:"Effetto noce",           hex:"#6d4a2c", sup:20 },
-  { id:"rovere",  nome:"Effetto rovere",         hex:"#b38d5e", sup:20 }
+  { id:"noce",    nome:"Effetto noce",           hex:"#6d4a2c", sup:20, legno:true },
+  { id:"rovere",  nome:"Effetto rovere",         hex:"#b38d5e", sup:20, legno:true },
+  { id:"ciliegio",nome:"Effetto ciliegio",       hex:"#8b4a2e", sup:20, legno:true },
+  { id:"grigio",  nome:"Grigio luce RAL 7035",   hex:"#c9cbc7", sup:15 },
+  { id:"verde",   nome:"Verde muschio RAL 6005", hex:"#2e4a3b", sup:15 },
+  { id:"nero",    nome:"Nero opaco RAL 9005",    hex:"#232323", sup:15 }
+];
+const MANIGLIE = [
+  { id:"argento", nome:"Argento satinato", hex:"#c3c6c9" },
+  { id:"bianco",  nome:"Bianca",           hex:"#f2f2f0" },
+  { id:"nero",    nome:"Nera",             hex:"#262626" },
+  { id:"bronzo",  nome:"Bronzo",           hex:"#7a5a3a" },
+  { id:"ottone",  nome:"Ottone lucido",    hex:"#c9a64a" }
 ];
 
 /* Limiti Uw (W/m²K) — DM 6 agosto 2020, Allegato E (detrazioni) */
@@ -271,6 +332,7 @@ const DEFAULT_LISTINO = {
 const LS_KEY = "serramenti.progetto.v1", LS_LIST = "serramenti.listino.v1";
 const clone = o => JSON.parse(JSON.stringify(o));
 let listino = loadLS(LS_LIST) || { prezzi:clone(DEFAULT_LISTINO), sistemi:clone(DEFAULT_SISTEMI) };
+listino.sistemi.forEach(s=>{ const d=DEFAULT_SISTEMI.find(x=>x.id===s.id)||DEFAULT_SISTEMI[0]; Object.keys(d).forEach(k=>{ if(s[k]===undefined) s[k]=d[k]; }); });
 let P = loadLS(LS_KEY) || nuovoProgetto();
 let sel = P.items[0]?.id;
 
@@ -288,11 +350,13 @@ function nuovoProgetto(){
 function nuovoItem(n){
   return { id:uid(), pos:"P"+String(n).padStart(2,"0"), nome:"Finestra", qta:1, tipo:"anta2", L:1200, H:1400,
     sistema:"pvc70", colore:"bianco", coloreEst:"", vetro:"d4164", canalina:"warm", ribalta:true, apertura:"dx",
-    zoccolo:0, sopraluceH:400, fissoL:500, soglia:false, zanzariera:false, posa:true, note:"" };
+    zoccolo:0, sopraluceH:400, fissoL:500, soglia:false, zanzariera:false, posa:true, note:"",
+    misuraDa:"serramento", vanoL:1220, vanoH:1420, gioco:10, maniglia:"argento" };
 }
 const sistema = id => listino.sistemi.find(s=>s.id===id) || listino.sistemi[0];
 const vetro = id => VETRI.find(v=>v.id===id) || VETRI[0];
 const colore = id => COLORI.find(c=>c.id===id) || COLORI[0];
+const finManiglia = id => MANIGLIE.find(c=>c.id===id) || MANIGLIE[0];
 const cur = () => P.items.find(i=>i.id===sel);
 
 /* =========================================================================
@@ -304,6 +368,10 @@ function calcola(it){
   const L = +it.L, H = +it.H;
   const g = { L, H, S, V, frames:[], sashes:[], glasses:[], panels:[], mullions:[], cuts:[], hw:[], warns:[] };
   const wt = S.wt + (it.tipo==="alzante" ? 18 : 0); // telaio alzante più robusto
+  // fermavetro: profondità sede vetro − spessore vetrocamera − guarnizioni (2 × 2 mm)
+  g.fv = Math.round(S.battuta - V.pacco - 4);
+  g.fvNome = "Fermavetro "+g.fv+" mm";
+  if(g.fv < 8) g.warns.push(["err", `Vetrocamera da ${V.pacco} mm troppo spessa per ${S.nome}: resterebbe un fermavetro di ${g.fv} mm.`]);
 
   // telaio perimetrale
   g.frames.push({ x:0, y:0, w:L, h:H, t:wt });
@@ -400,8 +468,8 @@ function fisso(g, it, v){
   const S = g.S;
   const vw = v.w, vh = v.h;
   g.glasses.push({ x:v.x, y:v.y, vw, vh, w:vw+2*S.sede, h:vh+2*S.sede, sash:null, tipo:"Fisso" });
-  cut(g, "Fermavetro", vw, 2, "45/45");
-  cut(g, "Fermavetro", vh, 2, "45/45");
+  cut(g, g.fvNome, vw, 2, "45/45");
+  cut(g, g.fvNome, vh, 2, "45/45");
 }
 
 function ante(g, it, v, n, lato){
@@ -414,7 +482,7 @@ function ante(g, it, v, n, lato){
   const latoCerniere = lato || it.apertura;
   for(let i=0;i<n;i++){
     const x = v.x - sov + i*(sw - incontro);
-    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i };
+    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i, t:S.wa };
     if(it.tipo==="vasistas"){ s.mode="vasistas"; }
     else {
       s.mode="battente";
@@ -439,7 +507,7 @@ function ante(g, it, v, n, lato){
       g.mullions.push({ x:ix, y:iy+gh, w:iw, h:tw, dir:"h" });
       g.panels.push({ x:ix, y:iy+gh+tw, w:iw, h:z });
       cut(g, "Traverso anta", iw + 2*10, 1, "90/90");
-      cut(g, "Fermavetro", iw, 2, "45/45"); cut(g, "Fermavetro", z, 2, "45/45");
+      cut(g, g.fvNome, iw, 2, "45/45"); cut(g, g.fvNome, z, 2, "45/45");
       g.hw.push(["Pannello zoccolo coibentato "+r0(iw+2*S.sede)+" × "+r0(z+2*S.sede), 1]);
     } else {
       addGlass(g, s, ix, iy, iw, ih);
@@ -467,8 +535,8 @@ function classeAsta(h){ const c=[600,800,1000,1200,1400,1600,1800,2000,2200,2400
 function addGlass(g, s, x, y, vw, vh){
   const S = g.S;
   g.glasses.push({ x, y, vw, vh, w:vw+2*S.sede, h:vh+2*S.sede, sash:s, tipo:"Anta" });
-  cut(g, "Fermavetro", vw, 2, "45/45");
-  cut(g, "Fermavetro", vh, 2, "45/45");
+  cut(g, g.fvNome, vw, 2, "45/45");
+  cut(g, g.fvNome, vh, 2, "45/45");
 }
 
 function scorrevoli(g, it, v){
@@ -481,13 +549,13 @@ function scorrevoli(g, it, v){
   for(let i=0;i<2;i++){
     const x = i===0 ? v.x - sov : v.x + v.w + sov - sw;
     const mobile = alz ? (it.apertura==="dx" ? i===1 : i===0) : true;
-    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i, mode: mobile ? "scorrevole" : "fissoScorr", dir: i===0 ? "dx" : "sx", principale:mobile };
+    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i, mode: mobile ? "scorrevole" : "fissoScorr", dir: i===0 ? "dx" : "sx", principale:mobile, t:wa };
     g.sashes.push(s);
     cut(g, alz ? "Anta alzante" : "Anta scorrevole", sw, 2, "45/45");
     cut(g, alz ? "Anta alzante" : "Anta scorrevole", sh, 2, "45/45");
     const ix=x+wa, iy=s.y+wa, iw=sw-2*wa, ih=sh-2*wa;
     g.glasses.push({ x:ix, y:iy, vw:iw, vh:ih, w:iw+2*S.sede, h:ih+2*S.sede, sash:s, tipo:"Anta" });
-    cut(g, "Fermavetro", iw, 2, "45/45"); cut(g, "Fermavetro", ih, 2, "45/45");
+    cut(g, g.fvNome, iw, 2, "45/45"); cut(g, g.fvNome, ih, 2, "45/45");
     if(alz){
       if(mobile) g.hw.push(["Kit alzante (carrelli, leva, chiusure)", 1], ["Maniglia alzante", 1]);
       else g.hw.push(["Kit anta fissa alzante (staffe)", 1]);
@@ -534,24 +602,29 @@ function svg(it, opt={}){
   const dark = isDark(col);
   const stroke = "#2a2420", sw = Math.max(g.L,g.H)/380;
   const fs = Math.max(g.L,g.H)/30;
+  const gid = "gl"+(++svgSeq);
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${W} ${Hh}" role="img" aria-label="${esc(it.pos+' '+TIPI[it.tipo].nome+' '+g.L+'×'+g.H)}" font-family="Inter,system-ui,sans-serif">`;
-  o += `<defs><linearGradient id="gl${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9edf5"/><stop offset=".55" stop-color="#bcdbe9"/><stop offset="1" stop-color="#cfe6f0"/></linearGradient></defs>`;
+  o += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9edf5"/><stop offset=".55" stop-color="#bcdbe9"/><stop offset="1" stop-color="#cfe6f0"/></linearGradient></defs>`;
   const R = (x,y,w,h,fill,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
 
   g.frames.forEach(f=>{ o += R(f.x,f.y,f.w,f.h,col); o += R(f.x+f.t,f.y+f.t,f.w-2*f.t,f.h-2*f.t,shade(col,dark?.15:-.06)); });
   g.mullions.forEach(m=>{ o += R(m.x,m.y,m.w,m.h,col); });
   // vetri fissi (nel telaio) prima delle ante
-  g.glasses.filter(v=>!v.sash).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#gl${it.id})`); o += glare(v,sw); });
+  g.glasses.filter(v=>!v.sash).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#${gid})`); o += glare(v,sw); });
   // ante: prima quelle "dietro"
   const ord = [...g.sashes].sort((a,b)=>(a.principale?1:0)-(b.principale?1:0));
   ord.forEach(s=>{
     o += R(s.x,s.y,s.w,s.h,col);
-    g.glasses.filter(v=>v.sash===s).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#gl${it.id})`); o += glare(v,sw); });
+    g.glasses.filter(v=>v.sash===s).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#${gid})`); o += glare(v,sw); });
     g.panels.filter(p=>p.x>=s.x && p.x<s.x+s.w).forEach(p=>{ o += R(p.x,p.y,p.w,p.h,shade(col,-.08)); });
     g.mullions.filter(m=>m.dir==="h" && m.x>=s.x && m.x<s.x+s.w).forEach(m=>{ o += R(m.x,m.y,m.w,m.h,col); });
     o += simbolo(s, g, sw, dark);
   });
 
+  if(opt.nums) g.glasses.forEach((v,i)=>{
+    const cx=v.x+v.vw/2, cy=v.y+v.vh/2, rr=fs*.75;
+    o += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#b5532f" stroke="#fff" stroke-width="${sw*1.5}"/><text x="${cx}" y="${cy}" font-size="${fs*.95}" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;
+  });
   if(dims){
     o += quota(0, g.H, g.L, g.H, pad*0.45, "h", g.L, fs, sw);
     o += quota(g.L, 0, g.L, g.H, pad*0.45, "v", g.H, fs, sw);
@@ -836,7 +909,7 @@ function renderPreventivo(){
   let imp=0;
   const items = P.items.map(it=>{
     const g=calcola(it), S=g.S; imp+=g.prezzo.tot;
-    return `<div class="quote-item">${svg(it)}<div>
+    return `<div class="quote-item"><div class="imgs">${renderReale(it,{ambiente:false})}${svg(it)}</div><div>
       <div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(it.pos)} — ${esc(it.nome)}</h2><b class="num">${eur(g.prezzo.tot)}</b></div>
       <p class="muted" style="margin:2px 0 8px">${TIPI[it.tipo].nome} · ${it.L} × ${it.H} mm · ${it.qta} pz × ${eur(g.prezzo.unit)}</p>
       <table><tbody>
@@ -880,7 +953,7 @@ function renderListino(){
       ${n("zoccoloMq","Pannello zoccolo €/m²")}${n("soglia","Soglia ribassata €")}${n("zanzariera","Zanzariera €")}${n("posa","Posa in opera € per pezzo")}
       ${n("sconto","Sconto %",.5)}${n("iva","IVA %")}${n("barra","Lunghezza barra mm",50)}${n("lama","Spessore lama mm",.5)}
     </div>`;
-  const cols=[["nome","Nome","text"],["wt","Vista telaio"],["wa","Vista anta"],["sovr","Sovrapp."],["sede","Sede vetro"],["uf","Uf",.01],["kgm","kg/m",.1],["maxL","Anta max L"],["maxH","Anta max H"],["maxKg","Peso max kg"],["sald","Saldatura"]];
+  const cols=[["nome","Nome","text"],["wt","Vista telaio"],["wa","Vista anta"],["sovr","Sovrapp."],["sede","Sede vetro"],["uf","Uf",.01],["kgm","kg/m",.1],["maxL","Anta max L"],["maxH","Anta max H"],["maxKg","Peso max kg"],["sald","Saldatura"],["battuta","Sede vetro prof."]];
   $("#sistemi").innerHTML = `<table><thead><tr><th>Materiale</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>
     ${listino.sistemi.map((s,i)=>`<tr><td>${MATERIALI[s.mat]}</td>${cols.map(([k,_,t])=>`<td><input data-s="${i}.${k}" type="${t==="text"?"text":"number"}" step="${typeof t==="number"?t:1}" value="${esc(s[k])}" style="min-width:${k==="nome"?"190px":"64px"}"></td>`).join("")}</tr>`).join("")}
   </tbody></table>`;
@@ -890,9 +963,360 @@ $("#sistemi").addEventListener("input", e=>{ const [i,k]=e.target.dataset.s.spli
 $("#btn-reset-listino").onclick=()=>{ if(!confirm("Ripristinare listino e sistemi ai valori predefiniti?")) return; listino={prezzi:clone(DEFAULT_LISTINO),sistemi:clone(DEFAULT_SISTEMI)}; saveListino(); renderListino(); };
 
 /* =========================================================================
+   RENDER REALISTICO
+   ========================================================================= */
+let svgSeq = 0;
+function renderReale(it, opt={}){
+  const est = opt.lato==="est", amb = opt.ambiente!==false;
+  const g = calcola(it), L=g.L, H=g.H, M=Math.max(L,H), k=M/1000;
+  const colId = est && it.coloreEst ? it.coloreEst : it.colore;
+  const C = colore(colId), base = C.hex, wood = !!C.legno;
+  const man = finManiglia(it.maniglia).hex;
+  const porta = H >= 1800;
+  const id = "r"+(++svgSeq);
+  const m = amb ? M*.32 : M*.04;
+  const bot = amb ? (porta ? M*.24 : M*.3) : M*.04;
+  const VB = [-m, -m, L+2*m, H+m+bot];
+  const wall = est ? "#e4d3bb" : "#eee8df";
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(" ")}" overflow="hidden" style="overflow:hidden" role="img" aria-label="Render ${esc(it.pos)}, ${est?"vista esterna":"vista interna"}">`;
+  o += `<defs>
+    <linearGradient id="${id}sky" x1="0" y1="0" x2=".25" y2="1">${est
+      ? `<stop offset="0" stop-color="#a9c2d3"/><stop offset=".35" stop-color="#7d95a6"/><stop offset=".7" stop-color="#3f4d57"/><stop offset="1" stop-color="#2a333a"/>`
+      : `<stop offset="0" stop-color="#7fb2dc"/><stop offset=".55" stop-color="#bcdaf0"/><stop offset="1" stop-color="#e6f1f8"/>`}</linearGradient>
+    <linearGradient id="${id}man" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(man,.35)}"/><stop offset=".45" stop-color="${man}"/><stop offset="1" stop-color="${shade(man,-.35)}"/></linearGradient>
+    <linearGradient id="${id}marmo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf7"/><stop offset="1" stop-color="#d8d3cb"/></linearGradient>
+    <linearGradient id="${id}ombra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}pav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${est?"#a86c4f":"#cfc4b4"}"/><stop offset="1" stop-color="${est?"#c3876a":"#e7dfd3"}"/></linearGradient>
+    <radialGradient id="${id}luce" cx=".25" cy=".1" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+    <filter id="${id}ruvido" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${(.12/k).toFixed(3)}" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .55 0 0 0 -.22"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="${id}gv" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09 .004" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  1.3 0 0 0 -.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="${id}gh" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  1.3 0 0 0 -.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="${id}sh" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="${4*k}" dy="${7*k}" stdDeviation="${6*k}" flood-color="#000" flood-opacity=".33"/></filter>
+    <filter id="${id}shs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="${2*k}" dy="${4*k}" stdDeviation="${3*k}" flood-color="#000" flood-opacity=".4"/></filter>
+  </defs>`;
+
+  const pts = a => a.map(p=>p.map(n=>+n.toFixed(1)).join(",")).join(" ");
+  const poly = (a, fill, grain) => `<polygon points="${pts(a)}" fill="${fill}"/>` + (wood&&grain ? `<polygon points="${pts(a)}" fill="#000" filter="url(#${id}${grain})"/>` : "");
+  // profilo a cornice con tagli a 45° e luce dall'alto a sinistra
+  const ring = (x,y,w,h,t,col=base) => {
+    let r = poly([[x,y],[x+w,y],[x+w-t,y+t],[x+t,y+t]], shade(col,.10), "gh")
+      + poly([[x,y+h],[x+w,y+h],[x+w-t,y+h-t],[x+t,y+h-t]], shade(col,-.16), "gh")
+      + poly([[x,y],[x+t,y+t],[x+t,y+h-t],[x,y+h]], shade(col,.03), "gv")
+      + poly([[x+w,y],[x+w-t,y+t],[x+w-t,y+h-t],[x+w,y+h]], shade(col,-.08), "gv");
+    const i = t*.42;
+    r += `<rect x="${x+i}" y="${y+i}" width="${w-2*i}" height="${h-2*i}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="${1.4*k}"/>`;
+    r += `<rect x="${x+1.5*k}" y="${y+1.5*k}" width="${w-3*k}" height="${h-3*k}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="${1.2*k}"/>`;
+    r += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="${1*k}"/>`;
+    r += `<rect x="${x+t}" y="${y+t}" width="${w-2*t}" height="${h-2*t}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="${1.2*k}"/>`;
+    return r;
+  };
+  const barra = (b) => {
+    const hor = b.dir==="h";
+    let r = poly([[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]], base, hor?"gh":"gv");
+    r += hor ? `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h*.45}" fill="#fff" opacity=".10"/><rect x="${b.x}" y="${b.y+b.h*.7}" width="${b.w}" height="${b.h*.3}" fill="#000" opacity=".10"/>`
+             : `<rect x="${b.x}" y="${b.y}" width="${b.w*.4}" height="${b.h}" fill="#fff" opacity=".08"/><rect x="${b.x+b.w*.72}" y="${b.y}" width="${b.w*.28}" height="${b.h}" fill="#000" opacity=".10"/>`;
+    return r + `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="${1*k}"/>`;
+  };
+  const vetroR = (v) => {
+    const cid = id+"c"+(++svgSeq);
+    let r = `<clipPath id="${cid}"><rect x="${v.x}" y="${v.y}" width="${v.vw}" height="${v.vh}"/></clipPath>`;
+    r += `<rect x="${v.x}" y="${v.y}" width="${v.vw}" height="${v.vh}" fill="url(#${id}sky)"/>`;
+    r += `<g clip-path="url(#${cid})">`;
+    if(!est){ // sagoma di colline e alberi lontani
+      const yy = v.y + v.vh*.78;
+      r += `<path d="M${v.x-10} ${yy} Q ${v.x+v.vw*.25} ${yy-v.vh*.08} ${v.x+v.vw*.5} ${yy-v.vh*.02} T ${v.x+v.vw+10} ${yy-v.vh*.05} V ${v.y+v.vh+10} H ${v.x-10}Z" fill="#9db592" opacity=".75"/>`;
+      r += `<rect x="${v.x}" y="${yy+v.vh*.06}" width="${v.vw}" height="${v.vh}" fill="#b8c49a" opacity=".5"/>`;
+    }
+    const a = est ? .22 : .16;
+    r += `<polygon points="${pts([[v.x+v.vw*.45,v.y],[v.x+v.vw*.78,v.y],[v.x+v.vw*.28,v.y+v.vh],[v.x-v.vw*.05,v.y+v.vh]])}" fill="#fff" opacity="${a}"/>`;
+    r += `<polygon points="${pts([[v.x+v.vw*.86,v.y],[v.x+v.vw*.93,v.y],[v.x+v.vw*.43,v.y+v.vh],[v.x+v.vw*.36,v.y+v.vh]])}" fill="#fff" opacity="${a*.7}"/>`;
+    r += `<rect x="${v.x}" y="${v.y}" width="${v.vw}" height="${10*k}" fill="#000" opacity=".18"/>`;
+    r += `<rect x="${v.x}" y="${v.y}" width="${8*k}" height="${v.vh}" fill="#000" opacity=".10"/>`;
+    r += `</g><rect x="${v.x}" y="${v.y}" width="${v.vw}" height="${v.vh}" fill="none" stroke="#1b1b1b" stroke-width="${2.4*k}"/>`;
+    if(!est) r += ring(v.x, v.y, v.vw, v.vh, Math.min(20, v.vw/6, v.vh/6)); // fermavetri interni
+    return r;
+  };
+  const pannello = p => `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${shade(base,-.04)}"/>` + ring(p.x+p.w*.08, p.y+p.h*.12, p.w*.84, p.h*.76, Math.min(14,p.h*.1), shade(base,.02)) + ring(p.x,p.y,p.w,p.h,Math.min(20,p.h/6));
+  const manigliaR = (x, y, dir, len=130) => {
+    const lw = 15*k, rw = 26*k, rh = 66*k;
+    let r = `<g filter="url(#${id}shs)">`;
+    if(dir==="h"){
+      r += `<rect x="${x-rh/2}" y="${y-rw/2}" width="${rh}" height="${rw}" rx="${8*k}" fill="url(#${id}man)"/>`;
+      r += `<rect x="${x-lw/2}" y="${y-lw/2}" width="${len*k}" height="${lw}" rx="${lw/2}" fill="url(#${id}man)"/>`;
+    } else {
+      r += `<rect x="${x-rw/2}" y="${y-rh/2}" width="${rw}" height="${rh}" rx="${8*k}" fill="url(#${id}man)"/>`;
+      r += `<rect x="${x-lw/2}" y="${y-lw/2}" width="${lw}" height="${len*k}" rx="${lw/2}" fill="url(#${id}man)"/>`;
+    }
+    return r + `<circle cx="${x}" cy="${y}" r="${6*k}" fill="${shade(man,-.25)}"/></g>`;
+  };
+  const cerniera = (x, y) => `<rect x="${x-7*k}" y="${y}" width="${14*k}" height="${62*k}" rx="${6*k}" fill="url(#${id}man)" filter="url(#${id}shs)"/>`;
+
+  /* --- ambiente --- */
+  if(amb){
+    o += `<rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" fill="${wall}"/>`;
+    o += `<rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}" fill="#000" filter="url(#${id}ruvido)" opacity=".22"/>`;
+    if(porta){
+      const yF = H, hF = bot;
+      o += `<rect x="${VB[0]}" y="${yF}" width="${VB[2]}" height="${hF}" fill="url(#${id}pav)"/>`;
+      const vx = L/2, vy = H - M*.9;
+      let d = "";
+      for(let i=-8;i<=8;i++){ const xb = L/2 + i*600*1.5; const t=(H+hF-vy)/(H-vy||1); d += `M${vx+(xb-vx)/t*1} ${H}L${xb} ${H+hF}`; }
+      [.12,.3,.55,.85].forEach(t=>{ d += `M${VB[0]} ${H+hF*t}H${VB[0]+VB[2]}`; });
+      const fc = id+"f";
+      o += `<clipPath id="${fc}"><rect x="${VB[0]}" y="${yF}" width="${VB[2]}" height="${hF}"/></clipPath><path d="${d}" clip-path="url(#${fc})" stroke="#000" stroke-opacity=".12" stroke-width="${2*k}"/>`;
+      o += `<rect x="${VB[0]}" y="${yF}" width="${VB[2]}" height="${hF*.25}" fill="url(#${id}ombra)" opacity=".6"/>`;
+      if(!est) o += `<rect x="${VB[0]}" y="${H-70}" width="${VB[2]}" height="70" fill="${shade(wall,-.07)}"/><rect x="${VB[0]}" y="${H-70}" width="${VB[2]}" height="${3*k}" fill="#fff" opacity=".5"/>`;
+    }
+    o += `<rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${porta?H-VB[1]:VB[3]}" fill="url(#${id}luce)"/>`;
+    // mazzetta / spalletta in ombra
+    const r = 26*k;
+    o += `<rect x="${-r}" y="${-r}" width="${L+2*r}" height="${H+r}" fill="${shade(wall,-.22)}"/>`;
+  }
+
+  /* --- serramento --- */
+  let s = `<g filter="url(#${id}sh)">` + ring(0,0,L,H,g.frames[0].t) + `</g>`;
+  g.mullions.filter(b=>!g.sashes.some(a=>b.x>=a.x && b.x<a.x+a.w && b.y>=a.y && b.y<a.y+a.h)).forEach(b=>{ s += barra(b); });
+  g.glasses.filter(v=>!v.sash).forEach(v=>{ s += vetroR(v); });
+  [...g.sashes].sort((a,b)=>(a.principale?1:0)-(b.principale?1:0)).forEach(sa=>{
+    s += `<g filter="url(#${id}sh)">` + ring(sa.x, sa.y, sa.w, sa.h, sa.t) + `</g>`;
+    g.glasses.filter(v=>v.sash===sa).forEach(v=>{ s += vetroR(v); });
+    g.panels.filter(p=>p.x>=sa.x && p.x<sa.x+sa.w).forEach(p=>{ s += pannello(p); });
+    g.mullions.filter(b=>b.dir==="h" && b.x>=sa.x && b.x<sa.x+sa.w && b.y>sa.y && b.y<sa.y+sa.h).forEach(b=>{ s += barra(b); });
+    if(!est){
+      if(sa.mode==="battente"){
+        const hx = sa.cerniere==="sx" ? sa.x : sa.x+sa.w;
+        s += cerniera(hx, sa.y+70*k) + cerniera(hx, sa.y+sa.h-130*k);
+        if(sa.principale) s += manigliaR(sa.cerniere==="sx" ? sa.x+sa.w-sa.t/2 : sa.x+sa.t/2, sa.y+sa.h/2 - (porta?sa.h*.03:0), "v");
+      } else if(sa.mode==="vasistas"){
+        s += manigliaR(sa.x+sa.w/2, sa.y+sa.t/2, "h");
+      } else if(sa.mode==="scorrevole"){
+        s += manigliaR(sa.dir==="dx" ? sa.x+sa.t/2 : sa.x+sa.w-sa.t/2, sa.y+sa.h/2, "v", it.tipo==="alzante" ? 300 : 160);
+      }
+    }
+  });
+  o += est ? `<g transform="translate(${L} 0) scale(-1 1)">${s}</g>` : s;
+
+  /* --- davanzale / soglia --- */
+  if(amb && !porta){
+    o += `<rect x="-90" y="${H}" width="${L+180}" height="${M*.05}" fill="url(#${id}ombra)" transform="translate(0 ${40})"/>`;
+    o += `<rect x="-90" y="${H}" width="${L+180}" height="40" fill="url(#${id}marmo)" stroke="#000" stroke-opacity=".2" stroke-width="${k}"/>`;
+    o += `<path d="M${-60} ${H+12} q ${L*.3} 10 ${L*.6} 2 t ${L*.5} 8 M${L*.2} ${H+28} q ${L*.2} -6 ${L*.5} 0" stroke="#bdb5aa" stroke-width="${1.2*k}" fill="none" opacity=".6"/>`;
+  } else if(amb && porta){
+    o += `<rect x="-40" y="${H}" width="${L+80}" height="22" fill="url(#${id}marmo)" stroke="#000" stroke-opacity=".2" stroke-width="${k}"/>`;
+  }
+  return o + "</svg>";
+}
+
+function exportPNG(svgStr, name){
+  const vb = svgStr.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
+  const W = 2400, Hp = Math.round(W*vb[3]/vb[2]);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width=W; c.height=Hp;
+    const x = c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,Hp); x.drawImage(img,0,0,W,Hp);
+    c.toBlob(b=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }, "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr.replace("<svg ", `<svg width="${W}" height="${Hp}" `));
+}
+
+/* =========================================================================
+   CONFIGURATORE GUIDATO
+   ========================================================================= */
+let step = 0, rLato = "int", rAmb = true;
+
+function nomeVetro(it, g, v){
+  if(!v.sash) return it.tipo==="sopraluce" ? "Sopraluce fisso" : "Vetro fisso";
+  const n = g.sashes.length;
+  const nomi = n===1 ? ["Anta"] : n===2 ? ["Anta sinistra","Anta destra"] : ["Anta sinistra","Anta centrale","Anta destra"];
+  return nomi[v.sash.idx] + (v.sash.mode==="fissoScorr" ? " (fissa)" : "");
+}
+
+function renderWiz(){
+  const it = cur();
+  $("#wiz-pos").innerHTML = P.items.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.pos)} — ${esc(i.nome)} (${i.L}×${i.H})</option>`).join("");
+  document.querySelectorAll("#steps button").forEach(b=>{
+    const n = +b.dataset.step; b.classList.toggle("done", n<step);
+    if(n===step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+  });
+  if(!it){ $("#wiz-form").innerHTML = "<p class='muted'>Nessun serramento: premete «Nuovo serramento».</p>"; $("#wiz-prev").innerHTML=""; return; }
+  $("#wiz-form").innerHTML = [stepMisure, stepVetri, stepColore, stepRender][step](it);
+  $("#wiz-back").disabled = step===0;
+  $("#wiz-next").textContent = step===3 ? "Vai al preventivo →" : "Avanti →";
+  refreshWiz();
+}
+
+function refreshWiz(){
+  const it = cur(); if(!it) return;
+  const g = calcola(it), isR = step>=2;
+  $(".wiz-prev").classList.toggle("render", isR);
+  $("#wiz-tools").innerHTML = isR ? `
+    <div class="seg" style="background:var(--surface)"><button data-lato="int" aria-pressed="${rLato==="int"}">Vista interna</button><button data-lato="est" aria-pressed="${rLato==="est"}">Vista esterna</button></div>
+    <label class="check" style="background:var(--surface);padding:5px 9px;border-radius:6px;border:1px solid var(--line);margin:0"><input type="checkbox" id="r-amb" ${rAmb?"checked":""}> Parete</label>
+    <button class="btn btn--sm" id="r-png">Scarica immagine</button>` : "";
+  $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
+  const res = $("#wiz-res");
+  if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===3 ? risFinale(it,g) : "";
+  $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · Uw ${r2(g.Uw)} · ${eur(g.prezzo.unit)} cad.`;
+  const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H})`;
+  save();
+}
+
+const segB = (it,k,v,l) => `<button data-set="${k}" data-val="${v}" aria-pressed="${it[k]===v}">${l}</button>`;
+const avvisi = g => g.warns.length ? `<div style="display:grid;gap:6px;margin-top:10px">${g.warns.map(([t,m])=>`<div class="alert ${t}">${esc(m)}</div>`).join("")}</div>` : "";
+
+function stepMisure(it){
+  const vano = it.misuraDa==="vano";
+  const isAnte = ["anta1","anta2","anta3","sopraluce","fissoanta"].includes(it.tipo);
+  const showLato = ["anta1","anta2","fissoanta","alzante"].includes(it.tipo);
+  const latoLabel = it.tipo==="anta1" ? "Cerniere (vista interna)" : it.tipo==="fissoanta" ? "Posizione anta" : it.tipo==="alzante" ? "Anta mobile" : "Anta con maniglia";
+  const sistOpts = Object.entries(MATERIALI).map(([m,n])=>`<optgroup label="${n}">`+listino.sistemi.filter(s=>s.mat===m).map(s=>`<option value="${s.id}" ${s.id===it.sistema?"selected":""}>${esc(s.nome)}</option>`).join("")+"</optgroup>").join("");
+  return `<h2>1 · Misure del serramento</h2>
+  <p class="lead">Scegliete la tipologia e inserite le misure. Il programma calcola subito ante, vetri e fermavetri.</p>
+  <fieldset><h3>Tipologia</h3><div class="types">
+    ${Object.entries(TIPI).map(([k,t])=>`<button class="type" data-tipo="${k}" aria-pressed="${k===it.tipo}">${iconaTipo(k)}${t.nome}</button>`).join("")}
+  </div></fieldset>
+  <fieldset><h3>Misure (mm)</h3>
+    <label>Le misure che inserisco sono</label>
+    <div class="seg" style="margin-bottom:10px">${segB(it,"misuraDa","serramento","Del serramento")}${segB(it,"misuraDa","vano","Del vano muro")}</div>
+    <div class="fields">
+      ${vano ? `<div><label>Larghezza vano</label><input data-k="vanoL" type="number" step="5" value="${it.vanoL}"></div>
+               <div><label>Altezza vano</label><input data-k="vanoH" type="number" step="5" value="${it.vanoH}"></div>
+               <div class="full"><label>Gioco di posa per lato (mm)</label><input data-k="gioco" type="number" step="1" min="0" value="${it.gioco}"></div>`
+             : `<div><label>Larghezza L</label><input data-k="L" type="number" step="5" min="300" value="${it.L}"></div>
+               <div><label>Altezza H</label><input data-k="H" type="number" step="5" min="300" value="${it.H}"></div>`}
+      ${it.tipo==="sopraluce"?`<div class="full"><label>Altezza sopraluce (luce vetro)</label><input data-k="sopraluceH" type="number" step="5" value="${it.sopraluceH}"></div>`:""}
+      ${it.tipo==="fissoanta"?`<div class="full"><label>Larghezza parte fissa (luce)</label><input data-k="fissoL" type="number" step="5" value="${it.fissoL}"></div>`:""}
+      ${isAnte?`<div class="full"><label>Zoccolo cieco in basso, mm (0 = tutto vetro)</label><input data-k="zoccolo" type="number" step="10" min="0" value="${it.zoccolo}"></div>`:""}
+    </div>
+  </fieldset>
+  ${showLato||isAnte?`<fieldset><h3>Apertura</h3><div class="fields">
+    ${showLato?`<div class="full"><label>${latoLabel}</label><div class="seg">${segB(it,"apertura","sx","Sinistra")}${segB(it,"apertura","dx","Destra")}</div></div>`:""}
+    ${isAnte?`<label class="check full"><input type="checkbox" data-k="ribalta" ${it.ribalta?"checked":""}> Anta-ribalta</label>`:""}
+  </div></fieldset>`:""}
+  <fieldset><h3>Sistema di profili</h3><select data-k="sistema">${sistOpts}</select></fieldset>
+  <fieldset><h3>Riferimento</h3><div class="fields">
+    <div><label>Locale</label><input data-k="nome" value="${esc(it.nome)}"></div>
+    <div><label>Quantità</label><input data-k="qta" type="number" min="1" value="${it.qta}"></div>
+  </div></fieldset>
+  <div id="wiz-res"></div>`;
+}
+function risMisure(it, g){
+  const ante = g.sashes.map(s=>`${r0(s.w)} × ${r0(s.h)}`);
+  return `<div class="result"><h4>Serramento</h4><div class="big">${it.L} × ${it.H} mm</div>
+    ${it.misuraDa==="vano"?`<div class="muted">da vano ${it.vanoL} × ${it.vanoH} meno ${it.gioco} mm per lato</div>`:""}
+    ${ante.length?`<div style="margin-top:6px">Ante: ${ante.map(a=>`<b>${a}</b>`).join(" · ")} mm</div>`:""}
+    <div class="muted" style="margin-top:4px">Telaio ${g.frames[0].t} mm · anta ${g.S.wa} mm · ${g.glasses.length} vetr${g.glasses.length===1?"o":"i"}</div></div>${avvisi(g)}`;
+}
+
+function stepVetri(it){
+  return `<h2>2 · Vetri e fermavetri</h2>
+  <p class="lead">Misure calcolate dalle dimensioni del serramento e dal sistema scelto. I numeri corrispondono a quelli sul disegno.</p>
+  <fieldset><h3>Vetrocamera</h3><div class="fields">
+    <div class="full"><label>Composizione</label><select data-k="vetro">${VETRI.map(v=>`<option value="${v.id}" ${v.id===it.vetro?"selected":""}>${esc(v.nome)} — ${v.pacco} mm</option>`).join("")}</select></div>
+    <div class="full"><label>Canalina</label><select data-k="canalina">${Object.entries(CANALINE).map(([k,c])=>`<option value="${k}" ${k===it.canalina?"selected":""}>${c.nome}</option>`).join("")}</select></div>
+  </div></fieldset>
+  <div id="wiz-res"></div>`;
+}
+function risVetri(it, g){
+  const q = +it.qta||1;
+  let mlFv = 0, mq = 0, kg = 0;
+  const cards = g.glasses.map((v,i)=>{
+    mlFv += 2*(v.vw+v.vh)/1000; mq += v.w*v.h/1e6; kg += v.w*v.h/1e6*g.V.spess*2.5;
+    return `<div class="result"><h4><span><span class="badge">${i+1}</span> ${nomeVetro(it,g,v)}</span><span class="muted">${g.V.pacco} mm</span></h4>
+      <div class="big">${r0(v.w)} × ${r0(v.h)} mm</div>
+      <div class="muted">misura vetro da ordinare · luce visibile ${r0(v.vw)} × ${r0(v.vh)}</div>
+      <table style="margin-top:6px"><thead><tr><th>Fermavetro</th><th class="right">Pz</th><th class="right">Lunghezza</th><th>Taglio</th></tr></thead><tbody>
+        <tr><td>Orizzontali</td><td class="right num">2</td><td class="right num">${r0(v.vw)} mm</td><td>45° / 45°</td></tr>
+        <tr><td>Verticali</td><td class="right num">2</td><td class="right num">${r0(v.vh)} mm</td><td>45° / 45°</td></tr>
+      </tbody></table></div>`;
+  }).join("");
+  const pan = g.panels.map(p=>{ mlFv += 2*(p.w+p.h)/1000; return `<div class="result"><h4>Pannello zoccolo</h4><div class="big">${r0(p.w+2*g.S.sede)} × ${r0(p.h+2*g.S.sede)} mm</div>
+    <div class="muted">fermavetri: 2 × ${r0(p.w)} + 2 × ${r0(p.h)} mm a 45°</div></div>`; }).join("");
+  return cards + pan + `<div class="result" style="background:var(--accent-soft);border-color:transparent">
+      <h4>Riepilogo ${q>1?`(× ${q} serramenti)`:"per serramento"}</h4>
+      <table><tbody>
+        <tr><td>Profilo fermavetro</td><td class="right"><b>${g.fvNome}</b></td></tr>
+        <tr><td>Fermavetri totali</td><td class="right num">${r1(mlFv*q)} m</td></tr>
+        <tr><td>Vetro totale</td><td class="right num">${r2(mq*q)} m²</td></tr>
+        <tr><td>Peso vetri</td><td class="right num">${r1(kg*q)} kg</td></tr>
+      </tbody></table>
+      <div class="muted" style="margin-top:6px;font-size:12px">Fermavetro = sede vetro ${g.S.battuta} mm − vetrocamera ${g.V.pacco} mm − guarnizioni 4 mm. Vetro = luce + ${g.S.sede} mm di sede per lato.</div>
+    </div>${avvisi(g)}`;
+}
+
+function stepColore(it){
+  const sw = (k, list, extra="") => `<div class="swatches">${extra}${list.map(c=>`<button class="sw ${c.legno?"wood":""}" data-set="${k}" data-val="${c.id}" aria-pressed="${it[k]===c.id}"><i style="background-color:${c.hex}"></i>${esc(c.nome)}${c.sup?`<br><span class="muted">+${c.sup}%</span>`:""}</button>`).join("")}</div>`;
+  return `<h2>3 · Colore e finiture</h2>
+  <p class="lead">Scegliete i colori: il render a destra si aggiorna subito. Con «Vista esterna» vedete il lato verso fuori.</p>
+  <fieldset><h3>Colore interno</h3>${sw("colore", COLORI)}</fieldset>
+  <fieldset><h3>Colore esterno</h3>${sw("coloreEst", COLORI, `<button class="sw" data-set="coloreEst" data-val="" aria-pressed="${!it.coloreEst}"><i style="background:linear-gradient(135deg,${colore(it.colore).hex} 50%,#fff 50%)"></i>Uguale all'interno</button>`)}</fieldset>
+  <fieldset><h3>Maniglia e cerniere</h3>${sw("maniglia", MANIGLIE)}</fieldset>`;
+}
+
+function stepRender(it){
+  return `<h2>4 · Serramento finito</h2>
+  <p class="lead">Render del serramento nella parete. Potete scaricarlo come immagine e mandarlo al cliente.</p>
+  <div id="wiz-res"></div>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn btn--accent" id="r-png2">Scarica immagine</button>
+    <button class="btn" id="r-new">+ Nuovo serramento</button>
+    <button class="btn" data-goto="0">Modifica misure</button>
+  </div>`;
+}
+function risFinale(it, g){
+  const ce = it.coloreEst && it.coloreEst!==it.colore ? colore(it.coloreEst).nome : "uguale all'interno";
+  return `<div class="result"><table><tbody>
+    <tr><td>Tipologia</td><td><b>${TIPI[it.tipo].nome}</b>${g.sashes.some(s=>s.ribalta)?", anta-ribalta":""}</td></tr>
+    <tr><td>Misure</td><td><b>${it.L} × ${it.H} mm</b> · ${it.qta} pz</td></tr>
+    <tr><td>Sistema</td><td>${esc(g.S.nome)}</td></tr>
+    <tr><td>Vetro</td><td>${esc(g.V.nome)}</td></tr>
+    <tr><td>Colore</td><td>${esc(colore(it.colore).nome)} interno, ${esc(ce)} esterno</td></tr>
+    <tr><td>Maniglia</td><td>${esc(finManiglia(it.maniglia).nome)}</td></tr>
+    <tr><td>Uw</td><td>${r2(g.Uw)} W/m²K ${g.Uw<=g.limite?"✓ detraibile zona "+P.commessa.zona:"— oltre limite zona "+P.commessa.zona}</td></tr>
+    <tr><td>Prezzo</td><td><b>${eur(g.prezzo.unit)}</b> cad. · totale ${eur(g.prezzo.tot)}</td></tr>
+  </tbody></table></div>${avvisi(g)}`;
+}
+
+/* eventi configuratore */
+function applicaVano(it){ if(it.misuraDa==="vano"){ it.L = Math.max(0,(+it.vanoL)-2*(+it.gioco)); it.H = Math.max(0,(+it.vanoH)-2*(+it.gioco)); } }
+$("#wiz-form").addEventListener("input", e=>{
+  const k = e.target.dataset.k; if(!k) return; const it = cur();
+  it[k] = e.target.type==="checkbox" ? e.target.checked : e.target.type==="number" ? +e.target.value : e.target.value;
+  applicaVano(it);
+  if(e.target.type==="number" && !(+e.target.value>0) && k!=="zoccolo" && k!=="gioco") return;
+  refreshWiz();
+});
+$("#wiz-form").addEventListener("click", e=>{
+  const it = cur(); if(!it) return;
+  const t = e.target.closest("[data-tipo]"), sv = e.target.closest("[data-set]"), go = e.target.closest("[data-goto]");
+  if(t){ it.tipo = t.dataset.tipo; renderWiz(); }
+  else if(sv){
+    const k = sv.dataset.set, v = sv.dataset.val;
+    if(k==="misuraDa" && v==="vano" && it.misuraDa!=="vano"){ it.vanoL = it.L + 2*it.gioco; it.vanoH = it.H + 2*it.gioco; }
+    it[k] = v; applicaVano(it); renderWiz();
+  }
+  else if(go){ step = +go.dataset.goto; renderWiz(); }
+  else if(e.target.id==="r-png2") scaricaRender();
+  else if(e.target.id==="r-new") nuovoDaWiz();
+});
+$("#wiz-tools").addEventListener("click", e=>{
+  const l = e.target.closest("[data-lato]");
+  if(l){ rLato = l.dataset.lato; refreshWiz(); }
+  if(e.target.id==="r-png") scaricaRender();
+});
+$("#wiz-tools").addEventListener("change", e=>{ if(e.target.id==="r-amb"){ rAmb = e.target.checked; refreshWiz(); } });
+function scaricaRender(){ const it=cur(); exportPNG(renderReale(it,{lato:rLato,ambiente:rAmb}), `${it.pos}-${it.nome}-${rLato==="est"?"esterno":"interno"}.png`.replace(/\s+/g,"_")); }
+function nuovoDaWiz(){ const it = nuovoItem(P.items.length+1); P.items.push(it); sel = it.id; step = 0; renderWiz(); }
+$("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
+$("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
+$("#wiz-next").onclick = ()=>{ if(step<3){ step++; renderWiz(); } else show("preventivo"); };
+$("#wiz-pos").onchange = e=>{ sel = e.target.value; renderWiz(); };
+$("#wiz-new").onclick = nuovoDaWiz;
+
+/* =========================================================================
    NAVIGAZIONE, FILE, STAMPA
    ========================================================================= */
-const RENDER = { editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
+const RENDER = { wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
 function show(view){
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.view===view));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
@@ -919,7 +1343,7 @@ $("#file").onchange=async e=>{
   e.target.value="";
 };
 
-renderAll();
+show("wiz");
 </script>
 </body>
 </html>
