@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progettazione serramenti — Euroceramiche</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#f6f2ec;--surface:#fffdf9;--surface-2:#efe8de;--ink:#1f1b16;--ink-2:#5b534a;--ink-3:#8a8177;
+  --line:rgba(31,27,22,.12);--accent:#b5532f;--accent-ink:#fff;--accent-soft:#f3e1d7;
+  --ok:#2f7d4f;--ok-soft:#dcefe3;--warn:#a86a00;--warn-soft:#fbecd0;--err:#b3261e;--err-soft:#f9dedc;
+  --r-s:6px;--r:10px;--shadow:0 1px 2px rgba(31,27,22,.04),0 8px 24px -12px rgba(31,27,22,.18);
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:17px}h2{font-size:15px}h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:3px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);cursor:pointer;white-space:nowrap;transition:transform .12s,background .15s}
+.btn:hover{background:var(--surface-2)}.btn:active{transform:scale(.97)}
+.btn--accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn--accent:hover{background:#9e4626}
+.btn--sm{padding:4px 8px;font-size:12px}.btn--danger{color:var(--err)}
+.muted{color:var(--ink-3)}.num{font-variant-numeric:tabular-nums}.right{text-align:right}
+
+/* layout */
+header.top{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header.top .brand{display:flex;align-items:center;gap:10px}
+header.top .brand svg{width:26px;height:26px;color:var(--accent)}
+.tabs{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.tab{padding:7px 12px;border:0;background:none;border-radius:var(--r-s);cursor:pointer;color:var(--ink-2)}
+.tab[aria-selected=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+main{height:calc(100% - 57px)}
+.view{display:none;height:100%}.view.active{display:block}
+.editor{display:grid;grid-template-columns:250px 1fr 330px;height:100%}
+.col{overflow:auto;padding:14px;border-right:1px solid var(--line)}
+.col:last-child{border-right:0;background:var(--surface)}
+.canvas{display:flex;flex-direction:column;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(31,27,22,.035) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(31,27,22,.035) 23px 24px)}
+.canvas{min-height:0;overflow:auto}
+.canvas .stage{flex:1 1 0;position:relative;min-height:320px}
+.canvas .stage>svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:0 14px 14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}
+.kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.warns{padding:0 14px 14px;display:grid;gap:6px}
+.alert{padding:7px 10px;border-radius:var(--r-s);font-size:13px}
+.alert.warn{background:var(--warn-soft);color:#6b4500}.alert.err{background:var(--err-soft);color:var(--err)}.alert.ok{background:var(--ok-soft);color:var(--ok)}
+
+.poslist{display:grid;gap:6px;margin:10px 0}
+.pos{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:left}
+.pos[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pos svg{width:54px;height:54px}
+.pos small{display:block;color:var(--ink-3)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields .full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0 0 16px}
+fieldset>h3{margin-bottom:8px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.type{padding:6px 4px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);cursor:pointer;font-size:11px;text-align:center}
+.type svg{display:block;width:38px;height:38px;margin:0 auto 2px}
+.type[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden}
+.seg button{flex:1;border:0;background:var(--surface);padding:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+
+.page{max-width:1100px;margin:0 auto;padding:20px 16px 60px;height:100%;overflow:auto}
+.page-wrap{height:100%;overflow:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600}
+tfoot td{font-weight:600;border-bottom:0}
+.bars{display:grid;gap:4px;margin-top:8px}
+.bar{display:flex;height:18px;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--surface-2) 0 4px,#e3d9cc 4px 8px)}
+.bar i{display:block;height:100%;background:var(--accent);opacity:.85;border-right:2px solid var(--surface);font-style:normal;color:#fff;font-size:10px;line-height:18px;padding-left:3px;overflow:hidden;white-space:nowrap}
+.quote-item{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.quote-item svg{width:200px;height:200px}
+.totals{margin-left:auto;max-width:340px}
+.totals td{border:0;padding:3px 0}
+.totals tr.grand td{font-size:18px;font-weight:700;border-top:2px solid var(--ink);padding-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.print-head{display:none}
+
+@media (max-width:1000px){
+  .editor{grid-template-columns:1fr;height:auto}
+  main{height:auto}.view.active{height:auto}
+  .col{border-right:0;border-bottom:1px solid var(--line)}
+  .canvas .stage{min-height:360px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11px}
+  header.top,.no-print{display:none!important}
+  main,.view.active,.page,.page-wrap{height:auto;overflow:visible}
+  .view{display:none!important}.view.printing{display:block!important}
+  .card{box-shadow:none;border:0;padding:0}
+  .print-head{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M3 12h18"/></svg>
+    <div><h1>Progettazione serramenti</h1><div class="muted" style="font-size:12px" id="hdr-commessa">Nuova commessa</div></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-view="editor" aria-selected="true">Disegno</button>
+    <button class="tab" role="tab" data-view="commessa">Commessa</button>
+    <button class="tab" role="tab" data-view="taglio">Distinta di taglio</button>
+    <button class="tab" role="tab" data-view="materiali">Vetri e ferramenta</button>
+    <button class="tab" role="tab" data-view="preventivo">Preventivo</button>
+    <button class="tab" role="tab" data-view="listino">Listino e sistemi</button>
+  </nav>
+  <div class="actions">
+    <button class="btn btn--sm" id="btn-new">Nuovo</button>
+    <button class="btn btn--sm" id="btn-open">Apri…</button>
+    <button class="btn btn--sm" id="btn-save">Salva file</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== EDITOR ===================== -->
+  <section class="view active" id="view-editor">
+    <div class="editor">
+      <aside class="col">
+        <h3>Posizioni</h3>
+        <div class="poslist" id="poslist"></div>
+        <div class="actions">
+          <button class="btn btn--accent btn--sm" id="btn-add">+ Aggiungi</button>
+          <button class="btn btn--sm" id="btn-dup">Duplica</button>
+          <button class="btn btn--sm btn--danger" id="btn-del">Elimina</button>
+        </div>
+      </aside>
+      <section class="canvas">
+        <div class="stage" id="stage"></div>
+        <div class="warns" id="warns"></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+      <aside class="col" id="props"></aside>
+    </div>
+  </section>
+
+  <!-- ===================== COMMESSA ===================== -->
+  <section class="view" id="view-commessa"><div class="page">
+    <div class="card">
+      <h2 style="margin-bottom:12px">Dati commessa</h2>
+      <div class="fields" id="commessa-fields"></div>
+    </div>
+  </div></section>
+
+  <!-- ===================== TAGLIO ===================== -->
+  <section class="view" id="view-taglio"><div class="page">
+    <div class="print-head"><b>Distinta di taglio</b><span class="ph-info"></span></div>
+    <div class="actions no-print" style="margin-bottom:12px">
+      <button class="btn btn--sm" data-print="taglio">Stampa</button>
+      <button class="btn btn--sm" id="btn-csv-taglio">Esporta CSV</button>
+    </div>
+    <div id="taglio"></div>
+  </div></section>
+
+  <!-- ===================== MATERIALI ===================== -->
+  <section class="view" id="view-materiali"><div class="page">
+    <div class="print-head"><b>Ordine vetri e ferramenta</b><span class="ph-info"></span></div>
+    <div class="actions no-print" style="margin-bottom:12px">
+      <button class="btn btn--sm" data-print="materiali">Stampa</button>
+      <button class="btn btn--sm" id="btn-csv-vetri">Esporta CSV vetri</button>
+    </div>
+    <div id="materiali"></div>
+  </div></section>
+
+  <!-- ===================== PREVENTIVO ===================== -->
+  <section class="view" id="view-preventivo"><div class="page">
+    <div class="actions no-print" style="margin-bottom:12px">
+      <button class="btn btn--accent btn--sm" data-print="preventivo">Stampa / PDF</button>
+    </div>
+    <div class="card" id="preventivo"></div>
+  </div></section>
+
+  <!-- ===================== LISTINO ===================== -->
+  <section class="view" id="view-listino"><div class="page">
+    <div class="card">
+      <h2>Listino prezzi</h2>
+      <p class="muted" style="margin:4px 0 12px">I prezzi sono di esempio: inserite i vostri. Vengono salvati in questo browser.</p>
+      <div id="listino"></div>
+    </div>
+    <div class="card">
+      <h2>Sistemi di profili</h2>
+      <p class="muted" style="margin:4px 0 12px">Quote in mm. <b>Vista telaio</b> e <b>vista anta</b>: larghezza del profilo in prospetto. <b>Sovrapposizione</b>: quanto l'anta copre il telaio. <b>Sede vetro</b>: quanto il vetro entra nel profilo, per lato.</p>
+      <div id="sistemi" style="overflow:auto"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn--sm btn--danger" id="btn-reset-listino">Ripristina valori predefiniti</button>
+    </div>
+  </div></section>
+</main>
+
+<script>
+"use strict";
+/* =========================================================================
+   DATI DI BASE
+   ========================================================================= */
+const MATERIALI = { pvc:"PVC", alu:"Alluminio a taglio termico", legno:"Legno", legnoalu:"Legno-alluminio" };
+
+const DEFAULT_SISTEMI = [
+  { id:"pvc70",  mat:"pvc",      nome:"PVC 70 – 5 camere",            wt:62, wa:78, sovr:8,  sede:14, uf:1.30, kgm:1.6, maxL:1300, maxH:2400, maxKg:100, sald:3 },
+  { id:"pvc82",  mat:"pvc",      nome:"PVC 82 – 7 camere",            wt:66, wa:82, sovr:8,  sede:15, uf:1.00, kgm:1.9, maxL:1400, maxH:2500, maxKg:120, sald:3 },
+  { id:"alu65",  mat:"alu",      nome:"Alluminio TT 65",              wt:52, wa:70, sovr:6,  sede:12, uf:2.20, kgm:1.5, maxL:1400, maxH:2600, maxKg:130, sald:0 },
+  { id:"alu75",  mat:"alu",      nome:"Alluminio TT 75 alto isolamento", wt:55, wa:74, sovr:6, sede:13, uf:1.60, kgm:1.8, maxL:1500, maxH:2800, maxKg:150, sald:0 },
+  { id:"leg68",  mat:"legno",    nome:"Legno lamellare 68",           wt:56, wa:80, sovr:12, sede:14, uf:1.40, kgm:2.0, maxL:1200, maxH:2400, maxKg:100, sald:0 },
+  { id:"leg78",  mat:"legno",    nome:"Legno lamellare 78",           wt:60, wa:84, sovr:12, sede:15, uf:1.20, kgm:2.3, maxL:1300, maxH:2500, maxKg:120, sald:0 },
+  { id:"la80",   mat:"legnoalu", nome:"Legno-alluminio 80",           wt:62, wa:86, sovr:12, sede:15, uf:1.25, kgm:2.6, maxL:1300, maxH:2600, maxKg:130, sald:0 }
+];
+
+const TIPI = {
+  fisso:     { nome:"Fisso" },
+  anta1:     { nome:"1 anta" },
+  anta2:     { nome:"2 ante" },
+  anta3:     { nome:"3 ante" },
+  vasistas:  { nome:"Vasistas" },
+  scorrevole:{ nome:"Scorrevole" },
+  alzante:   { nome:"Alzante scorr." },
+  sopraluce: { nome:"2 ante + sopraluce" },
+  fissoanta: { nome:"Anta + fisso" }
+};
+
+const VETRI = [
+  { id:"d4164",  nome:"4 / 16 Ar / 4 basso emissivo",              ug:1.1, spess:8,    stratif:false, camere:1 },
+  { id:"d33164", nome:"33.1 / 16 Ar / 4 BE (sicurezza 1 lato)",   ug:1.1, spess:10.4, stratif:true,  camere:1 },
+  { id:"d33133", nome:"33.1 / 14 Ar / 33.1 BE (sicurezza 2 lati)",ug:1.1, spess:12.8, stratif:true,  camere:1 },
+  { id:"dsol",   nome:"4 / 16 Ar / 4 selettivo controllo solare", ug:1.0, spess:8,    stratif:false, camere:1 },
+  { id:"t4",     nome:"4 / 12 Ar / 4 / 12 Ar / 4 BE (triplo)",     ug:0.7, spess:12,   stratif:false, camere:2 },
+  { id:"t33",    nome:"33.1 / 12 Ar / 4 / 12 Ar / 33.1 BE (triplo)",ug:0.6,spess:16.8, stratif:true,  camere:2 }
+];
+
+const CANALINE = { alu:{ nome:"Alluminio", psi:[0.08,0.08] }, warm:{ nome:"Warm edge", psi:[0.04,0.035] } };
+
+const COLORI = [
+  { id:"bianco",  nome:"Bianco RAL 9010",        hex:"#f3f2ee", sup:0 },
+  { id:"crema",   nome:"Avorio RAL 1013",        hex:"#e8dfc8", sup:10 },
+  { id:"antr",    nome:"Grigio antracite RAL 7016", hex:"#3a4045", sup:15 },
+  { id:"marrone", nome:"Testa di moro RAL 8017", hex:"#4a3530", sup:15 },
+  { id:"noce",    nome:"Effetto noce",           hex:"#6d4a2c", sup:20 },
+  { id:"rovere",  nome:"Effetto rovere",         hex:"#b38d5e", sup:20 }
+];
+
+/* Limiti Uw (W/m²K) — DM 6 agosto 2020, Allegato E (detrazioni) */
+const ZONE = { A:2.60, B:2.60, C:1.75, D:1.67, E:1.30, F:1.00 };
+
+const DEFAULT_LISTINO = {
+  baseMq:{ pvc:290, alu:430, legno:490, legnoalu:640 },
+  fattoreTipo:{ fisso:.75, anta1:1, anta2:1.08, anta3:1.12, vasistas:1, scorrevole:1.25, alzante:1.85, sopraluce:1.1, fissoanta:.95 },
+  minMq:1.5, vetroMq:{ d4164:0, d33164:35, d33133:60, dsol:40, t4:70, t33:120 },
+  ribaltaAnta:55, warmMl:4, zanzariera:95, soglia:60, posa:90, zoccoloMq:60,
+  barra:6500, lama:4, sconto:0, iva:10
+};
+
+/* =========================================================================
+   STATO
+   ========================================================================= */
+const LS_KEY = "serramenti.progetto.v1", LS_LIST = "serramenti.listino.v1";
+const clone = o => JSON.parse(JSON.stringify(o));
+let listino = loadLS(LS_LIST) || { prezzi:clone(DEFAULT_LISTINO), sistemi:clone(DEFAULT_SISTEMI) };
+let P = loadLS(LS_KEY) || nuovoProgetto();
+let sel = P.items[0]?.id;
+
+function loadLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(P)); }
+function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(listino)); }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+
+function nuovoProgetto(){
+  return {
+    commessa:{ numero:"C-"+new Date().getFullYear()+"-001", data:new Date().toISOString().slice(0,10), cliente:"", indirizzo:"", cantiere:"", telefono:"", zona:"C", note:"" },
+    items:[ nuovoItem(1) ]
+  };
+}
+function nuovoItem(n){
+  return { id:uid(), pos:"P"+String(n).padStart(2,"0"), nome:"Finestra", qta:1, tipo:"anta2", L:1200, H:1400,
+    sistema:"pvc70", colore:"bianco", coloreEst:"", vetro:"d4164", canalina:"warm", ribalta:true, apertura:"dx",
+    zoccolo:0, sopraluceH:400, fissoL:500, soglia:false, zanzariera:false, posa:true, note:"" };
+}
+const sistema = id => listino.sistemi.find(s=>s.id===id) || listino.sistemi[0];
+const vetro = id => VETRI.find(v=>v.id===id) || VETRI[0];
+const colore = id => COLORI.find(c=>c.id===id) || COLORI[0];
+const cur = () => P.items.find(i=>i.id===sel);
+
+/* =========================================================================
+   MOTORE DI CALCOLO
+   Coordinate in mm, origine in alto a sinistra, vista dall'interno.
+   ========================================================================= */
+function calcola(it){
+  const S = sistema(it.sistema), V = vetro(it.vetro);
+  const L = +it.L, H = +it.H;
+  const g = { L, H, S, V, frames:[], sashes:[], glasses:[], panels:[], mullions:[], cuts:[], hw:[], warns:[] };
+  const wt = S.wt + (it.tipo==="alzante" ? 18 : 0); // telaio alzante più robusto
+
+  // telaio perimetrale
+  g.frames.push({ x:0, y:0, w:L, h:H, t:wt });
+  cut(g, "Telaio", L, 2, "45/45");
+  cut(g, "Telaio", H, 2, "45/45");
+  if(it.soglia && ["anta1","anta2","anta3","alzante","scorrevole"].includes(it.tipo))
+    g.hw.push(["Soglia ribassata in alluminio (L "+(L)+")",1]);
+
+  // vano interno del telaio
+  let vano = { x:wt, y:wt, w:L-2*wt, h:H-2*wt };
+
+  // sopraluce: traverso fisso nel telaio
+  if(it.tipo==="sopraluce"){
+    const sh = +it.sopraluceH;
+    const yT = wt + sh;
+    g.mullions.push({ x:wt, y:yT, w:L-2*wt, h:S.wt*0.9, dir:"h" });
+    cut(g, "Traverso telaio", L-2*wt, 1, "90/90");
+    fisso(g, it, { x:wt, y:wt, w:L-2*wt, h:sh });
+    vano = { x:wt, y:yT+S.wt*0.9, w:L-2*wt, h:H-wt-(yT+S.wt*0.9) };
+    ante(g, it, vano, 2);
+  } else if(it.tipo==="fissoanta"){
+    const fl = +it.fissoL;
+    const mw = S.wt*0.9;
+    const fissoSx = it.apertura==="dx"; // anta a destra → fisso a sinistra
+    const xm = fissoSx ? wt+fl : L-wt-fl-mw;
+    g.mullions.push({ x:xm, y:wt, w:mw, h:H-2*wt, dir:"v" });
+    cut(g, "Montante telaio", H-2*wt, 1, "90/90");
+    const vf = fissoSx ? { x:wt, y:wt, w:fl, h:H-2*wt } : { x:xm+mw, y:wt, w:fl, h:H-2*wt };
+    const va = fissoSx ? { x:xm+mw, y:wt, w:L-2*wt-fl-mw, h:H-2*wt } : { x:wt, y:wt, w:L-2*wt-fl-mw, h:H-2*wt };
+    fisso(g, it, vf);
+    ante(g, it, va, 1, fissoSx ? "dx" : "sx");
+  } else if(it.tipo==="fisso"){
+    fisso(g, it, vano);
+  } else if(it.tipo==="anta1" || it.tipo==="vasistas"){
+    ante(g, it, vano, 1);
+  } else if(it.tipo==="anta2"){
+    ante(g, it, vano, 2);
+  } else if(it.tipo==="anta3"){
+    ante(g, it, vano, 3);
+  } else {
+    scorrevoli(g, it, vano);
+  }
+
+  // ===== prestazioni termiche EN ISO 10077-1 =====
+  const Atot = L*H/1e6;
+  let Ag=0, lg=0, Ap=0;
+  g.glasses.forEach(v=>{ Ag += v.vw*v.vh/1e6; lg += 2*(v.vw+v.vh)/1000; });
+  g.panels.forEach(p=>{ Ap += p.w*p.h/1e6; });
+  const Af = Math.max(Atot-Ag-Ap, 0);
+  const psi = CANALINE[it.canalina].psi[V.camere-1];
+  const Up = 0.9;
+  g.Atot=Atot; g.Ag=Ag; g.Af=Af; g.lg=lg;
+  g.Uw = Atot ? (Ag*V.ug + Af*S.uf + Ap*Up + lg*psi)/Atot : 0;
+  g.limite = ZONE[P.commessa.zona];
+
+  // ===== pesi =====
+  g.sashes.forEach(s=>{
+    const vetri = g.glasses.filter(v=>v.sash===s);
+    const kgV = vetri.reduce((a,v)=>a + v.w*v.h/1e6*V.spess*2.5, 0);
+    s.kg = kgV + 2*(s.w+s.h)/1000*S.kgm;
+  });
+  const kgTelaio = 2*(L+H)/1000*S.kgm;
+  const kgFissi = g.glasses.filter(v=>!v.sash).reduce((a,v)=>a + v.w*v.h/1e6*V.spess*2.5, 0);
+  g.kg = kgTelaio + kgFissi + g.sashes.reduce((a,s)=>a+s.kg,0);
+
+  // ===== controlli =====
+  const maxKg = it.tipo==="alzante" ? 300 : it.tipo==="scorrevole" ? 160 : S.maxKg;
+  g.sashes.forEach((s,i)=>{
+    const n = "Anta "+(i+1);
+    if(it.tipo!=="alzante" && it.tipo!=="scorrevole"){
+      if(s.w > S.maxL) g.warns.push(["err", `${n}: larghezza ${r0(s.w)} mm oltre il massimo del sistema (${S.maxL} mm).`]);
+      if(s.h > S.maxH) g.warns.push(["err", `${n}: altezza ${r0(s.h)} mm oltre il massimo del sistema (${S.maxH} mm).`]);
+      if(s.w < 300) g.warns.push(["err", `${n}: larghezza ${r0(s.w)} mm troppo piccola per la ferramenta (min 300 mm).`]);
+      if(it.ribalta && s.mode==="battente" && s.w > s.h*1.1) g.warns.push(["warn", `${n}: anta più larga che alta, l'anta-ribalta potrebbe non essere realizzabile.`]);
+    }
+    if(s.kg > maxKg) g.warns.push(["err", `${n}: peso ${r1(s.kg)} kg oltre la portata della ferramenta (${maxKg} kg).`]);
+  });
+  g.glasses.forEach(v=>{
+    if(v.w<=0 || v.h<=0) g.warns.push(["err","Misure troppo piccole: il vetro non ha dimensioni valide."]);
+  });
+  if(H >= 1800 && !V.stratif)
+    g.warns.push(["warn","Altezza da porta-finestra: la UNI 7697 richiede vetro stratificato di sicurezza per le lastre vicine al pavimento."]);
+  if(g.limite && g.Uw > g.limite)
+    g.warns.push(["warn", `Uw ${r2(g.Uw)} W/m²K oltre il limite per le detrazioni in zona ${P.commessa.zona} (${g.limite.toFixed(2)}).`]);
+
+  // ===== prezzo =====
+  g.prezzo = prezzo(it, g);
+  return g;
+}
+
+function cut(g, profilo, len, qty, angoli){ g.cuts.push({ profilo, len:Math.round(len), qty, angoli }); }
+
+function fisso(g, it, v){
+  const S = g.S;
+  const vw = v.w, vh = v.h;
+  g.glasses.push({ x:v.x, y:v.y, vw, vh, w:vw+2*S.sede, h:vh+2*S.sede, sash:null, tipo:"Fisso" });
+  cut(g, "Fermavetro", vw, 2, "45/45");
+  cut(g, "Fermavetro", vh, 2, "45/45");
+}
+
+function ante(g, it, v, n, lato){
+  const S = g.S;
+  const sov = S.sovr;
+  const totW = v.w + 2*sov;
+  const incontro = n>1 ? S.wa*0.25 : 0;    // sormonto centrale tra ante
+  const sh = v.h + 2*sov;
+  const sw = (totW + (n-1)*incontro)/n;
+  const latoCerniere = lato || it.apertura;
+  for(let i=0;i<n;i++){
+    const x = v.x - sov + i*(sw - incontro);
+    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i };
+    if(it.tipo==="vasistas"){ s.mode="vasistas"; }
+    else {
+      s.mode="battente";
+      if(n===1) s.cerniere = latoCerniere;
+      else if(n===2) s.cerniere = i===0 ? "sx" : "dx";
+      else s.cerniere = i===2 ? "dx" : "sx";            // 3 ante: anta singola + coppia
+      s.principale = n===1 ? true : (n===2 ? (it.apertura==="dx" ? i===1 : i===0) : i!==1);
+      s.ribalta = it.ribalta && s.principale;
+    }
+    g.sashes.push(s);
+    cut(g, "Anta", sw, 2, "45/45");
+    cut(g, "Anta", sh, 2, "45/45");
+    if(n>1 && i<n-1) cut(g, "Riporto centrale", sh, 1, "90/90");
+
+    // vetro e pannello
+    const ix = x + S.wa, iy = s.y + S.wa, iw = sw - 2*S.wa, ih = sh - 2*S.wa;
+    const z = +it.zoccolo || 0;
+    if(z > 0 && it.tipo!=="vasistas"){
+      const tw = S.wa*0.8;
+      const gh = ih - z - tw;
+      addGlass(g, s, ix, iy, iw, gh);
+      g.mullions.push({ x:ix, y:iy+gh, w:iw, h:tw, dir:"h" });
+      g.panels.push({ x:ix, y:iy+gh+tw, w:iw, h:z });
+      cut(g, "Traverso anta", iw + 2*10, 1, "90/90");
+      cut(g, "Fermavetro", iw, 2, "45/45"); cut(g, "Fermavetro", z, 2, "45/45");
+      g.hw.push(["Pannello zoccolo coibentato "+r0(iw+2*S.sede)+" × "+r0(z+2*S.sede), 1]);
+    } else {
+      addGlass(g, s, ix, iy, iw, ih);
+    }
+
+    // ferramenta
+    if(s.mode==="vasistas"){
+      g.hw.push(["Cerniere vasistas", 2], ["Braccetti / compasso vasistas", 2], ["Maniglia", 1]);
+    } else {
+      const nc = sh > 1700 ? 3 : 2;
+      g.hw.push(["Cerniere anta", nc]);
+      if(s.principale){
+        g.hw.push([s.ribalta ? "Kit anta-ribalta (forbice, angolari)" : "Kit anta battente", 1]);
+        g.hw.push(["Cremonese / asta  "+classeAsta(sh), 1], ["Maniglia", 1]);
+      } else {
+        g.hw.push(["Catenaccio / leva anta secondaria", 1]);
+      }
+      const punti = Math.max(2, Math.ceil(2*(sw+sh)/800));
+      g.hw.push(["Punti di chiusura (nottolini + riscontri)", punti]);
+    }
+  }
+}
+function classeAsta(h){ const c=[600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600]; return "GR "+(c.find(x=>x>=h)||">2600"); }
+
+function addGlass(g, s, x, y, vw, vh){
+  const S = g.S;
+  g.glasses.push({ x, y, vw, vh, w:vw+2*S.sede, h:vh+2*S.sede, sash:s, tipo:"Anta" });
+  cut(g, "Fermavetro", vw, 2, "45/45");
+  cut(g, "Fermavetro", vh, 2, "45/45");
+}
+
+function scorrevoli(g, it, v){
+  const S = g.S;
+  const alz = it.tipo==="alzante";
+  const wa = S.wa + (alz ? 20 : 8);
+  const sov = S.sovr;
+  const sw = (v.w + 2*sov + wa)/2;      // le ante si incrociano per una vista anta
+  const sh = v.h + 2*sov - (alz ? 0 : 0);
+  for(let i=0;i<2;i++){
+    const x = i===0 ? v.x - sov : v.x + v.w + sov - sw;
+    const mobile = alz ? (it.apertura==="dx" ? i===1 : i===0) : true;
+    const s = { x, y:v.y-sov, w:sw, h:sh, idx:i, mode: mobile ? "scorrevole" : "fissoScorr", dir: i===0 ? "dx" : "sx", principale:mobile };
+    g.sashes.push(s);
+    cut(g, alz ? "Anta alzante" : "Anta scorrevole", sw, 2, "45/45");
+    cut(g, alz ? "Anta alzante" : "Anta scorrevole", sh, 2, "45/45");
+    const ix=x+wa, iy=s.y+wa, iw=sw-2*wa, ih=sh-2*wa;
+    g.glasses.push({ x:ix, y:iy, vw:iw, vh:ih, w:iw+2*S.sede, h:ih+2*S.sede, sash:s, tipo:"Anta" });
+    cut(g, "Fermavetro", iw, 2, "45/45"); cut(g, "Fermavetro", ih, 2, "45/45");
+    if(alz){
+      if(mobile) g.hw.push(["Kit alzante (carrelli, leva, chiusure)", 1], ["Maniglia alzante", 1]);
+      else g.hw.push(["Kit anta fissa alzante (staffe)", 1]);
+    } else {
+      g.hw.push(["Carrelli scorrevole", 2], ["Maniglia ad incasso / martellina", 1], ["Chiusura a gancio", 1]);
+    }
+  }
+  cut(g, alz ? "Binario alzante" : "Binario scorrevole", v.w, 1, "90/90");
+  g.hw.push(["Guarnizioni spazzolino (ml)", r1(4*(sw+sh)/1000)]);
+}
+
+function prezzo(it, g){
+  const p = listino.prezzi, S = g.S;
+  const mq = Math.max(g.Atot, p.minMq);
+  const base = (p.baseMq[S.mat]||0) * (p.fattoreTipo[it.tipo]||1) * mq;
+  const righe = [["Serramento "+MATERIALI[S.mat]+" "+r2(mq)+" m² fatt.", base]];
+  const col = colore(it.colore);
+  if(col.sup) righe.push(["Colore "+col.nome+" (+"+col.sup+"%)", base*col.sup/100]);
+  if(it.coloreEst && it.coloreEst!==it.colore){ const ce=colore(it.coloreEst); righe.push(["Bicolore esterno "+ce.nome+" (+12%)", base*.12]); }
+  const vmq = g.glasses.reduce((a,v)=>a+v.w*v.h/1e6,0);
+  const vp = (p.vetroMq[it.vetro]||0)*vmq;
+  if(vp) righe.push(["Vetro "+vetro(it.vetro).nome, vp]);
+  if(it.canalina==="warm") righe.push(["Canalina warm edge "+r1(g.lg)+" ml", p.warmMl*g.lg]);
+  const nRib = g.sashes.filter(s=>s.ribalta).length;
+  if(nRib) righe.push(["Anta-ribalta × "+nRib, p.ribaltaAnta*nRib]);
+  const pan = g.panels.reduce((a,x)=>a+x.w*x.h/1e6,0);
+  if(pan) righe.push(["Pannello zoccolo", Math.max(pan,.2)*p.zoccoloMq]);
+  if(it.soglia) righe.push(["Soglia ribassata", p.soglia]);
+  if(it.zanzariera) righe.push(["Zanzariera", p.zanzariera]);
+  if(it.posa) righe.push(["Posa in opera", p.posa]);
+  const unit = righe.reduce((a,r)=>a+r[1],0);
+  return { righe, unit, tot:unit*(+it.qta||1) };
+}
+
+/* =========================================================================
+   DISEGNO SVG
+   ========================================================================= */
+function svg(it, opt={}){
+  const g = calcola(it);
+  const dims = opt.dims!==false;
+  const pad = dims ? Math.max(g.L,g.H)*0.16 : Math.max(g.L,g.H)*0.04;
+  const W = g.L + pad*2, Hh = g.H + pad*2;
+  const col = colore(it.colore).hex;
+  const dark = isDark(col);
+  const stroke = "#2a2420", sw = Math.max(g.L,g.H)/380;
+  const fs = Math.max(g.L,g.H)/30;
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${W} ${Hh}" role="img" aria-label="${esc(it.pos+' '+TIPI[it.tipo].nome+' '+g.L+'×'+g.H)}" font-family="Inter,system-ui,sans-serif">`;
+  o += `<defs><linearGradient id="gl${it.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9edf5"/><stop offset=".55" stop-color="#bcdbe9"/><stop offset="1" stop-color="#cfe6f0"/></linearGradient></defs>`;
+  const R = (x,y,w,h,fill,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
+
+  g.frames.forEach(f=>{ o += R(f.x,f.y,f.w,f.h,col); o += R(f.x+f.t,f.y+f.t,f.w-2*f.t,f.h-2*f.t,shade(col,dark?.15:-.06)); });
+  g.mullions.forEach(m=>{ o += R(m.x,m.y,m.w,m.h,col); });
+  // vetri fissi (nel telaio) prima delle ante
+  g.glasses.filter(v=>!v.sash).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#gl${it.id})`); o += glare(v,sw); });
+  // ante: prima quelle "dietro"
+  const ord = [...g.sashes].sort((a,b)=>(a.principale?1:0)-(b.principale?1:0));
+  ord.forEach(s=>{
+    o += R(s.x,s.y,s.w,s.h,col);
+    g.glasses.filter(v=>v.sash===s).forEach(v=>{ o += R(v.x,v.y,v.vw,v.vh,`url(#gl${it.id})`); o += glare(v,sw); });
+    g.panels.filter(p=>p.x>=s.x && p.x<s.x+s.w).forEach(p=>{ o += R(p.x,p.y,p.w,p.h,shade(col,-.08)); });
+    g.mullions.filter(m=>m.dir==="h" && m.x>=s.x && m.x<s.x+s.w).forEach(m=>{ o += R(m.x,m.y,m.w,m.h,col); });
+    o += simbolo(s, g, sw, dark);
+  });
+
+  if(dims){
+    o += quota(0, g.H, g.L, g.H, pad*0.45, "h", g.L, fs, sw);
+    o += quota(g.L, 0, g.L, g.H, pad*0.45, "v", g.H, fs, sw);
+    // quote parziali
+    if(it.tipo==="sopraluce"){ const y=g.mullions[0].y+g.mullions[0].h/2; o += quota(0,0,0,y,-pad*0.45,"v",r0(y),fs*.85,sw); o += quota(0,y,0,g.H,-pad*0.45,"v",r0(g.H-y),fs*.85,sw); }
+    if(it.tipo==="fissoanta"){ const x=g.mullions[0].x+g.mullions[0].w/2; o += quota(0,0,x,0,-pad*0.45,"h",r0(x),fs*.85,sw); o += quota(x,0,g.L,0,-pad*0.45,"h",r0(g.L-x),fs*.85,sw); }
+    o += `<text x="${-pad*0.9}" y="${-pad*0.62}" font-size="${fs*1.05}" font-weight="600" fill="#1f1b16">${esc(it.pos)}</text>`;
+    o += `<text x="${g.L+pad*0.9}" y="${-pad*0.62}" font-size="${fs*.75}" fill="#8a8177" text-anchor="end">vista interna</text>`;
+  }
+  return o + "</svg>";
+}
+
+function glare(v, sw){
+  const x1=v.x+v.vw*.12, y1=v.y+v.vh*.30, x2=v.x+v.vw*.30, y2=v.y+v.vh*.12;
+  return `<path d="M${x1} ${y1}L${x2} ${y2}M${x1+v.vw*.06} ${y1+v.vh*.06}L${x2+v.vw*.06} ${y2+v.vh*.06}" stroke="#fff" stroke-opacity=".75" stroke-width="${sw*1.2}" stroke-linecap="round"/>`;
+}
+
+function simbolo(s, g, sw, dark){
+  const v = g.glasses.find(x=>x.sash===s); if(!v) return "";
+  const x0=v.x, y0=v.y, x1=v.x+v.vw, y1=v.y+v.vh;
+  // includo anche l'eventuale pannello nel campo del simbolo
+  const pan = g.panels.find(p=>p.x>=s.x && p.x<s.x+s.w);
+  const yb = pan ? pan.y+pan.h : y1, ym=(y0+yb)/2, xm=(x0+x1)/2;
+  const st = `stroke="#2a2420" stroke-width="${sw}" fill="none"`;
+  const dash = `stroke-dasharray="${sw*6} ${sw*4}"`;
+  const hc = dark ? "#d9d4cc" : "#3a332d";
+  let o = "";
+  // convenzione: il vertice del triangolo indica il lato delle cerniere
+  if(s.mode==="battente"){
+    if(s.cerniere==="sx") o += `<path d="M${x1} ${y0}L${x0} ${ym}L${x1} ${yb}" ${st}/>`;
+    else o += `<path d="M${x0} ${y0}L${x1} ${ym}L${x0} ${yb}" ${st}/>`;
+    if(s.ribalta) o += `<path d="M${x0} ${y0}L${xm} ${yb}L${x1} ${y0}" ${st} ${dash}/>`;
+    if(s.principale){
+      const hx = s.cerniere==="sx" ? s.x+s.w-g.S.wa/2 : s.x+g.S.wa/2;
+      o += maniglia(hx, s.y+s.h/2, g, hc, "v");
+    }
+  } else if(s.mode==="vasistas"){
+    o += `<path d="M${x0} ${y0}L${xm} ${yb}L${x1} ${y0}" ${st}/>`;
+    o += maniglia(s.x+s.w/2, s.y+g.S.wa/2, g, hc, "h");
+  } else if(s.mode==="scorrevole"){
+    const ay = ym, len = (x1-x0)*.45, dir = s.dir==="dx" ? 1 : -1;
+    const ax = xm - dir*len/2, bx = xm + dir*len/2, hs = Math.max(g.L,g.H)/45;
+    o += `<path d="M${ax} ${ay}L${bx} ${ay}M${bx-dir*hs} ${ay-hs*.6}L${bx} ${ay}L${bx-dir*hs} ${ay+hs*.6}" ${st} stroke-linecap="round"/>`;
+    const hx = s.dir==="dx" ? s.x+g.S.wa/2 : s.x+s.w-g.S.wa/2;
+    o += maniglia(hx, s.y+s.h/2, g, hc, "v");
+  } else if(s.mode==="fissoScorr"){
+    o += `<text x="${xm}" y="${ym}" font-size="${Math.max(g.L,g.H)/22}" text-anchor="middle" dominant-baseline="middle" fill="#2a2420" opacity=".55">F</text>`;
+  }
+  return o;
+}
+function maniglia(x, y, g, c, d){
+  const k = Math.max(g.L,g.H)/1000;
+  return d==="v"
+    ? `<rect x="${x-9*k}" y="${y-22*k}" width="${18*k}" height="${44*k}" rx="${4*k}" fill="${c}"/><rect x="${x-5*k}" y="${y-2*k}" width="${10*k}" height="${110*k}" rx="${5*k}" fill="${c}"/>`
+    : `<rect x="${x-22*k}" y="${y-9*k}" width="${44*k}" height="${18*k}" rx="${4*k}" fill="${c}"/><rect x="${x-2*k}" y="${y-5*k}" width="${110*k}" height="${10*k}" rx="${5*k}" fill="${c}"/>`;
+}
+function quota(xa, ya, xb, yb, off, dir, val, fs, sw){
+  const c = "#b5532f", t = fs*.35;
+  if(dir==="h"){
+    const y = ya + off;
+    return `<g stroke="${c}" stroke-width="${sw*.8}"><path d="M${xa} ${ya+Math.sign(off)*fs*.2}V${y+Math.sign(off)*t}M${xb} ${yb+Math.sign(off)*fs*.2}V${y+Math.sign(off)*t}M${xa} ${y}H${xb}M${xa-t} ${y+t}L${xa+t} ${y-t}M${xb-t} ${y+t}L${xb+t} ${y-t}"/></g>`+
+      `<text x="${(xa+xb)/2}" y="${y-fs*.3}" font-size="${fs}" text-anchor="middle" fill="${c}" font-weight="600">${val}</text>`;
+  }
+  const x = xa + off;
+  return `<g stroke="${c}" stroke-width="${sw*.8}"><path d="M${xa+Math.sign(off)*fs*.2} ${ya}H${x+Math.sign(off)*t}M${xb+Math.sign(off)*fs*.2} ${yb}H${x+Math.sign(off)*t}M${x} ${ya}V${yb}M${x-t} ${ya+t}L${x+t} ${ya-t}M${x-t} ${yb+t}L${x+t} ${yb-t}"/></g>`+
+    `<text x="${x+(off>0?-1:1)*fs*.35}" y="${(ya+yb)/2}" font-size="${fs}" text-anchor="middle" fill="${c}" font-weight="600" transform="rotate(-90 ${x+(off>0?-1:1)*fs*.35} ${(ya+yb)/2})">${val}</text>`;
+}
+function iconaTipo(t){
+  const it = Object.assign(nuovoItem(1), { tipo:t, L:1000, H:1000, apertura:"dx", ribalta:false, sopraluceH:300, fissoL:350, zoccolo:0 });
+  if(t==="alzante"||t==="scorrevole"){ it.L=1400; }
+  return svg(it, { dims:false });
+}
+
+/* =========================================================================
+   UTIL
+   ========================================================================= */
+const r0=n=>Math.round(n), r1=n=>Math.round(n*10)/10, r2=n=>(Math.round(n*100)/100).toFixed(2);
+const eur=n=>n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function isDark(hex){ const n=parseInt(hex.slice(1),16); return ((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114) < 120; }
+function shade(hex,p){ const n=parseInt(hex.slice(1),16); const f=v=>Math.max(0,Math.min(255,Math.round(v+(p>0?255-v:v)*p))); return "#"+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join(""); }
+const $=s=>document.querySelector(s);
+function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+
+/* =========================================================================
+   RENDER — EDITOR
+   ========================================================================= */
+function renderAll(){ renderList(); renderProps(); renderStage(); $("#hdr-commessa").textContent = [P.commessa.numero, P.commessa.cliente].filter(Boolean).join(" · ") || "Nuova commessa"; save(); }
+
+function renderList(){
+  $("#poslist").innerHTML = P.items.map(it=>`<button class="pos" data-id="${it.id}" aria-current="${it.id===sel}">
+    ${svg(it,{dims:false})}<div><b>${esc(it.pos)}</b> ${esc(it.nome)}<small>${TIPI[it.tipo].nome} · ${it.L}×${it.H} · ${it.qta} pz</small></div></button>`).join("");
+}
+
+function renderStage(){
+  const it = cur(); if(!it){ $("#stage").innerHTML="<p class='muted'>Aggiungete una posizione.</p>"; $("#kpis").innerHTML=$("#warns").innerHTML=""; return; }
+  const g = calcola(it);
+  $("#stage").innerHTML = svg(it);
+  const ok = g.Uw <= g.limite;
+  $("#kpis").innerHTML = [
+    ["Uw", r2(g.Uw)+" W/m²K"], ["Limite zona "+P.commessa.zona, g.limite.toFixed(2)],
+    ["Superficie", r2(g.Atot)+" m²"], ["Vetro", Math.round(g.Ag/g.Atot*100)+"%"],
+    ["Peso", r1(g.kg)+" kg"], ["Prezzo cad.", eur(g.prezzo.unit)]
+  ].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+  $("#warns").innerHTML = (g.warns.length ? g.warns : [["ok", ok ? "Nessun problema rilevato. Uw conforme ai limiti per le detrazioni." : "Nessun problema rilevato."]])
+    .map(([t,m])=>`<div class="alert ${t}">${esc(m)}</div>`).join("");
+}
+
+function renderProps(){
+  const it = cur(); const el = $("#props");
+  if(!it){ el.innerHTML=""; return; }
+  const S = sistema(it.sistema);
+  const sistOpts = Object.entries(MATERIALI).map(([m,n])=>`<optgroup label="${n}">`+listino.sistemi.filter(s=>s.mat===m).map(s=>`<option value="${s.id}" ${s.id===it.sistema?"selected":""}>${esc(s.nome)}</option>`).join("")+"</optgroup>").join("");
+  const opts=(arr,v)=>arr.map(o=>`<option value="${o.id}" ${o.id===v?"selected":""}>${esc(o.nome)}</option>`).join("");
+  const isAnte = ["anta1","anta2","anta3","sopraluce","fissoanta"].includes(it.tipo);
+  const latoLabel = it.tipo==="anta1" ? "Cerniere (vista interna)" : it.tipo==="fissoanta" ? "Posizione anta" : it.tipo==="alzante" ? "Anta mobile" : "Anta principale (maniglia)";
+  const showLato = ["anta1","anta2","fissoanta","alzante"].includes(it.tipo);
+  el.innerHTML = `
+  <fieldset><h3>Posizione</h3><div class="fields">
+    <div><label>Codice</label><input data-k="pos" value="${esc(it.pos)}"></div>
+    <div><label>Quantità</label><input data-k="qta" type="number" min="1" value="${it.qta}"></div>
+    <div class="full"><label>Locale / descrizione</label><input data-k="nome" value="${esc(it.nome)}"></div>
+  </div></fieldset>
+  <fieldset><h3>Tipologia</h3><div class="types">
+    ${Object.entries(TIPI).map(([k,t])=>`<button class="type" data-tipo="${k}" aria-pressed="${k===it.tipo}">${iconaTipo(k)}${t.nome}</button>`).join("")}
+  </div></fieldset>
+  <fieldset><h3>Misure (mm, esterno telaio)</h3><div class="fields">
+    <div><label>Larghezza L</label><input data-k="L" type="number" step="5" min="300" value="${it.L}"></div>
+    <div><label>Altezza H</label><input data-k="H" type="number" step="5" min="300" value="${it.H}"></div>
+    ${it.tipo==="sopraluce"?`<div class="full"><label>Altezza sopraluce (luce)</label><input data-k="sopraluceH" type="number" step="5" value="${it.sopraluceH}"></div>`:""}
+    ${it.tipo==="fissoanta"?`<div class="full"><label>Larghezza fisso (luce)</label><input data-k="fissoL" type="number" step="5" value="${it.fissoL}"></div>`:""}
+    ${isAnte?`<div class="full"><label>Zoccolo cieco in basso (0 = nessuno)</label><input data-k="zoccolo" type="number" step="10" min="0" value="${it.zoccolo}"></div>`:""}
+  </div></fieldset>
+  <fieldset><h3>Apertura</h3><div class="fields">
+    ${showLato?`<div class="full"><label>${latoLabel}</label><div class="seg"><button data-ap="sx" aria-pressed="${it.apertura==="sx"}">Sinistra</button><button data-ap="dx" aria-pressed="${it.apertura==="dx"}">Destra</button></div></div>`:""}
+    ${isAnte?`<label class="check full"><input type="checkbox" data-k="ribalta" ${it.ribalta?"checked":""}> Anta-ribalta sull'anta principale</label>`:""}
+    ${["anta1","anta2","anta3","alzante","scorrevole"].includes(it.tipo)?`<label class="check full"><input type="checkbox" data-k="soglia" ${it.soglia?"checked":""}> Soglia ribassata (porta-finestra)</label>`:""}
+  </div></fieldset>
+  <fieldset><h3>Sistema e finitura</h3><div class="fields">
+    <div class="full"><label>Sistema profili</label><select data-k="sistema">${sistOpts}</select>
+      <div class="muted" style="font-size:12px;margin-top:4px">Uf ${S.uf.toFixed(2)} · telaio ${S.wt} · anta ${S.wa} mm</div></div>
+    <div><label>Colore interno</label><select data-k="colore">${opts(COLORI,it.colore)}</select></div>
+    <div><label>Colore esterno</label><select data-k="coloreEst"><option value="">Uguale</option>${opts(COLORI,it.coloreEst)}</select></div>
+  </div></fieldset>
+  <fieldset><h3>Vetrocamera</h3><div class="fields">
+    <div class="full"><label>Composizione</label><select data-k="vetro">${opts(VETRI,it.vetro)}</select>
+      <div class="muted" style="font-size:12px;margin-top:4px">Ug ${vetro(it.vetro).ug.toFixed(1)} W/m²K</div></div>
+    <div class="full"><label>Canalina distanziatrice</label><select data-k="canalina">${Object.entries(CANALINE).map(([k,c])=>`<option value="${k}" ${k===it.canalina?"selected":""}>${c.nome}</option>`).join("")}</select></div>
+  </div></fieldset>
+  <fieldset><h3>Accessori e servizi</h3><div class="fields">
+    <label class="check full"><input type="checkbox" data-k="zanzariera" ${it.zanzariera?"checked":""}> Zanzariera</label>
+    <label class="check full"><input type="checkbox" data-k="posa" ${it.posa?"checked":""}> Posa in opera</label>
+    <div class="full"><label>Note</label><textarea data-k="note" rows="2">${esc(it.note)}</textarea></div>
+  </div></fieldset>`;
+}
+
+/* eventi editor */
+$("#poslist").addEventListener("click", e=>{ const b=e.target.closest(".pos"); if(!b) return; sel=b.dataset.id; renderAll(); });
+$("#props").addEventListener("input", e=>{
+  const k = e.target.dataset.k; if(!k) return; const it=cur();
+  const v = e.target.type==="checkbox" ? e.target.checked : e.target.type==="number" ? +e.target.value : e.target.value;
+  it[k] = v;
+  if(e.target.type==="number" && (!v || v<0)) return; // attende un valore valido
+  renderList(); renderStage(); save();
+  if(["sistema","vetro","colore"].includes(k)) renderProps();
+});
+$("#props").addEventListener("click", e=>{
+  const t=e.target.closest("[data-tipo]"), a=e.target.closest("[data-ap]"); const it=cur();
+  if(t){ it.tipo=t.dataset.tipo; renderAll(); }
+  if(a){ it.apertura=a.dataset.ap; renderAll(); }
+});
+$("#btn-add").onclick=()=>{ const it=nuovoItem(P.items.length+1); P.items.push(it); sel=it.id; renderAll(); };
+$("#btn-dup").onclick=()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{id:uid(),pos:"P"+String(P.items.length+1).padStart(2,"0")}); P.items.push(it); sel=it.id; renderAll(); };
+$("#btn-del").onclick=()=>{ const c=cur(); if(!c||!confirm(`Eliminare la posizione ${c.pos}?`)) return; P.items=P.items.filter(i=>i!==c); sel=P.items[0]?.id; renderAll(); };
+
+/* =========================================================================
+   COMMESSA
+   ========================================================================= */
+function renderCommessa(){
+  const c=P.commessa;
+  const f=(k,l,t="text",full)=>`<div class="${full?"full":""}"><label>${l}</label><input data-c="${k}" type="${t}" value="${esc(c[k])}"></div>`;
+  $("#commessa-fields").innerHTML = f("numero","Numero commessa")+f("data","Data","date")+f("cliente","Cliente",undefined,true)+
+    f("indirizzo","Indirizzo cliente",undefined,true)+f("cantiere","Cantiere",undefined,true)+f("telefono","Telefono / email")+
+    `<div><label>Zona climatica (DPR 412/93)</label><select data-c="zona">${Object.keys(ZONE).map(z=>`<option ${z===c.zona?"selected":""}>${z}</option>`).join("")}</select></div>`+
+    `<div class="full"><label>Note per il cliente</label><textarea data-c="note" rows="4">${esc(c.note)}</textarea></div>`;
+}
+$("#commessa-fields").addEventListener("input", e=>{ const k=e.target.dataset.c; if(!k) return; P.commessa[k]=e.target.value; save(); $("#hdr-commessa").textContent=[P.commessa.numero,P.commessa.cliente].filter(Boolean).join(" · "); });
+
+/* =========================================================================
+   DISTINTA DI TAGLIO + OTTIMIZZAZIONE BARRE
+   ========================================================================= */
+function distinta(){
+  const map = new Map();
+  P.items.forEach(it=>{
+    const g = calcola(it), S = g.S;
+    const col = colore(it.colore).nome + (it.coloreEst && it.coloreEst!==it.colore ? " / "+colore(it.coloreEst).nome : "");
+    g.cuts.forEach(c=>{
+      const key = S.nome+"|"+c.profilo+"|"+col;
+      if(!map.has(key)) map.set(key,{ sistema:S.nome, profilo:c.profilo, colore:col, sald:S.sald, righe:[] });
+      const righe = map.get(key).righe, q = c.qty*(+it.qta||1);
+      const r = righe.find(r=>r.pos===it.pos && r.len===c.len && r.angoli===c.angoli);
+      if(r) r.qty += q; else righe.push({ pos:it.pos, len:c.len, qty:q, angoli:c.angoli });
+    });
+  });
+  return [...map.values()];
+}
+function ottimizza(pezzi, barra, lama){
+  // first-fit decreasing
+  const lista = []; pezzi.forEach(p=>{ for(let i=0;i<p.qty;i++) lista.push({len:p.taglio, pos:p.pos}); });
+  lista.sort((a,b)=>b.len-a.len);
+  const barre = [];
+  for(const p of lista){
+    if(p.len > barra){ barre.push({ pezzi:[p], usato:p.len, fuori:true }); continue; }
+    let b = barre.find(b=>!b.fuori && b.usato + lama + p.len <= barra);
+    if(!b){ b={pezzi:[],usato:0}; barre.push(b); }
+    b.usato += (b.pezzi.length?lama:0) + p.len; b.pezzi.push(p);
+  }
+  return barre;
+}
+function renderTaglio(){
+  const { barra, lama } = listino.prezzi;
+  const groups = distinta();
+  if(!groups.length){ $("#taglio").innerHTML="<p class='muted'>Nessuna posizione.</p>"; return; }
+  let tot=0;
+  $("#taglio").innerHTML = groups.map(gr=>{
+    gr.righe.forEach(r=>r.taglio = r.len + (r.angoli==="45/45" ? 2*gr.sald : 0));
+    const barre = ottimizza(gr.righe, barra, lama);
+    const metri = gr.righe.reduce((a,r)=>a+r.taglio*r.qty,0)/1000;
+    const sfrido = barre.length ? 100 - metri*1000/(barre.length*barra)*100 : 0;
+    tot += barre.length;
+    return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><h2>${esc(gr.profilo)}</h2><div class="muted">${esc(gr.sistema)} · ${esc(gr.colore)}</div></div>
+      <div class="right"><b>${barre.length} barre da ${barra} mm</b><div class="muted">${r1(metri)} m · sfrido ${r1(sfrido)}%</div></div></div>
+      <table style="margin-top:10px"><thead><tr><th>Pos.</th><th class="right">Misura finita</th><th class="right">Misura di taglio</th><th>Angoli</th><th class="right">Pezzi</th></tr></thead><tbody>
+      ${gr.righe.map(r=>`<tr><td>${esc(r.pos)}</td><td class="right num">${r.len}</td><td class="right num">${r.taglio}</td><td>${r.angoli}</td><td class="right num">${r.qty}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="bars">${barre.map((b,i)=>`<div title="Barra ${i+1}: ${b.usato} mm usati" class="bar">${b.pezzi.map(p=>`<i style="width:${p.len/barra*100}%">${p.len}</i>`).join("")}</div>`).join("")}</div>
+      ${barre.some(b=>b.fuori)?`<div class="alert err" style="margin-top:8px">Alcuni pezzi superano la lunghezza della barra.</div>`:""}
+    </div>`;
+  }).join("") + `<p class="muted">Totale barre: <b>${tot}</b>. Misura di taglio = misura finita${groups.some(g=>g.sald)?" + sovrametallo di saldatura PVC sui tagli a 45°":""}; lama ${lama} mm.</p>`;
+}
+$("#btn-csv-taglio").onclick=()=>{
+  const rows=[["Sistema","Profilo","Colore","Posizione","Misura finita","Misura taglio","Angoli","Pezzi"]];
+  distinta().forEach(g=>g.righe.forEach(r=>rows.push([g.sistema,g.profilo,g.colore,r.pos,r.len,r.len+(r.angoli==="45/45"?2*g.sald:0),r.angoli,r.qty])));
+  download(`distinta-taglio-${P.commessa.numero}.csv`, toCSV(rows), "text/csv");
+};
+function toCSV(rows){ return "\ufeff"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n"); }
+
+/* =========================================================================
+   VETRI E FERRAMENTA
+   ========================================================================= */
+function listaVetri(){
+  const rows=[];
+  P.items.forEach(it=>{ const g=calcola(it); g.glasses.forEach((v,i)=>rows.push({ pos:it.pos, n:i+1, tipo:v.tipo, comp:g.V.nome, canalina:CANALINE[it.canalina].nome, w:r0(v.w), h:r0(v.h), qty:+it.qta||1, mq:v.w*v.h/1e6, kg:v.w*v.h/1e6*g.V.spess*2.5 })); });
+  return rows;
+}
+function renderMateriali(){
+  const vetri = listaVetri();
+  const totMq = vetri.reduce((a,v)=>a+v.mq*v.qty,0), totKg = vetri.reduce((a,v)=>a+v.kg*v.qty,0);
+  const hw = new Map();
+  P.items.forEach(it=>{ calcola(it).hw.forEach(([n,q])=>hw.set(n,(hw.get(n)||0)+q*(+it.qta||1))); if(it.zanzariera) hw.set("Zanzariera "+it.L+"×"+it.H,(hw.get("Zanzariera "+it.L+"×"+it.H)||0)+(+it.qta||1)); });
+  $("#materiali").innerHTML = `<div class="card"><h2>Ordine vetrocamere</h2>
+    <p class="muted" style="margin:4px 0 10px">Misure di ordinazione (luce visibile + sede vetro su ogni lato).</p>
+    <table><thead><tr><th>Pos.</th><th>Lastra</th><th>Composizione</th><th>Canalina</th><th class="right">L mm</th><th class="right">H mm</th><th class="right">Pz</th><th class="right">m²</th><th class="right">kg</th></tr></thead>
+    <tbody>${vetri.map(v=>`<tr><td>${esc(v.pos)}</td><td>${v.n} · ${v.tipo}</td><td>${esc(v.comp)}</td><td>${v.canalina}</td><td class="right num">${v.w}</td><td class="right num">${v.h}</td><td class="right num">${v.qty}</td><td class="right num">${r2(v.mq*v.qty)}</td><td class="right num">${r1(v.kg*v.qty)}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="7">Totale</td><td class="right num">${r2(totMq)}</td><td class="right num">${r1(totKg)}</td></tr></tfoot></table></div>
+    <div class="card"><h2>Ferramenta e accessori</h2>
+    <table style="margin-top:10px"><thead><tr><th>Articolo</th><th class="right">Quantità</th></tr></thead>
+    <tbody>${[...hw.entries()].sort().map(([n,q])=>`<tr><td>${esc(n)}</td><td class="right num">${r1(q)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("#btn-csv-vetri").onclick=()=>{
+  const rows=[["Posizione","Lastra","Tipo","Composizione","Canalina","L mm","H mm","Pezzi","m2"]];
+  listaVetri().forEach(v=>rows.push([v.pos,v.n,v.tipo,v.comp,v.canalina,v.w,v.h,v.qty,r2(v.mq*v.qty)]));
+  download(`ordine-vetri-${P.commessa.numero}.csv`, toCSV(rows), "text/csv");
+};
+
+/* =========================================================================
+   PREVENTIVO
+   ========================================================================= */
+function renderPreventivo(){
+  const c=P.commessa, p=listino.prezzi;
+  let imp=0;
+  const items = P.items.map(it=>{
+    const g=calcola(it), S=g.S; imp+=g.prezzo.tot;
+    return `<div class="quote-item">${svg(it)}<div>
+      <div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(it.pos)} — ${esc(it.nome)}</h2><b class="num">${eur(g.prezzo.tot)}</b></div>
+      <p class="muted" style="margin:2px 0 8px">${TIPI[it.tipo].nome} · ${it.L} × ${it.H} mm · ${it.qta} pz × ${eur(g.prezzo.unit)}</p>
+      <table><tbody>
+        <tr><td>Sistema</td><td>${esc(S.nome)} (Uf ${S.uf.toFixed(2)})</td></tr>
+        <tr><td>Colore</td><td>${esc(colore(it.colore).nome)}${it.coloreEst&&it.coloreEst!==it.colore?" int. / "+esc(colore(it.coloreEst).nome)+" est.":""}</td></tr>
+        <tr><td>Vetro</td><td>${esc(g.V.nome)}, canalina ${CANALINE[it.canalina].nome.toLowerCase()} (Ug ${g.V.ug.toFixed(1)})</td></tr>
+        <tr><td>Prestazione</td><td><b>Uw ${r2(g.Uw)} W/m²K</b> ${g.Uw<=g.limite?"— conforme ai limiti zona "+c.zona:"— oltre il limite zona "+c.zona}</td></tr>
+        ${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).length?`<tr><td>Inclusi</td><td>${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).join(", ")}</td></tr>`:""}
+        ${it.note?`<tr><td>Note</td><td>${esc(it.note)}</td></tr>`:""}
+      </tbody></table></div></div>`;
+  }).join("");
+  const sconto = imp*(+p.sconto||0)/100, netto=imp-sconto, iva=netto*(+p.iva||0)/100;
+  $("#preventivo").innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px">
+      <div><h2 style="font-size:20px">Preventivo serramenti</h2><div class="muted">N. ${esc(c.numero)} del ${c.data?new Date(c.data).toLocaleDateString("it-IT"):""}</div></div>
+      <div class="right"><b>${esc(c.cliente)||"<span class='muted'>Cliente</span>"}</b><div>${esc(c.indirizzo)}</div><div>${c.cantiere?"Cantiere: "+esc(c.cantiere):""}</div><div>${esc(c.telefono)}</div></div>
+    </div>
+    ${items || "<p class='muted'>Nessuna posizione.</p>"}
+    <table class="totals" style="margin-top:14px"><tbody>
+      <tr><td>Imponibile</td><td class="right num">${eur(imp)}</td></tr>
+      ${sconto?`<tr><td>Sconto ${p.sconto}%</td><td class="right num">− ${eur(sconto)}</td></tr><tr><td>Netto</td><td class="right num">${eur(netto)}</td></tr>`:""}
+      <tr><td>IVA ${p.iva}%</td><td class="right num">${eur(iva)}</td></tr>
+      <tr class="grand"><td>Totale</td><td class="right num">${eur(netto+iva)}</td></tr>
+    </tbody></table>
+    ${c.note?`<p style="margin-top:16px;white-space:pre-wrap">${esc(c.note)}</p>`:""}
+    <p class="muted" style="margin-top:16px;font-size:12px">Misure in mm, esterno telaio, disegni in vista interna. Valori Uw calcolati secondo UNI EN ISO 10077-1 con i dati dichiarati dei componenti; i valori certificati sono quelli della dichiarazione di prestazione del produttore. Limiti Uw secondo DM 6 agosto 2020. Misure da verificare con rilievo in cantiere.</p>`;
+}
+
+/* =========================================================================
+   LISTINO E SISTEMI
+   ========================================================================= */
+function renderListino(){
+  const p=listino.prezzi;
+  const n=(path,l,step=1)=>`<div><label>${l}</label><input type="number" step="${step}" data-p="${path}" value="${path.split(".").reduce((o,k)=>o[k],p)}"></div>`;
+  $("#listino").innerHTML = `
+    <h3 style="margin:6px 0 8px">Prezzo base €/m² per materiale</h3><div class="grid2">${Object.entries(MATERIALI).map(([k,v])=>n("baseMq."+k,v)).join("")}</div>
+    <h3 style="margin:16px 0 8px">Coefficiente per tipologia</h3><div class="grid2">${Object.entries(TIPI).map(([k,t])=>n("fattoreTipo."+k,t.nome,.01)).join("")}</div>
+    <h3 style="margin:16px 0 8px">Supplemento vetro €/m²</h3><div class="grid2">${VETRI.map(v=>n("vetroMq."+v.id,v.nome)).join("")}</div>
+    <h3 style="margin:16px 0 8px">Altre voci</h3><div class="grid2">
+      ${n("minMq","Superficie minima fatturabile m²",.1)}${n("ribaltaAnta","Anta-ribalta € per anta")}${n("warmMl","Warm edge € per metro",.5)}
+      ${n("zoccoloMq","Pannello zoccolo €/m²")}${n("soglia","Soglia ribassata €")}${n("zanzariera","Zanzariera €")}${n("posa","Posa in opera € per pezzo")}
+      ${n("sconto","Sconto %",.5)}${n("iva","IVA %")}${n("barra","Lunghezza barra mm",50)}${n("lama","Spessore lama mm",.5)}
+    </div>`;
+  const cols=[["nome","Nome","text"],["wt","Vista telaio"],["wa","Vista anta"],["sovr","Sovrapp."],["sede","Sede vetro"],["uf","Uf",.01],["kgm","kg/m",.1],["maxL","Anta max L"],["maxH","Anta max H"],["maxKg","Peso max kg"],["sald","Saldatura"]];
+  $("#sistemi").innerHTML = `<table><thead><tr><th>Materiale</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>
+    ${listino.sistemi.map((s,i)=>`<tr><td>${MATERIALI[s.mat]}</td>${cols.map(([k,_,t])=>`<td><input data-s="${i}.${k}" type="${t==="text"?"text":"number"}" step="${typeof t==="number"?t:1}" value="${esc(s[k])}" style="min-width:${k==="nome"?"190px":"64px"}"></td>`).join("")}</tr>`).join("")}
+  </tbody></table>`;
+}
+$("#listino").addEventListener("input", e=>{ const path=e.target.dataset.p; if(!path) return; const ks=path.split("."); let o=listino.prezzi; ks.slice(0,-1).forEach(k=>o=o[k]); o[ks.at(-1)]=+e.target.value; saveListino(); });
+$("#sistemi").addEventListener("input", e=>{ const [i,k]=e.target.dataset.s.split("."); listino.sistemi[i][k] = k==="nome" ? e.target.value : +e.target.value; saveListino(); });
+$("#btn-reset-listino").onclick=()=>{ if(!confirm("Ripristinare listino e sistemi ai valori predefiniti?")) return; listino={prezzi:clone(DEFAULT_LISTINO),sistemi:clone(DEFAULT_SISTEMI)}; saveListino(); renderListino(); };
+
+/* =========================================================================
+   NAVIGAZIONE, FILE, STAMPA
+   ========================================================================= */
+const RENDER = { editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
+function show(view){
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.view===view));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
+  RENDER[view]();
+  document.querySelectorAll(".ph-info").forEach(e=>e.textContent=`${P.commessa.numero} · ${P.commessa.cliente||""} · ${new Date().toLocaleDateString("it-IT")}`);
+}
+document.querySelector(".tabs").addEventListener("click", e=>{ const t=e.target.closest(".tab"); if(t) show(t.dataset.view); });
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-print]"); if(!b) return;
+  const v=$("#view-"+b.dataset.print); v.classList.add("printing"); window.print(); v.classList.remove("printing");
+});
+$("#btn-new").onclick=()=>{ if(!confirm("Iniziare una nuova commessa? Salvate prima il file se vi serve quella attuale.")) return; P=nuovoProgetto(); sel=P.items[0].id; show("editor"); };
+$("#btn-save").onclick=()=>download(`commessa-${P.commessa.numero||"serramenti"}.json`, JSON.stringify({ tipo:"serramenti", versione:1, progetto:P, listino }, null, 2), "application/json");
+$("#btn-open").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d.progetto?.items) throw new Error("formato");
+    P=d.progetto; P.items.forEach(i=>Object.keys(nuovoItem(1)).forEach(k=>{ if(i[k]===undefined) i[k]=nuovoItem(1)[k]; }));
+    if(d.listino && confirm("Il file contiene anche un listino. Caricarlo al posto di quello attuale?")){ listino=d.listino; saveListino(); }
+    sel=P.items[0]?.id; show("editor");
+  }catch{ alert("File non valido: non è una commessa salvata da questo programma."); }
+  e.target.value="";
+};
+
+renderAll();
+</script>
+</body>
+</html>
