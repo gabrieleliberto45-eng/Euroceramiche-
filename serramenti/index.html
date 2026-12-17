@@ -120,6 +120,16 @@ tfoot td{font-weight:600;border-bottom:0}
 .qta-quick .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .acc-presets{display:flex;flex-wrap:wrap;gap:6px}
 .result td.num{white-space:nowrap}
+.foto-stage{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 30px -10px rgba(0,0,0,.45);overflow:hidden;border-radius:6px}
+.foto-bg{display:block;width:100%;height:100%;pointer-events:none}
+.foto-win{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;cursor:move}
+.foto-win.sel{outline:3px dashed rgba(255,255,255,.9);outline-offset:-2px}
+.foto-h{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:grab;z-index:2}
+.foto-vuota{position:absolute;inset:16px;display:grid;place-content:center;gap:4px;text-align:center;color:var(--ink-2);border:2px dashed var(--line);border-radius:12px}
+.foto-list{display:grid;gap:4px}
+.foto-row{display:flex;gap:6px;align-items:center}
+.foto-pick{flex:1;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px;cursor:pointer}
+.foto-row.sel .foto-pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .result{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--bg)}
 .result h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
@@ -186,6 +196,7 @@ tfoot td{font-weight:600;border-bottom:0}
           <li><button data-step="2"><span>3</span>Accessori</button></li>
           <li><button data-step="3"><span>4</span>Colore</button></li>
           <li><button data-step="4"><span>5</span>Render</button></li>
+          <li><button data-step="5"><span>6</span>Sulla foto</button></li>
         </ol>
       </div>
       <div class="wiz-body">
@@ -352,7 +363,11 @@ let P = loadLS(LS_KEY) || nuovoProgetto();
 let sel = P.items[0]?.id;
 
 function loadLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
-function save(){ localStorage.setItem(LS_KEY, JSON.stringify(P)); }
+let avvisoSpazio = false;
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(P)); }
+  catch{ if(!avvisoSpazio){ avvisoSpazio = true; alert("La commessa (con la foto) è troppo grande per il salvataggio automatico del browser. Usate «Salva file» per non perderla."); } }
+}
 function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(listino)); }
 function uid(){ return Math.random().toString(36).slice(2,9); }
 
@@ -928,6 +943,7 @@ $("#btn-csv-vetri").onclick=()=>{
    PREVENTIVO
    ========================================================================= */
 function renderPreventivo(){
+  setTimeout(()=>{ const im=$("#prev-foto"); if(im) componiFoto(1600).then(cv=>{ im.src = cv.toDataURL("image/jpeg",.85); }); });
   const c=P.commessa, p=listino.prezzi;
   let imp=0;
   const items = P.items.map(it=>{
@@ -951,6 +967,7 @@ function renderPreventivo(){
       <div><h2 style="font-size:20px">Preventivo serramenti</h2><div class="muted">N. ${esc(c.numero)} del ${c.data?new Date(c.data).toLocaleDateString("it-IT"):""}</div></div>
       <div class="right"><b>${esc(c.cliente)||"<span class='muted'>Cliente</span>"}</b><div>${esc(c.indirizzo)}</div><div>${c.cantiere?"Cantiere: "+esc(c.cantiere):""}</div><div>${esc(c.telefono)}</div></div>
     </div>
+    ${P.foto?.src && P.foto.items.length ? `<div style="padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid"><h2 style="margin-bottom:8px">La vostra casa con i nuovi serramenti</h2><img id="prev-foto" alt="Simulazione dei nuovi serramenti sulla casa" style="width:100%;border-radius:8px;background:var(--surface-2);min-height:120px"></div>` : ""}
     ${items || "<p class='muted'>Nessuna posizione.</p>"}
     <table class="totals" style="margin-top:14px"><tbody>
       <tr><td>Imponibile</td><td class="right num">${eur(imp)}</td></tr>
@@ -1000,7 +1017,7 @@ function renderReale(it, opt={}){
   const id = "r"+(++svgSeq);
   const m = amb ? M*.32 : M*.04;
   const bot = amb ? (porta ? M*.24 : M*.3) : M*.04;
-  const VB = [-m, -m, L+2*m, H+m+bot];
+  const VB = opt.tight ? [0, 0, L, H] : [-m, -m, L+2*m, H+m+bot];
   const wall = est ? "#e4d3bb" : "#eee8df";
   let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(" ")}" overflow="hidden" style="overflow:hidden" role="img" aria-label="Render ${esc(it.pos)}, ${est?"vista esterna":"vista interna"}">`;
   o += `<defs>
@@ -1467,16 +1484,16 @@ function renderWiz(){
     if(n===step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
   });
   if(!it){ $("#wiz-form").innerHTML = "<p class='muted'>Nessun serramento: premete «Nuovo serramento».</p>"; $("#wiz-prev").innerHTML=""; return; }
-  $("#wiz-form").innerHTML = [stepMisure, stepVetri, stepAccessori, stepColore, stepRender][step](it);
+  $("#wiz-form").innerHTML = [stepMisure, stepVetri, stepAccessori, stepColore, stepRender, stepFoto][step](it);
   $("#wiz-back").disabled = step===0;
-  $("#wiz-next").textContent = step===4 ? "Vai al preventivo →" : "Avanti →";
+  $("#wiz-next").textContent = step===5 ? "Vai al preventivo →" : "Avanti →";
   refreshWiz();
 }
 
 function refreshWiz(){
   const it = cur(); if(!it) return;
-  const g = calcola(it), isR = step>=3;
-  $(".wiz-prev").classList.toggle("render", isR);
+  const g = calcola(it), isR = step===3 || step===4;
+  $(".wiz-prev").classList.toggle("render", isR || step===5);
   const haRib = g.sashes.some(s=>s.ribalta);
   $("#wiz-tools").innerHTML = isR ? `
     <div class="seg" style="background:var(--surface)"><button data-mode="2d" aria-pressed="${rMode==="2d"}">2D</button><button data-mode="3d" aria-pressed="${rMode==="3d"}">3D</button></div>
@@ -1485,10 +1502,11 @@ function refreshWiz(){
     <div class="seg" style="background:var(--surface)"><button data-lato="int" aria-pressed="${rLato==="int"}">Vista interna</button><button data-lato="est" aria-pressed="${rLato==="est"}">Vista esterna</button></div>
     <label class="check" style="background:var(--surface);padding:5px 9px;border-radius:6px;border:1px solid var(--line);margin:0"><input type="checkbox" id="r-amb" ${rAmb?"checked":""}> Parete</label>
     <button class="btn btn--sm" id="r-png">Scarica immagine</button>` : "";
-  if(isR && rMode==="3d") mostra3D($("#wiz-prev"), it);
+  if(step===5) renderFotoStage();
+  else if(isR && rMode==="3d") mostra3D($("#wiz-prev"), it);
   else $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
   const res = $("#wiz-res");
-  if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===2 ? risAccessori(it,g) : step===4 ? risFinale(it,g) : "";
+  if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===2 ? risAccessori(it,g) : step===4 ? risFinale(it,g) : step===5 ? risFoto(it) : "";
   $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · ${it.qta} pz · ${eur(g.prezzo.unit)} cad. · totale ${eur(g.prezzo.tot)}`;
   const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H}) × ${it.qta} pz`;
   save();
@@ -1621,6 +1639,7 @@ function stepRender(it){
     <button class="btn btn--accent" id="r-png2">Scarica immagine</button>
     <button class="btn" id="r-new">+ Nuovo serramento</button>
     <button class="btn" data-goto="0">Modifica misure</button>
+    <button class="btn" data-goto="5">Prova sulla foto della casa →</button>
   </div>`;
 }
 function risFinale(it, g){
@@ -1685,10 +1704,203 @@ function scaricaRender(){ const it=cur();
 function nuovoDaWiz(){ const it = nuovoItem(P.items.length+1); P.items.push(it); sel = it.id; step = 0; renderWiz(); }
 $("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
 $("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
-$("#wiz-next").onclick = ()=>{ if(step<4){ step++; renderWiz(); } else show("preventivo"); };
+$("#wiz-next").onclick = ()=>{ if(step<5){ step++; renderWiz(); } else show("preventivo"); };
 $("#wiz-pos").onchange = e=>{ sel = e.target.value; renderWiz(); };
 $("#wiz-new").onclick = nuovoDaWiz;
 $("#wiz-dup").onclick = ()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{ id:uid(), pos:"P"+String(P.items.length+1).padStart(2,"0"), qta:1 }); P.items.push(it); sel=it.id; step=0; renderWiz(); };
+
+/* =========================================================================
+   FOTO CANTIERE: serramenti nuovi sulla foto della casa del cliente
+   P.foto = { src, w, h, luce, lato, items:[{ u, id, c:[[x,y]×4] }] }
+   c = angoli (alto sx, alto dx, basso dx, basso sx) in frazioni della foto
+   ========================================================================= */
+let fotoSel = null;
+const fotoCache = new Map();
+const loadImg = src => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+
+function finestraImg(it){
+  const lato = P.foto?.lato || "est";
+  const key = JSON.stringify([it, lato]);
+  if(!fotoCache.has(key)){
+    const w = 1000, h = Math.round(1000*it.H/it.L);
+    const s = renderReale(it, { lato, ambiente:false, tight:true }).replace("<svg ", `<svg width="${w}" height="${h}" `);
+    fotoCache.set(key, { url:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s), w, h });
+  }
+  return fotoCache.get(key);
+}
+
+/* omografia: quadrato unitario → quadrilatero */
+function omografia(q){
+  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = q;
+  const dx1=x1-x2, dx2=x3-x2, dy1=y1-y2, dy2=y3-y2, sx=x0-x1+x2-x3, sy=y0-y1+y2-y3, den=dx1*dy2-dx2*dy1;
+  let g=0, h=0;
+  if((Math.abs(sx)>1e-9 || Math.abs(sy)>1e-9) && den){ g=(sx*dy2-dx2*sy)/den; h=(dx1*sy-sx*dy1)/den; }
+  return { a:x1-x0+g*x1, b:x3-x0+h*x3, c:x0, d:y1-y0+g*y1, e:y3-y0+h*y3, f:y0, g, h };
+}
+function matrix3d(q, w, h){
+  const T = omografia(q);
+  return `matrix3d(${T.a/w},${T.d/w},0,${T.g/w},${T.b/h},${T.e/h},0,${T.h/h},0,0,1,0,${T.c},${T.f},0,1)`;
+}
+
+function nuovoPosizionamento(it){
+  const F = P.foto, n = F.items.length;
+  let fw = .22, fh = fw * (it.H/it.L) * (F.w/F.h);
+  if(fh > .6){ fw *= .6/fh; fh = .6; }
+  const x = Math.min(.95-fw, .5 - fw/2 + (n%5)*.04), y = Math.min(.95-fh, .5 - fh/2 + (n%5)*.04);
+  const pl = { u:uid(), id:it.id, c:[[x,y],[x+fw,y],[x+fw,y+fh],[x,y+fh]] };
+  F.items.push(pl); fotoSel = pl.u; return pl;
+}
+
+async function caricaFoto(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = await loadImg(url);
+    const s = Math.min(1, 1800/Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth*s); cv.height = Math.round(img.naturalHeight*s);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    const vecchi = P.foto?.items || [];
+    P.foto = { src:cv.toDataURL("image/jpeg", .85), w:cv.width, h:cv.height, luce:P.foto?.luce ?? 100, lato:P.foto?.lato || "est", items:[] };
+    if(vecchi.length) P.foto.items = vecchi; else nuovoPosizionamento(cur());
+  }catch{ alert("Non riesco a leggere questa immagine. Provate con una foto JPG o PNG."); }
+  URL.revokeObjectURL(url);
+  renderWiz();
+}
+
+function stepFoto(it){
+  const F = P.foto;
+  return `<h2>6 · Sulla foto della casa</h2>
+  <p class="lead">Caricate o scattate una foto della facciata del cliente. Trascinate il serramento sul vano e spostate i 4 pallini sugli spigoli: il serramento segue la prospettiva della foto.</p>
+  <div class="actions" style="margin-bottom:14px">
+    <label class="btn ${F?.src?"":"btn--accent"}">${F?.src?"Cambia foto":"Carica o scatta foto"}<input type="file" accept="image/*" id="foto-file" hidden></label>
+    ${F?.src?`<button class="btn btn--danger" id="foto-del">Elimina foto</button>`:""}
+  </div>
+  ${F?.src?`<div id="wiz-res"></div>
+  <fieldset><h3>Aspetto</h3>
+    <label>Lato visibile nella foto</label>
+    <div class="seg" style="margin-bottom:10px"><button data-flato="est" aria-pressed="${F.lato==="est"}">Esterno</button><button data-flato="int" aria-pressed="${F.lato==="int"}">Interno</button></div>
+    <label for="foto-luce">Luminosità serramenti (per adattarli alla luce della foto)</label>
+    <input type="range" id="foto-luce" min="50" max="140" value="${F.luce}" style="padding:0">
+  </fieldset>
+  <div class="actions"><button class="btn btn--accent" id="foto-png">Scarica immagine</button></div>`:""}`;
+}
+function risFoto(it){
+  const F = P.foto; if(!F?.src) return "";
+  return `<fieldset><h3>Serramenti sulla foto</h3>
+    <button class="btn" id="foto-add" style="margin-bottom:8px">+ Metti ${esc(it.pos)} sulla foto</button>
+    ${F.items.length ? `<div class="foto-list">${F.items.map((pl,i)=>{ const x=P.items.find(t=>t.id===pl.id); return `
+      <div class="foto-row ${pl.u===fotoSel?"sel":""}"><button class="foto-pick" data-fsel="${pl.u}">${i+1}. ${x?esc(x.pos+" — "+x.nome):"(eliminato)"} ${x?`<span class="muted">${x.L}×${x.H}</span>`:""}</button><button class="btn btn--sm btn--danger" data-fdel="${pl.u}" aria-label="Togli dalla foto">✕</button></div>`; }).join("")}</div>`
+      : `<p class="muted">Nessun serramento sulla foto.</p>`}
+    <p class="muted" style="font-size:12px;margin-top:6px">Toccate un serramento sulla foto per selezionarlo. Per 30 finestre uguali premete «Metti sulla foto» più volte.</p>
+  </fieldset>`;
+}
+
+function renderFotoStage(){
+  const box = $("#wiz-prev"), F = P.foto;
+  if(!F?.src){ box.innerHTML = `<div class="foto-vuota"><b>Nessuna foto</b><span>Caricate la foto della casa dal pannello a sinistra.</span></div>`; return; }
+  const area = $(".wiz-prev"), AW = area.clientWidth, AH = area.clientHeight;
+  const sc = Math.max(.01, Math.min((AW-32)/F.w, (AH-32)/F.h));
+  const sw = Math.round(F.w*sc), sh = Math.round(F.h*sc);
+  box.innerHTML = `<div class="foto-stage" style="width:${sw}px;height:${sh}px;left:${(AW-sw)/2}px;top:${(AH-sh)/2}px"><img class="foto-bg" src="${F.src}" alt="Foto della casa del cliente"></div>`;
+  const st = box.querySelector(".foto-stage");
+  F.items.forEach(pl => {
+    const it = P.items.find(i => i.id===pl.id); if(!it) return;
+    const im = finestraImg(it), el = document.createElement("img");
+    el.src = im.url; el.className = "foto-win"; el.dataset.u = pl.u; el.alt = it.pos; el.draggable = false;
+    el.style.width = im.w+"px"; el.style.height = im.h+"px"; el.style.filter = `brightness(${F.luce/100})`;
+    st.appendChild(el);
+  });
+  posizionaFoto();
+}
+function posizionaFoto(){
+  const st = $(".foto-stage"); if(!st) return;
+  const sw = st.clientWidth, sh = st.clientHeight;
+  st.querySelectorAll(".foto-h").forEach(e => e.remove());
+  P.foto.items.forEach(pl => {
+    const el = st.querySelector(`.foto-win[data-u="${pl.u}"]`); if(!el) return;
+    el.style.transform = matrix3d(pl.c.map(([x,y]) => [x*sw, y*sh]), parseFloat(el.style.width), parseFloat(el.style.height));
+    el.classList.toggle("sel", pl.u===fotoSel);
+    if(pl.u===fotoSel) pl.c.forEach(([x,y], i) => { const d = document.createElement("div"); d.className = "foto-h"; d.dataset.i = i; d.style.left = x*sw+"px"; d.style.top = y*sh+"px"; st.appendChild(d); });
+  });
+}
+function aggiornaListaFoto(){ const r = $("#wiz-res"); if(r && step===5) r.innerHTML = risFoto(cur()); }
+
+/* immagine finale: foto + serramenti deformati in prospettiva (a triangoli) */
+function triangolo(ctx, img, s, d){
+  const [[x0,y0],[x1,y1],[x2,y2]] = s, [[X0,Y0],[X1,Y1],[X2,Y2]] = d;
+  const cx = (X0+X1+X2)/3, cy = (Y0+Y1+Y2)/3, rr = (Math.hypot(X0-cx,Y0-cy)+Math.hypot(X1-cx,Y1-cy)+Math.hypot(X2-cx,Y2-cy))/3, k = 1 + 1.6/Math.max(rr, 1);
+  ctx.save(); ctx.beginPath();
+  d.forEach(([x,y], i) => { const px = cx+(x-cx)*k, py = cy+(y-cy)*k; i ? ctx.lineTo(px,py) : ctx.moveTo(px,py); });
+  ctx.closePath(); ctx.clip();
+  const den = (x1-x0)*(y2-y0) - (x2-x0)*(y1-y0); if(!den){ ctx.restore(); return; }
+  const a = ((X1-X0)*(y2-y0) - (X2-X0)*(y1-y0))/den, b = ((x1-x0)*(X2-X0) - (x2-x0)*(X1-X0))/den;
+  const c = ((Y1-Y0)*(y2-y0) - (Y2-Y0)*(y1-y0))/den, e = ((x1-x0)*(Y2-Y0) - (x2-x0)*(Y1-Y0))/den;
+  ctx.transform(a, c, b, e, X0-a*x0-b*y0, Y0-c*x0-e*y0);
+  ctx.drawImage(img, 0, 0); ctx.restore();
+}
+function deforma(ctx, src, q){
+  const T = omografia(q), N = 20, W = src.width, H = src.height;
+  const m = (u,v) => { const z = T.g*u + T.h*v + 1; return [(T.a*u+T.b*v+T.c)/z, (T.d*u+T.e*v+T.f)/z]; };
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++){
+    const u0=i/N, u1=(i+1)/N, v0=j/N, v1=(j+1)/N;
+    triangolo(ctx, src, [[u0*W,v0*H],[u1*W,v0*H],[u0*W,v1*H]], [m(u0,v0), m(u1,v0), m(u0,v1)]);
+    triangolo(ctx, src, [[u1*W,v0*H],[u1*W,v1*H],[u0*W,v1*H]], [m(u1,v0), m(u1,v1), m(u0,v1)]);
+  }
+}
+async function componiFoto(maxW=2400){
+  const F = P.foto, bg = await loadImg(F.src), s = Math.min(1, maxW/F.w);
+  const W = Math.round(F.w*s), H = Math.round(F.h*s);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d"); ctx.drawImage(bg, 0, 0, W, H);
+  for(const pl of F.items){
+    const it = P.items.find(i => i.id===pl.id); if(!it) continue;
+    const im = finestraImg(it), img = await loadImg(im.url);
+    const oc = document.createElement("canvas"); oc.width = im.w; oc.height = im.h;
+    const o = oc.getContext("2d"); o.filter = `brightness(${F.luce/100})`; o.drawImage(img, 0, 0, im.w, im.h);
+    deforma(ctx, oc, pl.c.map(([x,y]) => [x*W, y*H]));
+  }
+  return cv;
+}
+
+/* eventi */
+$("#wiz-prev").addEventListener("pointerdown", e => {
+  if(step!==5) return;
+  const st = e.target.closest(".foto-stage"); if(!st) return;
+  const h = e.target.closest(".foto-h"), w = e.target.closest(".foto-win");
+  if(!h && !w){ fotoSel = null; posizionaFoto(); aggiornaListaFoto(); return; }
+  if(w) fotoSel = w.dataset.u;
+  const pl = P.foto.items.find(p => p.u===fotoSel); if(!pl) return;
+  e.preventDefault(); st.setPointerCapture(e.pointerId);
+  const r = st.getBoundingClientRect(), p0 = [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height];
+  const orig = pl.c.map(p => [...p]), idx = h ? +h.dataset.i : -1;
+  const mv = ev => {
+    const dx = (ev.clientX-r.left)/r.width - p0[0], dy = (ev.clientY-r.top)/r.height - p0[1];
+    if(idx>=0) pl.c[idx] = [orig[idx][0]+dx, orig[idx][1]+dy]; else pl.c = orig.map(([x,y]) => [x+dx, y+dy]);
+    posizionaFoto();
+  };
+  const up = () => { st.removeEventListener("pointermove", mv); st.removeEventListener("pointerup", up); st.removeEventListener("pointercancel", up); save(); };
+  st.addEventListener("pointermove", mv); st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  posizionaFoto(); aggiornaListaFoto();
+});
+$("#wiz-form").addEventListener("change", e => { if(e.target.id==="foto-file" && e.target.files[0]) caricaFoto(e.target.files[0]); });
+$("#wiz-form").addEventListener("input", e => {
+  if(e.target.id!=="foto-luce") return;
+  P.foto.luce = +e.target.value;
+  document.querySelectorAll(".foto-win").forEach(el => el.style.filter = `brightness(${P.foto.luce/100})`); save();
+});
+$("#wiz-form").addEventListener("click", async e => {
+  const F = P.foto, t = e.target;
+  if(t.id==="foto-del"){ if(confirm("Eliminare la foto e i serramenti posizionati?")){ P.foto = null; renderWiz(); } }
+  else if(t.id==="foto-add"){ nuovoPosizionamento(cur()); renderFotoStage(); aggiornaListaFoto(); save(); }
+  else if(t.closest("[data-fsel]")){ fotoSel = t.closest("[data-fsel]").dataset.fsel; posizionaFoto(); aggiornaListaFoto(); }
+  else if(t.closest("[data-fdel]")){ const u = t.closest("[data-fdel]").dataset.fdel; F.items = F.items.filter(p => p.u!==u); if(fotoSel===u) fotoSel=null; renderFotoStage(); aggiornaListaFoto(); save(); }
+  else if(t.closest("[data-flato]")){ F.lato = t.closest("[data-flato]").dataset.flato; renderWiz(); }
+  else if(t.id==="foto-png"){
+    t.disabled = true; t.textContent = "Preparazione…";
+    try{ const cv = await componiFoto(); cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `foto-${P.commessa.numero||"cantiere"}.jpg`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }, "image/jpeg", .9); }
+    finally{ t.disabled = false; t.textContent = "Scarica immagine"; }
+  }
+});
+addEventListener("resize", () => { if(step===5 && $("#view-wiz").classList.contains("active")) renderFotoStage(); });
 
 /* =========================================================================
    NAVIGAZIONE, FILE, STAMPA
