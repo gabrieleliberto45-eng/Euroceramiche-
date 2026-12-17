@@ -118,6 +118,8 @@ tfoot td{font-weight:600;border-bottom:0}
 .qta .btn{width:42px;height:42px;justify-content:center;font-size:20px}
 .qta-quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .qta-quick .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.acc-presets{display:flex;flex-wrap:wrap;gap:6px}
+.result td.num{white-space:nowrap}
 .wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .result{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--bg)}
 .result h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
@@ -160,7 +162,7 @@ tfoot td{font-weight:600;border-bottom:0}
     <button class="tab" role="tab" data-view="editor">Disegno tecnico</button>
     <button class="tab" role="tab" data-view="commessa">Commessa</button>
     <button class="tab" role="tab" data-view="taglio">Distinta di taglio</button>
-    <button class="tab" role="tab" data-view="materiali">Vetri e ferramenta</button>
+    <button class="tab" role="tab" data-view="materiali">Materiali e accessori</button>
     <button class="tab" role="tab" data-view="preventivo">Preventivo</button>
     <button class="tab" role="tab" data-view="listino">Listino e sistemi</button>
   </nav>
@@ -181,8 +183,9 @@ tfoot td{font-weight:600;border-bottom:0}
         <ol class="steps" id="steps">
           <li><button data-step="0"><span>1</span>Misure</button></li>
           <li><button data-step="1"><span>2</span>Vetri e fermavetri</button></li>
-          <li><button data-step="2"><span>3</span>Colore</button></li>
-          <li><button data-step="3"><span>4</span>Render</button></li>
+          <li><button data-step="2"><span>3</span>Accessori</button></li>
+          <li><button data-step="3"><span>4</span>Colore</button></li>
+          <li><button data-step="4"><span>5</span>Render</button></li>
         </ol>
       </div>
       <div class="wiz-body">
@@ -233,7 +236,7 @@ tfoot td{font-weight:600;border-bottom:0}
 
   <!-- ===================== MATERIALI ===================== -->
   <section class="view" id="view-materiali"><div class="page">
-    <div class="print-head"><b>Ordine vetri e ferramenta</b><span class="ph-info"></span></div>
+    <div class="print-head"><b>Ordine vetri, ferramenta e accessori</b><span class="ph-info"></span></div>
     <div class="actions no-print" style="margin-bottom:12px">
       <button class="btn btn--sm" data-print="materiali">Stampa</button>
       <button class="btn btn--sm" id="btn-csv-vetri">Esporta CSV vetri</button>
@@ -363,7 +366,7 @@ function nuovoItem(n){
   return { id:uid(), pos:"P"+String(n).padStart(2,"0"), nome:"Finestra", qta:1, tipo:"anta2", L:1200, H:1400,
     sistema:"pvc70", colore:"bianco", coloreEst:"", vetro:"d4164", canalina:"warm", ribalta:true, apertura:"dx",
     zoccolo:0, sopraluceH:400, fissoL:500, soglia:false, zanzariera:false, posa:true, note:"",
-    misuraDa:"serramento", vanoL:1220, vanoH:1420, gioco:10, maniglia:"argento" };
+    misuraDa:"serramento", vanoL:1220, vanoH:1420, gioco:10, maniglia:"argento", accEsclusi:[], extra:[] };
 }
 const sistema = id => listino.sistemi.find(s=>s.id===id) || listino.sistemi[0];
 const vetro = id => VETRI.find(v=>v.id===id) || VETRI[0];
@@ -597,6 +600,7 @@ function prezzo(it, g){
   if(pan) righe.push(["Pannello zoccolo", Math.max(pan,.2)*p.zoccoloMq]);
   if(it.soglia) righe.push(["Soglia ribassata", p.soglia]);
   if(it.zanzariera) righe.push(["Zanzariera", p.zanzariera]);
+  (it.extra||[]).forEach(x=>{ if(x.prezzo) righe.push([x.nome+" ("+fmtQ(x.q,x.um)+")", x.q*x.prezzo]); });
   if(it.posa) righe.push(["Posa in opera", p.posa]);
   const unit = righe.reduce((a,r)=>a+r[1],0);
   return { righe, unit, tot:unit*(+it.qta||1) };
@@ -898,6 +902,13 @@ function renderMateriali(){
   const totMq = vetri.reduce((a,v)=>a+v.mq*v.qty,0), totKg = vetri.reduce((a,v)=>a+v.kg*v.qty,0);
   const hw = new Map();
   P.items.forEach(it=>{ calcola(it).hw.forEach(([n,q])=>hw.set(n,(hw.get(n)||0)+q*(+it.qta||1))); if(it.zanzariera) hw.set("Zanzariera "+it.L+"×"+it.H,(hw.get("Zanzariera "+it.L+"×"+it.H)||0)+(+it.qta||1)); });
+  const acc = new Map();
+  P.items.forEach(it=>{ const g=calcola(it), q=+it.qta||1;
+    accessori(it,g).filter(x=>x.attivo).forEach(x=>{ const k=x.nome+"|"+x.um; acc.set(k,(acc.get(k)||0)+x.q*q); });
+    (it.extra||[]).forEach(x=>{ const k=x.nome+"|"+x.um; acc.set(k,(acc.get(k)||0)+x.q*q); }); });
+  const accHtml = `<div class="card"><h2>Accessori</h2>
+    <table style="margin-top:10px"><thead><tr><th>Articolo</th><th class="right">Quantità</th></tr></thead>
+    <tbody>${[...acc.entries()].map(([k,q])=>{ const [n,um]=k.split("|"); return `<tr><td>${esc(n)}</td><td class="right num">${fmtQ(q,um)}</td></tr>`; }).join("")}</tbody></table></div>`;
   $("#materiali").innerHTML = `<div class="card"><h2>Ordine vetrocamere</h2>
     <p class="muted" style="margin:4px 0 10px">Misure di ordinazione (luce visibile + sede vetro su ogni lato).</p>
     <table><thead><tr><th>Pos.</th><th>Lastra</th><th>Composizione</th><th>Canalina</th><th class="right">L mm</th><th class="right">H mm</th><th class="right">Pz</th><th class="right">m²</th><th class="right">kg</th></tr></thead>
@@ -905,7 +916,7 @@ function renderMateriali(){
     <tfoot><tr><td colspan="7">Totale</td><td class="right num">${r2(totMq)}</td><td class="right num">${r1(totKg)}</td></tr></tfoot></table></div>
     <div class="card"><h2>Ferramenta e accessori</h2>
     <table style="margin-top:10px"><thead><tr><th>Articolo</th><th class="right">Quantità</th></tr></thead>
-    <tbody>${[...hw.entries()].sort().map(([n,q])=>`<tr><td>${esc(n)}</td><td class="right num">${r1(q)}</td></tr>`).join("")}</tbody></table></div>`;
+    <tbody>${[...hw.entries()].sort().map(([n,q])=>`<tr><td>${esc(n)}</td><td class="right num">${r1(q)}</td></tr>`).join("")}</tbody></table></div>` + accHtml;
 }
 $("#btn-csv-vetri").onclick=()=>{
   const rows=[["Posizione","Lastra","Tipo","Composizione","Canalina","L mm","H mm","Pezzi","m2"]];
@@ -930,6 +941,7 @@ function renderPreventivo(){
         <tr><td>Vetro</td><td>${esc(g.V.nome)}, canalina ${CANALINE[it.canalina].nome.toLowerCase()} (Ug ${g.V.ug.toFixed(1)})</td></tr>
         <tr><td>Prestazione</td><td><b>Uw ${r2(g.Uw)} W/m²K</b> ${g.Uw<=g.limite?"— conforme ai limiti zona "+c.zona:"— oltre il limite zona "+c.zona}</td></tr>
         ${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).length?`<tr><td>Inclusi</td><td>${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).join(", ")}</td></tr>`:""}
+        ${(it.extra||[]).length?`<tr><td>Accessori</td><td>${it.extra.map(x=>esc(x.nome)+" ("+fmtQ(x.q,x.um)+")").join(", ")}</td></tr>`:""}
         ${it.note?`<tr><td>Note</td><td>${esc(it.note)}</td></tr>`:""}
       </tbody></table></div></div>`;
   }).join("");
@@ -1344,6 +1356,98 @@ function apri3D(){
   });
 }
 /* =========================================================================
+   ACCESSORI
+   Calcolo automatico per serramento (quantità per 1 pezzo).
+   mat: materiali a cui si applica.
+   ========================================================================= */
+const ACCESSORI = [
+  { id:"gTelaio",  nome:"Guarnizione di battuta telaio", um:"ml", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>a.perAnte },
+  { id:"gAnta",    nome:"Guarnizione anta",              um:"ml", mat:["pvc","alu","legnoalu"],          f:(g,a)=>a.perAnte },
+  { id:"gCentr",   nome:"Guarnizione centrale (giunto aperto)", um:"ml", mat:["alu"],                     f:(g,a)=>a.perAnte },
+  { id:"gVetroI",  nome:"Guarnizione vetro interna (lato fermavetro)", um:"ml", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>a.perVetri },
+  { id:"gVetroE",  nome:"Guarnizione vetro esterna",     um:"ml", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>a.perVetri },
+  { id:"sqT",      nome:"Squadrette di giunzione telaio", um:"pz", mat:["alu"],                           f:(g,a)=>4 },
+  { id:"sqA",      nome:"Squadrette di giunzione anta",   um:"pz", mat:["alu"],                           f:(g,a)=>4*a.nAnte },
+  { id:"sqAll",    nome:"Squadrette di allineamento",     um:"pz", mat:["alu"],                           f:(g,a)=>4*(1+a.nAnte) },
+  { id:"sqClad",   nome:"Squadrette rivestimento alluminio", um:"pz", mat:["legnoalu"],                   f:(g,a)=>4*(1+a.nAnte) },
+  { id:"spine",    nome:"Spine / tasselli di giunzione",  um:"pz", mat:["legno","legnoalu"],              f:(g,a)=>8*(1+a.nAnte) },
+  { id:"clip",     nome:"Clip di aggancio rivestimento",  um:"pz", mat:["legnoalu"],                      f:(g,a)=>Math.ceil(a.perProfili*1000/300) },
+  { id:"cav",      nome:"Cavallotti / giunti a T per montanti e traversi", um:"pz", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>2*a.nTrav },
+  { id:"rinf",     nome:"Rinforzo in acciaio",            um:"ml", mat:["pvc"],                           f:(g,a)=>a.perProfili },
+  { id:"tass",     nome:"Tasselli di vetraggio (spessori)", um:"pz", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>6*g.glasses.length + 4*g.panels.length },
+  { id:"dren",     nome:"Asole di drenaggio con tappi copri-asola", um:"pz", mat:["pvc","alu","legnoalu"], f:(g,a)=>2 + 2*a.nAnte },
+  { id:"tappi",    nome:"Tappi terminali / di testa",     um:"pz", mat:["alu","pvc"],                     f:(g,a)=>2*a.nTrav + (a.nAnte>1 ? 2*(a.nAnte-1) : 0) },
+  { id:"viti",     nome:"Viti / zanche di fissaggio a muro", um:"pz", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>Math.max(6, Math.ceil(a.perTelaio*1000/600)) },
+  { id:"sil",      nome:"Silicone sigillante (cartucce)", um:"pz", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>Math.ceil(2*a.perTelaio/12) },
+  { id:"schiuma",  nome:"Schiuma poliuretanica (bombole)", um:"pz", mat:["pvc","alu","legno","legnoalu"], f:(g,a)=>Math.ceil(a.perTelaio/15*10)/10 }
+];
+
+/* accessori da aggiungere a mano: quantità proposta e prezzo di partenza */
+const ACC_PRESET = [
+  { nome:"Coprifili interni (3 lati)", um:"ml", q:it=>r1((+it.L + 2*it.H)/1000), prezzo:3.5 },
+  { nome:"Controtelaio",               um:"pz", q:()=>1, prezzo:65 },
+  { nome:"Maniglia con chiave",        um:"pz", q:(it,g)=>Math.max(1,g.sashes.filter(s=>s.principale).length), prezzo:25 },
+  { nome:"Microventilazione",          um:"pz", q:(it,g)=>Math.max(1,g.sashes.filter(s=>s.ribalta).length), prezzo:18 },
+  { nome:"Limitatore di apertura",     um:"pz", q:()=>1, prezzo:15 },
+  { nome:"Cerniere a scomparsa (kit)", um:"pz", q:(it,g)=>Math.max(1,g.sashes.filter(s=>s.mode==="battente").length), prezzo:45 },
+  { nome:"Gocciolatoio",               um:"ml", q:it=>r1(it.L/1000), prezzo:6 },
+  { nome:"Nastro autoespandente",      um:"ml", q:it=>r1(2*(+it.L + +it.H)/1000), prezzo:2.2 }
+];
+
+function accessori(it, g){
+  const S = g.S;
+  const battenti = g.sashes.filter(s=>s.mode!=="scorrevole" && s.mode!=="fissoScorr");
+  const a = {
+    nAnte: g.sashes.length,
+    nTrav: g.mullions.length + Math.max(0, g.sashes.filter(s=>s.mode==="battente").length - 1),
+    perAnte: battenti.reduce((t,s)=>t + 2*(s.w+s.h), 0)/1000,
+    perVetri: [...g.glasses.map(v=>[v.vw,v.vh]), ...g.panels.map(p=>[p.w,p.h])].reduce((t,[w,h])=>t + 2*(w+h), 0)/1000,
+    perTelaio: 2*(g.L+g.H)/1000,
+    perProfili: (2*(g.L+g.H) + g.sashes.reduce((t,s)=>t + 2*(s.w+s.h), 0))/1000
+  };
+  const esclusi = it.accEsclusi || [];
+  return ACCESSORI.filter(x=>x.mat.includes(S.mat)).map(x=>{
+    let q = x.f(g, a); q = x.um==="ml" ? r1(q) : Math.ceil(q*10)/10;
+    return { id:x.id, nome:x.nome, um:x.um, q, attivo:!esclusi.includes(x.id) };
+  }).filter(x=>x.q>0);
+}
+const fmtQ = (q, um) => um==="ml" ? r1(q).toLocaleString("it-IT")+" m" : (Number.isInteger(q) ? q : r1(q).toLocaleString("it-IT"))+" pz";
+
+function stepAccessori(it){
+  const g = calcola(it);
+  return `<h2>3 · Accessori</h2>
+  <p class="lead">Calcolati in automatico per ${esc(g.S.nome)}. Togliete la spunta a quelli che non servono e aggiungete gli altri.</p>
+  <div id="wiz-res"></div>
+  <fieldset><h3>Aggiungi accessorio</h3>
+    <div class="acc-presets">${ACC_PRESET.map((p,i)=>`<button class="btn btn--sm" data-preset="${i}">${esc(p.nome)}</button>`).join("")}</div>
+    <div class="fields" style="margin-top:10px">
+      <div class="full"><label>Descrizione</label><input id="acc-nome" placeholder="es. Coprifilo, gommina, squadretta…"></div>
+      <div><label>Quantità per serramento</label><input id="acc-q" type="number" step="0.1" min="0" value="1"></div>
+      <div><label>Unità</label><select id="acc-um"><option value="pz">pezzi</option><option value="ml">metri</option></select></div>
+      <div><label>Prezzo unitario €</label><input id="acc-prezzo" type="number" step="0.5" min="0" value="0"></div>
+      <div style="align-self:end"><button class="btn btn--accent" id="acc-add" style="width:100%;justify-content:center">+ Aggiungi</button></div>
+    </div>
+  </fieldset>`;
+}
+function risAccessori(it, g){
+  const q = +it.qta||1, auto = accessori(it, g), ex = it.extra || [];
+  const exTot = ex.reduce((t,x)=>t + x.q*x.prezzo, 0);
+  return `<div class="result">
+    <h4><span>Accessori calcolati</span><span class="muted">${q>1?`per 1 · per ${q}`:"per serramento"}</span></h4>
+    <table><tbody>${auto.map(x=>`<tr style="${x.attivo?"":"opacity:.45"}">
+      <td style="width:24px"><input type="checkbox" data-accoff="${x.id}" ${x.attivo?"checked":""} aria-label="Includi ${esc(x.nome)}"></td>
+      <td>${esc(x.nome)}</td>
+      <td class="right num">${fmtQ(x.q,x.um)}</td>
+      ${q>1?`<td class="right num"><b>${fmtQ(x.q*q,x.um)}</b></td>`:""}</tr>`).join("")}</tbody></table>
+  </div>
+  <div class="result">
+    <h4><span>Accessori aggiunti</span>${exTot?`<span class="num">${eur(exTot)} cad.</span>`:""}</h4>
+    ${ex.length ? `<table><thead><tr><th>Descrizione</th><th class="right">Q.tà</th><th class="right">€ unit.</th><th class="right">Totale${q>1?` × ${q}`:""}</th><th></th></tr></thead><tbody>
+      ${ex.map((x,i)=>`<tr><td>${esc(x.nome)}</td><td class="right num">${fmtQ(x.q,x.um)}</td><td class="right num">${eur(x.prezzo)}</td><td class="right num">${eur(x.q*x.prezzo*q)}</td><td class="right"><button class="btn btn--sm btn--danger" data-exdel="${i}" aria-label="Togli ${esc(x.nome)}">✕</button></td></tr>`).join("")}
+    </tbody></table>` : `<p class="muted" style="margin:0">Nessuno. Usate i pulsanti qui sotto o scrivete una voce libera.</p>`}
+  </div>`;
+}
+/* =========================================================================
    CONFIGURATORE GUIDATO
    ========================================================================= */
 let step = 0, rLato = "int", rAmb = true;
@@ -1363,15 +1467,15 @@ function renderWiz(){
     if(n===step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
   });
   if(!it){ $("#wiz-form").innerHTML = "<p class='muted'>Nessun serramento: premete «Nuovo serramento».</p>"; $("#wiz-prev").innerHTML=""; return; }
-  $("#wiz-form").innerHTML = [stepMisure, stepVetri, stepColore, stepRender][step](it);
+  $("#wiz-form").innerHTML = [stepMisure, stepVetri, stepAccessori, stepColore, stepRender][step](it);
   $("#wiz-back").disabled = step===0;
-  $("#wiz-next").textContent = step===3 ? "Vai al preventivo →" : "Avanti →";
+  $("#wiz-next").textContent = step===4 ? "Vai al preventivo →" : "Avanti →";
   refreshWiz();
 }
 
 function refreshWiz(){
   const it = cur(); if(!it) return;
-  const g = calcola(it), isR = step>=2;
+  const g = calcola(it), isR = step>=3;
   $(".wiz-prev").classList.toggle("render", isR);
   const haRib = g.sashes.some(s=>s.ribalta);
   $("#wiz-tools").innerHTML = isR ? `
@@ -1384,7 +1488,7 @@ function refreshWiz(){
   if(isR && rMode==="3d") mostra3D($("#wiz-prev"), it);
   else $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
   const res = $("#wiz-res");
-  if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===3 ? risFinale(it,g) : "";
+  if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===2 ? risAccessori(it,g) : step===4 ? risFinale(it,g) : "";
   $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · ${it.qta} pz · ${eur(g.prezzo.unit)} cad. · totale ${eur(g.prezzo.tot)}`;
   const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H}) × ${it.qta} pz`;
   save();
@@ -1502,7 +1606,7 @@ function risVetri(it, g){
 
 function stepColore(it){
   const sw = (k, list, extra="") => `<div class="swatches">${extra}${list.map(c=>`<button class="sw ${c.legno?"wood":""}" data-set="${k}" data-val="${c.id}" aria-pressed="${it[k]===c.id}"><i style="background-color:${c.hex}"></i>${esc(c.nome)}${c.sup?`<br><span class="muted">+${c.sup}%</span>`:""}</button>`).join("")}</div>`;
-  return `<h2>3 · Colore e finiture</h2>
+  return `<h2>4 · Colore e finiture</h2>
   <p class="lead">Scegliete i colori: il render a destra si aggiorna subito. Con «Vista esterna» vedete il lato verso fuori.</p>
   <fieldset><h3>Colore interno</h3>${sw("colore", COLORI)}</fieldset>
   <fieldset><h3>Colore esterno</h3>${sw("coloreEst", COLORI, `<button class="sw" data-set="coloreEst" data-val="" aria-pressed="${!it.coloreEst}"><i style="background:linear-gradient(135deg,${colore(it.colore).hex} 50%,#fff 50%)"></i>Uguale all'interno</button>`)}</fieldset>
@@ -1510,7 +1614,7 @@ function stepColore(it){
 }
 
 function stepRender(it){
-  return `<h2>4 · Serramento finito</h2>
+  return `<h2>5 · Serramento finito</h2>
   <p class="lead">Render del serramento nella parete. Potete scaricarlo come immagine e mandarlo al cliente.</p>
   <div id="wiz-res"></div>
   <div class="actions" style="margin-top:12px">
@@ -1552,6 +1656,13 @@ $("#wiz-form").addEventListener("click", e=>{
     it[k] = v; applicaVano(it); renderWiz();
   }
   else if(go){ step = +go.dataset.goto; renderWiz(); }
+  else if(e.target.closest("[data-accoff]")){ const id=e.target.closest("[data-accoff]").dataset.accoff; it.accEsclusi ||= []; it.accEsclusi = it.accEsclusi.includes(id) ? it.accEsclusi.filter(x=>x!==id) : [...it.accEsclusi, id]; refreshWiz(); }
+  else if(e.target.closest("[data-exdel]")){ it.extra.splice(+e.target.closest("[data-exdel]").dataset.exdel, 1); refreshWiz(); }
+  else if(e.target.closest("[data-preset]")){ const pr=ACC_PRESET[+e.target.closest("[data-preset]").dataset.preset], g=calcola(it);
+    $("#acc-nome").value=pr.nome; $("#acc-q").value=pr.q(it,g); $("#acc-um").value=pr.um; $("#acc-prezzo").value=pr.prezzo; $("#acc-nome").focus(); }
+  else if(e.target.id==="acc-add"){ const nome=$("#acc-nome").value.trim(); if(!nome){ $("#acc-nome").focus(); return; }
+    (it.extra ||= []).push({ nome, q:+$("#acc-q").value||0, um:$("#acc-um").value, prezzo:+$("#acc-prezzo").value||0 });
+    $("#acc-nome").value=""; $("#acc-q").value=1; $("#acc-um").value="pz"; $("#acc-prezzo").value=0; refreshWiz(); }
   else if(e.target.closest("[data-qta]")){ it.qta = Math.max(1, (+it.qta||1) + +e.target.closest("[data-qta]").dataset.qta); renderWiz(); }
   else if(e.target.closest("[data-qset]")){ it.qta = +e.target.closest("[data-qset]").dataset.qset; renderWiz(); }
   else if(e.target.id==="r-png2") scaricaRender();
@@ -1574,7 +1685,7 @@ function scaricaRender(){ const it=cur();
 function nuovoDaWiz(){ const it = nuovoItem(P.items.length+1); P.items.push(it); sel = it.id; step = 0; renderWiz(); }
 $("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
 $("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
-$("#wiz-next").onclick = ()=>{ if(step<3){ step++; renderWiz(); } else show("preventivo"); };
+$("#wiz-next").onclick = ()=>{ if(step<4){ step++; renderWiz(); } else show("preventivo"); };
 $("#wiz-pos").onchange = e=>{ sel = e.target.value; renderWiz(); };
 $("#wiz-new").onclick = nuovoDaWiz;
 $("#wiz-dup").onclick = ()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{ id:uid(), pos:"P"+String(P.items.length+1).padStart(2,"0"), qta:1 }); P.items.push(it); sel=it.id; step=0; renderWiz(); };
