@@ -1372,7 +1372,30 @@ function costruisci3D(it){
   const { THREE } = T3;
   const g = calcola(it), S = g.S, V = g.V, L = g.L, H = g.H, M = Math.max(L, H);
   if(v3.root){ v3.scene.remove(v3.root); v3.root.traverse(o => o.geometry && o.geometry.dispose()); }
-  const root = new THREE.Group(); root.scale.setScalar(.001); v3.scene.add(root); v3.root = root; v3.movers = [];
+  const root = new THREE.Group(); root.scale.setScalar(.001); v3.scene.add(root); v3.root = root;
+  const P = S.prof || 70;
+  const ombra = m => { m.castShadow = m.receiveShadow = true; return m; };
+  const mod = modello3D(it); root.add(mod.group); v3.movers = mod.movers;
+
+  /* parete, davanzali, pavimento, cielo */
+  ambiente3D(it, root, { L, H, M, P, ombra });
+  /* camera e luce */
+  const est = rLato==="est", sgn = est ? -1 : 1;
+  v3.sun.position.set(-1.6, 2.6, 2.4*sgn); v3.sun.target.position.set(0, 0, 0);
+  const key = it.id + "|" + rLato;
+  if(v3.key !== key){
+    v3.key = key;
+    const d = M/1000*2.3 + .9;
+    v3.camera.position.set(d*.38*sgn, .12, d*sgn); v3.controls.target.set(0, 0, 0); v3.controls.update();
+  }
+  apri3D();
+}
+
+/* modello 3D di un serramento: gruppo in mm, centrato, +z = lato interno */
+function modello3D(it){
+  const { THREE } = T3;
+  const g = calcola(it), S = g.S, V = g.V, L = g.L, H = g.H;
+  const root = new THREE.Group(), movers = [];
   const P = S.prof || 70;
   const cI = colore(it.colore), cE = colore(it.coloreEst || it.colore);
   const X = x => x - L/2, Y = y => H/2 - y;
@@ -1441,10 +1464,13 @@ function costruisci3D(it){
       [sa.y+110, sa.y+sa.h-110].forEach(y => { const c = ombra(new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 70, 16), metal)); c.position.set(X(hx), Y(y), zf+4); root.add(c); });
     } else if(sa.mode==="vasistas") man(sa.x+sa.w/2, sa.y+sa.t/2, false, 120);
     else if(sa.mode==="scorrevole") man(sa.dir==="dx" ? sa.x+sa.t/2 : sa.x+sa.w-sa.t/2, sa.y+sa.h/2, true, it.tipo==="alzante" ? 300 : 160);
-    v3.movers.push({ sa, tilt, swing, content, sx: sa.cerniere==="sx" });
+    movers.push({ sa, tilt, swing, content, sx: sa.cerniere==="sx" });
   });
+  return { group:root, movers };
+}
 
-  /* parete, davanzali, pavimento, cielo */
+function ambiente3D(it, root, { L, H, M, P, ombra }){
+  const { THREE } = T3;
   if(rAmb){
     const porta = H >= 1800, m = Math.max(2600, M*1.3), bot = porta ? 0 : 1600, W2 = L/2 + m, top = H/2 + m, yb = -H/2 - bot, Wd = 300;
     const pts = porta
@@ -1477,17 +1503,6 @@ function costruisci3D(it){
     const stanza = new THREE.Mesh(new THREE.PlaneGeometry(16000, 9000), new THREE.MeshBasicMaterial({ color:"#4a423b" }));
     stanza.position.set(0, 0, 5000); stanza.rotation.y = Math.PI; root.add(stanza);
   }
-
-  /* camera e luce */
-  const est = rLato==="est", sgn = est ? -1 : 1;
-  v3.sun.position.set(-1.6, 2.6, 2.4*sgn); v3.sun.target.position.set(0, 0, 0);
-  const key = it.id + "|" + rLato;
-  if(v3.key !== key){
-    v3.key = key;
-    const d = M/1000*2.3 + .9;
-    v3.camera.position.set(d*.38*sgn, .12, d*sgn); v3.controls.target.set(0, 0, 0); v3.controls.update();
-  }
-  apri3D();
 }
 
 function apri3D(){
@@ -2424,6 +2439,8 @@ function renderPianta(){
   } else { img.style.display = "none"; img.removeAttribute("href"); img.dataset.key = ""; }
   disegnaDati();
   if(!PV.fitted[pi.id]){ PV.fitted[pi.id] = 1; requestAnimationFrame(adatta); } else vista2();
+  $("#pl-hint").style.display = PV.v3d ? "none" : "";
+  if(PV.v3d) mostraCasa3D(); else if($("#pl-3d")) $("#pl-3d").style.display = "none";
 }
 function vista2(){ $("#pl-world").setAttribute("transform", `scale(${PV.k}) translate(${-PV.x} ${-PV.y})`); disegnaUI(); }
 function bboxPiano(pi){
@@ -2452,11 +2469,16 @@ function renderPlBar(){
   $("#pl-bar").innerHTML = `
     <div class="piani">${P.piani.map(p => `<button data-piano="${p.id}" aria-pressed="${p.id===pi.id}">${esc(p.nome)}</button>`).join("")}<button data-act="piano+" title="Aggiungi un piano">+</button></div>
     <span class="sep"></span>
+    <div class="strumenti"><button data-v3d="0" aria-pressed="${!PV.v3d}">Pianta</button><button data-v3d="1" aria-pressed="${!!PV.v3d}">Vista 3D</button></div>
+    <span class="sep"></span>
+    ${PV.v3d ? `<div class="strumenti"><button data-modo="alto" aria-pressed="${H3?.modo!=="dentro"}">Dall'alto</button><button data-modo="dentro" aria-pressed="${H3?.modo==="dentro"}">Cammina dentro</button></div>
+      ${pi.testi.length ? `<select id="pl-vai" style="width:auto"><option value="">Vai nella stanza…</option>${pi.testi.map(t => `<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select>` : ""}
+      <span style="flex:1"></span><button class="btn btn--sm" data-act="png3d">Scarica immagine</button>` : `
     <div class="strumenti">${TOOLS.map(([k,l,kb,ic]) => `<button data-tool="${k}" aria-pressed="${PV.tool===k}" title="${l} (${kb})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ic}</svg>${l}</button>`).join("")}</div>
     <span class="sep"></span>
     <button class="btn btn--sm" data-act="z-" title="Riduci">−</button><button class="btn btn--sm" data-act="z+" title="Ingrandisci">+</button><button class="btn btn--sm" data-act="fit">Adatta</button>
     <span style="flex:1"></span>
-    <button class="btn btn--sm" data-print="pianta">Stampa planimetria</button>`;
+    <button class="btn btn--sm" data-print="pianta">Stampa planimetria</button>`}`;
 }
 function renderPlSide(){
   const pi = piano(), S = PV.selez, B = (a, l, cls="") => `<button class="btn btn--sm ${cls}" data-act="${a}">${l}</button>`;
@@ -2484,7 +2506,7 @@ function renderPlSide(){
     const t = pi.testi.find(x => x.id===S.id);
     if(t) h += `<section><h3>Locale</h3><label>Nome</label><input data-tx="t" value="${esc(t.t)}"><div class="actions" style="margin-top:10px">${B("testo-","Elimina","btn--danger")}</div></section>`;
   } else {
-    h += `<section><h3>Muri</h3><label>Spessore dei nuovi muri (cm)</label><input type="number" data-pv="spess" value="${PV.spess}">
+    h += `<section><h3>Muri</h3><div class="fields"><div><label>Spessore nuovi muri (cm)</label><input type="number" data-pv="spess" value="${PV.spess}"></div><div><label>Altezza pareti (cm)</label><input type="number" data-pl="h" value="${pi.hMuri||270}"></div></div>
       <p class="muted" style="font-size:12px;margin:6px 0 0">Strumento «Muro»: cliccate i vertici uno dopo l'altro. Per una misura esatta digitate la lunghezza in cm e premete Invio. Doppio clic o Esc per finire.</p></section>`;
   }
   const inPianta = id => P.piani.reduce((n, p) => n + p.mk.filter(m => m.it===id).length, 0);
@@ -2526,6 +2548,7 @@ function simboloPianta(m, it, on, sw=1.3){
   return g + `</g>`;
 }
 function disegnaDati(){
+  if(PV.v3d && H3){ clearTimeout(PV.t3); PV.t3 = setTimeout(costruisciCasa, 250); }
   const pi = piano(), S = PV.selez;
   $("#pl-dati").innerHTML =
     pi.muri.map(m => `<line data-muro="${m.id}" x1="${m.a[0]}" y1="${m.a[1]}" x2="${m.b[0]}" y2="${m.b[1]}" stroke="${S?.tipo==="muro" && S.id===m.id ? "#1f5c99" : "#323941"}" stroke-width="${m.s}" stroke-linecap="square"/>`).join("") +
@@ -2616,7 +2639,7 @@ function centra(x, y){ const r = $("#pl-stage").getBoundingClientRect(); PV.x = 
 /* ---- eventi */
 const plSt = $("#pl-stage");
 const plTocchi = new Map(); let plPinch = null;
-plSt.addEventListener("pointerdown", e => {
+plSt.addEventListener("pointerdown", e => { if(PV.v3d) return;
   if(e.pointerType==="touch"){ plTocchi.set(e.pointerId, [e.clientX, e.clientY]);
     if(plTocchi.size===2){ const [a, b] = [...plTocchi.values()]; plPinch = { d:Math.hypot(a[0]-b[0], a[1]-b[1]), k:PV.k }; plDrag = null; return; } }
   if(e.button===2) return;
@@ -2641,7 +2664,7 @@ plSt.addEventListener("pointerdown", e => {
     disegnaUI();
   }
 });
-plSt.addEventListener("pointermove", e => {
+plSt.addEventListener("pointermove", e => { if(PV.v3d) return;
   if(plTocchi.has(e.pointerId)) plTocchi.set(e.pointerId, [e.clientX, e.clientY]);
   if(plPinch && plTocchi.size===2){ const [a, b] = [...plTocchi.values()], r = plSt.getBoundingClientRect();
     zoom(plPinch.k*Math.hypot(a[0]-b[0], a[1]-b[1])/plPinch.d/PV.k, (a[0]+b[0])/2-r.left, (a[1]+b[1])/2-r.top); return; }
@@ -2657,12 +2680,12 @@ plSt.addEventListener("pointermove", e => {
 const fineTocco = e => { plTocchi.delete(e.pointerId); if(plTocchi.size<2) plPinch = null; };
 plSt.addEventListener("pointercancel", e => { fineTocco(e); plDrag = null; });
 plSt.addEventListener("pointerup", e => { fineTocco(e); if(plDrag?.mosso) save(); plDrag = null; plSt.classList.remove("pan"); });
-plSt.addEventListener("pointerleave", () => { if(PV.ghost){ PV.ghost = null; disegnaUI(); } });
-plSt.addEventListener("dblclick", () => { if(PV.tool==="muro"){ PV.draw = null; disegnaUI(); } });
-plSt.addEventListener("contextmenu", e => { e.preventDefault(); if(PV.draw || PV.cal){ PV.draw = null; PV.cal = null; disegnaUI(); } });
-plSt.addEventListener("wheel", e => { e.preventDefault(); const r = plSt.getBoundingClientRect(); zoom(Math.exp(-e.deltaY*.0015), e.clientX-r.left, e.clientY-r.top); }, { passive:false });
+plSt.addEventListener("pointerleave", () => { if(PV.v3d) return; if(PV.ghost){ PV.ghost = null; disegnaUI(); } });
+plSt.addEventListener("dblclick", () => { if(PV.v3d) return; if(PV.tool==="muro"){ PV.draw = null; disegnaUI(); } });
+plSt.addEventListener("contextmenu", e => { if(PV.v3d) return; e.preventDefault(); if(PV.draw || PV.cal){ PV.draw = null; PV.cal = null; disegnaUI(); } });
+plSt.addEventListener("wheel", e => { if(PV.v3d) return; e.preventDefault(); const r = plSt.getBoundingClientRect(); zoom(Math.exp(-e.deltaY*.0015), e.clientX-r.left, e.clientY-r.top); }, { passive:false });
 document.addEventListener("keydown", e => {
-  if(!$("#view-pianta").classList.contains("active") || e.target.closest("input,select,textarea")) return;
+  if(!$("#view-pianta").classList.contains("active") || PV.v3d || e.target.closest("input,select,textarea")) return;
   const k = e.key;
   if(PV.tool==="muro" && PV.draw){
     if(/^[0-9]$/.test(k) || (k===","||k===".") ){ PV.buf += k===","?".":k; disegnaUI(); e.preventDefault(); return; }
@@ -2684,11 +2707,15 @@ document.addEventListener("keydown", e => {
 $("#pl-bar").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.tool){ setTool(b.dataset.tool); return; }
+  if(b.dataset.v3d){ PV.v3d = b.dataset.v3d==="1"; setTool("sel"); renderPianta(); return; }
+  if(b.dataset.modo){ b.dataset.modo==="dentro" ? entra(null) : vistaAlto(); return; }
+  if(b.dataset.act==="png3d" && H3){ const a = document.createElement("a"); a.href = H3.renderer.domElement.toDataURL("image/jpeg", .92); a.download = `vista-3d-${P.commessa.numero}.jpg`; a.click(); return; }
   if(b.dataset.piano){ P.pianoId = b.dataset.piano; PV.selez = null; PV.draw = null; save(); renderPianta(); return; }
   const a = b.dataset.act;
   if(a==="piano+"){ const n = prompt("Nome del nuovo piano:", P.piani.length===1 ? "Primo piano" : "Piano "+P.piani.length); if(n?.trim()){ const p = nuovoPiano(n.trim()); P.piani.push(p); P.pianoId = p.id; save(); renderPianta(); } }
   if(a==="z+") zoom(1.25); if(a==="z-") zoom(.8); if(a==="fit") adatta();
 });
+$("#pl-bar").addEventListener("change", e => { if(e.target.id==="pl-vai" && e.target.value){ const t = piano().testi.find(x => x.id===e.target.value); if(t) entra([t.x/100, t.y/100]); } });
 $("#pl-side").addEventListener("click", e => {
   const pi = piano(), r = e.target.closest("[data-pos]");
   if(r){ const id = r.dataset.pos, m = pi.mk.find(x => x.it===id), it = itemById(id);
@@ -2713,6 +2740,7 @@ $("#pl-side").addEventListener("input", e => {
   if(t.dataset.pl==="nome"){ pi.nome = t.value; renderPlBar(); }
   else if(t.dataset.pl==="op"){ pi.sfondo.op = +t.value/100; $("#pl-img").setAttribute("opacity", pi.sfondo.op); }
   else if(t.dataset.pv==="spess") PV.spess = +t.value || 30;
+  else if(t.dataset.pl==="h"){ if(+t.value >= 200){ pi.hMuri = +t.value; disegnaDati(); } }
   else if(t.dataset.it){ const m = pi.mk.find(x => x.id===S?.id), it = m && itemById(m.it); if(!it) return;
     const k = t.dataset.it; it[k] = t.type==="number" ? +t.value : t.value;
     if(t.type==="number" && !(+t.value > 0)) return;
@@ -2739,6 +2767,160 @@ $("#pl-side").addEventListener("change", async e => {
   if(e.target.dataset.it==="tipo" || e.target.dataset.it) renderPlSide();
 });
 addEventListener("resize", () => { if($("#view-pianta").classList.contains("active")) disegnaUI(); });
+
+/* =========================================================================
+   PLANIMETRIA IN 3D: muri alzati, serramenti nei fori, vista dall'alto o a piedi
+   Unità: metri. Pianta (x, y) in cm → mondo (x/100, z = y/100), y in alto.
+   ========================================================================= */
+let H3 = null;
+const davanzale = it => (it.tipo==="alzante" || it.tipo==="scorrevole" || +it.H >= 1800) ? 0 : Math.max(0, 220 - it.H/10);   // cm, architrave a 2,20 m
+function apriMuri(pi, m){
+  const dx = m.b[0]-m.a[0], dy = m.b[1]-m.a[1], L = Math.hypot(dx, dy), ux = dx/L, uy = dy/L, ops = [];
+  pi.mk.forEach(k => {
+    const it = itemById(k.it); if(!it) return;
+    const px = k.x-m.a[0], py = k.y-m.a[1], t = px*ux + py*uy, d = Math.abs(px*uy - py*ux);
+    const par = Math.abs(Math.sin((k.ang*Math.PI/180) - Math.atan2(dy, dx)));
+    if(d < 2 && par < .05 && t > -1 && t < L+1){ const w = it.L/10, h0 = davanzale(it); ops.push({ t0:t-w/2, t1:t+w/2, h0, h1:Math.min(h0 + it.H/10, (pi.hMuri||270)-5), k, it }); }
+  });
+  return ops.sort((a, b) => a.t0-b.t0);
+}
+function costruisciCasa(){
+  const { THREE } = T3, pi = piano(), Hm = pi.hMuri || 270;
+  if(H3.root){ H3.scene.remove(H3.root); H3.root.traverse(o => { o.geometry?.dispose(); }); }
+  const root = new THREE.Group(); H3.scene.add(root); H3.root = root;
+  const ombra = o => { o.castShadow = o.receiveShadow = true; return o; };
+  const matMuro = new THREE.MeshStandardMaterial({ color:"#f2efe9", roughness:.92 });
+  const matTaglio = new THREE.MeshStandardMaterial({ color:"#3a4049", roughness:.9 });
+  const marmo = new THREE.MeshStandardMaterial({ color:"#efebe4", roughness:.3 });
+  // pezzo di muro: da u0 a u1 lungo il muro, da z0 a z1 in altezza (cm)
+  const pezzo = (m, u0, u1, z0, z1, s, mat) => {
+    if(u1-u0 < .5 || z1-z0 < .5) return;
+    const a = Math.atan2(m.b[1]-m.a[1], m.b[0]-m.a[0]), L = lungh(m), uc = (u0+u1)/2;
+    const box = ombra(new THREE.Mesh(new THREE.BoxGeometry((u1-u0)/100, (z1-z0)/100, s/100), [mat, mat, z1>=Hm-.5 ? matTaglio : mat, mat, mat, mat]));
+    box.position.set((m.a[0] + (m.b[0]-m.a[0])/L*uc)/100, (z0+z1)/200, (m.a[1] + (m.b[1]-m.a[1])/L*uc)/100); box.rotation.y = -a;
+    root.add(box);
+  };
+  pi.muri.forEach(m => {
+    const L = lungh(m); if(L < 1) return;
+    const ops = apriMuri(pi, m); let u = -m.s/2;
+    ops.forEach(o => { pezzo(m, u, o.t0, 0, Hm, m.s, matMuro); pezzo(m, o.t0, o.t1, 0, o.h0, m.s, matMuro); pezzo(m, o.t0, o.t1, o.h1, Hm, m.s, matMuro); u = Math.max(u, o.t1); });
+    pezzo(m, u, L + m.s/2, 0, Hm, m.s, matMuro);
+  });
+  // serramenti
+  pi.mk.forEach(k => {
+    const it = itemById(k.it); if(!it) return;
+    const mod = modello3D(it), g = new THREE.Group(); g.add(mod.group); mod.group.scale.setScalar(.001);
+    const h0 = davanzale(it), sgn = k.lato || 1;
+    g.position.set(k.x/100, (h0 + it.H/20)/100, k.y/100); g.rotation.y = -k.ang*Math.PI/180 + (sgn < 0 ? Math.PI : 0);
+    root.add(g);
+    if(h0 > 0){ const d = ombra(new THREE.Mesh(new THREE.BoxGeometry(it.L/1000 + .06, .03, (k.s||30)/200 + .04), marmo)); d.position.set(0, -it.H/2000 - .015, (k.s||30)/400 + .02); g.add(d); }
+  });
+  // pavimento interno, terreno, soffitto
+  const [x0, y0, x1, y1] = bboxPiano(pi), cx = (x0+x1)/200, cz = (y0+y1)/200, W = (x1-x0)/100, D = (y1-y0)/100;
+  const pav = texCanvas("pavCasa", 256, 256, (x, w, h) => { x.fillStyle = "#d9cdbb"; x.fillRect(0, 0, w, h); x.strokeStyle = "rgba(90,70,50,.18)"; x.lineWidth = 2; x.strokeRect(1, 1, w-2, h-2); }, [W/.6, D/.6]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map:pav, roughness:.45 }));
+  floor.rotation.x = -Math.PI/2; floor.position.set(cx, .002, cz); floor.receiveShadow = true; floor.name = "pavimento"; root.add(floor);
+  const prato = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color:"#a3b38c", roughness:1 }));
+  prato.rotation.x = -Math.PI/2; prato.position.set(cx, -.01, cz); prato.receiveShadow = true; prato.name = "pavimento"; root.add(prato);
+  const tetto = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ color:"#fbfaf7", roughness:.95, side:THREE.DoubleSide }));
+  tetto.rotation.x = Math.PI/2; tetto.position.set(cx, Hm/100, cz); tetto.visible = H3.modo==="dentro"; root.add(tetto); H3.tetto = tetto;
+  const luce = new THREE.PointLight(0xfff3e0, 6, 0, 1.6); luce.position.set(cx, Hm/100 - .3, cz); luce.visible = H3.modo==="dentro"; root.add(luce); H3.luce = luce;
+  H3.sun.position.set(cx - 6, 14, cz + 9); H3.sun.target.position.set(cx, 0, cz);
+  const r = Math.max(W, D)/2 + 2; Object.assign(H3.sun.shadow.camera, { left:-r, right:r, top:r, bottom:-r, near:1, far:60 }); H3.sun.shadow.camera.updateProjectionMatrix();
+  H3.centro = [cx, cz, Math.max(W, D)];
+}
+async function mostraCasa3D(){
+  const st = $("#pl-stage");
+  let box = $("#pl-3d");
+  if(!box){ st.insertAdjacentHTML("beforeend", `<div id="pl-3d" class="v3" style="position:absolute;inset:0;border-radius:0"><div class="v3-msg">Caricamento vista 3D…</div></div>`); box = $("#pl-3d"); }
+  box.style.display = "";
+  try{ await carica3D(); } catch{ box.innerHTML = `<div class="v3-msg">Vista 3D non disponibile su questo browser (serve WebGL).</div>`; return; }
+  const { THREE } = T3;
+  if(!H3){
+    const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color("#cfe2f1");
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new T3.RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
+    const camera = new THREE.PerspectiveCamera(55, 1, .05, 500); camera.rotation.order = "YXZ";
+    const controls = new T3.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.maxPolarAngle = Math.PI*.47; controls.minDistance = 2; controls.maxDistance = 80;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b0a2, .7));
+    const sun = new THREE.DirectionalLight(0xfff4e2, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+    scene.add(sun, sun.target);
+    H3 = { renderer, scene, camera, controls, sun, root:null, modo:"alto", fp:{ yaw:0, pitch:0, tasti:new Set(), meta:null }, t:performance.now() };
+    H3.ro = new ResizeObserver(() => { const el = renderer.domElement.parentElement; if(!el?.clientWidth) return; renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth/el.clientHeight; camera.updateProjectionMatrix(); });
+    const loop = () => {
+      requestAnimationFrame(loop);
+      const now = performance.now(), dt = Math.min(.05, (now - H3.t)/1000); H3.t = now;
+      if(!renderer.domElement.isConnected || $("#pl-3d")?.style.display==="none") return;
+      if(H3.modo==="alto") controls.update(); else passo(dt);
+      renderer.render(scene, camera);
+    };
+    loop();
+    eventiCasa(renderer.domElement);
+  }
+  box.innerHTML = ""; box.appendChild(H3.renderer.domElement);
+  box.insertAdjacentHTML("beforeend", `<div class="v3-hint" id="pl-3d-hint"></div>`);
+  H3.ro.disconnect(); H3.ro.observe(box);
+  costruisciCasa();
+  if(H3.modo==="dentro") entra(H3.fp.dove || null); else vistaAlto();
+}
+function vistaAlto(){
+  if(!H3) return;
+  H3.modo = "alto"; H3.controls.enabled = true; if(H3.tetto){ H3.tetto.visible = false; H3.luce.visible = false; }
+  const [cx, cz, M] = H3.centro; H3.camera.fov = 45; H3.camera.updateProjectionMatrix();
+  H3.camera.position.set(cx + M*.35, M*1.05 + 3, cz + M*.95 + 2); H3.controls.target.set(cx, 0, cz); H3.controls.update();
+  aggiornaHint3D(); renderPlBar();
+}
+function entra(dove){
+  if(!H3) return;
+  const pi = piano(), [cx, cz] = H3.centro;
+  let p = dove || (pi.testi[0] ? [pi.testi[0].x/100, pi.testi[0].y/100] : [cx, cz]);
+  H3.fp.dove = p; H3.modo = "dentro"; H3.controls.enabled = false; H3.tetto.visible = true; H3.luce.visible = true;
+  H3.camera.fov = 68; H3.camera.updateProjectionMatrix();
+  H3.camera.position.set(p[0], 1.6, p[1]);
+  // guarda verso il serramento più vicino
+  let best = null, bd = 1e9; pi.mk.forEach(k => { const d = Math.hypot(k.x/100-p[0], k.y/100-p[1]); if(d < bd){ bd = d; best = k; } });
+  H3.fp.yaw = best ? Math.atan2(-(best.x/100-p[0]), -(best.y/100-p[1])) : 0; H3.fp.pitch = -.05;
+  H3.camera.rotation.set(H3.fp.pitch, H3.fp.yaw, 0);
+  aggiornaHint3D(); renderPlBar();
+}
+function aggiornaHint3D(){
+  const h = $("#pl-3d-hint"); if(!h) return;
+  h.textContent = H3.modo==="dentro" ? "Trascinate per guardarvi intorno · frecce o W A S D per camminare · doppio clic sul pavimento per andare in quel punto"
+    : "Trascinate per ruotare · rotella per lo zoom · doppio clic in una stanza per entrarci";
+}
+function passo(dt){
+  const f = H3.fp, k = f.tasti, v = 1.7*dt; let fw = 0, sd = 0;
+  if(k.has("w") || k.has("arrowup")) fw += 1; if(k.has("s") || k.has("arrowdown")) fw -= 1;
+  if(k.has("a")) sd -= 1; if(k.has("d")) sd += 1;
+  if(k.has("arrowleft")) f.yaw += 1.6*dt; if(k.has("arrowright")) f.yaw -= 1.6*dt;
+  const c = H3.camera;
+  if(f.meta){ const dx = f.meta[0]-c.position.x, dz = f.meta[1]-c.position.z, d = Math.hypot(dx, dz);
+    if(d < .05) f.meta = null; else { const s = Math.min(d, 2.2*dt); c.position.x += dx/d*s; c.position.z += dz/d*s; } }
+  if(fw || sd){ f.meta = null; c.position.x += (-Math.sin(f.yaw)*fw + Math.cos(f.yaw)*sd)*v; c.position.z += (-Math.cos(f.yaw)*fw - Math.sin(f.yaw)*sd)*v; }
+  c.rotation.set(f.pitch, f.yaw, 0);
+}
+function eventiCasa(cv){
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { if(H3.modo!=="dentro") return; drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if(!drag) return; const f = H3.fp;
+    f.yaw += (e.clientX-drag[0])*.0045; f.pitch = Math.max(-1.2, Math.min(1.2, f.pitch + (e.clientY-drag[1])*.0045)); drag = [e.clientX, e.clientY]; });
+  cv.addEventListener("pointerup", () => drag = null);
+  cv.addEventListener("wheel", e => { if(H3.modo!=="dentro") return; e.preventDefault(); const f = H3.fp, s = -e.deltaY*.004;
+    H3.camera.position.x -= Math.sin(f.yaw)*s; H3.camera.position.z -= Math.cos(f.yaw)*s; }, { passive:false });
+  cv.addEventListener("dblclick", e => {
+    const { THREE } = T3, r = cv.getBoundingClientRect(), ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1), H3.camera);
+    const hit = ray.intersectObjects(H3.root.children, true)[0];
+    if(!hit || hit.object.name!=="pavimento") return;
+    if(H3.modo==="alto") entra([hit.point.x, hit.point.z]); else H3.fp.meta = [hit.point.x, hit.point.z];
+  });
+  addEventListener("keydown", e => { if(H3?.modo==="dentro" && PV.v3d && !e.target.closest("input,select,textarea")){ const k = e.key.toLowerCase(); if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){ H3.fp.tasti.add(k); e.preventDefault(); } } });
+  addEventListener("keyup", e => H3?.fp.tasti.delete(e.key.toLowerCase()));
+  addEventListener("blur", () => H3?.fp.tasti.clear());
+}
 
 /* ---- stampa: pianta statica con legenda */
 function svgPiantaStatica(pi){
