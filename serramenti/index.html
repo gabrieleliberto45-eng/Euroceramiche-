@@ -1232,7 +1232,25 @@ function risVetri(it, g){
   }).join("");
   const pan = g.panels.map(p=>{ mlFv += 2*(p.w+p.h)/1000; return `<div class="result"><h4>Pannello zoccolo</h4><div class="big">${r0(p.w+2*g.S.sede)} × ${r0(p.h+2*g.S.sede)} mm</div>
     <div class="muted">fermavetri: 2 × ${r0(p.w)} + 2 × ${r0(p.h)} mm a 45°</div></div>`; }).join("");
-  return cards + pan + `<div class="result" style="background:var(--accent-soft);border-color:transparent">
+  // ---- quanti ne servono: misure uguali raggruppate, moltiplicate per la quantità
+  const vMap = new Map(), fMap = new Map();
+  g.glasses.forEach(v=>{ const key=r0(v.w)+" × "+r0(v.h); vMap.set(key,(vMap.get(key)||0)+q); });
+  g.cuts.filter(c=>c.profilo===g.fvNome).forEach(c=>fMap.set(c.len,(fMap.get(c.len)||0)+c.qty*q));
+  const fPezzi = [...fMap.entries()].sort((x,y)=>y[0]-x[0]);
+  const barre = ottimizza(fPezzi.map(([len,qty])=>({len, taglio:len, qty})), listino.prezzi.barra, listino.prezzi.lama);
+  const tot = `<div class="result" style="border:2px solid var(--accent)">
+      <h4>Quanti ne servono ${q>1?`(per ${q} serramenti)`:""}</h4>
+      <table><thead><tr><th>Vetri da ordinare</th><th class="right">Pezzi</th></tr></thead><tbody>
+        ${[...vMap.entries()].map(([m,n])=>`<tr><td><b>${m} mm</b> · ${esc(g.V.nome)}</td><td class="right num"><b>${n}</b></td></tr>`).join("")}
+        <tr><td>Totale vetri</td><td class="right num"><b>${[...vMap.values()].reduce((x,y)=>x+y,0)}</b></td></tr>
+      </tbody></table>
+      <table style="margin-top:8px"><thead><tr><th>${g.fvNome} — taglio 45°/45°</th><th class="right">Pezzi</th></tr></thead><tbody>
+        ${fPezzi.map(([len,n])=>`<tr><td><b>${len} mm</b></td><td class="right num"><b>${n}</b></td></tr>`).join("")}
+        <tr><td>Totale fermavetri</td><td class="right num"><b>${fPezzi.reduce((x,y)=>x+y[1],0)}</b></td></tr>
+        <tr><td>Barre da ${listino.prezzi.barra} mm da prelevare</td><td class="right num"><b>${barre.length}</b></td></tr>
+      </tbody></table>
+    </div>`;
+  return tot + cards + pan + `<div class="result" style="background:var(--accent-soft);border-color:transparent">
       <h4>Riepilogo ${q>1?`(× ${q} serramenti)`:"per serramento"}</h4>
       <table><tbody>
         <tr><td>Profilo fermavetro</td><td class="right"><b>${g.fvNome}</b></td></tr>
