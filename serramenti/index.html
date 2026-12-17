@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progettazione serramenti — Euroceramiche</title>
 <meta name="robots" content="noindex">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{
   --bg:#f6f2ec;--surface:#fffdf9;--surface-2:#efe8de;--ink:#1f1b16;--ink-2:#5b534a;--ink-3:#8a8177;
@@ -105,6 +106,12 @@ tfoot td{font-weight:600;border-bottom:0}
 .wiz-prev.render{background:#e9e4dc}
 #wiz-prev>svg{position:absolute;inset:16px;top:54px;width:calc(100% - 32px);height:calc(100% - 70px)}
 .wiz-tools{position:absolute;top:10px;left:16px;right:16px;display:flex;gap:8px;justify-content:flex-end;z-index:1;flex-wrap:wrap}
+#wiz-prev>.v3{position:absolute;left:16px;right:16px;top:54px;bottom:16px;border-radius:10px;overflow:hidden;background:#e9e4dc}
+.v3 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.v3-msg{display:grid;place-items:center;height:100%;color:var(--ink-3)}
+.v3-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--ink-2);background:rgba(255,253,249,.8);padding:3px 8px;border-radius:6px;pointer-events:none}
+.tool{display:flex;align-items:center;gap:6px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;color:var(--ink)}
+.tool input{width:110px;padding:0}
 .wiz-tools .seg button{white-space:nowrap;padding:6px 12px}
 .wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .result{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--bg)}
@@ -263,13 +270,13 @@ tfoot td{font-weight:600;border-bottom:0}
 const MATERIALI = { pvc:"PVC", alu:"Alluminio a taglio termico", legno:"Legno", legnoalu:"Legno-alluminio" };
 
 const DEFAULT_SISTEMI = [
-  { id:"pvc70",  mat:"pvc",      nome:"PVC 70 – 5 camere",            wt:62, wa:78, sovr:8,  sede:14, uf:1.30, kgm:1.6, maxL:1300, maxH:2400, maxKg:100, sald:3, battuta:50 },
-  { id:"pvc82",  mat:"pvc",      nome:"PVC 82 – 7 camere",            wt:66, wa:82, sovr:8,  sede:15, uf:1.00, kgm:1.9, maxL:1400, maxH:2500, maxKg:120, sald:3, battuta:62 },
-  { id:"alu65",  mat:"alu",      nome:"Alluminio TT 65",              wt:52, wa:70, sovr:6,  sede:12, uf:2.20, kgm:1.5, maxL:1400, maxH:2600, maxKg:130, sald:0, battuta:46 },
-  { id:"alu75",  mat:"alu",      nome:"Alluminio TT 75 alto isolamento", wt:55, wa:74, sovr:6, sede:13, uf:1.60, kgm:1.8, maxL:1500, maxH:2800, maxKg:150, sald:0, battuta:54 },
-  { id:"leg68",  mat:"legno",    nome:"Legno lamellare 68",           wt:56, wa:80, sovr:12, sede:14, uf:1.40, kgm:2.0, maxL:1200, maxH:2400, maxKg:100, sald:0, battuta:46 },
-  { id:"leg78",  mat:"legno",    nome:"Legno lamellare 78",           wt:60, wa:84, sovr:12, sede:15, uf:1.20, kgm:2.3, maxL:1300, maxH:2500, maxKg:120, sald:0, battuta:52 },
-  { id:"la80",   mat:"legnoalu", nome:"Legno-alluminio 80",           wt:62, wa:86, sovr:12, sede:15, uf:1.25, kgm:2.6, maxL:1300, maxH:2600, maxKg:130, sald:0, battuta:50 }
+  { id:"pvc70",  mat:"pvc",      nome:"PVC 70 – 5 camere",            wt:62, wa:78, sovr:8,  sede:14, uf:1.30, kgm:1.6, maxL:1300, maxH:2400, maxKg:100, sald:3, battuta:50, prof:70 },
+  { id:"pvc82",  mat:"pvc",      nome:"PVC 82 – 7 camere",            wt:66, wa:82, sovr:8,  sede:15, uf:1.00, kgm:1.9, maxL:1400, maxH:2500, maxKg:120, sald:3, battuta:62, prof:82 },
+  { id:"alu65",  mat:"alu",      nome:"Alluminio TT 65",              wt:52, wa:70, sovr:6,  sede:12, uf:2.20, kgm:1.5, maxL:1400, maxH:2600, maxKg:130, sald:0, battuta:46, prof:65 },
+  { id:"alu75",  mat:"alu",      nome:"Alluminio TT 75 alto isolamento", wt:55, wa:74, sovr:6, sede:13, uf:1.60, kgm:1.8, maxL:1500, maxH:2800, maxKg:150, sald:0, battuta:54, prof:75 },
+  { id:"leg68",  mat:"legno",    nome:"Legno lamellare 68",           wt:56, wa:80, sovr:12, sede:14, uf:1.40, kgm:2.0, maxL:1200, maxH:2400, maxKg:100, sald:0, battuta:46, prof:68 },
+  { id:"leg78",  mat:"legno",    nome:"Legno lamellare 78",           wt:60, wa:84, sovr:12, sede:15, uf:1.20, kgm:2.3, maxL:1300, maxH:2500, maxKg:120, sald:0, battuta:52, prof:78 },
+  { id:"la80",   mat:"legnoalu", nome:"Legno-alluminio 80",           wt:62, wa:86, sovr:12, sede:15, uf:1.25, kgm:2.6, maxL:1300, maxH:2600, maxKg:130, sald:0, battuta:50, prof:80 }
 ];
 
 const TIPI = {
@@ -1120,6 +1127,218 @@ function exportPNG(svgStr, name){
 }
 
 /* =========================================================================
+   VISTA 3D (Three.js, caricato da CDN al primo utilizzo)
+   ========================================================================= */
+let T3 = null, v3 = null, rMode = "2d", rApre = 0, rApreModo = "anta";
+async function carica3D(){
+  if(T3) return T3;
+  const [THREE, oc, re] = await Promise.all([ import("three"), import("three/addons/controls/OrbitControls.js"), import("three/addons/environments/RoomEnvironment.js") ]);
+  T3 = { THREE, OrbitControls:oc.OrbitControls, RoomEnvironment:re.RoomEnvironment, tex:{} };
+  return T3;
+}
+
+async function mostra3D(box, it){
+  if(!T3) box.innerHTML = `<div class="v3"><div class="v3-msg">Caricamento vista 3D…</div></div>`;
+  try{ await carica3D(); }
+  catch(e){ const h=box.querySelector(".v3"); if(h) h.innerHTML = `<div class="v3-msg">Per la vista 3D serve la connessione a internet.</div>`; return; }
+  const { THREE } = T3;
+  if(!v3){
+    const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const scene = new THREE.Scene(); scene.background = new THREE.Color("#e9e4dc");
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new T3.RoomEnvironment(), .04).texture;
+    scene.environmentIntensity = .7;
+    const camera = new THREE.PerspectiveCamera(35, 1, .01, 60);
+    const controls = new T3.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.minDistance = .4; controls.maxDistance = 12;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b8, .45));
+    const sun = new THREE.DirectionalLight(0xfff6e8, 2.2);
+    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0003; sun.shadow.normalBias = .01;
+    Object.assign(sun.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:.1, far:15 });
+    scene.add(sun, sun.target);
+    v3 = { renderer, scene, camera, controls, sun, root:null, movers:[], key:"" };
+    v3.ro = new ResizeObserver(resize3D);
+    const loop = () => { requestAnimationFrame(loop); if(!renderer.domElement.isConnected) return; controls.update(); renderer.render(scene, camera); };
+    loop();
+  }
+  let holder = box.querySelector(".v3");
+  if(!holder){ box.innerHTML = `<div class="v3"></div>`; holder = box.querySelector(".v3"); }
+  holder.innerHTML = ""; holder.appendChild(v3.renderer.domElement);
+  holder.insertAdjacentHTML("beforeend", `<div class="v3-hint">Trascinate per ruotare · rotella o due dita per lo zoom</div>`);
+  v3.ro.disconnect(); v3.ro.observe(holder);
+  costruisci3D(it);
+  resize3D();
+}
+function resize3D(){
+  const el = v3?.renderer.domElement.parentElement; if(!el) return;
+  const w = el.clientWidth, h = el.clientHeight; if(!w || !h) return;
+  v3.renderer.setSize(w, h); v3.camera.aspect = w/h; v3.camera.updateProjectionMatrix();
+}
+
+/* texture generate al volo: venatura legno, pavimento, cielo */
+function texCanvas(key, w, h, draw, rep){
+  const { THREE, tex } = T3;
+  if(!tex[key]){
+    const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+    tex[key] = t;
+  }
+  const t = tex[key]; if(rep) t.repeat.set(rep[0], rep[1]); return t;
+}
+function woodTex(hex, dir){
+  return texCanvas("w"+hex+dir, 512, 512, (x, w, h) => {
+    x.fillStyle = hex; x.fillRect(0, 0, w, h);
+    let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    for(let i=0;i<260;i++){
+      const p = rnd()*w, a = .03 + rnd()*.12, dark = rnd() < .7, amp = 2 + rnd()*6, f = 1 + rnd()*3;
+      x.strokeStyle = dark ? `rgba(30,15,5,${a})` : `rgba(255,235,210,${a*.6})`; x.lineWidth = .6 + rnd()*2.2; x.beginPath();
+      for(let s=0;s<=h;s+=8){ const o = p + Math.sin(s/h*Math.PI*2*f + i)*amp; dir==="v" ? (s ? x.lineTo(o,s) : x.moveTo(o,s)) : (s ? x.lineTo(s,o) : x.moveTo(s,o)); }
+      x.stroke();
+    }
+  }, [1/420, 1/420]);
+}
+
+function costruisci3D(it){
+  const { THREE } = T3;
+  const g = calcola(it), S = g.S, V = g.V, L = g.L, H = g.H, M = Math.max(L, H);
+  if(v3.root){ v3.scene.remove(v3.root); v3.root.traverse(o => o.geometry && o.geometry.dispose()); }
+  const root = new THREE.Group(); root.scale.setScalar(.001); v3.scene.add(root); v3.root = root; v3.movers = [];
+  const P = S.prof || 70;
+  const cI = colore(it.colore), cE = colore(it.coloreEst || it.colore);
+  const X = x => x - L/2, Y = y => H/2 - y;
+  const mats = {};
+  const matProf = (c, dir) => mats[c.id+dir] ||= new THREE.MeshStandardMaterial(c.legno
+      ? { map:woodTex(c.hex, dir), roughness:.72 }
+      : { color:c.hex, roughness: S.mat==="alu" ? .42 : .5, metalness: S.mat==="alu" ? .15 : 0 });
+  const metal = new THREE.MeshStandardMaterial({ color:finManiglia(it.maniglia).hex, metalness:.85, roughness:.28 });
+  const glassM = new THREE.MeshPhysicalMaterial({ color:0xd6ecf2, roughness:.03, metalness:0, transparent:true, opacity:.22, envMapIntensity:2.2, depthWrite:false });
+  const ombra = m => { m.castShadow = m.receiveShadow = true; return m; };
+
+  const extr = (pts, z0, d, mat, parent) => {
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1]))), { depth:d, bevelEnabled:true, bevelThickness:1.2, bevelSize:1.2, bevelSegments:2 });
+    const m = ombra(new THREE.Mesh(geo, mat)); m.position.z = z0; parent.add(m); return m;
+  };
+  // pezzo di profilo, bicolore se interno ed esterno sono diversi
+  const membro = (pts, z0, d, dir, parent, soloInt) => {
+    if(soloInt || cI.id===cE.id) return extr(pts, z0, d, matProf(cI, dir), parent);
+    extr(pts, z0, d/2, matProf(cE, dir), parent); extr(pts, z0+d/2, d/2, matProf(cI, dir), parent);
+  };
+  const ring = (x, y, w, h, t, z0, d, parent, soloInt) => {
+    const a = [X(x), Y(y)], b = [X(x+w), Y(y)], c = [X(x+w), Y(y+h)], e = [X(x), Y(y+h)];
+    const a2 = [X(x+t), Y(y+t)], b2 = [X(x+w-t), Y(y+t)], c2 = [X(x+w-t), Y(y+h-t)], e2 = [X(x+t), Y(y+h-t)];
+    membro([a,b,b2,a2], z0, d, "h", parent, soloInt); membro([e2,c2,c,e], z0, d, "h", parent, soloInt);
+    membro([a,a2,e2,e], z0, d, "v", parent, soloInt); membro([b2,b,c,c2], z0, d, "v", parent, soloInt);
+  };
+  const rett = (x, y, w, h, z0, d, dir, parent) => membro([[X(x),Y(y)],[X(x+w),Y(y)],[X(x+w),Y(y+h)],[X(x),Y(y+h)]], z0, d, dir, parent);
+  const vetro3 = (v, zc, parent) => {
+    const ov = Math.min(10, S.sede);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(v.vw+2*ov, v.vh+2*ov, V.pacco), glassM);
+    m.position.set(X(v.x+v.vw/2), Y(v.y+v.vh/2), zc); m.renderOrder = 2; parent.add(m);
+    // fermavetri interni
+    ring(v.x, v.y, v.vw, v.vh, Math.min(18, v.vw/5, v.vh/5), zc+V.pacco/2, Math.max(4, P*.22), parent, true);
+  };
+
+  /* telaio e traversi fissi */
+  const wt = g.frames[0].t;
+  ring(0, 0, L, H, wt, -P/2, P, root);
+  const inSash = b => g.sashes.some(s => b.x>=s.x && b.x<s.x+s.w && b.y>=s.y && b.y<s.y+s.h);
+  g.mullions.filter(b => !inSash(b)).forEach(b => rett(b.x, b.y, b.w, b.h, -P/2, P, b.dir==="h" ? "h" : "v", root));
+  g.glasses.filter(v => !v.sash).forEach(v => vetro3(v, 0, root));
+
+  /* ante, ognuna con i suoi perni di apertura */
+  g.sashes.forEach(sa => {
+    const scorr = sa.mode==="scorrevole" || sa.mode==="fissoScorr";
+    const Ps = scorr ? P*.42 : P - 2;
+    const z0 = scorr ? (sa.idx===0 ? -P*.46 : P*.04) : -P/2 + 10;
+    const zf = z0 + Ps, zc = z0 + Ps/2;
+    const hx = sa.cerniere==="sx" ? sa.x : sa.x + sa.w;
+    const tilt = new THREE.Group(), swing = new THREE.Group(), content = new THREE.Group();
+    tilt.position.set(0, Y(sa.y+sa.h), zf); swing.position.set(X(hx), 0, 0); content.position.set(-X(hx), -Y(sa.y+sa.h), -zf);
+    root.add(tilt); tilt.add(swing); swing.add(content);
+    ring(sa.x, sa.y, sa.w, sa.h, sa.t, z0, Ps, content);
+    g.glasses.filter(v => v.sash===sa).forEach(v => vetro3(v, zc, content));
+    g.panels.filter(p => p.x>=sa.x && p.x<sa.x+sa.w).forEach(p => rett(p.x, p.y, p.w, p.h, zc-12, 24, "h", content));
+    g.mullions.filter(b => b.dir==="h" && b.x>=sa.x && b.x<sa.x+sa.w && b.y>sa.y && b.y<sa.y+sa.h).forEach(b => rett(b.x, b.y, b.w, b.h, z0, Ps, "h", content));
+    // maniglia
+    const man = (x, y, vert, len) => {
+      const ros = ombra(new THREE.Mesh(new THREE.BoxGeometry(vert?28:70, vert?70:28, 10), metal)); ros.position.set(X(x), Y(y), zf+5); content.add(ros);
+      const neck = ombra(new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 22, 16), metal)); neck.rotation.x = Math.PI/2; neck.position.set(X(x), Y(y), zf+18); content.add(neck);
+      const lev = ombra(new THREE.Mesh(new THREE.BoxGeometry(vert?16:len, vert?len:16, 14), metal));
+      lev.position.set(X(x) + (vert?0:len/2-8), Y(y) - (vert?len/2-8:0), zf+30); content.add(lev);
+    };
+    if(sa.mode==="battente"){
+      if(sa.principale) man(sa.cerniere==="sx" ? sa.x+sa.w-sa.t/2 : sa.x+sa.t/2, sa.y+sa.h/2, true, 130);
+      [sa.y+110, sa.y+sa.h-110].forEach(y => { const c = ombra(new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 70, 16), metal)); c.position.set(X(hx), Y(y), zf+4); root.add(c); });
+    } else if(sa.mode==="vasistas") man(sa.x+sa.w/2, sa.y+sa.t/2, false, 120);
+    else if(sa.mode==="scorrevole") man(sa.dir==="dx" ? sa.x+sa.t/2 : sa.x+sa.w-sa.t/2, sa.y+sa.h/2, true, it.tipo==="alzante" ? 300 : 160);
+    v3.movers.push({ sa, tilt, swing, content, sx: sa.cerniere==="sx" });
+  });
+
+  /* parete, davanzali, pavimento, cielo */
+  if(rAmb){
+    const porta = H >= 1800, m = Math.max(2600, M*1.3), bot = porta ? 0 : 1600, W2 = L/2 + m, top = H/2 + m, yb = -H/2 - bot, Wd = 300;
+    const pts = porta
+      ? [[-W2,-H/2],[-L/2,-H/2],[-L/2,H/2],[L/2,H/2],[L/2,-H/2],[W2,-H/2],[W2,top],[-W2,top]]
+      : [[-W2,yb],[W2,yb],[W2,top],[-W2,top]];
+    const muro = (z0, d, col) => {
+      const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+      if(!porta) sh.holes.push(new THREE.Path([[-L/2,-H/2],[-L/2,H/2],[L/2,H/2],[L/2,-H/2]].map(p => new THREE.Vector2(p[0], p[1]))));
+      const mm = ombra(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth:d, bevelEnabled:false }), new THREE.MeshStandardMaterial({ color:col, roughness:.95 })));
+      mm.position.z = z0; root.add(mm);
+    };
+    muro(-Wd/2, Wd/2, "#e4d3bb"); muro(0, Wd/2, "#f1ece4");
+    const marmo = new THREE.MeshStandardMaterial({ color:"#f2efe9", roughness:.25 });
+    const box = (w, h, d, x, y, z, mat) => { const b = ombra(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); b.position.set(x, y, z); root.add(b); return b; };
+    if(!porta){
+      box(L+100, 28, Wd/2 - P/2 + 40, 0, -H/2-14, (P/2 + Wd/2 + 40)/2, marmo);              // davanzale interno
+      box(L+160, 34, Wd/2 - P/2 + 50, 0, -H/2-17, -(P/2 + Wd/2 + 50)/2, marmo);             // davanzale esterno
+    } else {
+      box(L+60, 20, Wd, 0, -H/2-10, 0, marmo);                                               // soglia
+      const pav = (z, col, key) => {
+        const t = texCanvas(key, 256, 256, (x, w, h) => { x.fillStyle = col; x.fillRect(0,0,w,h); x.strokeStyle = "rgba(0,0,0,.16)"; x.lineWidth = 3; x.strokeRect(0,0,w,h); }, [ (2*W2)/600, 5000/600 ]);
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(2*W2, 5000), new THREE.MeshStandardMaterial({ map:t, roughness:.35 }));
+        f.rotation.x = -Math.PI/2; f.position.set(0, -H/2-20, z); f.receiveShadow = true; root.add(f);
+      };
+      pav(Wd/2 + 2500, "#ddd3c5", "pavInt"); pav(-Wd/2 - 2500, "#b97a5b", "pavEst");
+    }
+    const cielo = texCanvas("cielo", 4, 256, (x, w, h) => { const gr = x.createLinearGradient(0,0,0,h); gr.addColorStop(0,"#6fa6d6"); gr.addColorStop(.55,"#cfe4f3"); gr.addColorStop(.62,"#a9bf95"); gr.addColorStop(1,"#8ea577"); x.fillStyle = gr; x.fillRect(0,0,w,h); });
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(30000, 14000), new THREE.MeshBasicMaterial({ map:cielo, toneMapped:false }));
+    sky.position.set(0, 2500, -8000); root.add(sky);
+    const stanza = new THREE.Mesh(new THREE.PlaneGeometry(16000, 9000), new THREE.MeshBasicMaterial({ color:"#4a423b" }));
+    stanza.position.set(0, 0, 5000); stanza.rotation.y = Math.PI; root.add(stanza);
+  }
+
+  /* camera e luce */
+  const est = rLato==="est", sgn = est ? -1 : 1;
+  v3.sun.position.set(-1.6, 2.6, 2.4*sgn); v3.sun.target.position.set(0, 0, 0);
+  const key = it.id + "|" + rLato;
+  if(v3.key !== key){
+    v3.key = key;
+    const d = M/1000*2.3 + .9;
+    v3.camera.position.set(d*.38*sgn, .12, d*sgn); v3.controls.target.set(0, 0, 0); v3.controls.update();
+  }
+  apri3D();
+}
+
+function apri3D(){
+  if(!v3) return;
+  const f = rApre/100;
+  v3.movers.forEach(({ sa, tilt, swing, content, sx }) => {
+    tilt.rotation.x = 0; swing.rotation.y = 0;
+    if(sa.mode==="battente"){
+      if(rApreModo==="ribalta") { if(sa.ribalta) tilt.rotation.x = f*.2; }
+      else swing.rotation.y = (sx ? -1 : 1) * f * Math.PI * .5;
+    } else if(sa.mode==="vasistas") tilt.rotation.x = f*.35;
+  });
+  // scorrevoli: spostamento orizzontale
+  v3.movers.filter(m => m.sa.mode==="scorrevole").forEach(({ sa, content }) => {
+    content.position.x = content.userData.x0 ??= content.position.x;
+    content.position.x = content.userData.x0 + (sa.dir==="dx" ? 1 : -1) * f * (sa.w - sa.t*1.5);
+  });
+}
+/* =========================================================================
    CONFIGURATORE GUIDATO
    ========================================================================= */
 let step = 0, rLato = "int", rAmb = true;
@@ -1149,11 +1368,16 @@ function refreshWiz(){
   const it = cur(); if(!it) return;
   const g = calcola(it), isR = step>=2;
   $(".wiz-prev").classList.toggle("render", isR);
+  const haRib = g.sashes.some(s=>s.ribalta);
   $("#wiz-tools").innerHTML = isR ? `
+    <div class="seg" style="background:var(--surface)"><button data-mode="2d" aria-pressed="${rMode==="2d"}">2D</button><button data-mode="3d" aria-pressed="${rMode==="3d"}">3D</button></div>
+    ${rMode==="3d" && g.sashes.some(s=>s.mode!=="fissoScorr") ? `<label class="tool">Apri <input type="range" id="r-apre" min="0" max="100" value="${rApre}"></label>
+      ${haRib?`<div class="seg" style="background:var(--surface)"><button data-apm="anta" aria-pressed="${rApreModo==="anta"}">Anta</button><button data-apm="ribalta" aria-pressed="${rApreModo==="ribalta"}">Ribalta</button></div>`:""}` : ""}
     <div class="seg" style="background:var(--surface)"><button data-lato="int" aria-pressed="${rLato==="int"}">Vista interna</button><button data-lato="est" aria-pressed="${rLato==="est"}">Vista esterna</button></div>
     <label class="check" style="background:var(--surface);padding:5px 9px;border-radius:6px;border:1px solid var(--line);margin:0"><input type="checkbox" id="r-amb" ${rAmb?"checked":""}> Parete</label>
     <button class="btn btn--sm" id="r-png">Scarica immagine</button>` : "";
-  $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
+  if(isR && rMode==="3d") mostra3D($("#wiz-prev"), it);
+  else $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
   const res = $("#wiz-res");
   if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===3 ? risFinale(it,g) : "";
   $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · Uw ${r2(g.Uw)} · ${eur(g.prezzo.unit)} cad.`;
@@ -1320,10 +1544,17 @@ $("#wiz-form").addEventListener("click", e=>{
 $("#wiz-tools").addEventListener("click", e=>{
   const l = e.target.closest("[data-lato]");
   if(l){ rLato = l.dataset.lato; refreshWiz(); }
+  const md = e.target.closest("[data-mode]"); if(md){ rMode = md.dataset.mode; refreshWiz(); }
+  const am = e.target.closest("[data-apm]"); if(am){ rApreModo = am.dataset.apm; if(rApre===0) rApre = 100; refreshWiz(); }
   if(e.target.id==="r-png") scaricaRender();
 });
+$("#wiz-tools").addEventListener("input", e=>{ if(e.target.id==="r-apre"){ rApre = +e.target.value; apri3D(); } });
 $("#wiz-tools").addEventListener("change", e=>{ if(e.target.id==="r-amb"){ rAmb = e.target.checked; refreshWiz(); } });
-function scaricaRender(){ const it=cur(); exportPNG(renderReale(it,{lato:rLato,ambiente:rAmb}), `${it.pos}-${it.nome}-${rLato==="est"?"esterno":"interno"}.png`.replace(/\s+/g,"_")); }
+function scaricaRender(){ const it=cur();
+  if(rMode==="3d" && v3 && v3.renderer.domElement.isConnected){
+    v3.renderer.render(v3.scene, v3.camera);
+    const a=document.createElement("a"); a.href=v3.renderer.domElement.toDataURL("image/png"); a.download=`${it.pos}-${it.nome}-3D.png`.replace(/\s+/g,"_"); a.click(); return;
+  } exportPNG(renderReale(it,{lato:rLato,ambiente:rAmb}), `${it.pos}-${it.nome}-${rLato==="est"?"esterno":"interno"}.png`.replace(/\s+/g,"_")); }
 function nuovoDaWiz(){ const it = nuovoItem(P.items.length+1); P.items.push(it); sel = it.id; step = 0; renderWiz(); }
 $("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
 $("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
