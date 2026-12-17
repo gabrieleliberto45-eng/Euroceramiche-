@@ -120,6 +120,7 @@ tfoot td{font-weight:600;border-bottom:0}
 .qta-quick .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .acc-presets{display:flex;flex-wrap:wrap;gap:6px}
 .result td.num{white-space:nowrap}
+table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td{background:var(--surface-2,#f3efe8);padding-top:9px}table.det tr.tot td{font-weight:600;border-top:1.5px solid var(--line)}table.det tr.big td{font-size:16px}details.calc{margin-top:12px}details.calc summary{cursor:pointer;font-weight:600;padding:6px 0}
 .foto-stage{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 30px -10px rgba(0,0,0,.45);overflow:hidden;border-radius:6px}
 .foto-bg{display:block;width:100%;height:100%;pointer-events:none}
 .foto-win{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;cursor:move}
@@ -369,10 +370,11 @@ const DEFAULT_LISTINO = {
 };
 
 const DEFAULT_COSTI = {
-  metodo:"analitico", ricarico:35, speseGen:12, sfrido:10, bicolore:8,
+  metodo:"analitico", ricarico:35, speseGen:0, sfrido:10, bicolore:8,
   oraria:28, oreBase:.8, oreAnta:.9, oreVetro:.25,
   minVetro:.5, warmMl:1.5,
   profili:{ pvc70:[9,11,2.5], pvc82:[12,14,3], alu65:[14,17,3.5], alu75:[19,23,4], leg68:[22,26,4], leg78:[26,30,4.5], la80:[34,38,5] },
+  profUnita:{}, profKgm:{},
   vetri:{ d4164:28, d33164:40, d33133:55, dsol:38, t4:55, t33:85 },
   ferr:{ "Cerniere anta":6, "Cerniere vasistas":5, "Braccetti / compasso vasistas":12, "Maniglia alzante":45, "Maniglia ad incasso":8, "Maniglia":9,
     "Kit anta-ribalta":38, "Kit anta battente":18, "Cremonese":14, "Catenaccio":9, "Punti di chiusura":2.5,
@@ -1697,8 +1699,17 @@ function risFinale(it, g){
     <tr><td>Prezzo</td><td><b>${eur(g.prezzo.unit)}</b> cad. · totale ${eur(g.prezzo.tot)}</td></tr>
     <tr><td>Costo</td><td>${eur(g.prezzo.costo.costo)} cad. <span class="muted">(materiali ${eur(g.prezzo.costo.materiali)} + lavoro ${r1(g.prezzo.costo.ore)} h)</span></td></tr>
     <tr><td>Margine</td><td><b style="color:${g.prezzo.serr-g.prezzo.costo.costo<0?"var(--err)":"var(--ok)"}">${eur(g.prezzo.serr-g.prezzo.costo.costo)} cad. · ${g.prezzo.serr?Math.round((g.prezzo.serr-g.prezzo.costo.costo)/g.prezzo.serr*100):0}%</b> <span class="muted">sul serramento</span></td></tr>
-  </tbody></table></div>${avvisi(g)}`;
+  </tbody></table></div>
+  ${listino.costi.metodo==="analitico" ? `<details class="calc" open><summary>Come è calcolato il prezzo</summary>${dettaglioCosti(it, g, true)}
+    <p class="muted" style="font-size:12px;margin-top:6px">Prezzi d'acquisto modificabili in «Listino e sistemi» → «Costi d'acquisto e manodopera».${it.posa||(it.extra||[]).some(x=>x.prezzo) ? " Posa e accessori aggiunti a mano si sommano a parte." : ""}</p></details>` : ""}${avvisi(g)}`;
 }
+document.addEventListener("input", e => {
+  if(!e.target.matches("[data-ric]")) return;
+  listino.costi.ricarico = +e.target.value || 0; saveListino();
+  const it = cur(), res = $("#wiz-res");
+  if(res && it && step===4){ res.innerHTML = risFinale(it, calcola(it)); const n = res.querySelector("[data-ric]"); n.focus(); }
+  const g = calcola(cur()); $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · ${it.qta} pz · ${eur(g.prezzo.unit)} cad. · totale ${eur(g.prezzo.tot)}`;
+});
 
 /* eventi configuratore */
 function applicaVano(it){ if(it.misuraDa==="vano"){ it.L = Math.max(0,(+it.vanoL)-2*(+it.gioco)); it.H = Math.max(0,(+it.vanoH)-2*(+it.gioco)); } }
@@ -1949,9 +1960,15 @@ addEventListener("resize", () => { if(step===5 && $("#view-wiz").classList.conta
 /* =========================================================================
    COSTI D'ACQUISTO, PREVENTIVAZIONE ANALITICA E ORDINI AI FORNITORI
    ========================================================================= */
-function costoProfilo(S, nome){
-  const c = listino.costi.profili[S.id] || [10,12,3];
-  return /^Fermavetro/.test(nome) ? c[2] : /^(Anta|Traverso anta|Riporto)/.test(nome) ? c[1] : c[0];
+const UNITA_PROF = { m:"€/metro", barra:"€/barra", kg:"€/kg" };
+const kgmDef = S => [S.kgm, Math.round(S.kgm*85)/100, S.mat==="alu" ? .25 : .15];
+function costoProfilo(S, nome){   // restituisce sempre €/metro
+  const K = listino.costi, c = K.profili[S.id] || [10,12,3];
+  const i = /^Fermavetro/.test(nome) ? 2 : /^(Anta|Traverso anta|Riporto)/.test(nome) ? 1 : 0;
+  const u = K.profUnita[S.id] || "m";
+  if(u==="barra") return c[i] / (listino.prezzi.barra/1000);
+  if(u==="kg") return c[i] * (K.profKgm[S.id] || kgmDef(S))[i];
+  return c[i];
 }
 function costoFerr(nome){
   const k = Object.keys(listino.costi.ferr).find(k => nome.startsWith(k));
@@ -1962,14 +1979,45 @@ function fattColore(it){
   return 1 + Math.max(ci.sup, ce.sup)/100 + (ce.id!==ci.id ? listino.costi.bicolore/100 : 0);
 }
 function costi(it, g){
-  const K = listino.costi, S = g.S, fc = fattColore(it);
-  const profili = g.cuts.reduce((t,c) => t + c.len*c.qty/1000 * (1+K.sfrido/100) * costoProfilo(S, c.profilo) * fc, 0);
-  const vetri = g.glasses.reduce((t,v) => t + Math.max(v.w*v.h/1e6, K.minVetro) * (K.vetri[it.vetro]||0), 0) + (it.canalina==="warm" ? g.lg*K.warmMl : 0);
-  const ferramenta = g.hw.reduce((t,[n,q]) => t + q*costoFerr(n), 0) + (it.zanzariera ? costoFerr("Zanzariera") : 0);
-  const acc = accessori(it, g).filter(x => x.attivo).reduce((t,x) => t + x.q*(K.acc[x.id]||0), 0);
+  const K = listino.costi, S = g.S, fc = fattColore(it), det = [];
+  const riga = (cat, nome, q, um, pu) => { const tot = q*pu; det.push({ cat, nome, q, um, pu, tot }); return tot; };
+  // profili: metri per tipo di profilo (+ sfrido), prezzo €/m × colore
+  const pm = new Map(); g.cuts.forEach(c => pm.set(c.profilo, (pm.get(c.profilo)||0) + c.len*c.qty/1000));
+  let profili = 0;
+  pm.forEach((m, n) => profili += riga("Profili", n, m*(1+K.sfrido/100), "m", costoProfilo(S, n)*fc));
+  // vetri: per misura, a m² fatturati
+  const vg = new Map(); g.glasses.forEach(v => { const k = r0(v.w)+" × "+r0(v.h); const o = vg.get(k) || { n:0, mq:0 }; o.n++; o.mq += Math.max(v.w*v.h/1e6, K.minVetro); vg.set(k, o); });
+  let vetri = 0;
+  vg.forEach((o, k) => vetri += riga("Vetri", "Vetro "+k+" mm"+(o.n>1?" ("+o.n+" pz)":""), o.mq, "m²", K.vetri[it.vetro]||0));
+  if(it.canalina==="warm") vetri += riga("Vetri", "Canalina warm edge", g.lg, "m", K.warmMl);
+  let ferramenta = 0;
+  g.hw.forEach(([n,q]) => ferramenta += riga("Ferramenta", n.replace(/ \(ml\)$/,""), q, /\(ml\)/.test(n) ? "m" : "pz", costoFerr(n)));
+  if(it.zanzariera) ferramenta += riga("Ferramenta", "Zanzariera", 1, "pz", costoFerr("Zanzariera"));
+  let acc = 0;
+  accessori(it, g).filter(x => x.attivo).forEach(x => acc += riga("Accessori", x.nome, x.q, x.um==="ml" ? "m" : "pz", K.acc[x.id]||0));
   const ore = K.oreBase + K.oreAnta*g.sashes.length + K.oreVetro*g.glasses.length;
   const manodopera = ore*K.oraria, materiali = profili + vetri + ferramenta + acc, costo = materiali + manodopera;
-  return { profili, vetri, ferramenta, accessori:acc, ore, manodopera, materiali, costo, vendita: costo*(1+K.speseGen/100)*(1+K.ricarico/100) };
+  const spese = costo*K.speseGen/100, ricarico = (costo+spese)*K.ricarico/100;
+  return { det, fc, profili, vetri, ferramenta, accessori:acc, ore, manodopera, materiali, costo, spese, ricarico, vendita: costo+spese+ricarico };
+}
+const UM_PU = { m:"€/m", "m²":"€/m²", pz:"€/pz" };
+function dettaglioCosti(it, g, conRicarico){
+  const K = listino.costi, c = g.prezzo.costo, q = +it.qta||1;
+  const fq = (x, um) => (+x).toLocaleString("it-IT", { maximumFractionDigits: um==="pz" ? 1 : 2 });
+  const cats = ["Profili","Vetri","Ferramenta","Accessori"];
+  const body = cats.map(cat => { const rows = c.det.filter(d => d.cat===cat); if(!rows.length) return "";
+    const sub = rows.reduce((t,d) => t+d.tot, 0);
+    return `<tr class="cat"><td colspan="3"><b>${cat}</b>${cat==="Profili" && c.fc!==1 ? ` <span class="muted">(prezzi con colore +${Math.round((c.fc-1)*100)}%, sfrido ${K.sfrido}%)</span>` : cat==="Profili" ? ` <span class="muted">(sfrido ${K.sfrido}%)</span>` : ""}</td><td class="right num"><b>${eur(sub)}</b></td></tr>` +
+      rows.map(d => `<tr><td>${esc(d.nome)}</td><td class="right num">${fq(d.q, d.um)} ${d.um}</td><td class="right num">${d.pu ? eur(d.pu)+"/"+d.um : '<span style="color:var(--err)">prezzo mancante</span>'}</td><td class="right num">${eur(d.tot)}</td></tr>`).join("");
+  }).join("");
+  return `<div style="overflow:auto"><table class="det"><thead><tr><th>Materiale</th><th class="right">Quantità</th><th class="right">Prezzo unit.</th><th class="right">Importo</th></tr></thead><tbody>${body}
+    <tr class="tot"><td colspan="3">Totale materiali</td><td class="right num">${eur(c.materiali)}</td></tr>
+    <tr><td colspan="3">Manodopera: ${fq(c.ore,"m")} h × ${eur(K.oraria)}</td><td class="right num">${eur(c.manodopera)}</td></tr>
+    <tr class="tot"><td colspan="3">Costo serramento</td><td class="right num">${eur(c.costo)}</td></tr>
+    ${K.speseGen ? `<tr><td colspan="3">Spese generali ${K.speseGen}%</td><td class="right num">${eur(c.spese)}</td></tr>` : ""}
+    <tr><td colspan="3">${conRicarico ? `Ricarico <input type="number" data-ric step="1" value="${K.ricarico}" style="width:70px;padding:3px 6px;display:inline-block"> %` : `Ricarico ${K.ricarico}%`}</td><td class="right num">${eur(c.ricarico)}</td></tr>
+    <tr class="tot big"><td colspan="3">Prezzo serramento cad.${q>1 ? ` <span class="muted">· × ${q} pz = ${eur(c.vendita*q)}</span>` : ""}</td><td class="right num">${eur(c.vendita)}</td></tr>
+  </tbody></table></div>`;
 }
 
 function renderOrdini(){
@@ -2038,6 +2086,8 @@ function renderOrdini(){
       </div>
       <div style="overflow:auto"><table><thead><tr><th>Posizione</th><th class="right">Pz</th><th class="right">Profili</th><th class="right">Vetri</th><th class="right">Ferramenta</th><th class="right">Accessori</th><th class="right">Lavoro</th><th class="right">Costo cad.</th><th class="right">Prezzo cad.</th><th class="right">Margine</th></tr></thead><tbody>${righe}</tbody></table></div>
     </div>
+    ${K.metodo==="analitico" ? `<div class="card" style="margin-top:14px"><h2>Dettaglio del calcolo per posizione</h2>
+      ${P.items.map(it => `<details class="calc"><summary>${esc(it.pos)} ${esc(it.nome)} — ${TIPI[it.tipo].nome} ${it.L}×${it.H} · ${eur(calcola(it).prezzo.costo.vendita)} cad.</summary>${dettaglioCosti(it, calcola(it), false)}</details>`).join("")}</div>` : ""}
     <h2 style="margin:22px 0 10px">Ordini ai fornitori</h2>
     ${ordHtml}
     <p class="muted" style="font-size:12px">Profili in barre intere calcolate dall'ottimizzazione di taglio. Vetri con superficie minima fatturata ${K.minVetro} m² per lastra. Costi indicativi dal vostro listino d'acquisto.</p>`;
@@ -2057,7 +2107,7 @@ function renderCosti(){
   $("#costi").innerHTML = `
     <div class="grid2">
       <div><label>Metodo di calcolo del prezzo</label><select data-k2="metodo"><option value="analitico" ${K.metodo==="analitico"?"selected":""}>Analitico (dai costi d'acquisto)</option><option value="mq" ${K.metodo==="mq"?"selected":""}>A m² (listino di vendita)</option></select></div>
-      ${n("ricarico","Ricarico %",1)}${n("speseGen","Spese generali %",1)}${n("sfrido","Sfrido profili % (per il costo)",1)}
+      ${n("ricarico","Il vostro ricarico %",1)}${n("speseGen","Spese generali % (facoltative)",1)}${n("sfrido","Sfrido profili % (per il costo)",1)}
     </div>
     <h3 style="margin:16px 0 8px">Manodopera di officina</h3><div class="grid2">
       ${n("oraria","Costo orario €",.5)}${n("oreBase","Ore per serramento (taglio, assemblaggio)",.05)}${n("oreAnta","Ore in più per ogni anta",.05)}${n("oreVetro","Ore per ogni vetro (vetraggio)",.05)}
@@ -2065,9 +2115,12 @@ function renderCosti(){
     <h3 style="margin:16px 0 8px">Fornitori</h3><div class="grid2">
       ${t("fornitori.profili","Profili")}${t("fornitori.vetri","Vetri")}${t("fornitori.ferramenta","Ferramenta")}${t("fornitori.accessori","Accessori")}
     </div>
-    <h3 style="margin:16px 0 8px">Profili — costo d'acquisto €/metro (colore bianco)</h3>
-    <div style="overflow:auto"><table><thead><tr><th>Sistema</th><th>Telaio, traversi, montanti</th><th>Anta</th><th>Fermavetro</th></tr></thead><tbody>
-      ${listino.sistemi.map(s => { K.profili[s.id] ||= [10,12,3]; return `<tr><td>${esc(s.nome)}</td>${[0,1,2].map(i=>`<td><input type="number" step=".1" data-k2="profili.${s.id}.${i}" value="${K.profili[s.id][i]}" style="min-width:80px"></td>`).join("")}</tr>`; }).join("")}
+    <h3 style="margin:16px 0 8px">Profili — prezzo d'acquisto (colore bianco)</h3>
+    <p class="muted" style="font-size:12px;margin:-4px 0 8px">Scegliete per ogni sistema come vi vende il rivenditore: al metro, a barra intera (${listino.prezzi.barra/1000} m) o al kg. Il programma calcola i metri di ogni profilo dalle misure del serramento.</p>
+    <div style="overflow:auto"><table><thead><tr><th>Sistema</th><th>Prezzo</th><th>Telaio, traversi, montanti</th><th>Anta</th><th>Fermavetro</th></tr></thead><tbody>
+      ${listino.sistemi.map(s => { K.profili[s.id] ||= [10,12,3]; K.profKgm[s.id] ||= kgmDef(s); const u = K.profUnita[s.id] || "m";
+        return `<tr><td>${esc(s.nome)}</td><td><select data-k2="profUnita.${s.id}" style="min-width:100px">${Object.entries(UNITA_PROF).map(([k,l])=>`<option value="${k}" ${k===u?"selected":""}>${l}</option>`).join("")}</select></td>
+        ${[0,1,2].map(i=>`<td><input type="number" step=".1" data-k2="profili.${s.id}.${i}" value="${K.profili[s.id][i]}" style="min-width:80px">${u==="kg" ? `<div class="muted" style="font-size:11px;margin-top:3px">peso <input type="number" step=".01" data-k2="profKgm.${s.id}.${i}" value="${K.profKgm[s.id][i]}" style="width:62px;padding:2px 4px;display:inline-block"> kg/m</div>` : u==="barra" ? `<div class="muted" style="font-size:11px;margin-top:3px">= ${eur(K.profili[s.id][i]/(listino.prezzi.barra/1000))}/m</div>` : ""}</td>`).join("")}</tr>`; }).join("")}
     </tbody></table></div>
     <div class="grid2" style="margin-top:8px">${n("bicolore","Supplemento bicolore %",1)}</div>
     <p class="muted" style="font-size:12px;margin-top:4px">I colori aggiungono al costo la stessa percentuale indicata nella tavolozza colori (es. +15% RAL, +20% effetto legno).</p>
@@ -2088,6 +2141,7 @@ $("#costi").addEventListener("input", e => {
   if(path.startsWith("ferr.")) K.ferr[path.slice(5)] = +e.target.value;
   else { const ks = path.split("."); let o = K; ks.slice(0,-1).forEach(k => o = o[k]); o[ks.at(-1)] = (e.target.type==="number") ? +e.target.value : e.target.value; }
   saveListino();
+  if(path.startsWith("profUnita.")) renderCosti();
 });
 /* =========================================================================
    NAVIGAZIONE, FILE, STAMPA
