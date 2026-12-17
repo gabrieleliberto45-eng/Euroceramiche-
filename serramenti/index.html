@@ -173,6 +173,7 @@ tfoot td{font-weight:600;border-bottom:0}
     <button class="tab" role="tab" data-view="commessa">Commessa</button>
     <button class="tab" role="tab" data-view="taglio">Distinta di taglio</button>
     <button class="tab" role="tab" data-view="materiali">Materiali e accessori</button>
+    <button class="tab" role="tab" data-view="ordini">Costi e ordini</button>
     <button class="tab" role="tab" data-view="preventivo">Preventivo</button>
     <button class="tab" role="tab" data-view="listino">Listino e sistemi</button>
   </nav>
@@ -255,6 +256,16 @@ tfoot td{font-weight:600;border-bottom:0}
     <div id="materiali"></div>
   </div></section>
 
+  <!-- ===================== COSTI E ORDINI ===================== -->
+  <section class="view" id="view-ordini"><div class="page">
+    <div class="print-head"><b>Costi e ordini ai fornitori</b><span class="ph-info"></span></div>
+    <div class="actions no-print" style="margin-bottom:12px">
+      <button class="btn btn--sm" data-print="ordini">Stampa</button>
+      <button class="btn btn--sm" id="btn-csv-ordini">Esporta CSV ordini</button>
+    </div>
+    <div id="ordini"></div>
+  </div></section>
+
   <!-- ===================== PREVENTIVO ===================== -->
   <section class="view" id="view-preventivo"><div class="page">
     <div class="actions no-print" style="margin-bottom:12px">
@@ -266,9 +277,14 @@ tfoot td{font-weight:600;border-bottom:0}
   <!-- ===================== LISTINO ===================== -->
   <section class="view" id="view-listino"><div class="page">
     <div class="card">
-      <h2>Listino prezzi</h2>
+      <h2>Listino di vendita a m²</h2>
       <p class="muted" style="margin:4px 0 12px">I prezzi sono di esempio: inserite i vostri. Vengono salvati in questo browser.</p>
       <div id="listino"></div>
+    </div>
+    <div class="card">
+      <h2>Costi d'acquisto e manodopera</h2>
+      <p class="muted" style="margin:4px 0 12px">Prezzi che pagate ai rivenditori (valori di esempio: inserite i vostri). Servono per il preventivo analitico e per gli ordini.</p>
+      <div id="costi"></div>
     </div>
     <div class="card">
       <h2>Sistemi di profili</h2>
@@ -352,12 +368,28 @@ const DEFAULT_LISTINO = {
   barra:6500, lama:4, sconto:0, iva:10
 };
 
+const DEFAULT_COSTI = {
+  metodo:"analitico", ricarico:35, speseGen:12, sfrido:10, bicolore:8,
+  oraria:28, oreBase:.8, oreAnta:.9, oreVetro:.25,
+  minVetro:.5, warmMl:1.5,
+  profili:{ pvc70:[9,11,2.5], pvc82:[12,14,3], alu65:[14,17,3.5], alu75:[19,23,4], leg68:[22,26,4], leg78:[26,30,4.5], la80:[34,38,5] },
+  vetri:{ d4164:28, d33164:40, d33133:55, dsol:38, t4:55, t33:85 },
+  ferr:{ "Cerniere anta":6, "Cerniere vasistas":5, "Braccetti / compasso vasistas":12, "Maniglia alzante":45, "Maniglia ad incasso":8, "Maniglia":9,
+    "Kit anta-ribalta":38, "Kit anta battente":18, "Cremonese":14, "Catenaccio":9, "Punti di chiusura":2.5,
+    "Kit alzante":260, "Kit anta fissa alzante":30, "Carrelli scorrevole":12, "Chiusura a gancio":10, "Guarnizioni spazzolino":1.2,
+    "Soglia ribassata":35, "Pannello zoccolo":25, "Zanzariera":45 },
+  acc:{ gTelaio:.6, gAnta:.6, gCentr:.9, gVetroI:.4, gVetroE:.4, sqT:1.2, sqA:1, sqAll:.5, sqClad:.8, spine:.2, clip:.15, cav:1.5, rinf:2.8, tass:.1, dren:.3, tappi:.4, viti:.25, sil:4.5, schiuma:7 },
+  fornitori:{ profili:"Rivenditore profili", vetri:"Vetreria", ferramenta:"Rivenditore ferramenta e accessori", accessori:"Rivenditore ferramenta e accessori" }
+};
+
 /* =========================================================================
    STATO
    ========================================================================= */
 const LS_KEY = "serramenti.progetto.v1", LS_LIST = "serramenti.listino.v1";
 const clone = o => JSON.parse(JSON.stringify(o));
 let listino = loadLS(LS_LIST) || { prezzi:clone(DEFAULT_LISTINO), sistemi:clone(DEFAULT_SISTEMI) };
+listino.costi ||= clone(DEFAULT_COSTI);
+(function riempi(o,d){ Object.keys(d).forEach(k=>{ if(o[k]===undefined) o[k]=clone(d[k]); else if(d[k] && typeof d[k]==="object" && !Array.isArray(d[k])) riempi(o[k],d[k]); }); })(listino.costi, DEFAULT_COSTI);
 listino.sistemi.forEach(s=>{ const d=DEFAULT_SISTEMI.find(x=>x.id===s.id)||DEFAULT_SISTEMI[0]; Object.keys(d).forEach(k=>{ if(s[k]===undefined) s[k]=d[k]; }); });
 let P = loadLS(LS_KEY) || nuovoProgetto();
 let sel = P.items[0]?.id;
@@ -598,7 +630,15 @@ function scorrevoli(g, it, v){
 }
 
 function prezzo(it, g){
-  const p = listino.prezzi, S = g.S;
+  const p = listino.prezzi, S = g.S, cst = costi(it, g);
+  if(listino.costi.metodo==="analitico"){
+    const righe = [["Serramento "+MATERIALI[S.mat]+(it.zanzariera?" con zanzariera":""), cst.vendita]];
+    const serr = cst.vendita;
+    (it.extra||[]).forEach(x=>{ if(x.prezzo) righe.push([x.nome+" ("+fmtQ(x.q,x.um)+")", x.q*x.prezzo]); });
+    if(it.posa) righe.push(["Posa in opera", p.posa]);
+    const unit = righe.reduce((a,r)=>a+r[1],0);
+    return { righe, unit, tot:unit*(+it.qta||1), costo:cst, serr };
+  }
   const mq = Math.max(g.Atot, p.minMq);
   const base = (p.baseMq[S.mat]||0) * (p.fattoreTipo[it.tipo]||1) * mq;
   const righe = [["Serramento "+MATERIALI[S.mat]+" "+r2(mq)+" m² fatt.", base]];
@@ -615,10 +655,11 @@ function prezzo(it, g){
   if(pan) righe.push(["Pannello zoccolo", Math.max(pan,.2)*p.zoccoloMq]);
   if(it.soglia) righe.push(["Soglia ribassata", p.soglia]);
   if(it.zanzariera) righe.push(["Zanzariera", p.zanzariera]);
+  const serr = righe.reduce((a,r)=>a+r[1],0);
   (it.extra||[]).forEach(x=>{ if(x.prezzo) righe.push([x.nome+" ("+fmtQ(x.q,x.um)+")", x.q*x.prezzo]); });
   if(it.posa) righe.push(["Posa in opera", p.posa]);
   const unit = righe.reduce((a,r)=>a+r[1],0);
-  return { righe, unit, tot:unit*(+it.qta||1) };
+  return { righe, unit, tot:unit*(+it.qta||1), costo:cst, serr };
 }
 
 /* =========================================================================
@@ -854,7 +895,7 @@ function distinta(){
     const col = colore(it.colore).nome + (it.coloreEst && it.coloreEst!==it.colore ? " / "+colore(it.coloreEst).nome : "");
     g.cuts.forEach(c=>{
       const key = S.nome+"|"+c.profilo+"|"+col;
-      if(!map.has(key)) map.set(key,{ sistema:S.nome, profilo:c.profilo, colore:col, sald:S.sald, righe:[] });
+      if(!map.has(key)) map.set(key,{ sistema:S.nome, profilo:c.profilo, colore:col, sald:S.sald, fc:fattColore(it), righe:[] });
       const righe = map.get(key).righe, q = c.qty*(+it.qta||1);
       const r = righe.find(r=>r.pos===it.pos && r.len===c.len && r.angoli===c.angoli);
       if(r) r.qty += q; else righe.push({ pos:it.pos, len:c.len, qty:q, angoli:c.angoli });
@@ -983,6 +1024,7 @@ function renderPreventivo(){
    LISTINO E SISTEMI
    ========================================================================= */
 function renderListino(){
+  renderCosti();
   const p=listino.prezzi;
   const n=(path,l,step=1)=>`<div><label>${l}</label><input type="number" step="${step}" data-p="${path}" value="${path.split(".").reduce((o,k)=>o[k],p)}"></div>`;
   $("#listino").innerHTML = `
@@ -1001,7 +1043,7 @@ function renderListino(){
 }
 $("#listino").addEventListener("input", e=>{ const path=e.target.dataset.p; if(!path) return; const ks=path.split("."); let o=listino.prezzi; ks.slice(0,-1).forEach(k=>o=o[k]); o[ks.at(-1)]=+e.target.value; saveListino(); });
 $("#sistemi").addEventListener("input", e=>{ const [i,k]=e.target.dataset.s.split("."); listino.sistemi[i][k] = k==="nome" ? e.target.value : +e.target.value; saveListino(); });
-$("#btn-reset-listino").onclick=()=>{ if(!confirm("Ripristinare listino e sistemi ai valori predefiniti?")) return; listino={prezzi:clone(DEFAULT_LISTINO),sistemi:clone(DEFAULT_SISTEMI)}; saveListino(); renderListino(); };
+$("#btn-reset-listino").onclick=()=>{ if(!confirm("Ripristinare listino e sistemi ai valori predefiniti?")) return; listino={prezzi:clone(DEFAULT_LISTINO),sistemi:clone(DEFAULT_SISTEMI),costi:clone(DEFAULT_COSTI)}; saveListino(); renderListino(); };
 
 /* =========================================================================
    RENDER REALISTICO
@@ -1653,6 +1695,8 @@ function risFinale(it, g){
     <tr><td>Maniglia</td><td>${esc(finManiglia(it.maniglia).nome)}</td></tr>
     <tr><td>Uw</td><td>${r2(g.Uw)} W/m²K ${g.Uw<=g.limite?"✓ detraibile zona "+P.commessa.zona:"— oltre limite zona "+P.commessa.zona}</td></tr>
     <tr><td>Prezzo</td><td><b>${eur(g.prezzo.unit)}</b> cad. · totale ${eur(g.prezzo.tot)}</td></tr>
+    <tr><td>Costo</td><td>${eur(g.prezzo.costo.costo)} cad. <span class="muted">(materiali ${eur(g.prezzo.costo.materiali)} + lavoro ${r1(g.prezzo.costo.ore)} h)</span></td></tr>
+    <tr><td>Margine</td><td><b style="color:${g.prezzo.serr-g.prezzo.costo.costo<0?"var(--err)":"var(--ok)"}">${eur(g.prezzo.serr-g.prezzo.costo.costo)} cad. · ${g.prezzo.serr?Math.round((g.prezzo.serr-g.prezzo.costo.costo)/g.prezzo.serr*100):0}%</b> <span class="muted">sul serramento</span></td></tr>
   </tbody></table></div>${avvisi(g)}`;
 }
 
@@ -1903,9 +1947,152 @@ $("#wiz-form").addEventListener("click", async e => {
 addEventListener("resize", () => { if(step===5 && $("#view-wiz").classList.contains("active")) renderFotoStage(); });
 
 /* =========================================================================
+   COSTI D'ACQUISTO, PREVENTIVAZIONE ANALITICA E ORDINI AI FORNITORI
+   ========================================================================= */
+function costoProfilo(S, nome){
+  const c = listino.costi.profili[S.id] || [10,12,3];
+  return /^Fermavetro/.test(nome) ? c[2] : /^(Anta|Traverso anta|Riporto)/.test(nome) ? c[1] : c[0];
+}
+function costoFerr(nome){
+  const k = Object.keys(listino.costi.ferr).find(k => nome.startsWith(k));
+  return k ? +listino.costi.ferr[k] : 0;
+}
+function fattColore(it){
+  const ci = colore(it.colore), ce = colore(it.coloreEst || it.colore);
+  return 1 + Math.max(ci.sup, ce.sup)/100 + (ce.id!==ci.id ? listino.costi.bicolore/100 : 0);
+}
+function costi(it, g){
+  const K = listino.costi, S = g.S, fc = fattColore(it);
+  const profili = g.cuts.reduce((t,c) => t + c.len*c.qty/1000 * (1+K.sfrido/100) * costoProfilo(S, c.profilo) * fc, 0);
+  const vetri = g.glasses.reduce((t,v) => t + Math.max(v.w*v.h/1e6, K.minVetro) * (K.vetri[it.vetro]||0), 0) + (it.canalina==="warm" ? g.lg*K.warmMl : 0);
+  const ferramenta = g.hw.reduce((t,[n,q]) => t + q*costoFerr(n), 0) + (it.zanzariera ? costoFerr("Zanzariera") : 0);
+  const acc = accessori(it, g).filter(x => x.attivo).reduce((t,x) => t + x.q*(K.acc[x.id]||0), 0);
+  const ore = K.oreBase + K.oreAnta*g.sashes.length + K.oreVetro*g.glasses.length;
+  const manodopera = ore*K.oraria, materiali = profili + vetri + ferramenta + acc, costo = materiali + manodopera;
+  return { profili, vetri, ferramenta, accessori:acc, ore, manodopera, materiali, costo, vendita: costo*(1+K.speseGen/100)*(1+K.ricarico/100) };
+}
+
+function renderOrdini(){
+  const K = listino.costi;
+  if(!P.items.length){ $("#ordini").innerHTML = "<p class='muted'>Nessuna posizione.</p>"; return; }
+  // ---- analisi per posizione
+  let T = { materiali:0, manodopera:0, costo:0, serr:0, prezzo:0 };
+  const righe = P.items.map(it => {
+    const g = calcola(it), c = g.prezzo.costo, q = +it.qta||1, marg = g.prezzo.serr - c.costo;
+    T.materiali += c.materiali*q; T.manodopera += c.manodopera*q; T.costo += c.costo*q; T.serr += g.prezzo.serr*q; T.prezzo += g.prezzo.tot;
+    return `<tr><td><b>${esc(it.pos)}</b> ${esc(it.nome)}<div class="muted">${TIPI[it.tipo].nome} ${it.L}×${it.H}</div></td><td class="right num">${q}</td>
+      <td class="right num">${eur(c.profili)}</td><td class="right num">${eur(c.vetri)}</td><td class="right num">${eur(c.ferramenta)}</td><td class="right num">${eur(c.accessori)}</td>
+      <td class="right num">${eur(c.manodopera)}<div class="muted">${r1(c.ore)} h</div></td><td class="right num"><b>${eur(c.costo)}</b></td>
+      <td class="right num">${eur(g.prezzo.serr)}</td><td class="right num" style="color:${marg<0?"var(--err)":"var(--ok)"}"><b>${g.prezzo.serr?Math.round(marg/g.prezzo.serr*100):0}%</b></td></tr>`;
+  }).join("");
+  const margT = T.serr - T.costo;
+
+  // ---- ordini: profili (barre intere dall'ottimizzazione)
+  const ordProf = distinta().map(gr => {
+    gr.righe.forEach(r => r.taglio = r.len + (r.angoli==="45/45" ? 2*gr.sald : 0));
+    const n = ottimizza(gr.righe, listino.prezzi.barra, listino.prezzi.lama).length;
+    const S = listino.sistemi.find(s => s.nome===gr.sistema) || listino.sistemi[0];
+    const eurM = costoProfilo(S, gr.profilo) * gr.fc;
+    return { art:`${gr.profilo} — ${gr.sistema}`, det:gr.colore, q:`${n} barre × ${listino.prezzi.barra/1000} m`, eur:n*listino.prezzi.barra/1000*eurM };
+  });
+  // vetri
+  const vm = new Map();
+  P.items.forEach(it => { const g = calcola(it), q = +it.qta||1; g.glasses.forEach(v => {
+    const k = g.V.nome+"|"+r0(v.w)+" × "+r0(v.h)+"|"+CANALINE[it.canalina].nome, mq = Math.max(v.w*v.h/1e6, K.minVetro);
+    const o = vm.get(k) || { n:0, mq:0, eur:0 }; o.n += q; o.mq += mq*q; o.eur += (mq*(K.vetri[it.vetro]||0) + (it.canalina==="warm" ? 2*(v.vw+v.vh)/1000*K.warmMl : 0))*q; vm.set(k, o); }); });
+  const ordVetri = [...vm.entries()].map(([k,o]) => { const [comp,mis,can] = k.split("|"); return { art:mis+" mm", det:comp+", canalina "+can.toLowerCase(), q:`${o.n} pz · ${r2(o.mq)} m² fatt.`, eur:o.eur }; });
+  // ferramenta
+  const fm = new Map();
+  P.items.forEach(it => { const g = calcola(it), q = +it.qta||1; g.hw.forEach(([n,x]) => fm.set(n, (fm.get(n)||0) + x*q)); if(it.zanzariera){ const n = "Zanzariera "+it.L+"×"+it.H; fm.set(n, (fm.get(n)||0)+q); } });
+  const ordFerr = [...fm.entries()].sort().map(([n,q]) => ({ art:n, det:"", q:r1(q)+(/\(ml\)/.test(n)?" m":" pz"), eur:q*costoFerr(n) }));
+  // accessori
+  const am = new Map();
+  P.items.forEach(it => { const g = calcola(it), q = +it.qta||1;
+    accessori(it,g).filter(x => x.attivo).forEach(x => { const o = am.get(x.nome) || { um:x.um, q:0, eur:0 }; o.q += x.q*q; o.eur += x.q*q*(K.acc[x.id]||0); am.set(x.nome, o); });
+    (it.extra||[]).forEach(x => { const k = x.nome+" (aggiunto)"; const o = am.get(k) || { um:x.um, q:0, eur:0, nc:true }; o.q += x.q*q; am.set(k, o); }); });
+  const ordAcc = [...am.entries()].map(([n,o]) => ({ art:n, det:"", q:fmtQ(o.q, o.um), eur:o.nc ? null : o.eur }));
+
+  // raggruppa per fornitore
+  const blocchi = new Map();
+  [[K.fornitori.profili,"Profili",ordProf],[K.fornitori.vetri,"Vetri",ordVetri],[K.fornitori.ferramenta,"Ferramenta",ordFerr],[K.fornitori.accessori,"Accessori",ordAcc]].forEach(([f,cat,rows]) => {
+    if(!rows.length) return; if(!blocchi.has(f)) blocchi.set(f, []); blocchi.get(f).push([cat, rows]); });
+  window._ordini = blocchi;
+  const ordHtml = [...blocchi.entries()].map(([f, cats]) => {
+    const tot = cats.reduce((t,[,rows]) => t + rows.reduce((s,r) => s + (r.eur||0), 0), 0);
+    return `<div class="card ordine"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3>Ordine a</h3><h2>${esc(f)}</h2></div><div class="right"><div class="muted">Totale stimato</div><b style="font-size:18px">${eur(tot)}</b></div></div>
+      ${cats.map(([cat, rows]) => `<table style="margin-top:12px"><thead><tr><th>${cat}</th><th></th><th class="right">Quantità</th><th class="right">Costo</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td>${esc(r.art)}</td><td class="muted">${esc(r.det)}</td><td class="right num">${r.q}</td><td class="right num">${r.eur==null?"—":eur(r.eur)}</td></tr>`).join("")}</tbody></table>`).join("")}
+    </div>`;
+  }).join("");
+
+  $("#ordini").innerHTML = `
+    <div class="card">
+      <h2>Analisi costi della commessa</h2>
+      <p class="muted" style="margin:4px 0 12px">Metodo di prezzo: <b>${K.metodo==="analitico"?"analitico (costi + spese generali "+K.speseGen+"% + ricarico "+K.ricarico+"%)":"a m² da listino"}</b>. Cambialo in «Listino e sistemi». Posa e accessori aggiunti a mano sono esclusi dal margine.</p>
+      <div class="kpis" style="padding:0;margin-bottom:12px">
+        <div class="kpi"><span>Materiali</span><b>${eur(T.materiali)}</b></div>
+        <div class="kpi"><span>Manodopera</span><b>${eur(T.manodopera)}</b></div>
+        <div class="kpi"><span>Costo totale</span><b>${eur(T.costo)}</b></div>
+        <div class="kpi"><span>Vendita serramenti</span><b>${eur(T.serr)}</b></div>
+        <div class="kpi"><span>Margine</span><b style="color:${margT<0?"var(--err)":"var(--ok)"}">${eur(margT)} · ${T.serr?Math.round(margT/T.serr*100):0}%</b></div>
+      </div>
+      <div style="overflow:auto"><table><thead><tr><th>Posizione</th><th class="right">Pz</th><th class="right">Profili</th><th class="right">Vetri</th><th class="right">Ferramenta</th><th class="right">Accessori</th><th class="right">Lavoro</th><th class="right">Costo cad.</th><th class="right">Prezzo cad.</th><th class="right">Margine</th></tr></thead><tbody>${righe}</tbody></table></div>
+    </div>
+    <h2 style="margin:22px 0 10px">Ordini ai fornitori</h2>
+    ${ordHtml}
+    <p class="muted" style="font-size:12px">Profili in barre intere calcolate dall'ottimizzazione di taglio. Vetri con superficie minima fatturata ${K.minVetro} m² per lastra. Costi indicativi dal vostro listino d'acquisto.</p>`;
+}
+$("#btn-csv-ordini").onclick = () => {
+  if(!window._ordini) renderOrdini();
+  const rows = [["Fornitore","Categoria","Articolo","Dettaglio","Quantità","Costo €"]];
+  window._ordini.forEach((cats, f) => cats.forEach(([cat, rs]) => rs.forEach(r => rows.push([f, cat, r.art, r.det, r.q, r.eur==null ? "" : r2(r.eur).replace(".",",")]))));
+  download(`ordini-${P.commessa.numero}.csv`, toCSV(rows), "text/csv");
+};
+
+/* listino costi */
+function renderCosti(){
+  const K = listino.costi;
+  const n = (path, l, step=1) => `<div><label>${l}</label><input type="number" step="${step}" data-k2="${path}" value="${path.split(".").reduce((o,k)=>o[k],K)}"></div>`;
+  const t = (path, l) => `<div><label>${l}</label><input type="text" data-k2="${path}" value="${esc(path.split(".").reduce((o,k)=>o[k],K))}"></div>`;
+  $("#costi").innerHTML = `
+    <div class="grid2">
+      <div><label>Metodo di calcolo del prezzo</label><select data-k2="metodo"><option value="analitico" ${K.metodo==="analitico"?"selected":""}>Analitico (dai costi d'acquisto)</option><option value="mq" ${K.metodo==="mq"?"selected":""}>A m² (listino di vendita)</option></select></div>
+      ${n("ricarico","Ricarico %",1)}${n("speseGen","Spese generali %",1)}${n("sfrido","Sfrido profili % (per il costo)",1)}
+    </div>
+    <h3 style="margin:16px 0 8px">Manodopera di officina</h3><div class="grid2">
+      ${n("oraria","Costo orario €",.5)}${n("oreBase","Ore per serramento (taglio, assemblaggio)",.05)}${n("oreAnta","Ore in più per ogni anta",.05)}${n("oreVetro","Ore per ogni vetro (vetraggio)",.05)}
+    </div>
+    <h3 style="margin:16px 0 8px">Fornitori</h3><div class="grid2">
+      ${t("fornitori.profili","Profili")}${t("fornitori.vetri","Vetri")}${t("fornitori.ferramenta","Ferramenta")}${t("fornitori.accessori","Accessori")}
+    </div>
+    <h3 style="margin:16px 0 8px">Profili — costo d'acquisto €/metro (colore bianco)</h3>
+    <div style="overflow:auto"><table><thead><tr><th>Sistema</th><th>Telaio, traversi, montanti</th><th>Anta</th><th>Fermavetro</th></tr></thead><tbody>
+      ${listino.sistemi.map(s => { K.profili[s.id] ||= [10,12,3]; return `<tr><td>${esc(s.nome)}</td>${[0,1,2].map(i=>`<td><input type="number" step=".1" data-k2="profili.${s.id}.${i}" value="${K.profili[s.id][i]}" style="min-width:80px"></td>`).join("")}</tr>`; }).join("")}
+    </tbody></table></div>
+    <div class="grid2" style="margin-top:8px">${n("bicolore","Supplemento bicolore %",1)}</div>
+    <p class="muted" style="font-size:12px;margin-top:4px">I colori aggiungono al costo la stessa percentuale indicata nella tavolozza colori (es. +15% RAL, +20% effetto legno).</p>
+    <h3 style="margin:16px 0 8px">Vetri — costo €/m²</h3><div class="grid2">
+      ${VETRI.map(v => n("vetri."+v.id, v.nome, .5)).join("")}${n("minVetro","Superficie minima fatturata per lastra m²",.05)}${n("warmMl","Canalina warm edge €/m",.1)}
+    </div>
+    <h3 style="margin:16px 0 8px">Ferramenta — costo € cad. (o al metro)</h3><div class="grid2">
+      ${Object.keys(K.ferr).map(k => `<div><label>${esc(k)}</label><input type="number" step=".1" data-k2="ferr.${k}" value="${K.ferr[k]}"></div>`).join("")}
+    </div>
+    <h3 style="margin:16px 0 8px">Accessori — costo € cad. (o al metro)</h3><div class="grid2">
+      ${ACCESSORI.map(a => n("acc."+a.id, a.nome+(a.um==="ml"?" (€/m)":""), .05)).join("")}
+    </div>`;
+}
+$("#costi").addEventListener("input", e => {
+  const path = e.target.dataset.k2; if(!path) return;
+  // le chiavi della ferramenta contengono punti? no: separatore solo al primo livello per ferr
+  const K = listino.costi;
+  if(path.startsWith("ferr.")) K.ferr[path.slice(5)] = +e.target.value;
+  else { const ks = path.split("."); let o = K; ks.slice(0,-1).forEach(k => o = o[k]); o[ks.at(-1)] = (e.target.type==="number") ? +e.target.value : e.target.value; }
+  saveListino();
+});
+/* =========================================================================
    NAVIGAZIONE, FILE, STAMPA
    ========================================================================= */
-const RENDER = { wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
+const RENDER = { ordini:renderOrdini, wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
 function show(view){
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.view===view));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
