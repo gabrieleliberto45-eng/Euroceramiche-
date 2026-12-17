@@ -113,6 +113,11 @@ tfoot td{font-weight:600;border-bottom:0}
 .tool{display:flex;align-items:center;gap:6px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:13px;color:var(--ink)}
 .tool input{width:110px;padding:0}
 .wiz-tools .seg button{white-space:nowrap;padding:6px 12px}
+.qta{display:flex;align-items:center;gap:6px}
+.qta input{width:90px;text-align:center;font-size:20px;font-weight:700;padding:6px}
+.qta .btn{width:42px;height:42px;justify-content:center;font-size:20px}
+.qta-quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.qta-quick .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .result{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;background:var(--bg)}
 .result h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
@@ -172,7 +177,7 @@ tfoot td{font-weight:600;border-bottom:0}
   <section class="view active" id="view-wiz">
     <div class="wiz">
       <div class="wiz-top">
-        <div class="wiz-pos"><select id="wiz-pos" aria-label="Serramento"></select><button class="btn btn--sm" id="wiz-new">+ Nuovo serramento</button></div>
+        <div class="wiz-pos"><select id="wiz-pos" aria-label="Serramento"></select><button class="btn btn--sm" id="wiz-new">+ Nuovo serramento</button><button class="btn btn--sm" id="wiz-dup" title="Copia questo serramento per farne uno simile con misure diverse">Duplica</button></div>
         <ol class="steps" id="steps">
           <li><button data-step="0"><span>1</span>Misure</button></li>
           <li><button data-step="1"><span>2</span>Vetri e fermavetri</button></li>
@@ -1352,7 +1357,7 @@ function nomeVetro(it, g, v){
 
 function renderWiz(){
   const it = cur();
-  $("#wiz-pos").innerHTML = P.items.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.pos)} — ${esc(i.nome)} (${i.L}×${i.H})</option>`).join("");
+  $("#wiz-pos").innerHTML = P.items.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.pos)} — ${esc(i.nome)} (${i.L}×${i.H}) × ${i.qta} pz</option>`).join("");
   document.querySelectorAll("#steps button").forEach(b=>{
     const n = +b.dataset.step; b.classList.toggle("done", n<step);
     if(n===step) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
@@ -1380,8 +1385,8 @@ function refreshWiz(){
   else $("#wiz-prev").innerHTML = isR ? renderReale(it, { lato:rLato, ambiente:rAmb }) : svg(it, { nums: step===1 });
   const res = $("#wiz-res");
   if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===3 ? risFinale(it,g) : "";
-  $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · Uw ${r2(g.Uw)} · ${eur(g.prezzo.unit)} cad.`;
-  const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H})`;
+  $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · ${it.qta} pz · ${eur(g.prezzo.unit)} cad. · totale ${eur(g.prezzo.tot)}`;
+  const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H}) × ${it.qta} pz`;
   save();
 }
 
@@ -1413,20 +1418,29 @@ function stepMisure(it){
       ${isAnte?`<div class="full"><label>Zoccolo cieco in basso, mm (0 = tutto vetro)</label><input data-k="zoccolo" type="number" step="10" min="0" value="${it.zoccolo}"></div>`:""}
     </div>
   </fieldset>
+  <fieldset><h3>Quantità — serramenti uguali</h3>
+    <div class="qta">
+      <button class="btn" data-qta="-1" aria-label="Meno uno">−</button>
+      <input data-k="qta" type="number" min="1" value="${it.qta}" aria-label="Quantità">
+      <button class="btn" data-qta="1" aria-label="Più uno">+</button>
+      <span class="muted">pezzi</span>
+    </div>
+    <div class="qta-quick">${[1,2,5,10,20,30,50].map(n=>`<button class="btn btn--sm" data-qset="${n}" aria-pressed="${+it.qta===n}">${n}</button>`).join("")}</div>
+    <p class="muted" style="font-size:12px;margin-top:6px">Vetri, fermavetri, barre, ferramenta e prezzo vengono moltiplicati per questo numero.</p>
+  </fieldset>
   ${showLato||isAnte?`<fieldset><h3>Apertura</h3><div class="fields">
     ${showLato?`<div class="full"><label>${latoLabel}</label><div class="seg">${segB(it,"apertura","sx","Sinistra")}${segB(it,"apertura","dx","Destra")}</div></div>`:""}
     ${isAnte?`<label class="check full"><input type="checkbox" data-k="ribalta" ${it.ribalta?"checked":""}> Anta-ribalta</label>`:""}
   </div></fieldset>`:""}
   <fieldset><h3>Sistema di profili</h3><select data-k="sistema">${sistOpts}</select></fieldset>
   <fieldset><h3>Riferimento</h3><div class="fields">
-    <div><label>Locale</label><input data-k="nome" value="${esc(it.nome)}"></div>
-    <div><label>Quantità</label><input data-k="qta" type="number" min="1" value="${it.qta}"></div>
+    <div class="full"><label>Locale / descrizione</label><input data-k="nome" value="${esc(it.nome)}"></div>
   </div></fieldset>
   <div id="wiz-res"></div>`;
 }
 function risMisure(it, g){
   const ante = g.sashes.map(s=>`${r0(s.w)} × ${r0(s.h)}`);
-  return `<div class="result"><h4>Serramento</h4><div class="big">${it.L} × ${it.H} mm</div>
+  return `<div class="result"><h4><span>Serramento</span><span class="badge">× ${it.qta} pz</span></h4><div class="big">${it.L} × ${it.H} mm</div>
     ${it.misuraDa==="vano"?`<div class="muted">da vano ${it.vanoL} × ${it.vanoH} meno ${it.gioco} mm per lato</div>`:""}
     ${ante.length?`<div style="margin-top:6px">Ante: ${ante.map(a=>`<b>${a}</b>`).join(" · ")} mm</div>`:""}
     <div class="muted" style="margin-top:4px">Telaio ${g.frames[0].t} mm · anta ${g.S.wa} mm · ${g.glasses.length} vetr${g.glasses.length===1?"o":"i"}</div></div>${avvisi(g)}`;
@@ -1538,6 +1552,8 @@ $("#wiz-form").addEventListener("click", e=>{
     it[k] = v; applicaVano(it); renderWiz();
   }
   else if(go){ step = +go.dataset.goto; renderWiz(); }
+  else if(e.target.closest("[data-qta]")){ it.qta = Math.max(1, (+it.qta||1) + +e.target.closest("[data-qta]").dataset.qta); renderWiz(); }
+  else if(e.target.closest("[data-qset]")){ it.qta = +e.target.closest("[data-qset]").dataset.qset; renderWiz(); }
   else if(e.target.id==="r-png2") scaricaRender();
   else if(e.target.id==="r-new") nuovoDaWiz();
 });
@@ -1561,6 +1577,7 @@ $("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
 $("#wiz-next").onclick = ()=>{ if(step<3){ step++; renderWiz(); } else show("preventivo"); };
 $("#wiz-pos").onchange = e=>{ sel = e.target.value; renderWiz(); };
 $("#wiz-new").onclick = nuovoDaWiz;
+$("#wiz-dup").onclick = ()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{ id:uid(), pos:"P"+String(P.items.length+1).padStart(2,"0"), qta:1 }); P.items.push(it); sel=it.id; step=0; renderWiz(); };
 
 /* =========================================================================
    NAVIGAZIONE, FILE, STAMPA
