@@ -2962,12 +2962,15 @@ function costruisciCasa(){
   if(H3.root){ H3.scene.remove(H3.root); H3.root.traverse(o => { o.geometry?.dispose(); }); }
   const root = new THREE.Group(); H3.scene.add(root); H3.root = root;
   const ombra = o => { o.castShadow = o.receiveShadow = true; return o; };
-  const matMuro = new THREE.MeshStandardMaterial({ color:"#f2efe9", roughness:.92 });
+  const intonaco = texCanvas("intonaco", 256, 256, (x, w, h) => { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+    for(let i=0;i<5000;i++){ const v = 236 + Math.random()*19|0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(Math.random()*w, Math.random()*h, 1.6, 1.6); } }, [1, 1]);
+  const matMuro = new THREE.MeshStandardMaterial({ color:"#f2efe9", map:intonaco, roughness:.92 });
+  const matBatt = new THREE.MeshStandardMaterial({ color:"#f7f5f0", roughness:.5 });
   const matTaglio = new THREE.MeshStandardMaterial({ color:"#3a4049", roughness:.9 });
   const marmo = new THREE.MeshStandardMaterial({ color:"#efebe4", roughness:.3 });
   const col = pi.colori ||= {}, matCol = {};
-  const matDi = hex => hex ? (matCol[hex] ||= new THREE.MeshStandardMaterial({ color:hex, roughness:.92 })) : matMuro;
-  H3.pareti = [];
+  const matDi = hex => hex ? (matCol[hex] ||= new THREE.MeshStandardMaterial({ color:hex, map:intonaco, roughness:.92 })) : matMuro;
+  H3.pareti = []; H3.coll = []; H3.porte = [];
   // tratti del muro: si divide dove arrivano altri muri (giunzioni a T), così ogni stanza ha la sua faccia
   const tratti = m => {
     const L = lungh(m), ux = (m.b[0]-m.a[0])/L, uy = (m.b[1]-m.a[1])/L, ts = [];
@@ -2986,6 +2989,7 @@ function costruisciCasa(){
       box.position.set((m.a[0] + (m.b[0]-m.a[0])/L*uc)/100, (z0+z1)/200, (m.a[1] + (m.b[1]-m.a[1])/L*uc)/100); box.rotation.y = -a;
       box.userData = { key, s:m.s/100, alto:z1-z0 };
       root.add(box); H3.pareti.push(box);
+      if(z0 < .5){ const bt = ombra(new THREE.Mesh(new THREE.BoxGeometry((v1-v0)/100, .08, m.s/100 + .016), matBatt)); bt.position.set(box.position.x, .04, box.position.z); bt.rotation.y = -a; root.add(bt); }
     }
   };
   pi.muri.forEach(m => {
@@ -2993,6 +2997,8 @@ function costruisciCasa(){
     const ops = apriMuri(pi, m), segs = tratti(m); let u = -m.s/2;
     ops.forEach(o => { pezzo(m, u, o.t0, 0, Hm, segs); pezzo(m, o.t0, o.t1, 0, o.h0, segs); pezzo(m, o.t0, o.t1, o.h1, Hm, segs); u = Math.max(u, o.t1); });
     pezzo(m, u, L + m.s/2, 0, Hm, segs);
+    // per le collisioni: il muro con i passaggi delle porte (fori che arrivano a terra)
+    H3.coll.push({ a:m.a, b:m.b, s:m.s, L, ux:(m.b[0]-m.a[0])/L, uy:(m.b[1]-m.a[1])/L, passi:ops.filter(o => o.h0 < 1).map(o => [o.t0, o.t1]) });
   });
   // serramenti
   pi.mk.forEach(k => {
@@ -3001,12 +3007,21 @@ function costruisciCasa(){
     const h0 = davanzale(it), sgn = k.lato || 1;
     g.position.set(k.x/100, (h0 + it.H/20)/100, k.y/100); g.rotation.y = -k.ang*Math.PI/180 + (sgn < 0 ? Math.PI : 0);
     root.add(g);
+    if(h0 < 1 && mod.movers.some(m => m.sa.mode==="battente" || m.sa.mode==="scorrevole")) H3.porte.push({ movers:mod.movers, x:k.x/100, z:k.y/100, f:0 });
     if(h0 > 0){ const d = ombra(new THREE.Mesh(new THREE.BoxGeometry(it.L/1000 + .06, .03, (k.s||30)/200 + .04), marmo)); d.position.set(0, -it.H/2000 - .015, (k.s||30)/400 + .02); g.add(d); }
   });
   // pavimento interno, terreno, soffitto
   const [x0, y0, x1, y1] = pi.muri.length ? bboxPiano({ muri:pi.muri, mk:[], testi:[] }) : bboxPiano(pi), cx = (x0+x1)/200, cz = (y0+y1)/200, W = (x1-x0)/100, D = (y1-y0)/100;
-  const pav = texCanvas("pavCasa", 256, 256, (x, w, h) => { x.fillStyle = "#d9cdbb"; x.fillRect(0, 0, w, h); x.strokeStyle = "rgba(90,70,50,.18)"; x.lineWidth = 2; x.strokeRect(1, 1, w-2, h-2); }, [W/.6, D/.6]);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map:pav, roughness:.45 }));
+  const pav = texCanvas("parquet", 512, 512, (x, w, h) => {
+    const n = 8, ph = h/n;   // 8 doghe da 15 cm su 1,2 m
+    for(let i=0;i<n;i++){ let xx = -(i*137 % w);
+      while(xx < w){ const lw = w*(.45 + Math.random()*.4), t = 150 + Math.random()*30|0;
+        x.fillStyle = `rgb(${t+38},${t+8},${t-38})`; x.fillRect(xx, i*ph, lw, ph);
+        for(let k=0;k<14;k++){ x.strokeStyle = `rgba(90,55,25,${.05+Math.random()*.08})`; x.lineWidth = 1; x.beginPath(); const yy = i*ph + Math.random()*ph; x.moveTo(xx, yy); x.bezierCurveTo(xx+lw*.3, yy+Math.random()*6-3, xx+lw*.7, yy+Math.random()*6-3, xx+lw, yy); x.stroke(); }
+        x.fillStyle = "rgba(60,35,15,.35)"; x.fillRect(xx, i*ph, 1.5, ph); xx += lw; }
+      x.fillStyle = "rgba(60,35,15,.3)"; x.fillRect(0, i*ph, w, 1.5); }
+  }, [W/1.2, D/1.2]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map:pav, roughness:.38, envMapIntensity:.8 }));
   floor.rotation.x = -Math.PI/2; floor.position.set(cx, .002, cz); floor.receiveShadow = true; floor.name = "pavimento"; root.add(floor);
   const prato = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color:"#a3b38c", roughness:1 }));
   prato.rotation.x = -Math.PI/2; prato.position.set(cx, -.01, cz); prato.receiveShadow = true; prato.name = "pavimento"; root.add(prato);
@@ -3027,8 +3042,12 @@ async function mostraCasa3D(){
   if(!H3){
     const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    const scene = new THREE.Scene(); scene.background = new THREE.Color("#cfe2f1");
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+    const scene = new THREE.Scene();
+    const cv = document.createElement("canvas"); cv.width = 4; cv.height = 256; const cx = cv.getContext("2d"), gr = cx.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, "#5f98cc"); gr.addColorStop(.5, "#bcd8ee"); gr.addColorStop(.56, "#e7eef2"); gr.addColorStop(1, "#e7eef2"); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 256);
+    const sk = new THREE.CanvasTexture(cv); sk.colorSpace = THREE.SRGBColorSpace; sk.mapping = THREE.EquirectangularReflectionMapping; scene.background = sk;
+    scene.fog = new THREE.Fog("#dfe9ef", 40, 160);
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new T3.RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
     const camera = new THREE.PerspectiveCamera(55, 1, .05, 500); camera.rotation.order = "YXZ";
     const controls = new T3.OrbitControls(camera, renderer.domElement);
@@ -3142,19 +3161,49 @@ function dipingi(hit){
 }
 function aggiornaHint3D(){
   const h = $("#pl-3d-hint"); if(!h) return;
-  h.textContent = H3.modo==="dentro" ? "Trascinate per guardarvi intorno · frecce o W A S D per camminare · doppio clic sul pavimento per andare in quel punto"
+  h.textContent = H3.modo==="dentro" ? "Trascinate per guardarvi intorno · frecce o W A S D per camminare (Maiusc per correre) · doppio clic sul pavimento per andarci · le porte si aprono avvicinandosi"
     : "Trascinate per ruotare · rotella per lo zoom · doppio clic in una stanza per entrarci";
 }
+// spinge il punto (metri) fuori dai muri, lasciando passare dai fori delle porte
+function urti(x, z){
+  const R = 25; let p = [x*100, z*100];
+  for(let it=0; it<3; it++) (H3.coll||[]).forEach(w => {
+    const px = p[0]-w.a[0], py = p[1]-w.a[1], t = px*w.ux + py*w.uy;
+    if(t < -w.s/2 - R || t > w.L + w.s/2 + R) return;
+    if(w.passi.some(([t0, t1]) => t > t0 + R*.6 && t < t1 - R*.6)) return;
+    const tc = Math.max(0, Math.min(w.L, t)), qx = w.a[0] + w.ux*tc, qy = w.a[1] + w.uy*tc, dx = p[0]-qx, dy = p[1]-qy, d = Math.hypot(dx, dy), min = w.s/2 + R;
+    if(d < min){ if(d < 1e-6){ p = [p[0] - w.uy*min, p[1] + w.ux*min]; } else { p = [qx + dx/d*min, qy + dy/d*min]; } }
+  });
+  return [p[0]/100, p[1]/100];
+}
 function passo(dt){
-  const f = H3.fp, k = f.tasti, v = 1.7*dt; let fw = 0, sd = 0;
+  const f = H3.fp, k = f.tasti; let fw = 0, sd = 0;
   if(k.has("w") || k.has("arrowup")) fw += 1; if(k.has("s") || k.has("arrowdown")) fw -= 1;
   if(k.has("a")) sd -= 1; if(k.has("d")) sd += 1;
-  if(k.has("arrowleft")) f.yaw += 1.6*dt; if(k.has("arrowright")) f.yaw -= 1.6*dt;
-  const c = H3.camera;
-  if(f.meta){ const dx = f.meta[0]-c.position.x, dz = f.meta[1]-c.position.z, d = Math.hypot(dx, dz);
-    if(d < .05) f.meta = null; else { const s = Math.min(d, 2.2*dt); c.position.x += dx/d*s; c.position.z += dz/d*s; } }
-  if(fw || sd){ f.meta = null; c.position.x += (-Math.sin(f.yaw)*fw + Math.cos(f.yaw)*sd)*v; c.position.z += (-Math.cos(f.yaw)*fw - Math.sin(f.yaw)*sd)*v; }
+  if(k.has("arrowleft")) f.yaw += 1.8*dt; if(k.has("arrowright")) f.yaw -= 1.8*dt;
+  const c = H3.camera; f.vel ||= [0, 0];
+  let vx = 0, vz = 0;
+  if(fw || sd){ f.meta = null; const n = Math.hypot(fw, sd), sp = (k.has("shift") ? 2.6 : 1.5)/n;
+    vx = (-Math.sin(f.yaw)*fw + Math.cos(f.yaw)*sd)*sp; vz = (-Math.cos(f.yaw)*fw - Math.sin(f.yaw)*sd)*sp; }
+  else if(f.meta){ const dx = f.meta[0]-c.position.x, dz = f.meta[1]-c.position.z, d = Math.hypot(dx, dz);
+    if(d < .06) f.meta = null; else { const sp = Math.min(2, d*3); vx = dx/d*sp; vz = dz/d*sp;
+      const ty = Math.atan2(-dx, -dz); let dy = ty - f.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); f.yaw += dy*Math.min(1, dt*3); } }
+  const a = Math.min(1, dt*9); f.vel[0] += (vx - f.vel[0])*a; f.vel[1] += (vz - f.vel[1])*a;
+  const nx = c.position.x + f.vel[0]*dt, nz = c.position.z + f.vel[1]*dt, [rx, rz] = urti(nx, nz);
+  if(f.meta && Math.hypot(rx-nx, rz-nz) > .002 && Math.hypot(f.vel[0], f.vel[1]) < .2) f.meta = null;   // bloccato da un muro
+  c.position.x = rx; c.position.z = rz;
+  f.t = (f.t || 0) + Math.hypot(f.vel[0], f.vel[1])*dt*7;
+  c.position.y = 1.6 + Math.sin(f.t)*.012;
   c.rotation.set(f.pitch, f.yaw, 0);
+  // le porte si aprono quando ci si avvicina
+  (H3.porte||[]).forEach(p => {
+    const vic = Math.hypot(p.x - c.position.x, p.z - c.position.z) < 1.7 ? 1 : 0;
+    p.f += (vic - p.f)*Math.min(1, dt*3); if(Math.abs(vic - p.f) < .002) p.f = vic;
+    p.movers.forEach(({ sa, swing, content, sx }) => {
+      if(sa.mode==="battente") swing.rotation.y = (sx ? -1 : 1)*p.f*Math.PI*.48;
+      else if(sa.mode==="scorrevole"){ content.userData.x0 ??= content.position.x; content.position.x = content.userData.x0 + (sa.dir==="dx" ? 1 : -1)*p.f*(sa.w - sa.t*1.5); }
+    });
+  });
 }
 function eventiCasa(cv){
   let drag = null;
@@ -3178,7 +3227,7 @@ function eventiCasa(cv){
     if(!hit || hit.object.name!=="pavimento") return;
     if(H3.modo==="alto") entra([hit.point.x, hit.point.z]); else H3.fp.meta = [hit.point.x, hit.point.z];
   });
-  addEventListener("keydown", e => { if(H3?.modo==="dentro" && PV.v3d && !e.target.closest("input,select,textarea")){ const k = e.key.toLowerCase(); if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){ H3.fp.tasti.add(k); e.preventDefault(); } } });
+  addEventListener("keydown", e => { if(H3?.modo==="dentro" && PV.v3d && !e.target.closest("input,select,textarea")){ const k = e.key.toLowerCase(); if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","shift"].includes(k)){ H3.fp.tasti.add(k); e.preventDefault(); } } });
   addEventListener("keyup", e => H3?.fp.tasti.delete(e.key.toLowerCase()));
   addEventListener("blur", () => H3?.fp.tasti.clear());
 }
