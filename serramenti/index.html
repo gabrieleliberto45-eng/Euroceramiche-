@@ -37,6 +37,10 @@ body{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%;overflow
 .side .brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
 .side .brand svg{width:28px;height:28px;color:#7fb0e6;flex:none}
 .side .brand b{display:block;color:#fff;font-size:14px;letter-spacing:.01em}.side .brand small{color:var(--side-mute);font-size:11.5px}
+.cant-nav{margin:12px 8px 4px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding-bottom:8px}
+.cant-nav .nav-sec{padding:8px 0 0}.cant-nav .cant-box{margin:0;border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:9px 9px 0 0;background:rgba(127,176,230,.1);position:relative;padding-right:60px}
+.cant-chiudi{position:absolute;right:8px;top:9px;font:inherit;font-size:11px;color:#cfd6de;background:rgba(255,255,255,.08);border:0;border-radius:5px;padding:3px 7px;cursor:pointer}.cant-chiudi:hover{background:rgba(255,255,255,.16)}
+.cant-vuoto{margin:14px 18px;font-size:12.5px;line-height:1.45;color:var(--side-mute)}.cant-vuoto b{color:#dfe5eb}
 .cant-box{margin:12px 10px 2px;padding:10px 11px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);font-size:12.5px;line-height:1.35}
 .cant-box b{color:#fff;display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cant-box span{color:var(--side-mute)}
@@ -145,7 +149,17 @@ tfoot td{font-weight:600;border-bottom:0}
 .totals tr.grand td{font-size:18px;font-weight:700;border-top:2px solid var(--ink);padding-top:8px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .print-head{display:none}
-.wiz{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.wiz-shell{display:grid;grid-template-columns:250px 1fr;height:100%;min-height:0}
+.wiz-rail{border-right:1px solid var(--line);background:var(--bg,#f4f6f8);display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+.rail-h{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface)}.rail-h span{display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.rail-h b{display:block;font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rail-h small{display:block;color:var(--ink-3);font-size:12px}.rail-tot{font-weight:700;font-size:16px;margin-top:6px}
+.rail-list{overflow:auto;padding:8px;display:grid;gap:6px;align-content:start}
+.rc{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px;cursor:pointer;font:inherit;font-size:13px}
+.rc:hover{border-color:#b7c3cf}.rc[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:#f7fafd}
+.rc-img svg{width:52px;height:52px;display:block}.rc-t{min-width:0}.rc-t small{display:block;color:var(--ink-3);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-act{padding:8px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;background:var(--surface)}.rail-act .btn--accent{flex:1;justify-content:center}
+.wiz-tit{display:grid;min-width:0}.wiz-tit small{font-size:11.5px;color:var(--ink-3)}.wiz-tit b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.wiz{display:grid;grid-template-rows:auto 1fr auto;height:100%;min-width:0;min-height:0}
 .wiz-top{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .wiz-pos{display:flex;gap:6px}.wiz-pos select{width:auto;min-width:200px}
 .steps{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
@@ -262,6 +276,9 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
   .ws{height:auto;grid-template-rows:auto auto}
   .editor,.wiz-body{grid-template-columns:1fr;height:auto}
   .wiz{height:auto}.wiz-prev{min-height:440px;order:-1}.steps{margin-left:0}
+  .wiz-shell{grid-template-columns:1fr;height:auto}.wiz-rail{border-right:0;border-bottom:1px solid var(--line);grid-template-rows:auto}
+  .rail-list{display:flex;overflow-x:auto}.rc{min-width:210px}.rail-h{display:none}
+  .cant-nav{display:contents}.cant-nav .cant-box,.cant-vuoto{display:none}
   .wiz-nav{position:sticky;bottom:0}#wiz-sum{display:none}
   main{height:auto}.view.active{height:auto}
   .col{border-right:0;border-bottom:1px solid var(--line)}
@@ -289,8 +306,7 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="17" height="19" rx="1"/><rect x="6" y="5" width="12" height="14"/><path d="M12 5v14M6 12h12"/></svg>
     <div><b>Euroceramiche</b><small>Progettazione serramenti</small></div>
   </div>
-  <div class="cant-box" id="cant-box"></div>
-  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Archivio</span><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div><div class="nav-sec"><span>Impostazioni</span><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div></nav>
+  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Generale</span><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div><div class="cant-nav" id="cant-nav"><div class="cant-box" id="cant-box"></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div></div><div class="cant-vuoto" id="cant-vuoto">Aprite un cantiere dall'elenco <b>Cantieri</b>: qui compariranno il suo configuratore, la planimetria, la produzione e i preventivi.</div></nav>
   <div class="foot">Archivio salvato su questo computer.<br>Nessun dato viene inviato in rete.</div>
 </aside>
 <div class="ws">
@@ -303,9 +319,10 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
 <main>
   <!-- ===================== EDITOR ===================== -->
   <section class="view" id="view-wiz">
+    <div class="wiz-shell"><aside class="wiz-rail" id="wiz-rail"></aside>
     <div class="wiz">
-      <div class="wiz-top">
-        <div class="wiz-pos"><select id="wiz-pos" aria-label="Serramento"></select><button class="btn btn--sm" id="wiz-new">+ Nuovo serramento</button><button class="btn btn--sm" id="wiz-dup" title="Copia questo serramento per farne uno simile con misure diverse">Duplica</button></div>
+      <div class="wiz-top"><div class="wiz-tit" id="wiz-tit"></div>
+        <div class="wiz-pos" hidden><select id="wiz-pos" aria-label="Serramento"></select><button class="btn btn--sm" id="wiz-new">+ Nuovo serramento</button><button class="btn btn--sm" id="wiz-dup" title="Copia questo serramento per farne uno simile con misure diverse">Duplica</button></div>
         <ol class="steps" id="steps">
           <li><button data-step="0"><span>1</span>Misure</button></li>
           <li><button data-step="1"><span>2</span>Vetri e fermavetri</button></li>
@@ -320,7 +337,7 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
         <div class="wiz-prev"><div class="wiz-tools" id="wiz-tools"></div><div id="wiz-prev"></div></div>
       </div>
       <div class="wiz-nav"><button class="btn" id="wiz-back">← Indietro</button><span class="muted" id="wiz-sum"></span><button class="btn btn--accent" id="wiz-next">Avanti →</button></div>
-    </div>
+    </div></div>
   </section>
 
   <section class="view" id="view-editor">
@@ -1770,8 +1787,22 @@ function nomeVetro(it, g, v){
   return nomi[v.sash.idx] + (v.sash.mode==="fissoScorr" ? " (fissa)" : "");
 }
 
+function railCard(i){
+  let p = ""; try{ p = eur(calcola(i).prezzo.tot); }catch{}
+  return `<button class="rc" data-rsel="${i.id}" aria-current="${i.id===sel}"><span class="rc-img">${svg(i, { dims:false })}</span>
+    <span class="rc-t"><b>${esc(i.pos)}</b> ${esc(i.nome)}<small>${TIPI[i.tipo]?.nome||""} · ${i.L}×${i.H}</small><small><b>${i.qta} pz</b> · ${p}</small></span></button>`;
+}
+function renderRail(){
+  const c = P.commessa, S = sommario(P);
+  $("#wiz-rail").innerHTML = `<div class="rail-h"><span>Serramenti del cantiere</span><b>${esc(c.cliente || "Cliente da inserire")}</b><small>${esc(c.numero)} · ${S.pos} posizioni · ${S.pezzi} pezzi</small><div class="rail-tot">${eur(S.importo)}</div></div>
+    <div class="rail-list">${P.items.map(railCard).join("") || `<p class="muted" style="padding:10px;font-size:13px">Nessun serramento in questo cantiere.</p>`}</div>
+    <div class="rail-act"><button class="btn btn--accent btn--sm" id="rail-new">+ Nuovo serramento</button>${cur() ? `<button class="btn btn--sm" id="rail-dup" title="Copia il serramento selezionato">Duplica</button><button class="btn btn--sm btn--ghost" id="rail-del" title="Elimina il serramento selezionato">Elimina</button>` : ""}</div>`;
+}
 function renderWiz(){
   const it = cur();
+  renderRail();
+  const c = P.commessa;
+  $("#wiz-tit").innerHTML = `<small>Configuratore · ${esc(c.numero)}${c.cliente ? " · "+esc(c.cliente) : ""}</small><b>${it ? esc(it.pos)+" — "+esc(it.nome) : "Nessun serramento"}</b>`;
   $("#wiz-pos").innerHTML = P.items.map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>${esc(i.pos)} — ${esc(i.nome)} (${i.L}×${i.H}) × ${i.qta} pz</option>`).join("");
   document.querySelectorAll("#steps button").forEach(b=>{
     const n = +b.dataset.step; b.classList.toggle("done", n<step);
@@ -1803,6 +1834,9 @@ function refreshWiz(){
   if(res) res.innerHTML = step===0 ? risMisure(it,g) : step===1 ? risVetri(it,g) : step===2 ? risAccessori(it,g) : step===4 ? risFinale(it,g) : step===5 ? risFoto(it) : "";
   $("#wiz-sum").textContent = `${it.pos} · ${TIPI[it.tipo].nome} ${it.L} × ${it.H} mm · ${it.qta} pz · ${eur(g.prezzo.unit)} cad. · totale ${eur(g.prezzo.tot)}`;
   const op = $("#wiz-pos").selectedOptions[0]; if(op) op.textContent = `${it.pos} — ${it.nome} (${it.L}×${it.H}) × ${it.qta} pz`;
+  const rc = document.querySelector(`#wiz-rail [data-rsel="${it.id}"]`); if(rc) rc.outerHTML = railCard(it);
+  const S = sommario(P), rt = $("#wiz-rail .rail-tot"); if(rt){ rt.textContent = eur(S.importo); $("#wiz-rail .rail-h small").textContent = `${P.commessa.numero} · ${S.pos} posizioni · ${S.pezzi} pezzi`; }
+  const tb = $("#wiz-tit b"); if(tb) tb.textContent = it.pos+" — "+it.nome;
   save();
 }
 
@@ -2011,13 +2045,20 @@ function scaricaRender(){ const it=cur();
     v3.renderer.render(v3.scene, v3.camera);
     const a=document.createElement("a"); a.href=v3.renderer.domElement.toDataURL("image/png"); a.download=`${it.pos}-${it.nome}-3D.png`.replace(/\s+/g,"_"); a.click(); return;
   } exportPNG(renderReale(it,{lato:rLato,ambiente:rAmb}), `${it.pos}-${it.nome}-${rLato==="est"?"esterno":"interno"}.png`.replace(/\s+/g,"_")); }
-function nuovoDaWiz(){ const it = nuovoItem(P.items.length+1); P.items.push(it); sel = it.id; step = 0; renderWiz(); }
+function nuovoDaWiz(){ const it = nuovaPosizione(); sel = it.id; step = 0; renderWiz(); }
+$("#wiz-rail").addEventListener("click", e => {
+  const c = e.target.closest("[data-rsel]"); if(c){ sel = c.dataset.rsel; renderWiz(); return; }
+  if(e.target.id==="rail-new") nuovoDaWiz();
+  if(e.target.id==="rail-dup") $("#wiz-dup").click();
+  if(e.target.id==="rail-del"){ const it = cur(); if(!it || !confirm(`Eliminare ${it.pos} ${it.nome} da questo cantiere?`)) return;
+    P.items = P.items.filter(x => x!==it); P.piani.forEach(pi => pi.mk = pi.mk.filter(m => m.it!==it.id)); sel = P.items[0]?.id || null; step = 0; save(); renderWiz(); }
+});
 $("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
 $("#wiz-back").onclick = ()=>{ if(step>0){ step--; renderWiz(); } };
 $("#wiz-next").onclick = ()=>{ if(step<5){ step++; renderWiz(); } else show("preventivo"); };
 $("#wiz-pos").onchange = e=>{ sel = e.target.value; renderWiz(); };
 $("#wiz-new").onclick = nuovoDaWiz;
-$("#wiz-dup").onclick = ()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{ id:uid(), pos:"P"+String(P.items.length+1).padStart(2,"0"), qta:1 }); P.items.push(it); sel=it.id; step=0; renderWiz(); };
+$("#wiz-dup").onclick = ()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{ id:uid(), pos:"P"+String(prossimaPos()).padStart(2,"0"), qta:1 }); P.items.push(it); sel=it.id; step=0; renderWiz(); };
 
 /* =========================================================================
    FOTO CANTIERE: serramenti nuovi sulla foto della casa del cliente
@@ -3721,8 +3762,9 @@ function show(view){
 function aggiornaTesta(){
   const c = P.commessa, [, sl, sc] = statoInfo(P.stato);
   document.querySelectorAll(".tab[data-c]").forEach(t => t.disabled = !aperto);
-  $("#cant-box").innerHTML = aperto ? `<span>Cantiere aperto</span><b title="${esc(c.cliente)}">${esc(c.cliente || "Cliente da inserire")}</b><span>${esc(c.numero)} · <span style="color:${sc}">●</span> ${sl}</span>`
-    : `<span>Nessun cantiere aperto.<br>Sceglietene uno dall'elenco o createne uno nuovo.</span>`;
+  $("#cant-nav").hidden = !aperto; $("#cant-vuoto").hidden = aperto;
+  if(aperto) $("#cant-box").innerHTML = `<span>Cantiere</span><b title="${esc(c.cliente)}">${esc(c.cliente || "Cliente da inserire")}</b><span>${esc(c.numero)} · <span style="color:${sc}">●</span> ${sl}</span>
+    <button class="cant-chiudi" data-chiudi title="Chiudi il cantiere e torna all'elenco">Chiudi</button>`;
   const glob = GLOBALI.includes(vista) || !aperto;
   $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
   $("#btn-save").hidden = glob;
@@ -3730,6 +3772,7 @@ function aggiornaTesta(){
 }
 document.querySelector(".tabs").addEventListener("click", e=>{ const t=e.target.closest(".tab"); if(t && !t.disabled) show(t.dataset.view); });
 document.addEventListener("click", e=>{ const g=e.target.closest("[data-goto-view]"); if(g) show(g.dataset.gotoView); });
+document.addEventListener("click", async e=>{ if(!e.target.closest("[data-chiudi]")) return; await salvaOra(); aperto = false; sel = null; localStorage.removeItem(LS_ULT); show("cantieri"); });
 document.addEventListener("click", e=>{
   const b=e.target.closest("[data-print]"); if(!b) return;
   if(b.dataset.print==="pianta") $("#pl-legend").innerHTML = legendaPianta();
