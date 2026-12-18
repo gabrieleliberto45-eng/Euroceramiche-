@@ -93,6 +93,31 @@ main{min-height:0;overflow:hidden}
 fieldset{border:0;padding:0;margin:0 0 16px}
 fieldset>h3{margin-bottom:8px}
 .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.catpick{position:relative}.catpick-res{position:absolute;z-index:20;left:0;right:0;top:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);box-shadow:var(--shadow);max-height:300px;overflow:auto}
+.catpick-res:empty{display:none}.catpick-res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px}
+.catpick-res button:hover{background:var(--accent-soft)}.catpick-res span{display:block;font-size:11px;color:var(--ink-3)}
+.cat-tab input{border:1px solid transparent;background:transparent;padding:3px 5px;font:inherit;width:100%;min-width:60px}.cat-tab input:hover,.cat-tab input:focus{border-color:var(--line);background:var(--surface)}
+.cat-map th select{min-width:110px}.cat-map td{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1a2028;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.latt-mod{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px}
+.latt-mini{display:block;width:100%;height:46px;margin-bottom:4px}
+.latt-lay{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start}
+.latt-list{display:grid;gap:6px}.latt-item{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:8px;cursor:pointer;font:inherit}
+.latt-item[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.latt-item small{display:block;color:var(--ink-3);font-size:11px}.latt-item .latt-mini{height:40px;margin:0}
+.latt-ed{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1fr);gap:18px}.latt-big{width:100%;max-height:380px;background:repeating-linear-gradient(0deg,transparent 0 19px,#eef1f4 19px 20px),repeating-linear-gradient(90deg,transparent 0 19px,#eef1f4 19px 20px);border:1px solid var(--line);border-radius:var(--r)}
+.latt-seg input{width:90px}.latt-seg td,.latt-seg th{padding:3px 6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:2px 4px 2px 10px;font-size:12px}.chip button{border:0;background:none;cursor:pointer;color:var(--ink-3)}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.scheda{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);break-inside:avoid}
+.scheda>summary{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}.scheda>summary::-webkit-details-marker{display:none}
+.sch-img svg{width:90px;height:80px}.sch-t b{font-size:15px}.sch-t>span{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.fasi-bar{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.fasi-bar i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef1f4;color:var(--ink-3)}.fasi-bar i.ok{background:var(--ok);color:#fff}
+.sch-body{padding:0 14px 14px;display:grid;gap:10px}.fase{border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px}.fase.fatta{background:#f3f9f5;border-color:#b9dcc6}
+.fase-h label{font-weight:650;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}.fase-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
+.fase.fatta .fase-n{background:var(--ok)}.fase-b{margin-top:8px;font-size:13px}.fase-b table td,.fase-b table th{padding:4px 6px}.todo{margin:0;padding-left:18px;display:grid;gap:3px}
+@media (max-width:900px){.latt-lay,.latt-ed{grid-template-columns:1fr}}
+@media print{.scheda{box-shadow:none;border:1px solid #ccc}.scheda>summary{cursor:auto}}
 .tgroup+.tgroup{margin-top:10px}.tgroup-h{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 5px}
 table.mis{margin-top:6px;font-size:12px}table.mis td{padding:3px 6px}
 .type{padding:6px 4px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);cursor:pointer;font-size:11px;text-align:center}
@@ -265,7 +290,7 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
     <div><b>Euroceramiche</b><small>Progettazione serramenti</small></div>
   </div>
   <div class="cant-box" id="cant-box"></div>
-  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Archivio</span><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div><div class="nav-sec"><span>Impostazioni</span><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div></nav>
+  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Archivio</span><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div><div class="nav-sec"><span>Impostazioni</span><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div></nav>
   <div class="foot">Archivio salvato su questo computer.<br>Nessun dato viene inviato in rete.</div>
 </aside>
 <div class="ws">
@@ -363,6 +388,27 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
     <div id="taglio"></div>
   </div></section>
 
+  <!-- ===================== OFFICINA ===================== -->
+  <section class="view" id="view-officina"><div class="page">
+    <div class="print-head"><b>Schede di lavoro — officina</b><span class="ph-info"></span></div>
+    <div class="page-head no-print"><div><h1>Officina</h1><p>Una scheda per serramento con le fasi in ordine: taglio, assemblaggio, ferramenta, vetraggio e controllo. Spuntate le fasi completate.</p></div><div class="actions"><button class="btn btn--sm btn--accent" id="btn-off-stampa">Stampa schede</button></div></div>
+    <div id="officina"></div>
+  </div></section>
+
+  <!-- ===================== LATTONERIA ===================== -->
+  <section class="view" id="view-lattoneria"><div class="page" style="max-width:1240px">
+    <div class="print-head"><b>Lattoneria</b><span class="ph-info"></span></div>
+    <div class="page-head no-print"><div><h1>Lattoneria</h1><p>Progettate scossaline, copertine, davanzali e canali: sviluppo, pieghe, lamiera e prezzo si calcolano da soli e restano nel cantiere.</p></div><div class="actions"><button class="btn btn--sm btn--accent" data-print="lattoneria">Stampa</button></div></div>
+    <div id="lattoneria"></div>
+  </div></section>
+
+  <!-- ===================== CATALOGHI ===================== -->
+  <section class="view" id="view-catalogo"><div class="page" style="max-width:1240px">
+    <div class="page-head"><div><h1>Cataloghi prodotti</h1><p>Caricate listini e cataloghi dei rivenditori: gli articoli si salvano in automatico con i loro codici e prezzi, e li ritrovate nel configuratore e negli ordini.</p></div>
+      <div class="actions"><label class="btn btn--sm btn--accent" style="cursor:pointer">Carica catalogo…<input id="cat-file" type="file" multiple accept=".xlsx,.xls,.csv,.txt,.pdf,image/*" hidden></label><button class="btn btn--sm" id="btn-art-nuovo">Nuovo articolo</button><button class="btn btn--sm" id="btn-art-csv">Esporta CSV</button></div></div>
+    <div id="catalogo"></div>
+  </div></section>
+
   <!-- ===================== MATERIALI ===================== -->
   <section class="view" id="view-materiali"><div class="page">
     <div class="print-head"><b>Ordine vetri, ferramenta e accessori</b><span class="ph-info"></span></div>
@@ -395,6 +441,11 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
       <h2>Costi d'acquisto e manodopera</h2>
       <p class="muted" style="margin:4px 0 12px">Prezzi che pagate ai rivenditori (valori di esempio: inserite i vostri). Servono per il preventivo analitico e per gli ordini.</p>
       <div id="costi"></div>
+    </div>
+    <div class="card">
+      <h2>Lattoneria</h2>
+      <p class="muted" style="margin:4px 0 12px">Costo della lamiera a m² per materiale e costo di ogni piega al metro. Il ricarico è quello dei costi d'acquisto.</p>
+      <div id="listino-latt"></div>
     </div>
     <div class="card">
       <h2>Sistemi di profili</h2>
@@ -523,7 +574,7 @@ function nuovoProgetto(numero){
   const pt = nuovoPiano("Piano terra");
   return { id:"c"+Date.now().toString(36)+uid(), stato:"rilievo", creato:Date.now(), agg:Date.now(),
     commessa:{ numero: numero || "C-"+new Date().getFullYear()+"-001", data:new Date().toISOString().slice(0,10), cliente:"", indirizzo:"", cantiere:"", telefono:"", zona:"C", note:"" },
-    items:[], piani:[pt], pianoId:pt.id, foto:null };
+    items:[], piani:[pt], pianoId:pt.id, foto:null, latt:[], prod:{} };
 }
 function nuovoItem(n){
   return { id:uid(), pos:"P"+String(n).padStart(2,"0"), nome:"Finestra", qta:1, tipo:"anta2", L:1200, H:1400,
@@ -1176,6 +1227,9 @@ function renderPreventivo(){
         ${it.note?`<tr><td>Note</td><td>${esc(it.note)}</td></tr>`:""}
       </tbody></table></div></div>`;
   }).join("");
+  const LTT = lattTot(P); imp += LTT.vendita;
+  const lattHtml = (P.latt||[]).length ? `<div class="quote-item" style="grid-template-columns:1fr"><div><div style="display:flex;justify-content:space-between;gap:10px"><h2>Lattoneria</h2><b class="num">${eur(LTT.vendita)}</b></div>
+    <table style="margin-top:6px"><tbody>${P.latt.map(x => { const c = calcoloLatt(x); return `<tr><td>${esc(x.nome)}<div class="muted">${esc(c.M.nome)} ${x.spess} mm, ${esc(x.colore)} · sviluppo ${c.svil} mm${x.posa?" · posa inclusa":""}</div></td><td class="right num">${x.qta} × ${r2(x.lung/1000)} m</td><td class="right num">${eur(c.vendita)}</td></tr>`; }).join("")}</tbody></table></div></div>` : "";
   const sconto = imp*(+p.sconto||0)/100, netto=imp-sconto, iva=netto*(+p.iva||0)/100;
   $("#preventivo").innerHTML = `
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px">
@@ -1183,7 +1237,7 @@ function renderPreventivo(){
       <div class="right"><b>${esc(c.cliente)||"<span class='muted'>Cliente</span>"}</b><div>${esc(c.indirizzo)}</div><div>${c.cantiere?"Cantiere: "+esc(c.cantiere):""}</div><div>${esc(c.telefono)}</div></div>
     </div>
     ${P.foto?.src && P.foto.items.length ? `<div style="padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid"><h2 style="margin-bottom:8px">La vostra casa con i nuovi serramenti</h2><img id="prev-foto" alt="Simulazione dei nuovi serramenti sulla casa" style="width:100%;border-radius:8px;background:var(--surface-2);min-height:120px"></div>` : ""}
-    ${items || "<p class='muted'>Nessuna posizione.</p>"}
+    ${items || (lattHtml ? "" : "<p class='muted'>Nessuna posizione.</p>")}${lattHtml}
     <table class="totals" style="margin-top:14px"><tbody>
       <tr><td>Imponibile</td><td class="right num">${eur(imp)}</td></tr>
       ${sconto?`<tr><td>Sconto ${p.sconto}%</td><td class="right num">− ${eur(sconto)}</td></tr><tr><td>Netto</td><td class="right num">${eur(netto)}</td></tr>`:""}
@@ -1210,12 +1264,19 @@ function renderListino(){
       ${n("zoccoloMq","Pannello zoccolo €/m²")}${n("soglia","Soglia ribassata €")}${n("zanzariera","Zanzariera €")}${n("posa","Posa in opera € per pezzo")}
       ${n("sconto","Sconto %",.5)}${n("iva","IVA %")}${n("barra","Lunghezza barra mm",50)}${n("lama","Spessore lama mm",.5)}
     </div>`;
+  const L = LT(), nl = (path,l,step=1) => `<div><label>${l}</label><input type="number" step="${step}" data-lt="${path}" value="${path.split(".").reduce((o,k)=>o[k],L)}"></div>`;
+  $("#listino-latt").innerHTML = `<div class="grid2">${Object.entries(L.mat).map(([k,m]) => nl("mat."+k+".mq", m.nome+" €/m²", .5)).join("")}
+    ${nl("piega","Piega € per metro",.05)}${nl("posa","Posa lattoneria €/m",.5)}${nl("sfrido","Sfrido lamiera %")}
+    <div><label>Fornitore lamiere</label><input data-lt="fornitore" value="${esc(L.fornitore)}"></div></div>
+    ${L.modelli.length ? `<p style="margin-top:10px">Modelli salvati: ${L.modelli.map((m,i) => `<span class="chip">${esc(m.nome)} <button data-ltdel="${i}" title="Elimina modello">✕</button></span>`).join(" ")}</p>` : ""}`;
   const cols=[["nome","Nome","text"],["wt","Vista telaio"],["wa","Vista anta"],["sovr","Sovrapp."],["hb","Altezza battuta vetro"],["gioco","Gioco vetraggio"],["uf","Uf",.01],["kgm","kg/m",.1],["maxL","Anta max L"],["maxH","Anta max H"],["maxKg","Peso max kg"],["sald","Saldatura"],["battuta","Sede vetro prof."]];
   $("#sistemi").innerHTML = `<table><thead><tr><th>Materiale</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>
     ${listino.sistemi.map((s,i)=>`<tr><td>${MATERIALI[s.mat]}</td>${cols.map(([k,_,t])=>`<td><input data-s="${i}.${k}" type="${t==="text"?"text":"number"}" step="${typeof t==="number"?t:1}" value="${esc(s[k])}" style="min-width:${k==="nome"?"190px":"64px"}"></td>`).join("")}</tr>`).join("")}
   </tbody></table>`;
 }
 $("#listino").addEventListener("input", e=>{ const path=e.target.dataset.p; if(!path) return; const ks=path.split("."); let o=listino.prezzi; ks.slice(0,-1).forEach(k=>o=o[k]); o[ks.at(-1)]=+e.target.value; saveListino(); });
+$("#listino-latt").addEventListener("input", e => { const path = e.target.dataset.lt; if(!path) return; const ks = path.split("."); let o = LT(); ks.slice(0,-1).forEach(k => o = o[k]); o[ks.at(-1)] = path==="fornitore" ? e.target.value : +e.target.value; saveListino(); });
+$("#listino-latt").addEventListener("click", e => { const b = e.target.closest("[data-ltdel]"); if(!b) return; LT().modelli.splice(+b.dataset.ltdel, 1); saveListino(); renderListino(); });
 $("#sistemi").addEventListener("input", e=>{ const [i,k]=e.target.dataset.s.split("."); listino.sistemi[i][k] = k==="nome" ? e.target.value : +e.target.value; saveListino(); });
 $("#btn-reset-listino").onclick=()=>{ if(!confirm("Ripristinare listino e sistemi ai valori predefiniti?")) return; listino={prezzi:clone(DEFAULT_LISTINO),sistemi:clone(DEFAULT_SISTEMI),costi:clone(DEFAULT_COSTI)}; saveListino(); renderListino(); };
 
@@ -1670,6 +1731,7 @@ function stepAccessori(it){
   <fieldset><h3>Aggiungi accessorio</h3>
     <div class="acc-presets">${ACC_PRESET.map((p,i)=>`<button class="btn btn--sm" data-preset="${i}">${esc(p.nome)}</button>`).join("")}</div>
     <div class="fields" style="margin-top:10px">
+      <div class="full">${boxCatalogo("acc-cerca","Codice o descrizione dell'articolo")}</div>
       <div class="full"><label>Descrizione</label><input id="acc-nome" placeholder="es. Coprifilo, gommina, squadretta…"></div>
       <div><label>Quantità per serramento</label><input id="acc-q" type="number" step="0.1" min="0" value="1"></div>
       <div><label>Unità</label><select id="acc-um"><option value="pz">pezzi</option><option value="ml">metri</option></select></div>
@@ -1926,7 +1988,9 @@ $("#wiz-form").addEventListener("click", e=>{
   else if(e.target.closest("[data-preset]")){ const pr=ACC_PRESET[+e.target.closest("[data-preset]").dataset.preset], g=calcola(it);
     $("#acc-nome").value=pr.nome; $("#acc-q").value=pr.q(it,g); $("#acc-um").value=pr.um; $("#acc-prezzo").value=pr.prezzo; $("#acc-nome").focus(); }
   else if(e.target.id==="acc-add"){ const nome=$("#acc-nome").value.trim(); if(!nome){ $("#acc-nome").focus(); return; }
-    (it.extra ||= []).push({ nome, q:+$("#acc-q").value||0, um:$("#acc-um").value, prezzo:+$("#acc-prezzo").value||0 });
+    const ad = $("#acc-add").dataset, x = { nome, q:+$("#acc-q").value||0, um:$("#acc-um").value, prezzo:+$("#acc-prezzo").value||0 };
+    if(ad.codice && nome.startsWith(ad.codice)) Object.assign(x, { codice:ad.codice, costo:+ad.costo, fornitore:ad.fornitore });
+    (it.extra ||= []).push(x);
     $("#acc-nome").value=""; $("#acc-q").value=1; $("#acc-um").value="pz"; $("#acc-prezzo").value=0; refreshWiz(); }
   else if(e.target.closest("[data-qta]")){ it.qta = Math.max(1, (+it.qta||1) + +e.target.closest("[data-qta]").dataset.qta); renderWiz(); }
   else if(e.target.closest("[data-qset]")){ it.qta = +e.target.closest("[data-qset]").dataset.qset; renderWiz(); }
@@ -2245,16 +2309,23 @@ function renderOrdini(){
   P.items.forEach(it => { const g = calcola(it), q = +it.qta||1; g.hw.forEach(([n,x]) => fm.set(n, (fm.get(n)||0) + x*q)); if(it.zanzariera){ const n = "Zanzariera "+it.L+"×"+it.H; fm.set(n, (fm.get(n)||0)+q); } });
   const ordFerr = [...fm.entries()].sort().map(([n,q]) => ({ art:n, det:"", q:r1(q)+(/\(ml\)/.test(n)?" m":" pz"), eur:q*costoFerr(n) }));
   // accessori
-  const am = new Map();
+  const am = new Map(), catOrd = new Map();
   P.items.forEach(it => { const g = calcola(it), q = +it.qta||1;
     accessori(it,g).filter(x => x.attivo).forEach(x => { const o = am.get(x.nome) || { um:x.um, q:0, eur:0 }; o.q += x.q*q; o.eur += x.q*q*(K.acc[x.id]||0); am.set(x.nome, o); });
-    (it.extra||[]).forEach(x => { const k = x.nome+" (aggiunto)"; const o = am.get(k) || { um:x.um, q:0, eur:0, nc:true }; o.q += x.q*q; am.set(k, o); }); });
+    (it.extra||[]).forEach(x => { if(x.codice){ const f = x.fornitore || K.fornitori.accessori, mp = catOrd.get(f) || new Map(), o = mp.get(x.nome) || { um:x.um, q:0, eur:0 };
+        o.q += x.q*q; o.eur += x.q*q*(+x.costo||0); mp.set(x.nome, o); catOrd.set(f, mp); return; }
+      const k = x.nome+" (aggiunto)"; const o = am.get(k) || { um:x.um, q:0, eur:0, nc:true }; o.q += x.q*q; am.set(k, o); }); });
   const ordAcc = [...am.entries()].map(([n,o]) => ({ art:n, det:"", q:fmtQ(o.q, o.um), eur:o.nc ? null : o.eur }));
 
   // raggruppa per fornitore
   const blocchi = new Map();
   [[K.fornitori.profili,"Profili",ordProf],[K.fornitori.vetri,"Vetri",ordVetri],[K.fornitori.ferramenta,"Ferramenta",ordFerr],[K.fornitori.accessori,"Accessori",ordAcc]].forEach(([f,cat,rows]) => {
     if(!rows.length) return; if(!blocchi.has(f)) blocchi.set(f, []); blocchi.get(f).push([cat, rows]); });
+  catOrd.forEach((mp, f) => { if(!blocchi.has(f)) blocchi.set(f, []); blocchi.get(f).push(["Articoli da catalogo", [...mp.entries()].map(([n,o]) => ({ art:n, det:"", q:fmtQ(o.q, o.um), eur:o.eur }))]); });
+  if((P.latt||[]).length){ const L = LT(), mp = new Map();
+    P.latt.forEach(x => { const c = calcoloLatt(x), k = c.M.nome+" "+x.spess+" mm — "+x.colore, o = mp.get(k) || { mq:0, kg:0, eur:0 }; o.mq += c.mq*(1+L.sfrido/100); o.kg += c.kg; o.eur += c.costo; mp.set(k, o); });
+    const f = L.fornitore; if(!blocchi.has(f)) blocchi.set(f, []);
+    blocchi.get(f).push(["Lattoneria (lamiera e pieghe)", [...mp.entries()].map(([k,o]) => ({ art:k, det:r1(o.kg)+" kg", q:r2(o.mq)+" m²", eur:o.eur }))]); }
   window._ordini = blocchi;
   const ordHtml = [...blocchi.entries()].map(([f, cats]) => {
     const tot = cats.reduce((t,[,rows]) => t + rows.reduce((s,r) => s + (r.eur||0), 0), 0);
@@ -2341,11 +2412,14 @@ const LS_ULT = "serramenti.ultimo";
 const DB = {
   db:null,
   open(){ return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => {
-    const r = indexedDB.open("serramenti", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("cantieri", { keyPath:"id" });
+    const r = indexedDB.open("serramenti", 2);
+    r.onupgradeneeded = () => { const d = r.result;
+      ["cantieri","articoli","documenti"].forEach(n => { if(!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath:"id" }); }); };
     r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error); }); },
-  async tx(mode, fn){ const db = await this.open(); return new Promise((res, rej) => {
-    const t = db.transaction("cantieri", mode), q = fn(t.objectStore("cantieri"));
+  st(nome){ const D = this; return { all:() => D.tx("readonly", s => s.getAll(), nome), put:o => D.tx("readwrite", s => s.put(o), nome), del:id => D.tx("readwrite", s => s.delete(id), nome),
+    putMany:l => D.tx("readwrite", s => { l.forEach(o => s.put(o)); }, nome) }; },
+  async tx(mode, fn, nome="cantieri"){ const db = await this.open(); return new Promise((res, rej) => {
+    const t = db.transaction(nome, mode), q = fn(t.objectStore(nome));
     t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); },
   all(){ return this.tx("readonly", s => s.getAll()); },
   get(id){ return this.tx("readonly", s => s.get(id)); },
@@ -2372,6 +2446,7 @@ function normalizza(p){
   p.items = (p.items || []).map(i => Object.assign(nuovoItem(1), i));
   if(!p.piani.length) p.piani.push(nuovoPiano("Piano terra"));
   p.piani.forEach(pi => { pi.muri ||= []; pi.testi ||= []; pi.mk ||= []; });
+  p.latt ||= []; p.prod ||= {};
   if(!p.piani.some(x => x.id===p.pianoId)) p.pianoId = p.piani[0].id;
   return p;
 }
@@ -2380,6 +2455,7 @@ function nuovaPosizione(){ const n = prossimaPos(), it = nuovoItem(n); it.pos = 
 function sommario(p){
   let pezzi = 0, importo = 0;
   p.items.forEach(it => { pezzi += +it.qta||1; try{ importo += calcola(it).prezzo.tot; }catch{} });
+  try{ importo += lattTot(p).vendita; }catch{}
   return { pos:p.items.length, pezzi, importo };
 }
 function prossimoNumero(lista){
@@ -3135,18 +3211,460 @@ function legendaPianta(){
 }
 
 /* =========================================================================
+   CATALOGHI PRODOTTI
+   Listini dei rivenditori (CSV, Excel .xlsx, PDF di testo) salvati con i codici.
+   ========================================================================= */
+let CAT = [], CATDOC = [], catImp = null;
+const numIt = v => { if(typeof v==="number") return v; let s = String(v??"").replace(/[€\s]|eur/gi, "");
+  if(!s) return NaN; if(s.includes(",") && s.includes(".")) s = s.lastIndexOf(",") > s.lastIndexOf(".") ? s.replace(/\./g,"").replace(",",".") : s.replace(/,/g,"");
+  else if(s.includes(",")) s = s.replace(",","."); return parseFloat(s); };
+const nettoArt = a => (+a.prezzo||0) * (1 - (+a.sconto||0)/100);
+const venditaArt = a => nettoArt(a) * (1 + (+listino.costi.ricarico||0)/100);
+const umAcc = u => /^(m|ml|mt|metr|m\.l)/i.test(String(u||"").trim()) ? "ml" : "pz";
+async function caricaCatalogo(){ try{ CAT = await DB.st("articoli").all(); CATDOC = await DB.st("documenti").all(); }catch{ CAT = []; CATDOC = []; } }
+
+async function inflate(data, fmt){
+  const ds = new DecompressionStream(fmt), w = ds.writable.getWriter();
+  w.write(data).catch(()=>{}); w.close().catch(()=>{});
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+async function leggiZip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), files = {};
+  let e = u8.length - 22; while(e >= 0 && dv.getUint32(e, true)!==0x06054b50) e--;
+  if(e < 0) throw new Error("File Excel non valido");
+  let p = dv.getUint32(e+16, true); const n = dv.getUint16(e+10, true);
+  for(let i=0;i<n;i++){
+    const nl = dv.getUint16(p+28, true), xl = dv.getUint16(p+30, true), cl = dv.getUint16(p+32, true);
+    files[new TextDecoder().decode(u8.subarray(p+46, p+46+nl))] = { comp:dv.getUint16(p+10, true), csz:dv.getUint32(p+20, true), off:dv.getUint32(p+42, true) };
+    p += 46 + nl + xl + cl;
+  }
+  return { names:Object.keys(files), async text(name){ const f = files[name]; if(!f) return null;
+    const st = f.off + 30 + dv.getUint16(f.off+26, true) + dv.getUint16(f.off+28, true), data = u8.subarray(st, st + f.csz);
+    return new TextDecoder().decode(f.comp===0 ? data : await inflate(data, "deflate-raw")); } };
+}
+async function righeXlsx(buf){
+  const z = await leggiZip(buf), xml = t => new DOMParser().parseFromString(t, "application/xml");
+  const ss = await z.text("xl/sharedStrings.xml"), shared = ss ? [...xml(ss).getElementsByTagName("si")].map(si => [...si.getElementsByTagName("t")].map(t => t.textContent).join("")) : [];
+  const nome = z.names.filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)))[0];
+  const doc = xml(await z.text(nome)), righe = [];
+  [...doc.getElementsByTagName("row")].forEach(r => { const riga = [];
+    [...r.getElementsByTagName("c")].forEach(c => {
+      const col = (c.getAttribute("r")||"A").replace(/\d+/g,"").split("").reduce((a,ch) => a*26 + ch.charCodeAt(0) - 64, 0) - 1;
+      const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0]?.textContent ?? "";
+      riga[col] = t==="s" ? shared[+v] ?? "" : t==="inlineStr" ? [...c.getElementsByTagName("t")].map(x => x.textContent).join("") : v; });
+    righe.push([...riga].map(x => x ?? "")); });
+  return righe;
+}
+function righeCsv(txt){
+  const l1 = txt.split(/\r?\n/).slice(0, 5).join("\n"), sep = [";", "\t", ","].sort((a,b) => l1.split(b).length - l1.split(a).length)[0];
+  const righe = []; let riga = [], c = "", q = false;
+  for(let i=0;i<txt.length;i++){ const ch = txt[i];
+    if(q){ if(ch==='"'){ if(txt[i+1]==='"'){ c += '"'; i++; } else q = false; } else c += ch; }
+    else if(ch==='"') q = true; else if(ch===sep){ riga.push(c); c = ""; }
+    else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && txt[i+1]==="\n") i++; riga.push(c); righe.push(riga); riga = []; c = ""; }
+    else c += ch; }
+  if(c || riga.length){ riga.push(c); righe.push(riga); }
+  return righe.filter(r => r.some(x => String(x).trim()));
+}
+function a85(u8){
+  const t = new TextDecoder("latin1").decode(u8).replace(/\s/g, "").replace(/^<~/, ""), e = t.indexOf("~>"), src = e >= 0 ? t.slice(0, e) : t, out = [];
+  let g = [];
+  const push = (grp, n) => { let v = 0; for(let i=0;i<5;i++) v = v*85 + ((grp[i] ?? 84) - 33); for(let i=0;i<n;i++) out.push((v >>> (24 - 8*i)) & 255); };
+  for(const ch of src){ if(ch==="z" && !g.length){ out.push(0,0,0,0); continue; } g.push(ch.charCodeAt(0)); if(g.length===5){ push(g, 4); g = []; } }
+  if(g.length) push(g, g.length - 1);
+  return new Uint8Array(out);
+}
+/* PDF: testo dei listini generati da programma (non le scansioni) */
+async function righePdf(buf){
+  const u8 = new Uint8Array(buf), bin = new TextDecoder("latin1").decode(u8), testi = [];
+  const re = /stream\r?\n/g; let m;
+  while((m = re.exec(bin))){
+    const fine = bin.indexOf("endstream", m.index); if(fine < 0) break;
+    const diz = bin.slice(Math.max(0, m.index - 400), m.index);
+    if(/\/Subtype\s*\/Image|\/Length1|\/FontFile/.test(diz.slice(diz.lastIndexOf("<<")))) { re.lastIndex = fine; continue; }
+    let data = u8.subarray(m.index + m[0].length, fine), s = null;
+    const filtri = diz.slice(diz.lastIndexOf("<<"));
+    if(/ASCII85Decode/.test(filtri)) data = a85(data);
+    if(/FlateDecode/.test(filtri)){ try{ s = new TextDecoder("latin1").decode(await inflate(data, "deflate")); }catch{} }
+    else s = new TextDecoder("latin1").decode(data);
+    if(s && /T[Jj]/.test(s)) testi.push(s);
+    re.lastIndex = fine;
+  }
+  const righe = [];
+  const str = x => x.slice(1, -1).replace(/\\([nrtbf()\\]|\d{1,3})/g, (_, c) => /\d/.test(c) ? String.fromCharCode(parseInt(c, 8)) : ({n:" ",r:"",t:" ",b:"",f:""}[c] ?? c));
+  testi.forEach(s => {
+    // frammenti di testo con la loro posizione, poi raggruppati per riga (y) e ordinati per x
+    const fr = []; let x = 0, y = 0, lx = 0, ly = 0, TL = 0, num = [], t;
+    const tok = /\((?:\\.|[^\\)])*\)|\[(?:\((?:\\.|[^\\)])*\)|[^\]])*\]|-?[\d.]+|\/\w+|[A-Za-z'"*]+/g;
+    const add = txt => { if(txt.trim()) fr.push({ x, y, t:txt.trim() }); x += txt.length * 5; };
+    while((t = tok.exec(s))){ const v = t[0];
+      if(v[0]==="("){ add(str(v)); continue; }
+      if(v[0]==="["){ let acc = ""; (v.match(/\((?:\\.|[^\\)])*\)|-?[\d.]+/g)||[]).forEach(p => { if(p[0]==="(") acc += str(p); else if(+p < -180) acc += " "; }); add(acc); continue; }
+      if(/^-?[\d.]+$/.test(v)){ num.push(+v); if(num.length > 6) num.shift(); continue; }
+      const n = num.slice(-6); num = [];
+      if(v==="Tm" && n.length >= 6){ x = lx = n[4]; y = ly = n[5]; }
+      else if((v==="Td" || v==="TD") && n.length >= 2){ lx += n[n.length-2]; ly += n[n.length-1]; x = lx; y = ly; if(v==="TD") TL = -n[n.length-1]; }
+      else if(v==="TL" && n.length) TL = n[n.length-1];
+      else if(v==="T*" || v==="'" || v==='"'){ ly -= TL || 12; x = lx; y = ly; }
+      else if(v==="BT"){ x = lx = 0; y = ly = 0; }
+    }
+    const ys = [...new Set(fr.map(f => Math.round(f.y)))].sort((a,b) => b - a), gruppi = [];
+    ys.forEach(yy => { const g = gruppi.find(g => Math.abs(g.y - yy) <= 2); if(!g) gruppi.push({ y:yy }); });
+    gruppi.forEach(g => { const r = fr.filter(f => Math.abs(Math.round(f.y) - g.y) <= 2).sort((a,b) => a.x - b.x).map(f => f.t); if(r.length) righe.push(r); });
+  });
+  return righe;
+}
+const CAMPI = [["", "— ignora —"], ["codice","Codice"], ["descr","Descrizione"], ["prezzo","Prezzo €"], ["um","Unità"], ["categoria","Categoria"], ["sconto","Sconto %"]];
+function indovinaColonne(righe){
+  const RX = { codice:/^(cod|codice|art|articolo|rif|ref|sku|item)/i, descr:/desc|denomin|prodotto|nome|articolo/i, prezzo:/prezz|listino|€|eur|price|importo/i,
+    um:/^(u\.? ?m|unit|um|conf)/i, categoria:/categ|famiglia|gruppo|linea/i, sconto:/sconto/i };
+  let head = -1, map = [];
+  for(let r=0; r<Math.min(15, righe.length); r++){
+    const m = righe[r].map(c => { const s = String(c).trim(); return s.length < 40 ? Object.keys(RX).find(k => RX[k].test(s)) || "" : ""; });
+    if(m.filter(Boolean).length >= 2){ head = r; map = m; break; }
+  }
+  const dati = righe.slice(head + 1), nc = Math.max(0, ...righe.map(r => r.length));
+  if(head < 0){
+    map = Array(nc).fill("");
+    const st = [...Array(nc)].map((_, c) => { let n=0, cod=0, len=0, k=0;
+      dati.slice(0, 200).forEach(r => { const s = String(r[c] ?? "").trim(); if(!s) return; k++; len += s.length;
+        if(/^[\d.,]+\s*€?$/.test(s) && /[.,]\d{1,3}\s*€?$/.test(s)) n++; if(/^[A-Z0-9][\w./-]{2,19}$/i.test(s) && /\d/.test(s)) cod++; });
+      return { n:k ? n/k : 0, cod:k ? cod/k : 0, len:k ? len/k : 0 }; });
+    const pc = st.map((s,i) => [s.n,i]).filter(x => x[0] > .5).pop(); if(pc) map[pc[1]] = "prezzo";
+    const cc = st.findIndex((s,i) => s.cod > .5 && !map[i]); if(cc >= 0) map[cc] = "codice";
+    const dc = st.map((s,i) => [s.len,i]).filter(x => !map[x[1]]).sort((a,b) => b[0]-a[0])[0]; if(dc && dc[0] > 6) map[dc[1]] = "descr";
+  }
+  for(let i=map.length;i<nc;i++) map[i] = "";
+  const visti = new Set(); map = map.map(k => k && !visti.has(k) ? (visti.add(k), k) : "");
+  return { head, map, dati };
+}
+async function apriFileCatalogo(file){
+  const buf = await file.arrayBuffer(), nome = file.name, ext = nome.split(".").pop().toLowerCase();
+  let righe = [], avviso = "";
+  try{
+    if(ext==="xlsx") righe = await righeXlsx(buf);
+    else if(ext==="csv" || ext==="txt") righe = righeCsv(new TextDecoder(/\uFFFD/.test(new TextDecoder().decode(buf.slice(0, 4000))) ? "windows-1252" : "utf-8").decode(buf));
+    else if(ext==="pdf"){ righe = await righePdf(buf); if(righe.length < 3) avviso = "Dal PDF non si legge il testo (forse è una scansione). Il documento viene comunque salvato: per gli articoli caricate il listino in Excel o CSV."; }
+    else if(ext==="xls") avviso = "Il vecchio formato .xls non è leggibile: aprite il file con Excel e salvatelo come .xlsx o .csv. Il documento viene comunque salvato.";
+    else avviso = "Documento salvato nell'archivio (nessun articolo da leggere).";
+  }catch(e){ avviso = "Non sono riuscito a leggere il file: " + e.message; }
+  const doc = { id:"d"+Date.now().toString(36)+uid(), nome, tipo:file.type || ext, size:file.size, data:Date.now(), fornitore:"", nArt:0, blob:new Blob([buf], { type:file.type || "application/octet-stream" }) };
+  const g = righe.length ? indovinaColonne(righe) : { head:-1, map:[], dati:[] };
+  const titolo = g.head > 0 ? righe.slice(0, g.head).map(r => r.filter(Boolean).join(" ")).find(t => t.trim().length > 3) : "";
+  const pulisci = t => t.replace(/[_-]+/g, " ").replace(/\b(listino|catalogo|prezzi|prezzo|20\d\d)\b/gi, "").replace(/\s+/g, " ").trim();
+  catImp = { doc, righe, ...g, avviso, fornitore:pulisci(titolo || "") || nome.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\b(listino|catalogo|prezzi|20\d\d)\b/gi, "").trim(), sconto:0, categoria:"" };
+  renderCatalogo();
+  $("#cat-imp")?.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function articoliDaImport(){
+  const I = catImp, ix = k => I.map.indexOf(k); if(ix("codice") < 0 && ix("descr") < 0) return [];
+  return I.dati.map(r => {
+    const g = k => ix(k) >= 0 ? String(r[ix(k)] ?? "").trim() : "";
+    const codice = g("codice"), descr = g("descr"), prezzo = numIt(g("prezzo"));
+    if(!codice && !descr) return null;
+    if(ix("prezzo") >= 0 && isNaN(prezzo)) return null;   // righe di titolo / intestazioni ripetute
+    const forn = I.fornitore.trim() || "Senza fornitore", cod = codice || descr.slice(0, 40);
+    return { id:(forn+"|"+cod).toLowerCase(), codice:cod, descr, um:g("um") || "pz", prezzo:isNaN(prezzo) ? 0 : r2n(prezzo),
+      sconto:ix("sconto") >= 0 && !isNaN(numIt(g("sconto"))) ? numIt(g("sconto")) : +I.sconto || 0, fornitore:forn, categoria:g("categoria") || I.categoria, doc:I.doc.id, agg:Date.now() };
+  }).filter(Boolean);
+}
+const r2n = n => Math.round(n*100)/100;
+async function confermaImport(){
+  const arts = articoliDaImport(), d = catImp.doc;
+  d.fornitore = catImp.fornitore.trim(); d.nArt = arts.length;
+  await DB.st("documenti").put(d);
+  if(arts.length) await DB.st("articoli").putMany(arts);
+  catImp = null; await caricaCatalogo(); renderCatalogo();
+  toast(arts.length ? `Salvati ${arts.length} articoli con i loro codici` : "Documento salvato nell'archivio");
+}
+function toast(msg){ let t = $("#toast"); if(!t){ t = document.createElement("div"); t.id = "toast"; document.body.append(t); }
+  t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2600); }
+
+const CF = { q:"", forn:"", cat:"" };
+function cercaArticoli(q, forn="", cat="", max=Infinity){
+  const parole = q.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+  for(const a of CAT){ if(forn && a.fornitore!==forn) continue; if(cat && a.categoria!==cat) continue;
+    const t = (a.codice+" "+a.descr+" "+a.categoria).toLowerCase();
+    if(parole.every(p => t.includes(p))){ out.push(a); if(out.length >= max) break; } }
+  return out;
+}
+function renderCatalogo(){
+  const el = $("#catalogo"); if(!el) return;
+  const forn = [...new Set(CAT.map(a => a.fornitore))].sort(), cats = [...new Set(CAT.map(a => a.categoria).filter(Boolean))].sort();
+  const lista = cercaArticoli(CF.q, CF.forn, CF.cat), vis = lista.slice(0, 250);
+  let imp = "";
+  if(catImp){
+    const I = catImp, prev = articoliDaImport();
+    imp = `<div class="card" id="cat-imp" style="border:2px solid var(--accent)">
+      <h2>Importa: ${esc(I.doc.nome)}</h2>
+      ${I.avviso ? `<div class="alert warn" style="margin:8px 0">${esc(I.avviso)}</div>` : `<p class="muted" style="margin:4px 0 10px">Controllate che ogni colonna sia associata al dato giusto. Gli articoli già presenti con lo stesso codice e fornitore vengono aggiornati.</p>`}
+      <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px">
+        <div><label>Fornitore / rivenditore</label><input data-ci="fornitore" value="${esc(I.fornitore)}"></div>
+        <div><label>Categoria (se manca nel file)</label><input data-ci="categoria" value="${esc(I.categoria)}" placeholder="es. Ferramenta"></div>
+        <div><label>Vostro sconto sul listino %</label><input data-ci="sconto" type="number" step="1" value="${I.sconto}"></div>
+      </div>
+      ${I.righe.length ? `<div style="overflow:auto;max-height:360px"><table class="cat-map"><thead><tr>${I.map.map((k,c) => `<th><select data-col="${c}">${CAMPI.map(([v,l]) => `<option value="${v}" ${v===k?"selected":""}>${l}</option>`).join("")}</select></th>`).join("")}</tr></thead>
+        <tbody>${I.dati.slice(0, 12).map(r => `<tr>${I.map.map((_,c) => `<td>${esc(r[c] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="muted" style="font-size:12px;margin-top:6px">Anteprima delle prime righe di ${I.dati.length}.</p>` : ""}
+      <div class="actions" style="margin-top:12px"><button class="btn btn--accent" id="cat-ok">${prev.length ? `Salva ${prev.length} articoli` : "Salva solo il documento"}</button><button class="btn" id="cat-annulla">Annulla</button></div>
+    </div>`;
+  }
+  el.innerHTML = imp + `
+    <div class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
+        <div style="flex:1;min-width:220px"><label>Cerca per codice o descrizione</label><input id="cat-q" type="search" value="${esc(CF.q)}" placeholder="es. cerniera, 4021…"></div>
+        <div><label>Fornitore</label><select id="cat-f"><option value="">Tutti</option>${forn.map(f => `<option ${f===CF.forn?"selected":""}>${esc(f)}</option>`).join("")}</select></div>
+        <div><label>Categoria</label><select id="cat-c"><option value="">Tutte</option>${cats.map(f => `<option ${f===CF.cat?"selected":""}>${esc(f)}</option>`).join("")}</select></div>
+      </div>
+      ${CAT.length ? `<div style="overflow:auto"><table class="cat-tab"><thead><tr><th>Codice</th><th>Descrizione</th><th>Unità</th><th class="right">Listino €</th><th class="right">Sconto %</th><th class="right">Netto €</th><th>Fornitore</th><th>Categoria</th><th></th></tr></thead><tbody>
+        ${vis.map(a => `<tr data-art="${esc(a.id)}"><td><b>${esc(a.codice)}</b></td><td><input data-a="descr" value="${esc(a.descr)}"></td><td><input data-a="um" value="${esc(a.um)}" style="width:52px"></td>
+          <td class="right"><input data-a="prezzo" type="number" step="0.01" value="${a.prezzo}" style="width:84px;text-align:right"></td><td class="right"><input data-a="sconto" type="number" step="1" value="${a.sconto||0}" style="width:60px;text-align:right"></td>
+          <td class="right num">${eur(nettoArt(a))}</td><td>${esc(a.fornitore)}</td><td><input data-a="categoria" value="${esc(a.categoria||"")}" style="width:110px"></td>
+          <td><button class="btn btn--sm btn--ghost" data-adel title="Elimina articolo">✕</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="muted" style="font-size:12px;margin-top:8px">${lista.length} articoli trovati${lista.length > vis.length ? `, mostrati i primi ${vis.length}: affinate la ricerca` : ""} · ${CAT.length} in archivio.</p>`
+      : `<div class="empty"><b>Nessun articolo in archivio.</b><br>Caricate il listino di un rivenditore (Excel .xlsx, CSV o PDF): gli articoli si salvano con i loro codici e li trovate nel configuratore, negli ordini e nella lattoneria.</div>`}
+    </div>
+    <div class="card"><h2>Documenti e cataloghi caricati</h2>
+      ${CATDOC.length ? `<table style="margin-top:8px"><thead><tr><th>Documento</th><th>Fornitore</th><th class="right">Articoli</th><th>Caricato</th><th></th></tr></thead><tbody>
+        ${CATDOC.sort((a,b) => b.data - a.data).map(d => `<tr><td><b>${esc(d.nome)}</b><div class="muted">${(d.size/1024 > 1024 ? r1(d.size/1048576)+" MB" : Math.ceil(d.size/1024)+" kB")}</div></td><td>${esc(d.fornitore||"—")}</td><td class="right num">${d.nArt||0}</td><td>${dataIt(d.data)}</td>
+          <td class="right"><button class="btn btn--sm" data-dapri="${d.id}">Apri</button> <button class="btn btn--sm btn--ghost" data-ddel="${d.id}" title="Elimina documento e i suoi articoli">Elimina</button></td></tr>`).join("")}</tbody></table>`
+      : `<p class="muted" style="margin-top:6px">I file caricati (anche cataloghi PDF e foto) restano consultabili qui, senza connessione.</p>`}
+    </div>`;
+}
+document.addEventListener("change", e => { if(e.target.id==="cat-file"){ [...e.target.files].reduce((p, f) => p.then(() => apriFileCatalogo(f)), Promise.resolve()); e.target.value = ""; } });
+$("#catalogo").addEventListener("input", e => {
+  const t = e.target;
+  if(t.id==="cat-q"){ CF.q = t.value; clearTimeout(CF.t); CF.t = setTimeout(() => { const pos = t.selectionStart; renderCatalogo(); const n = $("#cat-q"); n.focus(); n.setSelectionRange(pos, pos); }, 200); }
+  if(t.dataset.ci){ catImp[t.dataset.ci] = t.value; clearTimeout(CF.t2); CF.t2 = setTimeout(() => { const b = $("#cat-ok"), n = articoliDaImport().length; if(b) b.textContent = n ? `Salva ${n} articoli` : "Salva solo il documento"; }, 150); }
+});
+$("#catalogo").addEventListener("change", async e => {
+  const t = e.target;
+  if(t.id==="cat-f"){ CF.forn = t.value; renderCatalogo(); }
+  if(t.id==="cat-c"){ CF.cat = t.value; renderCatalogo(); }
+  if(t.dataset.col!=null){ const c = +t.dataset.col; if(t.value) catImp.map = catImp.map.map(k => k===t.value ? "" : k); catImp.map[c] = t.value; renderCatalogo(); }
+  if(t.dataset.a){ const id = t.closest("[data-art]").dataset.art, a = CAT.find(x => x.id===id); if(!a) return;
+    a[t.dataset.a] = t.type==="number" ? +t.value : t.value; a.agg = Date.now(); await DB.st("articoli").put(a); renderCatalogo(); }
+});
+$("#catalogo").addEventListener("click", async e => {
+  const t = e.target;
+  if(t.id==="cat-ok") return confermaImport();
+  if(t.id==="cat-annulla"){ catImp = null; return renderCatalogo(); }
+  if(t.closest("[data-adel]")){ const id = t.closest("[data-art]").dataset.art; await DB.st("articoli").del(id); CAT = CAT.filter(a => a.id!==id); renderCatalogo(); }
+  const ap = t.closest("[data-dapri]"); if(ap){ const d = CATDOC.find(x => x.id===ap.dataset.dapri); if(d?.blob) window.open(URL.createObjectURL(d.blob), "_blank"); }
+  const dd = t.closest("[data-ddel]"); if(dd){ const d = CATDOC.find(x => x.id===dd.dataset.ddel); if(!d || !confirm(`Eliminare «${d.nome}»${d.nArt ? ` e i suoi ${d.nArt} articoli` : ""}?`)) return;
+    await DB.st("documenti").del(d.id); for(const a of CAT.filter(a => a.doc===d.id)) await DB.st("articoli").del(a.id); await caricaCatalogo(); renderCatalogo(); }
+});
+$("#btn-art-nuovo").onclick = async () => {
+  const codice = prompt("Codice articolo"); if(!codice) return;
+  const descr = prompt("Descrizione") || "", prezzo = numIt(prompt("Prezzo di listino €", "0")) || 0, fornitore = prompt("Fornitore", CF.forn || "") || "Senza fornitore";
+  const a = { id:(fornitore+"|"+codice).toLowerCase(), codice, descr, um:"pz", prezzo, sconto:0, fornitore, categoria:CF.cat, doc:"", agg:Date.now() };
+  await DB.st("articoli").put(a); await caricaCatalogo(); renderCatalogo();
+};
+$("#btn-art-csv").onclick = () => download("catalogo-articoli.csv", toCSV([["Codice","Descrizione","Unità","Listino €","Sconto %","Netto €","Fornitore","Categoria"],
+  ...cercaArticoli(CF.q, CF.forn, CF.cat).map(a => [a.codice, a.descr, a.um, r2(a.prezzo).replace(".",","), a.sconto||0, r2(nettoArt(a)).replace(".",","), a.fornitore, a.categoria||""])]), "text/csv");
+
+/* ricerca catalogo nei campi «articolo» (configuratore, lattoneria) */
+function boxCatalogo(id, ph){ return CAT.length ? `<div class="catpick"><label>Cerca nel catalogo (${CAT.length} articoli)</label><input id="${id}" type="search" placeholder="${ph}" autocomplete="off"><div class="catpick-res" data-res="${id}"></div></div>` : ""; }
+document.addEventListener("input", e => {
+  if(!e.target.closest?.(".catpick") || e.target.type!=="search") return;
+  const box = document.querySelector(`[data-res="${e.target.id}"]`), q = e.target.value.trim();
+  box.innerHTML = q.length < 2 ? "" : cercaArticoli(q, "", "", 8).map(a => `<button type="button" data-pick="${esc(a.id)}"><b>${esc(a.codice)}</b> ${esc(a.descr)}<span>${esc(a.fornitore)} · ${eur(nettoArt(a))}/${esc(a.um)}</span></button>`).join("") || `<div class="muted" style="padding:6px">Nessun articolo trovato</div>`;
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest?.("[data-pick]"); if(!b) return;
+  const a = CAT.find(x => x.id===b.dataset.pick), inp = b.closest(".catpick").querySelector("input");
+  b.closest(".catpick-res").innerHTML = ""; inp.value = "";
+  document.dispatchEvent(new CustomEvent("articolo", { detail:{ a, campo:inp.id } }));
+});
+document.addEventListener("articolo", e => {
+  const { a, campo } = e.detail; if(campo!=="acc-cerca") return;
+  $("#acc-nome").value = a.codice + " — " + a.descr; $("#acc-um").value = umAcc(a.um); $("#acc-prezzo").value = r2(venditaArt(a));
+  const add = $("#acc-add"); add.dataset.codice = a.codice; add.dataset.costo = nettoArt(a); add.dataset.fornitore = a.fornitore; $("#acc-q").focus();
+});
+
+/* =========================================================================
+   LATTONERIA — profili piegati in lamiera, salvati nel cantiere
+   ========================================================================= */
+const DEFAULT_LATT = {
+  fornitore:"Rivenditore lamiere", piega:0.9, posa:9, sfrido:10,
+  mat:{ alluminio:{ nome:"Alluminio preverniciato", dens:2.7, mq:26 }, acciaio:{ nome:"Acciaio zincato preverniciato", dens:7.85, mq:17 },
+    rame:{ nome:"Rame", dens:8.96, mq:92 }, zinco:{ nome:"Zinco-titanio", dens:7.2, mq:52 }, inox:{ nome:"Acciaio inox", dens:7.9, mq:58 } },
+  modelli:[]
+};
+const LT = () => { listino.latt ||= clone(DEFAULT_LATT); riempi(listino.latt, DEFAULT_LATT); return listino.latt; };
+const MOD_LATT = [
+  { id:"scossalina", nome:"Scossalina a muro", l:[100,150,15], a:[-90,45], d0:90 },
+  { id:"copertina", nome:"Copertina muretto", l:[15,60,300,60,15], a:[-45,90,90,-45], d0:-45 },
+  { id:"davanzale", nome:"Davanzale con gocciolatoio", l:[20,250,40,12], a:[-90,90,45], d0:90 },
+  { id:"gronda", nome:"Canale di gronda", l:[12,100,120,130,30], a:[90,-90,-90,90], d0:0 },
+  { id:"converse", nome:"Converse / compluvio", l:[20,200,200,20], a:[-60,-60,-60], d0:90 },
+  { id:"angolare", nome:"Angolare / coprifilo", l:[50,50], a:[90], d0:0 },
+  { id:"piatto", nome:"Lamiera piana", l:[300], a:[], d0:0 }
+];
+const nuovoPezzo = (m = MOD_LATT[0]) => ({ id:uid(), nome:m.nome, l:[...m.l], a:[...m.a], d0:m.d0, mat:"alluminio", spess:0.6, colore:"Testa di moro RAL 8017", lung:2000, qta:1, posa:true, note:"" });
+let selLatt = null;
+function calcoloLatt(p){
+  const L = LT(), M = L.mat[p.mat] || Object.values(L.mat)[0];
+  const svil = p.l.reduce((s,x) => s + (+x||0), 0), pieghe = p.a.filter(x => +x).length, lm = (+p.lung||0)/1000, q = +p.qta||1;
+  const mq = svil/1000 * lm, kg = mq * (+p.spess||0) * M.dens;
+  const costo = (mq * (1 + (+L.sfrido||0)/100) * M.mq + pieghe * lm * L.piega) * q;
+  const vendita = costo * (1 + (+listino.costi.ricarico||0)/100) + (p.posa ? lm * L.posa * q : 0);
+  return { svil, pieghe, mq:mq*q, kg:kg*q, ml:lm*q, costo, vendita, M };
+}
+const lattTot = p => (p.latt||[]).reduce((t,x) => { const c = calcoloLatt(x); t.costo += c.costo; t.vendita += c.vendita; return t; }, { costo:0, vendita:0 });
+function svgSezione(p, opt={}){
+  let x = 0, y = 0, h = +p.d0||0; const pts = [[0,0]];
+  p.l.forEach((l,i) => { const r = h*Math.PI/180; x += Math.cos(r)*l; y += Math.sin(r)*l; pts.push([x,y]); h += +(p.a[i]||0); });
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), pad = opt.mini ? 12 : 46;
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - Math.min(...xs) + 2*pad, hh = Math.max(...ys) - Math.min(...ys) + 2*pad;
+  const fs = Math.max(w, hh) / (opt.mini ? 9 : 26), sw = Math.max(w, hh)/(opt.mini ? 40 : 110);
+  let s = `<svg viewBox="${x0} ${y0} ${w} ${hh}" class="${opt.mini ? "latt-mini" : "latt-big"}" role="img" aria-label="Sezione ${esc(p.nome)}">
+    <polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="${opt.mini ? "#3a4450" : "#1f5c99"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(!opt.mini){
+    pts.slice(1).forEach((q, i) => { const a = pts[i], mx = (a[0]+q[0])/2, my = (a[1]+q[1])/2, dx = q[0]-a[0], dy = q[1]-a[1], d = Math.hypot(dx,dy)||1, nx = -dy/d, ny = dx/d;
+      s += `<text x="${mx + nx*fs*1.1}" y="${my + ny*fs*1.1}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="#b5532f" font-weight="600">${i+1}·${p.l[i]}</text>`; });
+    pts.slice(1, -1).forEach((q, i) => { if(+p.a[i]) s += `<circle cx="${q[0]}" cy="${q[1]}" r="${sw*1.4}" fill="#1f5c99"/><text x="${q[0]}" y="${q[1] - fs*1.1}" font-size="${fs*.8}" text-anchor="middle" fill="#56606b">${Math.abs(p.a[i])}°</text>`; });
+    s += `<circle cx="0" cy="0" r="${sw*1.6}" fill="#fff" stroke="#1f5c99" stroke-width="${sw*.6}"/>`;
+  }
+  return s + `</svg>`;
+}
+function renderLattoneria(){
+  const el = $("#lattoneria"), L = LT(); P.latt ||= [];
+  if(!P.latt.find(p => p.id===selLatt)) selLatt = P.latt[0]?.id || null;
+  const p = P.latt.find(x => x.id===selLatt), T = lattTot(P);
+  const modelli = [...MOD_LATT, ...L.modelli];
+  const lista = P.latt.map(x => { const c = calcoloLatt(x); return `<button class="latt-item" data-lsel="${x.id}" aria-pressed="${x.id===selLatt}">${svgSezione(x, { mini:true })}<div><b>${esc(x.nome)}</b><small>${x.qta} pz × ${x.lung} mm · sviluppo ${c.svil} mm</small></div></button>`; }).join("");
+  let ed = "";
+  if(p){
+    const c = calcoloLatt(p);
+    ed = `<div class="card"><div class="latt-ed">
+      <div>${svgSezione(p)}<p class="muted" style="font-size:12px;margin-top:4px">Il cerchio vuoto è l'inizio del profilo. I numeri sono i lati (mm), i gradi le pieghe.</p></div>
+      <div>
+        <div class="fields">
+          <div class="full"><label>Nome del pezzo</label><input data-lp="nome" value="${esc(p.nome)}"></div>
+          <div><label>Materiale</label><select data-lp="mat">${Object.entries(L.mat).map(([k,m]) => `<option value="${k}" ${k===p.mat?"selected":""}>${esc(m.nome)}</option>`).join("")}</select></div>
+          <div><label>Spessore mm</label><input data-lp="spess" type="number" step="0.1" min="0.3" value="${p.spess}"></div>
+          <div class="full"><label>Colore</label><input data-lp="colore" value="${esc(p.colore)}"></div>
+          <div><label>Lunghezza pezzo mm</label><input data-lp="lung" type="number" step="50" min="0" value="${p.lung}"></div>
+          <div><label>Quantità</label><input data-lp="qta" type="number" min="1" value="${p.qta}"></div>
+          <label class="check full"><input type="checkbox" data-lp="posa" ${p.posa?"checked":""}> Posa in opera (${eur(L.posa)}/m)</label>
+        </div>
+        <h3 style="margin:14px 0 6px">Lati e pieghe</h3>
+        <table class="latt-seg"><thead><tr><th>Lato</th><th>Misura mm</th><th>Piega dopo il lato</th><th></th></tr></thead><tbody>
+          ${p.l.map((l,i) => `<tr><td>${i+1}</td><td><input data-ll="${i}" type="number" step="1" min="1" value="${l}"></td>
+            <td>${i < p.l.length-1 ? `<input data-la="${i}" type="number" step="5" value="${p.a[i]}" title="Gradi: + verso destra, − verso sinistra">` : `<span class="muted">fine</span>`}</td>
+            <td>${p.l.length > 1 ? `<button class="btn btn--sm btn--ghost" data-ldel="${i}" title="Togli lato">✕</button>` : ""}</td></tr>`).join("")}
+        </tbody></table>
+        <div class="actions" style="margin-top:8px"><button class="btn btn--sm" data-lact="lato">+ Lato</button><button class="btn btn--sm" data-lact="ruota">Ruota 90°</button><button class="btn btn--sm" data-lact="specchia">Specchia</button><button class="btn btn--sm" data-lact="salva-mod">Salva come modello</button><button class="btn btn--sm" data-lact="dup">Duplica</button><button class="btn btn--sm btn--danger" data-lact="del">Elimina</button></div>
+        <div class="kpis" style="padding:0;margin-top:14px">
+          <div class="kpi"><span>Sviluppo</span><b>${c.svil} mm</b></div><div class="kpi"><span>Pieghe</span><b>${c.pieghe}</b></div>
+          <div class="kpi"><span>Lamiera</span><b>${r2(c.mq)} m²</b></div><div class="kpi"><span>Peso</span><b>${r1(c.kg)} kg</b></div>
+          <div class="kpi"><span>Costo</span><b>${eur(c.costo)}</b></div><div class="kpi"><span>Prezzo</span><b>${eur(c.vendita)}</b></div>
+        </div>
+        <div style="margin-top:10px"><label>Note</label><textarea data-lp="note" rows="2">${esc(p.note)}</textarea></div>
+      </div></div></div>`;
+  }
+  // lamiera da ordinare, per materiale / spessore / colore
+  const ord = new Map();
+  P.latt.forEach(x => { const c = calcoloLatt(x), k = c.M.nome+"|"+x.spess+"|"+x.colore, o = ord.get(k) || { mq:0, kg:0, costo:0, ml:0 }; o.mq += c.mq; o.kg += c.kg; o.costo += c.costo; o.ml += c.ml; ord.set(k, o); });
+  el.innerHTML = `
+    <div class="card"><h2>Nuovo pezzo da modello</h2><div class="latt-mod">${modelli.map((m,i) => `<button class="type" data-lnuovo="${i}">${svgSezione({ ...m, nome:m.nome }, { mini:true })}${esc(m.nome)}</button>`).join("")}</div></div>
+    <div class="latt-lay"><div class="latt-list">${lista || `<div class="empty" style="padding:20px">Nessun pezzo. Sceglietene uno dai modelli qui sopra.</div>`}</div><div>${ed}</div></div>
+    ${P.latt.length ? `<div class="card"><h2>Riepilogo lattoneria</h2>
+      <div style="overflow:auto"><table style="margin-top:8px"><thead><tr><th>Pezzo</th><th>Materiale</th><th class="right">Sviluppo</th><th class="right">Pieghe</th><th class="right">Pz × lung.</th><th class="right">m²</th><th class="right">kg</th><th class="right">Costo</th><th class="right">Prezzo</th></tr></thead><tbody>
+      ${P.latt.map(x => { const c = calcoloLatt(x); return `<tr><td><b>${esc(x.nome)}</b>${x.note?`<div class="muted">${esc(x.note)}</div>`:""}</td><td>${esc(c.M.nome)} ${x.spess} mm<div class="muted">${esc(x.colore)}</div></td><td class="right num">${c.svil} mm</td><td class="right num">${c.pieghe}</td><td class="right num">${x.qta} × ${x.lung}</td><td class="right num">${r2(c.mq)}</td><td class="right num">${r1(c.kg)}</td><td class="right num">${eur(c.costo)}</td><td class="right num"><b>${eur(c.vendita)}</b></td></tr>`; }).join("")}
+      </tbody><tfoot><tr><td colspan="7">Totale lattoneria</td><td class="right num">${eur(T.costo)}</td><td class="right num"><b>${eur(T.vendita)}</b></td></tr></tfoot></table></div>
+      <h3 style="margin:16px 0 6px">Lamiera da ordinare (sfrido ${L.sfrido}% compreso)</h3>
+      <table><thead><tr><th>Materiale</th><th>Spessore</th><th>Colore</th><th class="right">m²</th><th class="right">kg</th></tr></thead><tbody>
+      ${[...ord.entries()].map(([k,o]) => { const [m,s,col] = k.split("|"); return `<tr><td>${esc(m)}</td><td>${s} mm</td><td>${esc(col)}</td><td class="right num"><b>${r2(o.mq*(1+L.sfrido/100))}</b></td><td class="right num">${r1(o.kg*(1+L.sfrido/100))}</td></tr>`; }).join("")}</tbody></table>
+      <p class="muted" style="font-size:12px;margin-top:8px">Prezzi da «Listino e sistemi › Lattoneria»: lamiera a m², piega a metro lineare, ricarico ${listino.costi.ricarico}%. Il totale entra nel preventivo e negli ordini del cantiere.</p></div>` : ""}`;
+}
+function trasformaLatt(p, op){
+  if(op==="ruota") p.d0 = ((+p.d0||0) + 90) % 360;
+  if(op==="specchia"){ p.a = p.a.map(x => -x); p.d0 = 180 - (+p.d0||0); }
+}
+$("#lattoneria").addEventListener("click", e => {
+  const t = e.target, p = P.latt?.find(x => x.id===selLatt);
+  const s = t.closest("[data-lsel]"); if(s){ selLatt = s.dataset.lsel; return renderLattoneria(); }
+  const n = t.closest("[data-lnuovo]"); if(n){ const m = [...MOD_LATT, ...LT().modelli][+n.dataset.lnuovo]; const x = nuovoPezzo(m); if(p){ x.mat = p.mat; x.spess = p.spess; x.colore = p.colore; } P.latt.push(x); selLatt = x.id; save(); return renderLattoneria(); }
+  const d = t.closest("[data-ldel]"); if(d && p){ const i = +d.dataset.ldel; p.l.splice(i, 1); p.a.splice(Math.min(i, p.a.length-1), 1); save(); return renderLattoneria(); }
+  const a = t.closest("[data-lact]")?.dataset.lact; if(!a || !p) return;
+  if(a==="lato"){ p.l.push(50); p.a.push(90); }
+  if(a==="ruota" || a==="specchia") trasformaLatt(p, a);
+  if(a==="dup"){ const x = Object.assign(clone(p), { id:uid(), nome:p.nome+" (copia)" }); P.latt.push(x); selLatt = x.id; }
+  if(a==="del"){ if(!confirm(`Eliminare «${p.nome}»?`)) return; P.latt = P.latt.filter(x => x!==p); }
+  if(a==="salva-mod"){ const nome = prompt("Nome del modello", p.nome); if(!nome) return; LT().modelli.push({ id:uid(), nome, l:[...p.l], a:[...p.a], d0:p.d0 }); saveListino(); toast("Modello salvato: lo trovate in tutti i cantieri"); }
+  save(); renderLattoneria();
+});
+$("#lattoneria").addEventListener("change", e => {
+  const t = e.target, p = P.latt?.find(x => x.id===selLatt); if(!p) return;
+  if(t.dataset.lp) p[t.dataset.lp] = t.type==="checkbox" ? t.checked : t.type==="number" ? +t.value : t.value;
+  if(t.dataset.ll) p.l[+t.dataset.ll] = Math.max(1, +t.value||1);
+  if(t.dataset.la) p.a[+t.dataset.la] = Math.max(-180, Math.min(180, +t.value||0));
+  save(); renderLattoneria();
+});
+
+/* =========================================================================
+   OFFICINA — schede di lavoro per l'assemblaggio
+   ========================================================================= */
+const FASI = [["taglio","Taglio"],["assemblaggio","Assemblaggio"],["ferramenta","Ferramenta"],["vetraggio","Vetraggio"],["controllo","Controllo"]];
+function schedaOfficina(it){
+  const g = calcola(it), q = +it.qta||1, S = g.S, fv = g.cuts.filter(c => c.profilo===g.fvNome);
+  const prof = [...g.cuts.filter(c => c.profilo!==g.fvNome).reduce((m,c) => { const k = c.profilo+"|"+c.len+"|"+c.angoli, o = m.get(k); o ? o.qty += c.qty : m.set(k, { ...c }); return m; }, new Map()).values()];
+  const st = (P.prod ||= {})[it.id] ||= {};
+  const diag = Math.round(Math.hypot(g.L, g.H));
+  const acc = accessori(it, g).filter(x => x.attivo);
+  const passo = (k, n, titolo, corpo) => `<div class="fase ${st[k]?"fatta":""}"><div class="fase-h"><label class="check"><input type="checkbox" data-fase="${it.id}|${k}" ${st[k]?"checked":""}><span class="fase-n">${n}</span> ${titolo}</label></div><div class="fase-b">${corpo}</div></div>`;
+  return `<details class="scheda" ${opt_aperta(it.id) ? "open" : ""} data-scheda="${it.id}"><summary>
+      <div class="sch-img">${svg(it, { dims:false })}</div>
+      <div class="sch-t"><b>${esc(it.pos)} · ${esc(it.nome)}</b><span>${TIPI[it.tipo].nome} · ${it.L} × ${it.H} mm · <b>${q} pz</b> · ${esc(S.nome)} · ${esc(colore(it.colore).nome)}</span>
+        <div class="fasi-bar">${FASI.map(([k,l]) => `<i class="${st[k]?"ok":""}" title="${l}">${l}</i>`).join("")}</div></div></summary>
+    <div class="sch-body">
+      ${passo("taglio", 1, "Taglio profili", `<table><thead><tr><th>Profilo</th><th class="right">Misura</th><th class="right">Pezzi</th><th>Angoli</th></tr></thead><tbody>
+        ${prof.map(c => `<tr><td>${esc(c.profilo)}</td><td class="right num"><b>${c.len}</b> mm</td><td class="right num">${c.qty*q}</td><td>${c.angoli.replace("/"," / ")}</td></tr>`).join("")}</tbody></table>
+        ${S.sald ? `<p class="muted">PVC: aggiungere ${S.sald} mm per testa di saldatura ai tagli a 45°.</p>` : ""}`)}
+      ${passo("assemblaggio", 2, "Assemblaggio telaio e ante", `<ul class="todo">
+        <li>${S.sald ? "Saldare" : "Assemblare con squadrette"} telaio${g.senzaSoglia ? " (porta senza traverso inferiore)" : ""} e ${g.sashes.length} ${g.sashes.length===1?"anta":"ante"}; controllare la squadra.</li>
+        ${acc.map(x => `<li>${esc(x.nome)}: <b>${fmtQ(x.q*q, x.um)}</b></li>`).join("")}
+        <li>Diagonali del telaio uguali: <b>${diag} mm</b> (tolleranza ± 2 mm).</li></ul>`)}
+      ${passo("ferramenta", 3, "Ferramenta", `<table><tbody>${g.hw.map(([n,x]) => `<tr><td>${esc(n)}</td><td class="right num"><b>${r1(x*q)}</b></td></tr>`).join("")}</tbody></table>`)}
+      ${passo("vetraggio", 4, "Vetraggio", g.glasses.length || g.panels.length ? `<table><thead><tr><th>Vetro / pannello da montare</th><th class="right">Misura</th><th class="right">Pezzi</th></tr></thead><tbody>
+        ${g.glasses.map((v,i) => `<tr><td>${i+1} · ${esc(g.V.nome)}</td><td class="right num"><b>${r0(v.w)} × ${r0(v.h)}</b></td><td class="right num">${q}</td></tr>`).join("")}
+        ${g.panels.map(pn => `<tr><td>Pannello</td><td class="right num"><b>${r0((pn.lw||pn.w)-2*gVetro(S))} × ${r0((pn.lh||pn.h)-2*gVetro(S))}</b></td><td class="right num">${q}</td></tr>`).join("")}</tbody></table>
+        <p style="margin-top:6px">${esc(g.fvNome)}: ${[...new Map(fv.map(c => [c.len, 0])).keys()].map(len => `<b>${len}</b> mm × ${fv.filter(c => c.len===len).reduce((s,c) => s + c.qty, 0)*q}`).join(" · ")} — taglio 45°.</p>
+        <p class="muted">Spessori di appoggio sotto il vetro, gioco ${gVetro(S)} mm per lato.</p>` : `<p class="muted">Nessun vetro.</p>`)}
+      ${passo("controllo", 5, "Controllo finale", `<ul class="todo"><li>Misure esterne ${it.L} × ${it.H} mm</li><li>Apertura e chiusura di tutte le ante, regolazione ferramenta</li><li>Guarnizioni continue, angoli puliti</li><li>Pellicola protettiva ed etichetta <b>${esc(it.pos)}</b> — ${esc(it.nome)}</li></ul>`)}
+    </div></details>`;
+}
+const aperteOff = new Set(); const opt_aperta = id => aperteOff.has(id);
+function renderOfficina(){
+  const el = $("#officina");
+  if(!P.items.length){ el.innerHTML = `<div class="card empty">Nessun serramento nel cantiere.</div>`; return; }
+  const tot = P.items.length * FASI.length, fatte = P.items.reduce((s,it) => s + FASI.filter(([k]) => P.prod?.[it.id]?.[k]).length, 0);
+  el.innerHTML = `<div class="card no-print"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2>Avanzamento della produzione</h2><p class="muted" style="margin-top:2px">Spuntate le fasi man mano: restano salvate nel cantiere.</p></div><b style="font-size:22px">${Math.round(fatte/tot*100)}%</b></div>
+    <div class="progress"><i style="width:${fatte/tot*100}%"></i></div></div>` + P.items.map(schedaOfficina).join("");
+}
+$("#officina").addEventListener("change", e => {
+  const f = e.target.dataset.fase; if(!f) return; const [id, k] = f.split("|");
+  ((P.prod ||= {})[id] ||= {})[k] = e.target.checked; save(); renderOfficina();
+});
+$("#officina").addEventListener("toggle", e => { const d = e.target.closest?.("[data-scheda]"); if(d) d.open ? aperteOff.add(d.dataset.scheda) : aperteOff.delete(d.dataset.scheda); }, true);
+$("#btn-off-stampa").onclick = () => { document.querySelectorAll("#officina details").forEach(d => d.open = true); const v = $("#view-officina"); v.classList.add("printing"); window.print(); v.classList.remove("printing"); };
+
+/* =========================================================================
    NAVIGAZIONE E STAMPA
    ========================================================================= */
-const VISTE = { cantieri:"Cantieri", commessa:"Dati cantiere", pianta:"Planimetria", wiz:"Configuratore", editor:"Disegno tecnico", taglio:"Distinta di taglio", materiali:"Vetri e accessori", ordini:"Costi e ordini", preventivo:"Preventivo", listino:"Listino e sistemi" };
-const RENDER = { cantieri:renderCantieri, pianta:renderPianta, ordini:renderOrdini, wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino };
-let vista = "cantieri";
+const VISTE = { cantieri:"Cantieri", commessa:"Dati cantiere", pianta:"Planimetria", wiz:"Configuratore", editor:"Disegno tecnico", taglio:"Distinta di taglio", materiali:"Vetri e accessori", ordini:"Costi e ordini", preventivo:"Preventivo", listino:"Listino e sistemi", catalogo:"Cataloghi prodotti", lattoneria:"Lattoneria", officina:"Officina" };
+const RENDER = { cantieri:renderCantieri, pianta:renderPianta, ordini:renderOrdini, wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino, catalogo:renderCatalogo, lattoneria:renderLattoneria, officina:renderOfficina };
+let vista = "cantieri"; const GLOBALI = ["cantieri","listino","catalogo"];
 function show(view){
   if(!aperto && document.querySelector(`.tab[data-view="${view}"]`)?.dataset.c) view = "cantieri";
   if(vista==="wiz" && view!=="wiz" && v3?.box) {}
   vista = view;
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.view===view));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+view));
-  if(view!=="cantieri" && view!=="listino" && !sel && P.items[0]) sel = P.items[0].id;
+  if(!GLOBALI.includes(view) && !sel && P.items[0]) sel = P.items[0].id;
   aggiornaTesta();
   RENDER[view]();
   document.querySelectorAll(".ph-info").forEach(e=>e.textContent=`${P.commessa.numero} · ${P.commessa.cliente||""} · ${new Date().toLocaleDateString("it-IT")}`);
@@ -3156,7 +3674,7 @@ function aggiornaTesta(){
   document.querySelectorAll(".tab[data-c]").forEach(t => t.disabled = !aperto);
   $("#cant-box").innerHTML = aperto ? `<span>Cantiere aperto</span><b title="${esc(c.cliente)}">${esc(c.cliente || "Cliente da inserire")}</b><span>${esc(c.numero)} · <span style="color:${sc}">●</span> ${sl}</span>`
     : `<span>Nessun cantiere aperto.<br>Sceglietene uno dall'elenco o createne uno nuovo.</span>`;
-  const glob = vista==="cantieri" || vista==="listino" || !aperto;
+  const glob = GLOBALI.includes(vista) || !aperto;
   $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
   $("#btn-save").hidden = glob;
   document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "Progettazione serramenti — Euroceramiche";
@@ -3173,7 +3691,7 @@ async function avvio(){
   let lista = [];
   try{
     await DB.open(); navigator.storage?.persist?.().catch(()=>{});
-    lista = await DB.all();
+    lista = await DB.all(); await caricaCatalogo();
     const vecchio = loadLS(LS_KEY);   // commessa della versione precedente (salvata nel browser)
     if(vecchio?.items?.length && !lista.length){ const p = normalizza(vecchio); p.sommario = undefined; await DB.put(p); lista = [p]; localStorage.setItem(LS_ULT, p.id); }
     if(vecchio) localStorage.removeItem(LS_KEY);
