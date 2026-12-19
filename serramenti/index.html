@@ -2062,7 +2062,7 @@ function apriRenderQualita(it){
     <div class="rq-h"><b>Render di qualità — ${esc(it.pos)} ${esc(it.nome)}</b><button class="btn btn--sm btn--ghost" data-rq="chiudi">✕</button></div>
     <div class="rq-opt">
       <div class="seg"><button data-rqk="lato" data-v="int" aria-pressed="${RQ.lato==="int"}">Vista interna</button><button data-rqk="lato" data-v="est" aria-pressed="${RQ.lato==="est"}">Vista esterna</button></div>
-      <div class="seg"><button data-rqk="ris" data-v="media" aria-pressed="${RQ.ris==="media"}">1600 px</button><button data-rqk="ris" data-v="alta" aria-pressed="${RQ.ris==="alta"}">2400 px</button><button data-rqk="ris" data-v="max" aria-pressed="${RQ.ris==="max"}">3200 px</button></div>
+      <div class="seg"><button data-rqk="ris" data-v="media" aria-pressed="${RQ.ris==="media"}">1600 px</button><button data-rqk="ris" data-v="alta" aria-pressed="${RQ.ris==="alta"}">2400 px</button><button data-rqk="ris" data-v="max" aria-pressed="${RQ.ris==="max"}">3200 px</button><button data-rqk="ris" data-v="4k" aria-pressed="${RQ.ris==="4k"}">4K 3840×2160</button></div>
       <label class="check"><input type="checkbox" data-rqk="parete" ${RQ.parete?"checked":""}> Con parete e davanzale</label>
       <button class="btn btn--accent" data-rq="via">Crea il render</button>
     </div>
@@ -2095,7 +2095,9 @@ async function creaRender(it){
     rLato = RQ.lato; rAmb = RQ.parete; rApre = 0;
     if(!usaVista) v3.key = "";
     costruisci3D(it);
-    const W = { media:1600, alta:2400, max:3200 }[RQ.ris], H = Math.round(W*2/3);
+    const gl = R.getContext(), lim = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
+    let W = { media:1600, alta:2400, max:3200, "4k":3840 }[RQ.ris], H = RQ.ris==="4k" ? 2160 : Math.round(W*2/3);
+    if(W > lim){ H = Math.round(H*lim/W); W = lim; }
     const camPrima = cam.position.clone();
     if(!usaVista){ cam.position.multiplyScalar(.74); cam.position.y += .05; cam.lookAt(0, -.02, 0); }
     const old = { pr:R.getPixelRatio(), size:R.getSize(new THREE.Vector2()), asp:cam.aspect, exp:R.toneMappingExposure, map:sun.shadow.mapSize.x, sp:sun.position.clone(), ctrl:v3.controls.enabled };
