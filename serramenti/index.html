@@ -43,7 +43,7 @@ body{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%;overflow
 .cant-vuoto{margin:14px 18px;font-size:12.5px;line-height:1.45;color:var(--side-mute)}.cant-vuoto b{color:#dfe5eb}
 .cant-box{margin:12px 10px 2px;padding:10px 11px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);font-size:12.5px;line-height:1.35}
 .cant-box b{color:#fff;display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cant-box span{color:var(--side-mute)}
+.cant-box span{color:var(--side-mute)}.lib-b{font:inherit;font-size:11.5px;color:#e8eef5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:4px 8px;cursor:pointer}.lib-b:hover{background:rgba(255,255,255,.2)}
 .tabs{display:block}
 .nav-sec{padding:12px 8px 0}
 .nav-sec>span{display:block;padding:0 10px 5px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--side-mute)}
@@ -104,6 +104,9 @@ fieldset>h3{margin-bottom:8px}
 .cat-map th select{min-width:110px}.cat-map td{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1a2028;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.latt-cv svg{touch-action:none;user-select:none}.latt-cv .lh{cursor:grab;fill:#fff;stroke:#1f5c99}.latt-cv .lh:hover,.latt-cv .lh.on{fill:#ffd36b}.latt-cv .ls{stroke:transparent;cursor:pointer}.latt-cv .ls:hover{stroke:rgba(31,92,153,.15)}.latt-cv .ls.sel{stroke:rgba(181,83,47,.28)}
+.latt-tb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.latt-mod .type{position:relative}.latt-mod .mod-x{position:absolute;top:2px;right:2px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:13px;line-height:1;padding:3px;border-radius:4px}.latt-mod .mod-x:hover{background:#f6d9d0;color:#b5532f}
+.latt-item{position:relative}.latt-item .it-x{position:absolute;top:4px;right:4px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px}.latt-item .it-x:hover{background:#f6d9d0;color:#b5532f}
 .latt-mod{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px}
 .latt-mini{display:block;width:100%;height:46px;margin-bottom:4px}
 .latt-lay{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start}
@@ -122,7 +125,7 @@ fieldset>h3{margin-bottom:8px}
 .fase.fatta .fase-n{background:var(--ok)}.fase-b{margin-top:8px;font-size:13px}.fase-b table td,.fase-b table th{padding:4px 6px}.todo{margin:0;padding-left:18px;display:grid;gap:3px}
 @media (max-width:900px){.latt-lay,.latt-ed{grid-template-columns:1fr}}
 @media print{.scheda{box-shadow:none;border:1px solid #ccc}.scheda>summary{cursor:auto}}
-#rq{position:fixed;inset:0;background:rgba(15,20,26,.6);z-index:90;display:grid;place-items:center;padding:20px}
+#rq[hidden],#sposta-dlg[hidden]{display:none}#rq,#sposta-dlg{position:fixed;inset:0;background:rgba(15,20,26,.6);z-index:90;display:grid;place-items:center;padding:20px}
 .rq-box{background:var(--surface);border-radius:10px;width:min(1100px,100%);max-height:100%;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .rq-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .rq-opt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.rq-opt .check{margin:0}
@@ -312,7 +315,7 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="17" height="19" rx="1"/><rect x="6" y="5" width="12" height="14"/><path d="M12 5v14M6 12h12"/></svg>
     <div><b>Euroceramiche</b><small>Progettazione serramenti</small></div>
   </div>
-  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Generale</span><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div><div class="cant-nav" id="cant-nav"><div class="cant-box" id="cant-box"></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div></div><div class="cant-vuoto" id="cant-vuoto">Aprite un cantiere dall'elenco <b>Cantieri</b>: qui compariranno il suo configuratore, la planimetria, la produzione e i preventivi.</div></nav>
+  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Generale</span><button class="tab" id="btn-libero" title="Configurate serramenti e lattoneria senza creare un cantiere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Progetta subito</button><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div><div class="cant-nav" id="cant-nav"><div class="cant-box" id="cant-box"></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div></div><div class="cant-vuoto" id="cant-vuoto">Aprite un cantiere dall'elenco <b>Cantieri</b>, oppure premete <b>Progetta subito</b> per disegnare serramenti e lattoneria senza cantiere.</div></nav>
   <div class="foot">Archivio salvato su questo computer.<br>Nessun dato viene inviato in rete.</div>
 </aside>
 <div class="ws">
@@ -1918,7 +1921,7 @@ function renderRail(){
   const c = P.commessa, S = sommario(P);
   $("#wiz-rail").innerHTML = `<div class="rail-h"><span>Serramenti del cantiere</span><b>${esc(c.cliente || "Cliente da inserire")}</b><small>${esc(c.numero)} · ${S.pos} posizioni · ${S.pezzi} pezzi</small><div class="rail-tot">${eur(S.importo)}</div></div>
     <div class="rail-list">${P.items.map(railCard).join("") || `<p class="muted" style="padding:10px;font-size:13px">Nessun serramento in questo cantiere.</p>`}</div>
-    <div class="rail-act"><button class="btn btn--accent btn--sm" id="rail-new">+ Nuovo serramento</button>${cur() ? `<button class="btn btn--sm" id="rail-dup" title="Copia il serramento selezionato">Duplica</button><button class="btn btn--sm btn--ghost" id="rail-del" title="Elimina il serramento selezionato">Elimina</button>` : ""}</div>`;
+    <div class="rail-act"><button class="btn btn--accent btn--sm" id="rail-new">+ Nuovo serramento</button>${cur() ? `<button class="btn btn--sm" id="rail-dup" title="Copia il serramento selezionato">Duplica</button><button class="btn btn--sm" id="rail-sposta" title="Sposta il serramento in un altro cantiere">Sposta in…</button><button class="btn btn--sm btn--ghost" id="rail-del" title="Elimina il serramento selezionato">Elimina</button>` : ""}</div>`;
 }
 function renderWiz(){
   const it = cur();
@@ -2175,7 +2178,7 @@ $("#wiz-tools").addEventListener("change", e=>{ if(e.target.id==="r-amb"){ rAmb 
    ========================================================================= */
 const chiaveRender = it => { const o = { ...it }; delete o.renderQ; delete o.renderK; return JSON.stringify(o); };
 const renderValido = it => it.renderQ && it.renderK===chiaveRender(it);
-const RQ = { lato:"int", parete:true, ris:"media", campioni:48, motore:"foto", qual:"alta" };
+const RQ = { lato:"int", parete:true, ris:"alta", campioni:48, motore:"foto", qual:"alta", pulizia:true };
 const PT_CAMPIONI = { bozza:48, alta:200, max:600 };
 function apriRenderQualita(it){
   let m = $("#rq"); if(!m){ m = document.createElement("div"); m.id = "rq"; document.body.append(m); }
@@ -2185,6 +2188,7 @@ function apriRenderQualita(it){
       <div class="seg"><button data-rqk="lato" data-v="int" aria-pressed="${RQ.lato==="int"}">Vista interna</button><button data-rqk="lato" data-v="est" aria-pressed="${RQ.lato==="est"}">Vista esterna</button></div>
       <div class="seg"><button data-rqk="ris" data-v="media" aria-pressed="${RQ.ris==="media"}">1600 px</button><button data-rqk="ris" data-v="alta" aria-pressed="${RQ.ris==="alta"}">2400 px</button><button data-rqk="ris" data-v="max" aria-pressed="${RQ.ris==="max"}">3200 px</button><button data-rqk="ris" data-v="4k" aria-pressed="${RQ.ris==="4k"}">4K 3840×2160</button></div>
       <label class="check"><input type="checkbox" data-rqk="parete" ${RQ.parete?"checked":""}> Con parete e davanzale</label>
+      <label class="check" title="Filtro che toglie la grana mantenendo netti i bordi"><input type="checkbox" data-rqk="pulizia" ${RQ.pulizia?"checked":""}> Pulizia grana</label>
     </div>
     <div class="rq-opt">
       <div class="seg"><button data-rqk="motore" data-v="foto" aria-pressed="${RQ.motore==="foto"}">📷 Fotorealistico (raytracing)</button><button data-rqk="motore" data-v="rapido" aria-pressed="${RQ.motore==="rapido"}">Rapido</button></div>
@@ -2199,7 +2203,7 @@ function apriRenderQualita(it){
   m.onclick = async e => {
     const k = e.target.closest("[data-rqk]");
     if(k && k.type!=="checkbox"){ RQ[k.dataset.rqk] = k.dataset.v; k.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b===k)); }
-    if(k?.type==="checkbox") RQ.parete = k.checked;
+    if(k?.type==="checkbox") RQ[k.dataset.rqk] = k.checked;
     const a = e.target.closest("[data-rq]")?.dataset.rq;
     if(a==="chiudi" || e.target===m){ m.hidden = true; refreshWiz(); }
     if(a==="via") creaRender(it);
@@ -2315,16 +2319,27 @@ async function passaggiFoto({ R, cam, W, H, N, cx, stage, m }){
     stage.innerHTML = ""; const wrap = document.createElement("div"); wrap.style.textAlign = "center"; wrap.append(live, info); stage.append(wrap);
     const st = m.querySelector('[data-rq="stop"]'); if(st){ st.hidden = false; st.disabled = false; }
     const lx = live.getContext("2d"), t0 = performance.now(); let ultimo = 0;
+    // filtro anti-grana a bordi preservati: più passaggi → filtro più leggero
+    const den = RQ.pulizia && PT.DenoiseMaterial ? new PT.DenoiseMaterial() : null;
+    const pulisci = () => {
+      if(!den || !pt._quad) return;
+      const n = Math.max(1, pt.samples), q = pt._quad, mo = q.material;
+      den.map = pt._pathTracer.target.texture;
+      den.sigma = n < 40 ? 4 : n < 120 ? 3 : n < 300 ? 2.4 : 1.8;
+      den.kSigma = 2; den.threshold = Math.max(.05, .4/Math.sqrt(n/8));
+      q.material = den; R.setRenderTarget(null); q.render(R); q.material = mo;
+    };
     while(pt.samples < N && !m._stop){
       pt.renderSample();
       const ora = performance.now();
       if(ora - ultimo > 250){
-        ultimo = ora; lx.drawImage(R.domElement, 0, 0, live.width, live.height);
+        ultimo = ora; pulisci(); lx.drawImage(R.domElement, 0, 0, live.width, live.height);
         const s = Math.floor(pt.samples), sec = (ora - t0)/1000, resto = s > 1 ? Math.round(sec/s*(N - s)) : null;
         info.textContent = `Passaggio ${s} di ${N} · ${Math.round(sec)} s${resto!=null ? ` · mancano circa ${resto > 90 ? Math.round(resto/60)+" min" : resto+" s"}` : ""}`;
         await new Promise(r => setTimeout(r, 0));
       }
     }
+    pulisci(); den?.dispose();
     cx.globalAlpha = 1; cx.drawImage(R.domElement, 0, 0);
     m._camp = Math.floor(pt.samples); m._sec = Math.round((performance.now() - t0)/1000);
   } finally {
@@ -2347,6 +2362,7 @@ $("#wiz-rail").addEventListener("click", e => {
   const c = e.target.closest("[data-rsel]"); if(c){ sel = c.dataset.rsel; renderWiz(); return; }
   if(e.target.id==="rail-new") nuovoDaWiz();
   if(e.target.id==="rail-dup") $("#wiz-dup").click();
+  if(e.target.id==="rail-sposta" && cur()) spostaInCantiere(cur());
   if(e.target.id==="rail-del"){ const it = cur(); if(!it || !confirm(`Eliminare ${it.pos} ${it.nome} da questo cantiere?`)) return;
     P.items = P.items.filter(x => x!==it); P.piani.forEach(pi => pi.mk = pi.mk.filter(m => m.it!==it.id)); sel = P.items[0]?.id || null; step = 0; save(); renderWiz(); }
 });
@@ -2835,7 +2851,7 @@ let cantFiltro = { q:"", stato:"" };
 async function renderCantieri(){
   if(aperto) await salvaOra();
   let lista = [];
-  try{ lista = (await DB.all()).sort((a,b) => (b.agg||0)-(a.agg||0)); }
+  try{ lista = (await DB.all()).filter(p => !p.libero).sort((a,b) => (b.agg||0)-(a.agg||0)); }
   catch{ $("#cant-lista").innerHTML = `<div class="empty"><b>Archivio non disponibile</b>Il browser non permette di salvare dati su questo computer (navigazione privata?).</div>`; return; }
   $("#cant-stato").innerHTML = `<option value="">Tutti gli stati (${lista.length})</option>` +
     STATI.map(([k,l]) => `<option value="${k}" ${cantFiltro.stato===k?"selected":""}>${l} (${lista.filter(x=>x.stato===k).length})</option>`).join("");
@@ -3900,6 +3916,36 @@ function calcoloLatt(p){
   return { svil, pieghe, mq:mq*q, kg:kg*q, ml:lm*q, costo, vendita, M };
 }
 const lattTot = p => (p.latt||[]).reduce((t,x) => { const c = calcoloLatt(x); t.costo += c.costo; t.vendita += c.vendita; return t; }, { costo:0, vendita:0 });
+function puntiLatt(p){
+  let x = 0, y = 0, h = +p.d0||0; const pts = [[0,0]], dir = [];
+  p.l.forEach((l,i) => { dir.push(h); const r = h*Math.PI/180; x += Math.cos(r)*l; y += Math.sin(r)*l; pts.push([x,y]); h += +(p.a[i]||0); });
+  return { pts, dir };
+}
+const ang180 = a => { a = ((a % 360) + 540) % 360 - 180; return a === -180 ? 180 : a; };
+/* sezione modificabile col mouse: punti da trascinare, lati da selezionare */
+let LE = { sel:-1, drag:null, vb:null };
+function svgSezioneEdit(p){
+  const { pts } = puntiLatt(p);
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), pad = 70;
+  let vb = LE.vb;
+  if(!vb){ const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad; let w = Math.max(...xs) - x0 + pad, hh = Math.max(...ys) - y0 + pad;
+    const m = Math.max(w, hh, 160); vb = [x0 - (m - w)/2, y0 - (m - hh)/2, m, m]; }
+  const M = vb[2], fs = M/24, sw = M/110, hr = M/42;
+  let s = `<svg viewBox="${vb.join(" ")}" class="latt-big" role="img" aria-label="Sezione ${esc(p.nome)} modificabile">`;
+  p.l.forEach((l, i) => { const a = pts[i], b = pts[i+1];
+    s += `<line class="ls ${LE.sel===i ? "sel" : ""}" data-s="${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-width="${sw*7}" stroke-linecap="round"/>`; });
+  s += `<polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="#1f5c99" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`;
+  pts.slice(1).forEach((q, i) => { const a = pts[i], mx = (a[0]+q[0])/2, my = (a[1]+q[1])/2, dx = q[0]-a[0], dy = q[1]-a[1], d = Math.hypot(dx,dy)||1, nx = -dy/d, ny = dx/d;
+    s += `<text x="${mx + nx*fs*1.1}" y="${my + ny*fs*1.1}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="${LE.sel===i ? "#b5532f" : "#7a3a20"}" font-weight="600" pointer-events="none">${p.l[i]}</text>`; });
+  const nrm = (a, b) => { const dx = b[0]-a[0], dy = b[1]-a[1], d = Math.hypot(dx, dy)||1; return [-dy/d, dx/d]; };
+  pts.slice(1, -1).forEach((q, i) => {   // gradi dalla parte opposta alle misure, sulla bisettrice
+    const n1 = nrm(pts[i], q), n2 = nrm(q, pts[i+2]); let ox = -(n1[0]+n2[0]), oy = -(n1[1]+n2[1]); const d = Math.hypot(ox, oy);
+    if(d < .2){ const dx = q[0]-pts[i][0], dy = q[1]-pts[i][1], dd = Math.hypot(dx,dy)||1; ox = dx/dd; oy = dy/dd; } else { ox /= d; oy /= d; }
+    s += `<text x="${q[0] + ox*hr*2.6}" y="${q[1] + oy*hr*2.6}" font-size="${fs*.75}" text-anchor="middle" dominant-baseline="middle" fill="#3d4650" pointer-events="none">${Math.abs(+p.a[i]||0)}°</text>`; });
+  s += `<circle cx="0" cy="0" r="${hr*1.1}" fill="#fff" stroke="#1f5c99" stroke-width="${sw*.6}" class="lh" data-v="0"><title>Inizio: trascinate per ruotare tutto il profilo</title></circle>`;
+  pts.slice(1).forEach((q, i) => { s += `<circle class="lh ${LE.drag?.k===i+1 ? "on" : ""}" data-v="${i+1}" cx="${q[0]}" cy="${q[1]}" r="${hr}" stroke-width="${sw*.6}"><title>Trascinate: lunghezza e angolo · rotellina: piega ±5°</title></circle>`; });
+  return s + `</svg>`;
+}
 function svgSezione(p, opt={}){
   let x = 0, y = 0, h = +p.d0||0; const pts = [[0,0]];
   p.l.forEach((l,i) => { const r = h*Math.PI/180; x += Math.cos(r)*l; y += Math.sin(r)*l; pts.push([x,y]); h += +(p.a[i]||0); });
@@ -3920,13 +3966,16 @@ function renderLattoneria(){
   const el = $("#lattoneria"), L = LT(); P.latt ||= [];
   if(!P.latt.find(p => p.id===selLatt)) selLatt = P.latt[0]?.id || null;
   const p = P.latt.find(x => x.id===selLatt), T = lattTot(P);
-  const modelli = [...MOD_LATT, ...L.modelli];
-  const lista = P.latt.map(x => { const c = calcoloLatt(x); return `<button class="latt-item" data-lsel="${x.id}" aria-pressed="${x.id===selLatt}">${svgSezione(x, { mini:true })}<div><b>${esc(x.nome)}</b><small>${x.qta} pz × ${x.lung} mm · sviluppo ${c.svil} mm</small></div></button>`; }).join("");
+  L.nascosti ||= [];
+  const modelli = [...MOD_LATT.filter(m => !L.nascosti.includes(m.id)), ...L.modelli];
+  const lista = P.latt.map(x => { const c = calcoloLatt(x); return `<div class="latt-item" role="button" tabindex="0" data-lsel="${x.id}" aria-pressed="${x.id===selLatt}">${svgSezione(x, { mini:true })}<div><b>${esc(x.nome)}</b><small>${x.qta} pz × ${x.lung} mm · sviluppo ${c.svil} mm</small></div><button class="it-x" data-lxdel="${x.id}" title="Elimina questo pezzo">✕</button></div>`; }).join("");
   let ed = "";
   if(p){
     const c = calcoloLatt(p);
     ed = `<div class="card"><div class="latt-ed">
-      <div>${svgSezione(p)}<p class="muted" style="font-size:12px;margin-top:4px">Il cerchio vuoto è l'inizio del profilo. I numeri sono i lati (mm), i gradi le pieghe.</p></div>
+      <div><div class="latt-cv" id="latt-cv">${svgSezioneEdit(p)}</div>
+        <div class="latt-tb"><button class="btn btn--sm" data-lact="lato">+ Lato in fondo</button><button class="btn btn--sm" data-lact="dividi" ${LE.sel<0?"disabled":""}>Dividi lato</button><button class="btn btn--sm btn--danger" data-lact="lato-del" ${LE.sel<0 || p.l.length<2?"disabled":""}>Elimina lato ${LE.sel>=0 ? LE.sel+1 : ""}</button><button class="btn btn--sm" data-lact="annulla" ${LATT_UNDO.length?"":"disabled"}>↶ Annulla</button></div>
+        <p class="muted" style="font-size:12px;margin-top:6px">Mouse: <b>trascinate i punti</b> per cambiare lunghezza e gradi (scatti di 5 mm e 5°, tenete <b>Alt</b> per 1 mm e 1°) · <b>rotellina</b> su un punto: piega ±5° · <b>clic</b> su un lato per selezionarlo, <b>Canc</b> per eliminarlo · <b>doppio clic</b> su un lato per dividerlo. Il cerchio d'inizio ruota tutto il profilo.</p></div>
       <div>
         <div class="fields">
           <div class="full"><label>Nome del pezzo</label><input data-lp="nome" value="${esc(p.nome)}"></div>
@@ -3943,7 +3992,7 @@ function renderLattoneria(){
             <td>${i < p.l.length-1 ? `<input data-la="${i}" type="number" step="5" value="${p.a[i]}" title="Gradi: + verso destra, − verso sinistra">` : `<span class="muted">fine</span>`}</td>
             <td>${p.l.length > 1 ? `<button class="btn btn--sm btn--ghost" data-ldel="${i}" title="Togli lato">✕</button>` : ""}</td></tr>`).join("")}
         </tbody></table>
-        <div class="actions" style="margin-top:8px"><button class="btn btn--sm" data-lact="lato">+ Lato</button><button class="btn btn--sm" data-lact="ruota">Ruota 90°</button><button class="btn btn--sm" data-lact="specchia">Specchia</button><button class="btn btn--sm" data-lact="salva-mod">Salva come modello</button><button class="btn btn--sm" data-lact="dup">Duplica</button><button class="btn btn--sm btn--danger" data-lact="del">Elimina</button></div>
+        <div class="actions" style="margin-top:8px"><button class="btn btn--sm" data-lact="ruota">Ruota 90°</button><button class="btn btn--sm" data-lact="specchia">Specchia</button><button class="btn btn--sm" data-lact="salva-mod">Salva come modello</button><button class="btn btn--sm" data-lact="dup">Duplica</button><button class="btn btn--sm btn--danger" data-lact="del">Elimina</button></div>
         <div class="kpis" style="padding:0;margin-top:14px">
           <div class="kpi"><span>Sviluppo</span><b>${c.svil} mm</b></div><div class="kpi"><span>Pieghe</span><b>${c.pieghe}</b></div>
           <div class="kpi"><span>Lamiera</span><b>${r2(c.mq)} m²</b></div><div class="kpi"><span>Peso</span><b>${r1(c.kg)} kg</b></div>
@@ -3956,7 +4005,9 @@ function renderLattoneria(){
   const ord = new Map();
   P.latt.forEach(x => { const c = calcoloLatt(x), k = c.M.nome+"|"+x.spess+"|"+x.colore, o = ord.get(k) || { mq:0, kg:0, costo:0, ml:0 }; o.mq += c.mq; o.kg += c.kg; o.costo += c.costo; o.ml += c.ml; ord.set(k, o); });
   el.innerHTML = `
-    <div class="card"><h2>Nuovo pezzo da modello</h2><div class="latt-mod">${modelli.map((m,i) => `<button class="type" data-lnuovo="${i}">${svgSezione({ ...m, nome:m.nome }, { mini:true })}${esc(m.nome)}</button>`).join("")}</div></div>
+    <div class="card"><h2>Nuovo pezzo da modello</h2><div class="latt-mod">${modelli.map((m,i) => `<div class="type" role="button" tabindex="0" data-lnuovo="${i}">${svgSezione({ ...m, nome:m.nome }, { mini:true })}${esc(m.nome)}<button class="mod-x" data-lmdel="${esc(m.id)}" title="Togli questo modello">✕</button></div>`).join("")}
+      <div class="type" role="button" tabindex="0" data-lvuoto="1" style="display:grid;place-items:center;min-height:80px;font-weight:600">＋ Profilo libero</div></div>
+      ${L.nascosti.length ? `<p class="muted" style="font-size:12px;margin-top:6px">${L.nascosti.length} modelli standard nascosti · <a href="#" data-lmrip="1">ripristina</a></p>` : ""}</div>
     <div class="latt-lay"><div class="latt-list">${lista || `<div class="empty" style="padding:20px">Nessun pezzo. Sceglietene uno dai modelli qui sopra.</div>`}</div><div>${ed}</div></div>
     ${P.latt.length ? `<div class="card"><h2>Riepilogo lattoneria</h2>
       <div style="overflow:auto"><table style="margin-top:8px"><thead><tr><th>Pezzo</th><th>Materiale</th><th class="right">Sviluppo</th><th class="right">Pieghe</th><th class="right">Pz × lung.</th><th class="right">m²</th><th class="right">kg</th><th class="right">Costo</th><th class="right">Prezzo</th></tr></thead><tbody>
@@ -3967,17 +4018,103 @@ function renderLattoneria(){
       ${[...ord.entries()].map(([k,o]) => { const [m,s,col] = k.split("|"); return `<tr><td>${esc(m)}</td><td>${s} mm</td><td>${esc(col)}</td><td class="right num"><b>${r2(o.mq*(1+L.sfrido/100))}</b></td><td class="right num">${r1(o.kg*(1+L.sfrido/100))}</td></tr>`; }).join("")}</tbody></table>
       <p class="muted" style="font-size:12px;margin-top:8px">Prezzi da «Listino e sistemi › Lattoneria»: lamiera a m², piega a metro lineare, ricarico ${listino.costi.ricarico}%. Il totale entra nel preventivo e negli ordini del cantiere.</p></div>` : ""}`;
 }
+const LATT_UNDO = [];
+const memLatt = p => { LATT_UNDO.push({ l:[...p.l], a:[...p.a], d0:p.d0 }); if(LATT_UNDO.length > 60) LATT_UNDO.shift(); };
+function togliLato(p, i){
+  // togliendo un lato interno le pieghe ai suoi capi si sommano, così il resto non cambia direzione
+  if(i === 0){ p.d0 = ang180((+p.d0||0) + (+p.a[0]||0)); p.l.splice(0, 1); p.a.splice(0, 1); }
+  else if(i === p.l.length-1){ p.l.splice(i, 1); p.a.splice(i-1, 1); }
+  else { p.a[i-1] = ang180((+p.a[i-1]||0) + (+p.a[i]||0)); p.l.splice(i, 1); p.a.splice(i, 1); }
+}
+function dividiLato(p, i){ const l = +p.l[i]||0, a1 = Math.round(l/2); p.l.splice(i, 1, a1, l - a1); p.a.splice(i, 0, 0); }
+const cvLatt = () => $("#latt-cv");
+function ridisegnaLatt(p){ const cv = cvLatt(); if(cv) cv.innerHTML = svgSezioneEdit(p); }
+function puntoSvg(svg, e){ const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+$("#lattoneria").addEventListener("pointerdown", e => {
+  const h = e.target.closest(".lh"), svg = e.target.closest("svg"), p = P.latt?.find(x => x.id===selLatt);
+  if(!h || !svg || !p || !cvLatt()?.contains(svg)) return;
+  e.preventDefault(); memLatt(p);
+  LE.vb = svg.getAttribute("viewBox").split(" ").map(Number);
+  LE.drag = { k:+h.dataset.v, id:e.pointerId, mosso:false };
+  cvLatt().setPointerCapture(e.pointerId);
+});
+$("#lattoneria").addEventListener("pointermove", e => {
+  const p = P.latt?.find(x => x.id===selLatt), D = LE.drag; if(!D || !p || e.pointerId!==D.id) return;
+  const svg = cvLatt()?.querySelector("svg"); if(!svg) return;
+  const m = puntoSvg(svg, e), fine = e.altKey, sa = fine ? 1 : 5, sl = fine ? 1 : 5;
+  const { pts, dir } = puntiLatt(p), k = D.k;
+  if(k === 0){ // ruota tutto il profilo attorno al centro
+    const c = pts.reduce((a, q) => [a[0] + q[0]/pts.length, a[1] + q[1]/pts.length], [0,0]);
+    const ang = Math.atan2(m.y - c[1], m.x - c[0]) * 180/Math.PI;
+    D.base ??= { d0:+p.d0||0, a0:ang };
+    p.d0 = ang180(Math.round((D.base.d0 + ang - D.base.a0)/sa)*sa);
+  } else {
+    const a = pts[k-1], dx = m.x - a[0], dy = m.y - a[1];
+    const len = Math.max(1, Math.round(Math.hypot(dx, dy)/sl)*sl);
+    const head = Math.round(Math.atan2(dy, dx)*180/Math.PI/sa)*sa, delta = ang180(head - dir[k-1]);
+    if(k-1 === 0) p.d0 = ang180((+p.d0||0) + delta); else p.a[k-2] = ang180((+p.a[k-2]||0) + delta);
+    if(k-1 < p.a.length) p.a[k-1] = ang180((+p.a[k-1]||0) - delta);           // il resto del profilo mantiene la sua direzione
+    p.l[k-1] = len; LE.sel = k-1;
+  }
+  D.mosso = true; ridisegnaLatt(p);
+});
+const fineDrag = e => {
+  if(!LE.drag || e.pointerId!==LE.drag.id) return;
+  const mosso = LE.drag.mosso; LE.drag = null; LE.vb = null;
+  if(!mosso) LATT_UNDO.pop();
+  save(); renderLattoneria();
+};
+$("#lattoneria").addEventListener("pointerup", fineDrag);
+$("#lattoneria").addEventListener("pointercancel", fineDrag);
+$("#lattoneria").addEventListener("click", e => {
+  const s = e.target.closest(".ls"); if(!s || !cvLatt()?.contains(s)) return;
+  // solo evidenziazione, senza ridisegnare: così il doppio clic resta sullo stesso lato
+  LE.sel = +s.dataset.s; const p = P.latt?.find(x => x.id===selLatt);
+  cvLatt().querySelectorAll(".ls").forEach(l => l.classList.toggle("sel", +l.dataset.s===LE.sel));
+  const dv = $('[data-lact="dividi"]'), dl = $('[data-lact="lato-del"]');
+  if(dv) dv.disabled = false; if(dl){ dl.disabled = !p || p.l.length < 2; dl.textContent = "Elimina lato " + (LE.sel+1); }
+});
+$("#lattoneria").addEventListener("dblclick", e => {
+  const s = e.target.closest(".ls"), p = P.latt?.find(x => x.id===selLatt); if(!s || !p) return;
+  memLatt(p); dividiLato(p, +s.dataset.s); LE.sel = +s.dataset.s; save(); renderLattoneria();
+});
+$("#lattoneria").addEventListener("wheel", e => {
+  const h = e.target.closest(".lh"), p = P.latt?.find(x => x.id===selLatt); if(!h || !p) return;
+  const k = +h.dataset.v; e.preventDefault();
+  const passo = (e.deltaY < 0 ? 1 : -1) * (e.altKey ? 1 : 5);
+  memLatt(p);
+  if(k === 0 || k === p.l.length) p.d0 = ang180((+p.d0||0) + passo);   // estremi: ruota il profilo
+  else p.a[k-1] = ang180((+p.a[k-1]||0) + passo);
+  save(); renderLattoneria();
+}, { passive:false });
+document.addEventListener("keydown", e => {
+  if(vista!=="lattoneria" || LE.sel<0 || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const p = P.latt?.find(x => x.id===selLatt); if(!p) return;
+  if((e.key==="Delete" || e.key==="Backspace") && p.l.length>1){ e.preventDefault(); memLatt(p); togliLato(p, LE.sel); LE.sel = Math.min(LE.sel, p.l.length-1); save(); renderLattoneria(); }
+  if(e.key==="Escape"){ LE.sel = -1; renderLattoneria(); }
+  if((e.ctrlKey || e.metaKey) && e.key==="z"){ const u = LATT_UNDO.pop(); if(u){ e.preventDefault(); Object.assign(p, u); save(); renderLattoneria(); } }
+});
 function trasformaLatt(p, op){
   if(op==="ruota") p.d0 = ((+p.d0||0) + 90) % 360;
   if(op==="specchia"){ p.a = p.a.map(x => -x); p.d0 = 180 - (+p.d0||0); }
 }
 $("#lattoneria").addEventListener("click", e => {
   const t = e.target, p = P.latt?.find(x => x.id===selLatt);
-  const s = t.closest("[data-lsel]"); if(s){ selLatt = s.dataset.lsel; return renderLattoneria(); }
+  const xd = t.closest("[data-lxdel]"); if(xd){ const q = P.latt.find(x => x.id===xd.dataset.lxdel); if(q && confirm(`Eliminare «${q.nome}»?`)){ P.latt = P.latt.filter(x => x!==q); save(); } return renderLattoneria(); }
+  const md = t.closest("[data-lmdel]"); if(md){ const L = LT(), id = md.dataset.lmdel;
+    if(MOD_LATT.some(m => m.id===id)) L.nascosti.push(id); else L.modelli = L.modelli.filter(m => m.id!==id);
+    saveListino(); return renderLattoneria(); }
+  if(t.closest("[data-lmrip]")){ e.preventDefault(); LT().nascosti = []; saveListino(); return renderLattoneria(); }
+  if(t.closest("[data-lvuoto]")){ const x = nuovoPezzo({ nome:"Profilo libero", l:[100], a:[], d0:0 }); if(p){ x.mat = p.mat; x.spess = p.spess; x.colore = p.colore; } P.latt.push(x); selLatt = x.id; LE.sel = 0; save(); return renderLattoneria(); }
+  const s = t.closest("[data-lsel]"); if(s){ if(selLatt !== s.dataset.lsel){ LE.sel = -1; LATT_UNDO.length = 0; } selLatt = s.dataset.lsel; return renderLattoneria(); }
   const n = t.closest("[data-lnuovo]"); if(n){ const m = [...MOD_LATT, ...LT().modelli][+n.dataset.lnuovo]; const x = nuovoPezzo(m); if(p){ x.mat = p.mat; x.spess = p.spess; x.colore = p.colore; } P.latt.push(x); selLatt = x.id; save(); return renderLattoneria(); }
-  const d = t.closest("[data-ldel]"); if(d && p){ const i = +d.dataset.ldel; p.l.splice(i, 1); p.a.splice(Math.min(i, p.a.length-1), 1); save(); return renderLattoneria(); }
+  const d = t.closest("[data-ldel]"); if(d && p){ memLatt(p); togliLato(p, +d.dataset.ldel); LE.sel = -1; save(); return renderLattoneria(); }
   const a = t.closest("[data-lact]")?.dataset.lact; if(!a || !p) return;
-  if(a==="lato"){ p.l.push(50); p.a.push(90); }
+  if(a!=="annulla") memLatt(p);
+  if(a==="lato"){ if(p.l.length) p.a.push(90); p.l.push(50); LE.sel = p.l.length-1; }
+  if(a==="dividi" && LE.sel>=0) dividiLato(p, LE.sel);
+  if(a==="lato-del" && LE.sel>=0 && p.l.length>1){ togliLato(p, LE.sel); LE.sel = Math.min(LE.sel, p.l.length-1); }
+  if(a==="annulla"){ const u = LATT_UNDO.pop(); if(u){ Object.assign(p, u); } }
   if(a==="ruota" || a==="specchia") trasformaLatt(p, a);
   if(a==="dup"){ const x = Object.assign(clone(p), { id:uid(), nome:p.nome+" (copia)" }); P.latt.push(x); selLatt = x.id; }
   if(a==="del"){ if(!confirm(`Eliminare «${p.nome}»?`)) return; P.latt = P.latt.filter(x => x!==p); }
@@ -3986,6 +4123,7 @@ $("#lattoneria").addEventListener("click", e => {
 });
 $("#lattoneria").addEventListener("change", e => {
   const t = e.target, p = P.latt?.find(x => x.id===selLatt); if(!p) return;
+  if(t.dataset.ll || t.dataset.la) memLatt(p);
   if(t.dataset.lp) p[t.dataset.lp] = t.type==="checkbox" ? t.checked : t.type==="number" ? +t.value : t.value;
   if(t.dataset.ll) p.l[+t.dataset.ll] = Math.max(1, +t.value||1);
   if(t.dataset.la) p.a[+t.dataset.la] = Math.max(-180, Math.min(180, +t.value||0));
@@ -4060,14 +4198,70 @@ function aggiornaTesta(){
   const c = P.commessa, [, sl, sc] = statoInfo(P.stato);
   document.querySelectorAll(".tab[data-c]").forEach(t => t.disabled = !aperto);
   $("#cant-nav").hidden = !aperto; $("#cant-vuoto").hidden = aperto;
-  if(aperto) $("#cant-box").innerHTML = `<span>Cantiere</span><b title="${esc(c.cliente)}">${esc(c.cliente || "Cliente da inserire")}</b><span>${esc(c.numero)} · <span style="color:${sc}">●</span> ${sl}</span>
+  if(aperto && P.libero) $("#cant-box").innerHTML = `<span>Progetto libero</span><b>Senza cantiere</b><span>${P.items.length} serramenti · ${P.latt.length} lattonerie</span>
+    <button class="cant-chiudi" data-chiudi title="Chiudi: il progetto libero resta salvato">Chiudi</button>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="lib-b" data-libero="salva" title="Trasforma questo progetto in un cantiere vero, con cliente e numero">Salva come cantiere</button><button class="lib-b" data-libero="svuota">Svuota</button></div>`;
+  else if(aperto) $("#cant-box").innerHTML = `<span>Cantiere</span><b title="${esc(c.cliente)}">${esc(c.cliente || "Cliente da inserire")}</b><span>${esc(c.numero)} · <span style="color:${sc}">●</span> ${sl}</span>
     <button class="cant-chiudi" data-chiudi title="Chiudi il cantiere e torna all'elenco">Chiudi</button>`;
   const glob = GLOBALI.includes(vista) || !aperto;
-  $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
+  $("#btn-libero").setAttribute("aria-selected", !!(aperto && P.libero && !GLOBALI.includes(vista)));
+  $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : P.libero ? `<b>Progetto libero</b><i>/</i><b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
   $("#btn-save").hidden = glob;
   document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "Progettazione serramenti — Euroceramiche";
 }
-document.querySelector(".tabs").addEventListener("click", e=>{ const t=e.target.closest(".tab"); if(t && !t.disabled) show(t.dataset.view); });
+document.querySelector(".tabs").addEventListener("click", e=>{ const t=e.target.closest(".tab"); if(t && !t.disabled && t.dataset.view) show(t.dataset.view); });
+/* PROGETTO LIBERO: un'area di lavoro sempre pronta, senza dati del cliente.
+   Usa lo stesso configuratore, disegno, lattoneria e preventivo di un cantiere. */
+const ID_LIBERO = "libero";
+async function apriLibero(view = "wiz"){
+  if(aperto && P.libero) return show(GLOBALI.includes(vista) ? view : vista);
+  if(aperto) await salvaOra();
+  let p = await DB.get(ID_LIBERO);
+  if(!p){ p = nuovoProgetto("Progetto libero"); Object.assign(p, { id:ID_LIBERO, libero:true }); p.commessa.numero = "Progetto libero"; }
+  P = normalizza(p); P.libero = true; sel = P.items[0]?.id; aperto = true; step = 0; fotoSel = null;
+  if(!P.items.length){ const it = nuovaPosizione(); sel = it.id; }
+  localStorage.setItem(LS_ULT, P.id); await salvaOra();
+  show(view);
+}
+$("#btn-libero").onclick = () => apriLibero();
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-libero]"); if(!b || !P.libero) return;
+  if(b.dataset.libero==="svuota"){
+    if(!confirm("Svuotare il progetto libero? Serramenti e lattoneria verranno cancellati.")) return;
+    const n = nuovoProgetto("Progetto libero"); Object.assign(P, { items:[], latt:[], piani:n.piani, pianoId:n.pianoId, prod:{}, foto:null });
+    const it = nuovaPosizione(); sel = it.id; step = 0; await salvaOra(); show("wiz");
+  }
+  if(b.dataset.libero==="salva"){
+    const lista = (await DB.all()).filter(x => !x.libero);
+    const c = clone(P); delete c.libero;
+    Object.assign(c, { id:"c"+Date.now().toString(36)+uid(), stato:"rilievo", creato:Date.now(), agg:Date.now() });
+    c.commessa.numero = prossimoNumero(lista); c.commessa.data = new Date().toISOString().slice(0,10);
+    await DB.put(c); await DB.del(ID_LIBERO);
+    aperto = false; toast(`Creato il cantiere ${c.commessa.numero}: inserite i dati del cliente`);
+    apriCantiere(c.id, "commessa");
+  }
+});
+/* sposta (o copia) un serramento in un altro cantiere */
+async function spostaInCantiere(it){
+  const lista = (await DB.all()).filter(x => x.id!==P.id && !x.libero).sort((a,b) => (b.agg||0)-(a.agg||0));
+  if(!lista.length) return alert("Non ci sono altri cantieri. Createne uno dall'elenco Cantieri.");
+  let m = $("#sposta-dlg"); if(!m){ m = document.createElement("div"); m.id = "sposta-dlg"; m.className = "rq-wrap"; document.body.append(m); }
+  m.innerHTML = `<div class="rq-box" style="max-width:480px;grid-template-rows:auto auto auto"><div class="rq-h"><b>Sposta ${esc(it.pos)} ${esc(it.nome)}</b><button class="btn btn--sm btn--ghost" data-sp="no">✕</button></div>
+    <div style="padding:14px 16px"><label>Nel cantiere</label><select id="sp-dest">${lista.map(x => `<option value="${x.id}">${esc(x.commessa.numero)} · ${esc(x.commessa.cliente || "Cliente da inserire")}</option>`).join("")}</select>
+    <label class="check" style="margin-top:10px"><input type="checkbox" id="sp-copia"> Lascia una copia anche qui</label></div>
+    <div class="rq-foot"><span></span><span class="actions"><button class="btn" data-sp="no">Annulla</button><button class="btn btn--accent" data-sp="si">Sposta</button></span></div></div>`;
+  m.hidden = false;
+  m.onclick = async e => {
+    const a = e.target.closest("[data-sp]")?.dataset.sp; if(e.target===m || a==="no"){ m.hidden = true; return; }
+    if(a!=="si") return;
+    const dest = normalizza(await DB.get($("#sp-dest").value)), copia = $("#sp-copia").checked;
+    const n = Math.max(0, ...dest.items.map(i => +(String(i.pos).match(/\d+/)||[0])[0])) + 1;
+    const x = Object.assign(clone(it), { id:uid(), pos:"P"+String(n).padStart(2,"0") }); delete x.renderQ; delete x.renderK;
+    dest.items.push(x); dest.agg = Date.now(); dest.sommario = sommario(dest); await DB.put(dest);
+    if(!copia){ P.items = P.items.filter(i => i!==it); P.piani.forEach(pi => pi.mk = pi.mk.filter(k => k.it!==it.id)); sel = P.items[0]?.id || null; if(!sel){ const nu = nuovaPosizione(); sel = nu.id; } step = 0; save(); }
+    m.hidden = true; toast(`${x.pos} spostato in ${dest.commessa.numero}`); renderWiz();
+  };
+}
 document.addEventListener("click", e=>{ const g=e.target.closest("[data-goto-view]"); if(g) show(g.dataset.gotoView); });
 document.addEventListener("click", async e=>{ if(!e.target.closest("[data-chiudi]")) return; await salvaOra(); aperto = false; sel = null; localStorage.removeItem(LS_ULT); show("cantieri"); });
 document.addEventListener("click", e=>{
