@@ -122,6 +122,12 @@ fieldset>h3{margin-bottom:8px}
 .fase.fatta .fase-n{background:var(--ok)}.fase-b{margin-top:8px;font-size:13px}.fase-b table td,.fase-b table th{padding:4px 6px}.todo{margin:0;padding-left:18px;display:grid;gap:3px}
 @media (max-width:900px){.latt-lay,.latt-ed{grid-template-columns:1fr}}
 @media print{.scheda{box-shadow:none;border:1px solid #ccc}.scheda>summary{cursor:auto}}
+#rq{position:fixed;inset:0;background:rgba(15,20,26,.6);z-index:90;display:grid;place-items:center;padding:20px}
+.rq-box{background:var(--surface);border-radius:10px;width:min(1100px,100%);max-height:100%;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.rq-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rq-opt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.rq-opt .check{margin:0}
+.rq-stage{min-height:300px;display:grid;place-items:center;background:#eef1f4;overflow:auto;padding:12px}.rq-stage img{max-width:100%;max-height:62vh;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.rq-prog{width:min(420px,90%);text-align:center;color:var(--ink-3)}.rq-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}.rq-foot:empty{display:none}
 .tgroup+.tgroup{margin-top:10px}.tgroup-h{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 5px}
 table.mis{margin-top:6px;font-size:12px}table.mis td{padding:3px 6px}
 .type{padding:6px 4px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);cursor:pointer;font-size:11px;text-align:center}
@@ -1231,7 +1237,7 @@ function renderPreventivo(){
   let imp=0;
   const items = P.items.map(it=>{
     const g=calcola(it), S=g.S; imp+=g.prezzo.tot;
-    return `<div class="quote-item"><div class="imgs">${renderReale(it,{ambiente:false})}${svg(it)}</div><div>
+    return `<div class="quote-item"><div class="imgs">${renderValido(it) ? `<img src="${it.renderQ}" alt="Render ${esc(it.pos)}" style="width:100%;border-radius:6px">` : renderReale(it,{ambiente:false})}${svg(it)}</div><div>
       <div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(it.pos)} — ${esc(it.nome)}</h2><b class="num">${eur(g.prezzo.tot)}</b></div>
       <p class="muted" style="margin:2px 0 8px">${TIPI[it.tipo].nome} · ${it.L} × ${it.H} mm · ${it.qta} pz × ${eur(g.prezzo.unit)}</p>
       <table><tbody>
@@ -1489,7 +1495,7 @@ async function mostra3D(box, it){
     scene.add(sun, sun.target);
     v3 = { renderer, scene, camera, controls, sun, root:null, movers:[], key:"" };
     v3.ro = new ResizeObserver(resize3D);
-    const loop = () => { requestAnimationFrame(loop); if(!renderer.domElement.isConnected) return; controls.update(); renderer.render(scene, camera); };
+    const loop = () => { requestAnimationFrame(loop); if(!renderer.domElement.isConnected || v3?.rq) return; controls.update(); renderer.render(scene, camera); };
     loop();
   }
   let holder = box.querySelector(".v3");
@@ -1501,7 +1507,7 @@ async function mostra3D(box, it){
   resize3D();
 }
 function resize3D(){
-  const el = v3?.renderer.domElement.parentElement; if(!el) return;
+  const el = v3?.renderer.domElement.parentElement; if(!el || v3.rq) return;
   const w = el.clientWidth, h = el.clientHeight; if(!w || !h) return;
   v3.renderer.setSize(w, h); v3.camera.aspect = w/h; v3.camera.updateProjectionMatrix();
 }
@@ -1967,7 +1973,8 @@ function stepRender(it){
   <p class="lead">Render del serramento nella parete. Potete scaricarlo come immagine e mandarlo al cliente.</p>
   <div id="wiz-res"></div>
   <div class="actions" style="margin-top:12px">
-    <button class="btn btn--accent" id="r-png2">Scarica immagine</button>
+    <button class="btn btn--accent" id="r-hq">★ Render di qualità</button>
+    <button class="btn" id="r-png2">Scarica immagine</button>
     <button class="btn" id="r-new">+ Nuovo serramento</button>
     <button class="btn" data-goto="0">Modifica misure</button>
     <button class="btn" data-goto="5">Prova sulla foto della casa →</button>
@@ -2029,6 +2036,7 @@ $("#wiz-form").addEventListener("click", e=>{
   else if(e.target.closest("[data-qta]")){ it.qta = Math.max(1, (+it.qta||1) + +e.target.closest("[data-qta]").dataset.qta); renderWiz(); }
   else if(e.target.closest("[data-qset]")){ it.qta = +e.target.closest("[data-qset]").dataset.qset; renderWiz(); }
   else if(e.target.id==="r-png2") scaricaRender();
+  else if(e.target.id==="r-hq") apriRenderQualita(it);
   else if(e.target.id==="r-new") nuovoDaWiz();
 });
 $("#wiz-tools").addEventListener("click", e=>{
@@ -2040,6 +2048,90 @@ $("#wiz-tools").addEventListener("click", e=>{
 });
 $("#wiz-tools").addEventListener("input", e=>{ if(e.target.id==="r-apre"){ rApre = +e.target.value; apri3D(); } });
 $("#wiz-tools").addEventListener("change", e=>{ if(e.target.id==="r-amb"){ rAmb = e.target.checked; refreshWiz(); } });
+
+/* =========================================================================
+   RENDER DI QUALITÀ: tante immagini 3D con luce e inquadratura leggermente
+   diverse, mediate tra loro → ombre morbide e bordi puliti, in alta risoluzione.
+   ========================================================================= */
+const chiaveRender = it => { const o = { ...it }; delete o.renderQ; delete o.renderK; return JSON.stringify(o); };
+const renderValido = it => it.renderQ && it.renderK===chiaveRender(it);
+const RQ = { lato:"int", parete:true, ris:"alta", campioni:48 };
+function apriRenderQualita(it){
+  let m = $("#rq"); if(!m){ m = document.createElement("div"); m.id = "rq"; document.body.append(m); }
+  m.innerHTML = `<div class="rq-box" role="dialog" aria-label="Render di qualità">
+    <div class="rq-h"><b>Render di qualità — ${esc(it.pos)} ${esc(it.nome)}</b><button class="btn btn--sm btn--ghost" data-rq="chiudi">✕</button></div>
+    <div class="rq-opt">
+      <div class="seg"><button data-rqk="lato" data-v="int" aria-pressed="${RQ.lato==="int"}">Vista interna</button><button data-rqk="lato" data-v="est" aria-pressed="${RQ.lato==="est"}">Vista esterna</button></div>
+      <div class="seg"><button data-rqk="ris" data-v="media" aria-pressed="${RQ.ris==="media"}">1600 px</button><button data-rqk="ris" data-v="alta" aria-pressed="${RQ.ris==="alta"}">2400 px</button><button data-rqk="ris" data-v="max" aria-pressed="${RQ.ris==="max"}">3200 px</button></div>
+      <label class="check"><input type="checkbox" data-rqk="parete" ${RQ.parete?"checked":""}> Con parete e davanzale</label>
+      <button class="btn btn--accent" data-rq="via">Crea il render</button>
+    </div>
+    <div class="rq-stage" id="rq-stage">${renderValido(it) ? `<img src="${it.renderQ}" alt="Render salvato">` : `<p class="muted">Scegliete la vista e premete «Crea il render». Se avete inquadrato il serramento nella vista 3D, il render usa la vostra inquadratura.</p>`}</div>
+    <div class="rq-foot" id="rq-foot">${renderValido(it) ? `<span class="muted">Render salvato con il serramento: compare nel preventivo.</span>` : ""}</div>
+  </div>`;
+  m.hidden = false;
+  m.onclick = async e => {
+    const k = e.target.closest("[data-rqk]");
+    if(k && k.type!=="checkbox"){ RQ[k.dataset.rqk] = k.dataset.v; k.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b===k)); }
+    if(k?.type==="checkbox") RQ.parete = k.checked;
+    const a = e.target.closest("[data-rq]")?.dataset.rq;
+    if(a==="chiudi" || e.target===m){ m.hidden = true; refreshWiz(); }
+    if(a==="via") creaRender(it);
+    if(a==="scarica"){ const l = document.createElement("a"); l.href = m._png; l.download = `${it.pos}-${it.nome}-render.png`.replace(/\s+/g,"_"); l.click(); }
+    if(a==="usa"){ it.renderQ = m._jpg; it.renderK = chiaveRender(it); save(); $("#rq-foot").innerHTML = `<span class="muted">✓ Salvato: il preventivo userà questo render.</span>`; }
+  };
+}
+async function creaRender(it){
+  const stage = $("#rq-stage"), foot = $("#rq-foot"), m = $("#rq");
+  m.querySelectorAll("button,input").forEach(b => b.disabled = true);
+  stage.innerHTML = `<div class="rq-prog"><div>Preparazione della scena…</div><div class="progress"><i id="rq-bar" style="width:0%"></i></div></div>`;
+  try{
+    await carica3D();
+    const usaVista = rMode==="3d" && v3?.renderer.domElement.isConnected && rLato===RQ.lato && $("#wiz-prev")?.contains(v3.renderer.domElement);
+    let tmp = null;
+    if(!v3 || !v3.renderer.domElement.isConnected){ tmp = document.createElement("div"); tmp.style.cssText = "position:fixed;left:-5000px;top:0;width:900px;height:600px"; document.body.append(tmp); await mostra3D(tmp, it); }
+    const { THREE } = T3, R = v3.renderer, cam = v3.camera, sun = v3.sun;
+    const oLato = rLato, oAmb = rAmb, oApre = rApre;
+    rLato = RQ.lato; rAmb = RQ.parete; rApre = 0;
+    if(!usaVista) v3.key = "";
+    costruisci3D(it);
+    const W = { media:1600, alta:2400, max:3200 }[RQ.ris], H = Math.round(W*2/3);
+    const camPrima = cam.position.clone();
+    if(!usaVista){ cam.position.multiplyScalar(.74); cam.position.y += .05; cam.lookAt(0, -.02, 0); }
+    const old = { pr:R.getPixelRatio(), size:R.getSize(new THREE.Vector2()), asp:cam.aspect, exp:R.toneMappingExposure, map:sun.shadow.mapSize.x, sp:sun.position.clone(), ctrl:v3.controls.enabled };
+    v3.controls.enabled = false; v3.ro.disconnect(); v3.rq = true;
+    R.setPixelRatio(1); R.setSize(W, H, false); cam.aspect = W/H; cam.updateProjectionMatrix();
+    sun.shadow.mapSize.set(4096, 4096); sun.shadow.map?.dispose(); sun.shadow.map = null; sun.shadow.radius = 3;
+    R.toneMappingExposure = 1.05;
+    const acc = document.createElement("canvas"); acc.width = W; acc.height = H; const cx = acc.getContext("2d");
+    const hal = (i, b) => { let f = 1, r = 0; while(i > 0){ f /= b; r += f*(i % b); i = Math.floor(i/b); } return r; };
+    const N = RQ.campioni;
+    for(let i=0;i<N;i++){
+      cam.setViewOffset(W, H, hal(i+1, 2) - .5, hal(i+1, 3) - .5, W, H);
+      const a = hal(i+1, 5)*Math.PI*2, r = Math.sqrt(hal(i+1, 7))*.35;   // sole come una sorgente estesa: ombre morbide
+      sun.position.set(old.sp.x + Math.cos(a)*r, old.sp.y + Math.sin(a)*r*.6, old.sp.z + Math.sin(a)*r);
+      R.render(v3.scene, cam);
+      cx.globalAlpha = 1/(i+1); cx.drawImage(R.domElement, 0, 0);
+      if(i % 4 === 3){ const b = $("#rq-bar"); if(b) b.style.width = Math.round((i+1)/N*100)+"%"; await new Promise(r => requestAnimationFrame(r)); }
+    }
+    cam.clearViewOffset(); sun.position.copy(old.sp); cam.position.copy(camPrima); sun.shadow.mapSize.set(old.map, old.map); sun.shadow.map?.dispose(); sun.shadow.map = null;
+    R.toneMappingExposure = old.exp; R.setPixelRatio(old.pr); R.setSize(old.size.x, old.size.y, false); cam.aspect = old.asp; cam.updateProjectionMatrix(); v3.controls.enabled = old.ctrl;
+    rLato = oLato; rAmb = oAmb; rApre = oApre; v3.rq = false;
+    if(tmp){ tmp.remove(); } else { costruisci3D(it); const h = R.domElement.parentElement; if(h) v3.ro.observe(h); resize3D(); }
+    // vignettatura leggera, come una foto
+    cx.globalAlpha = 1; const vg = cx.createRadialGradient(W/2, H/2, H*.45, W/2, H/2, Math.hypot(W, H)/1.9);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,25,20,.28)"); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
+    // firma discreta in basso
+    cx.font = `${Math.round(W/90)}px system-ui,sans-serif`; cx.fillStyle = "rgba(255,255,255,.85)"; cx.textAlign = "right";
+    cx.fillText(`${it.pos} · ${TIPI[it.tipo].nome} ${it.L}×${it.H} mm · Euroceramiche`, W - W/60, H - W/60);
+    m._png = acc.toDataURL("image/png");
+    const sm = document.createElement("canvas"); sm.width = 1400; sm.height = Math.round(1400*H/W); sm.getContext("2d").drawImage(acc, 0, 0, sm.width, sm.height);
+    m._jpg = sm.toDataURL("image/jpeg", .86);
+    stage.innerHTML = `<img src="${m._png}" alt="Render di qualità">`;
+    foot.innerHTML = `<span class="muted">${W} × ${H} px · ${N} passaggi</span><span class="actions"><button class="btn" data-rq="usa">Usa nel preventivo</button><button class="btn btn--accent" data-rq="scarica">Scarica PNG</button></span>`;
+  }catch(e){ console.error(e); stage.innerHTML = `<div class="alert err">Render non riuscito su questo browser: ${esc(e.message)}</div>`; }
+  m.querySelectorAll("button,input").forEach(b => b.disabled = false);
+}
 function scaricaRender(){ const it=cur();
   if(rMode==="3d" && v3 && v3.renderer.domElement.isConnected){
     v3.renderer.render(v3.scene, v3.camera);
