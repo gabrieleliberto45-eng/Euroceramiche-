@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SerraLab — Euroceramiche</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SerraLab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b222b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-192.png">
 <meta name="robots" content="noindex">
 <style>
 :root{
@@ -289,7 +297,8 @@ table.det{font-size:13px}table.det td.num{white-space:nowrap}table.det tr.cat td
   .rail-list{display:flex;overflow-x:auto}.rc{min-width:210px}.rail-h{display:none}
   .cant-nav{display:contents}.cant-nav .cant-box,.cant-vuoto{display:none}
   .wiz-nav{position:sticky;bottom:0}#wiz-sum{display:none}
-  main{height:auto}.view.active{height:auto}
+  main{height:auto;align-content:start}.view.active{height:auto}
+  body{grid-template-rows:auto 52px auto;align-content:start}main{overflow:visible}
   .col{border-right:0;border-bottom:1px solid var(--line)}
   .canvas .stage{min-height:360px}
   .pl{grid-template-columns:1fr;height:auto}.pl-main{grid-template-rows:auto 68vh}.pl-side{order:2;border-right:0;border-top:1px solid var(--line)}.pl-hint{max-width:calc(100% - 24px);font-size:11.5px}
@@ -4574,6 +4583,8 @@ document.addEventListener("click", e=>{
   const v=$("#view-"+b.dataset.print); v.classList.add("printing"); window.print(); v.classList.remove("printing");
 });
 
+// su iPad (e ovunque venga aperto da un indirizzo web) il programma si installa e poi funziona senza rete
+if(location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 async function avvio(){
   let lista = [];
   try{
