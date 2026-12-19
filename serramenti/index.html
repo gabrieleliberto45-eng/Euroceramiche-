@@ -1572,6 +1572,12 @@ function modello3D(it){
       : { color:c.hex, roughness: S.mat==="alu" ? .42 : .5, metalness: S.mat==="alu" ? .15 : 0 });
   const metal = new THREE.MeshStandardMaterial({ color:finManiglia(it.maniglia).hex, metalness:.85, roughness:.28 });
   const glassM = new THREE.MeshPhysicalMaterial({ color:0xd6ecf2, roughness:.03, metalness:0, transparent:true, opacity:.22, envMapIntensity:2.2, depthWrite:false });
+  const ferrM = new THREE.MeshStandardMaterial({ color:"#b8bdc3", metalness:.75, roughness:.32 });      // ferramenta zincata
+  const ottoneM = new THREE.MeshStandardMaterial({ color:"#c9a45a", metalness:.85, roughness:.3 });     // serrature
+  const gommaM = new THREE.MeshStandardMaterial({ color:"#1d1f22", roughness:.85 });                    // guarnizioni EPDM
+  const canalM = new THREE.MeshStandardMaterial(it.canalina==="warm" ? { color:"#2b2d30", roughness:.6 } : { color:"#a9aeb3", metalness:.7, roughness:.35 });
+  const blocco = (w, h, d, x, y, z, mat, parent) => { const m = ombra(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat)); m.position.set(x, y, z); parent.add(m); return m; };
+  const BAT = 16;   // profondità della battuta interna del telaio (mm)
   const ombra = m => { m.castShadow = m.receiveShadow = true; return m; };
 
   const extr = (pts, z0, d, mat, parent) => {
@@ -1594,13 +1600,76 @@ function modello3D(it){
     const ov = Math.min(10, sedeV(S));
     const m = new THREE.Mesh(new THREE.BoxGeometry(v.vw+2*ov, v.vh+2*ov, V.pacco), glassM);
     m.position.set(X(v.x+v.vw/2), Y(v.y+v.vh/2), zc); m.renderOrder = 2; parent.add(m);
+    // canalina distanziatrice tra le lastre (si vede sul bordo del vetro)
+    const cw = 9, xa = v.x-ov, ya = v.y-ov, wa2 = v.vw+2*ov, ha2 = v.vh+2*ov, dz = Math.max(6, V.pacco-8);
+    [[xa, ya, wa2, cw], [xa, ya+ha2-cw, wa2, cw], [xa, ya, cw, ha2], [xa+wa2-cw, ya, cw, ha2]].forEach(([x,y,w,h]) => blocco(w, h, dz, X(x+w/2), Y(y+h/2), zc, canalM, parent));
     // fermavetri interni
     ring(v.x, v.y, v.vw, v.vh, Math.min(18, v.vw/5, v.vh/5), zc+V.pacco/2, Math.max(4, P*.22), parent, true);
   };
 
+  /* ferramenta sul bordo dell'anta (si vede ad anta aperta) e riscontri sul telaio */
+  const ferramenta3D = (sa, c, z0, zb, content) => {
+    const zm = z0 + (zb - z0)*.62, porta = PORTE.includes(it.tipo), maniDx = sa.cerniere==="sx";   // maniglia sul lato opposto alle cerniere
+    const xMan = maniDx ? c.x + c.w : c.x, xCer = maniDx ? c.x : c.x + c.w, sM = maniDx ? 1 : -1;
+    const lati = sa.mode==="vasistas" ? ["top","sx","dx"] : (sa.principale && !porta ? ["man","top","bot"] : ["man"]);
+    const n = Math.max(2, Math.ceil(2*(sa.w+sa.h)/800));
+    const asta = (x0, y0, x1, y1) => { const vert = x0===x1, len = vert ? Math.abs(y1-y0) : Math.abs(x1-x0);
+      blocco(vert ? 3 : len, vert ? len : 3, 16, X((x0+x1)/2), Y((y0+y1)/2), zm, ferrM, content); };
+    const nottolino = (x, y, nx, ny) => {          // fungo di chiusura + riscontro sul telaio di fronte
+      const m = ombra(new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 7, 14), ferrM));
+      if(nx) m.rotation.z = Math.PI/2; m.position.set(X(x + nx*4), Y(y + ny*4), zm); content.add(m);
+      const lungo = nx ? [4, 34] : [34, 4];
+      blocco(lungo[0], lungo[1], 18, X(x + nx*(GAP_R())), Y(y + ny*GAP_R()), zm, ferrM, root);
+    };
+    const GAP_R = () => 10;
+    lati.forEach(l => {
+      if(l==="man" || (l==="sx" && !maniDx) || (l==="dx" && maniDx) || (l==="sx" && sa.mode==="vasistas") || (l==="dx" && sa.mode==="vasistas")){
+        const x = l==="sx" ? c.x : l==="dx" ? c.x + c.w : xMan, sx = x===c.x ? -1 : 1;
+        if(porta) return;
+        asta(x + sx*1.5, c.y + 20, x + sx*1.5, c.y + c.h - 20);
+        const k = sa.mode==="vasistas" ? 1 : Math.max(1, Math.ceil(n/2));
+        for(let i=0;i<k;i++) nottolino(x + sx*3, c.y + c.h*(i+1)/(k+1) + (k%2 ? 60 : 0), sx, 0);
+        if(l==="man" && sa.principale) blocco(8, 120, 24, X(x + sx*4), Y(c.y + c.h/2), zm, ferrM, content);     // scatola della cremonese
+      }
+      if(l==="top" || l==="bot"){
+        const y = l==="top" ? c.y : c.y + c.h, sy = l==="top" ? -1 : 1;
+        asta(c.x + 30, y + sy*1.5, c.x + c.w - 30, y + sy*1.5);
+        const k = Math.max(1, Math.floor((n - Math.ceil(n/2))/2) || 1);
+        for(let i=0;i<k;i++) nottolino(c.x + c.w*(i+1)/(k+1), y + sy*3, 0, sy);
+      }
+    });
+    if(sa.mode==="battente"){
+      // angolo cerniera in basso e forbice dell'anta-ribalta in alto, lato cerniere
+      const sc = maniDx ? -1 : 1;
+      blocco(60, 6, 20, X(xCer + sc*30), Y(c.y + c.h + 3), zm, ferrM, content);
+      blocco(6, 60, 20, X(xCer - sc*3), Y(c.y + c.h - 30), zm, ferrM, content);
+      if(sa.ribalta){ blocco(Math.min(c.w*.6, 520), 4, 14, X(xCer + sc*Math.min(c.w*.3, 260)), Y(c.y - 2), zm, ferrM, content);
+        const piv = ombra(new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 10, 14), ferrM)); piv.position.set(X(xCer + sc*12), Y(c.y - 4), zm); content.add(piv); }
+    }
+    if(sa.mode==="vasistas"){   // braccetti laterali
+      [c.x, c.x + c.w].forEach((x, i) => { const b = blocco(4, 260, 10, X(x + (i ? 3 : -3)), Y(c.y + 150), zm, ferrM, content); b.rotation.z = (i ? -1 : 1)*.18; });
+    }
+    if(porta && (sa.principale || it.tipo==="porta")){
+      const yM = sa.y + sa.h/2, sx = maniDx ? 1 : -1, multi = it.tipo==="portoncino";
+      blocco(3, multi ? c.h - 80 : 240, 22, X(xMan + sx*1.5), Y(multi ? c.y + c.h/2 : yM + 40), zm, ottoneM, content);   // frontale della serratura
+      const scr = ombra(new THREE.Mesh(new THREE.BoxGeometry(12, 22, 12), ottoneM)); scr.position.set(X(xMan + sx*7), Y(yM), zm); content.add(scr);  // scrocco
+      blocco(12, 26, 14, X(xMan + sx*7), Y(yM + 85), zm, ottoneM, content);                                              // catenaccio
+      blocco(4, multi ? c.h - 80 : 200, 26, X(xMan + sx*9), Y(multi ? c.y + c.h/2 : yM + 40), zm, ottoneM, root);         // riscontro sul telaio
+      if(multi) [-.32, .32].forEach(f => blocco(14, 30, 12, X(xMan + sx*7), Y(yM + c.h*f), zm, ottoneM, content));        // ganci multipunto
+      const cil = ombra(new THREE.Mesh(new THREE.CylinderGeometry(9, 9, Ps0 + 24, 18), ottoneM)); cil.rotation.x = Math.PI/2; cil.position.set(X(xMan - sx*(sa.t*.5)), Y(yM + 85), (z0 + zb)/2); content.add(cil);
+    }
+  };
+  const Ps0 = P - 2;
+
   /* telaio e traversi fissi */
-  const wt = g.frames[0].t;
-  ring(0, 0, L, H, wt, -P/2, P, root);
+  const wt = g.frames[0].t, sov = S.sovr || 8;
+  const battenti = g.sashes.some(s => s.mode==="battente" || s.mode==="vasistas");
+  if(battenti){   // telaio a gradino: la parte interna è ribassata dove appoggia il sormonto dell'anta
+    ring(0, 0, L, H, wt, -P/2, P-BAT, root);
+    ring(0, 0, L, H, Math.max(8, wt - sov - 3), P/2-BAT, BAT, root);
+    // asole di drenaggio sul traverso inferiore (lato esterno)
+    if(!g.senzaSoglia) [.2, .8].forEach(f => blocco(30, 5, 3, X(L*f), Y(H - wt + 6), -P/2 + 14, gommaM, root));
+  } else ring(0, 0, L, H, wt, -P/2, P, root);
   const inSash = b => g.sashes.some(s => b.x>=s.x && b.x<s.x+s.w && b.y>=s.y && b.y<s.y+s.h);
   g.mullions.filter(b => !inSash(b)).forEach(b => rett(b.x, b.y, b.w, b.h, -P/2, P, b.dir==="h" ? "h" : "v", root));
   g.glasses.filter(v => !v.sash).forEach(v => vetro3(v, 0, root));
@@ -1615,8 +1684,23 @@ function modello3D(it){
     const tilt = new THREE.Group(), swing = new THREE.Group(), content = new THREE.Group();
     tilt.position.set(0, Y(sa.y+sa.h), zf); swing.position.set(X(hx), 0, 0); content.position.set(-X(hx), -Y(sa.y+sa.h), -zf);
     root.add(tilt); tilt.add(swing); swing.add(content);
-    ring(sa.x, sa.y, sa.w, sa.h, sa.t, z0, Ps, content);
+    const bat = sa.mode==="battente" || sa.mode==="vasistas", zb = P/2 - BAT + 2, GAP = 12;
+    const core = { x:sa.x+sov+GAP, y:sa.y+sov+GAP, w:sa.w-2*(sov+GAP), h:sa.h-2*(sov+GAP) };
+    if(bat){
+      ring(core.x, core.y, core.w, core.h, sa.t-sov-GAP, z0, zb-z0, content);     // corpo dell'anta dentro il telaio
+      ring(sa.x, sa.y, sa.w, sa.h, sa.t, zb, zf-zb, content);                      // sormonto che copre il telaio
+      ring(sa.x+2, sa.y+2, sa.w-4, sa.h-4, 5, zb-2, 2, content, true);               // guarnizione dell'anta
+      ring(core.x-GAP, core.y-GAP, core.w+2*GAP, core.h+2*GAP, 5, -P/2+18, 6, root, true);   // guarnizione centrale sul telaio
+    } else ring(sa.x, sa.y, sa.w, sa.h, sa.t, z0, Ps, content);
     g.glasses.filter(v => v.sash===sa).forEach(v => vetro3(v, zc, content));
+    if(bat) ferramenta3D(sa, core, z0, zb, content);
+    if(sa.mode==="scorrevole" || sa.mode==="fissoScorr"){
+      // carrelli sotto l'anta e binario sul telaio
+      if(sa.mode==="scorrevole") [.15, .85].forEach(f => { const r = ombra(new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 10, 20), ferrM)); r.rotation.x = Math.PI/2; r.position.set(X(sa.x + sa.w*f), Y(sa.y + sa.h) + 6, zc); content.add(r); });
+      blocco(L - 2*wt, 10, 5, 0, Y(H - wt) + 5, zc, ferrM, root);
+      const hxs = sa.dir==="dx" ? sa.x + 4 : sa.x + sa.w - 4;
+      if(sa.mode==="scorrevole") blocco(6, 60, 14, X(hxs), Y(sa.y + sa.h/2), zc, ferrM, content);           // chiusura a gancio
+    }
     g.panels.filter(p => p.x>=sa.x && p.x<sa.x+sa.w).forEach(p => rett(p.x, p.y, p.w, p.h, zc-12, 24, "h", content));
     g.mullions.filter(b => b.dir==="h" && b.x>=sa.x && b.x<sa.x+sa.w && b.y>sa.y && b.y<sa.y+sa.h).forEach(b => rett(b.x, b.y, b.w, b.h, z0, Ps, "h", content));
     // maniglia
@@ -1687,6 +1771,38 @@ function apri3D(){
     content.position.x = content.userData.x0 ??= content.position.x;
     content.position.x = content.userData.x0 + (sa.dir==="dx" ? 1 : -1) * f * (sa.w - sa.t*1.5);
   });
+}
+/* inquadra da vicino il lato chiusura dell'anta aperta: nottolini, riscontri, guarnizioni */
+function dettagli3D(){
+  if(!v3 || !v3.movers.length) return;
+  const it = cur(), g = calcola(it), L = g.L, H = g.H;
+  const m = v3.movers.find(m => m.sa.principale) || v3.movers.find(m => m.sa.mode==="battente") || v3.movers[0], sa = m.sa;
+  if(sa.mode==="battente" && rApreModo==="ribalta" && !sa.ribalta) rApreModo = "anta";
+  rApre = sa.mode==="scorrevole" ? 60 : 100; refreshWiz();
+  let x, y, dx, dy;
+  // la camera sta dalla parte opposta a dove gira l'anta, abbastanza indietro da non finirci dentro
+  if(sa.mode==="vasistas"){ x = sa.x + sa.w*.75; y = sa.y + sa.t; dx = .25; dy = -.22; }
+  else if(sa.mode==="scorrevole"){ x = sa.dir==="dx" ? sa.x : sa.x + sa.w; y = sa.y + sa.h*.6; dx = sa.dir==="dx" ? .3 : -.3; dy = .12; }
+  else { const sx = sa.cerniere==="sx"; x = sx ? sa.x + sa.w : sa.x; y = sa.y + Math.min(sa.h*.45, 900); dx = sx ? .35 : -.35; dy = .15; }
+  const sgn = rLato==="est" ? -1 : 1, q = { x:(x - L/2)/1000, y:(H/2 - y)/1000 };
+  // dove è finita l'anta aperta: la camera va dalla parte opposta e guarda tra battuta del telaio e bordo anta
+  v3.scene.updateMatrixWorld(true);
+  const bb = new T3.THREE.Box3().setFromObject(m.content), c = bb.getCenter(new T3.THREE.Vector3());
+  let t = { x:q.x, y:q.y, z:.03*sgn }, p1 = { x:q.x + dx*2.2, y:q.y + dy*1.5, z:1.3*sgn };
+  if(sa.mode==="battente" && isFinite(c.x)){
+    // bordo di chiusura dell'anta aperta (lontano dalla cerniera) e battuta del telaio: si inquadrano entrambi
+    const lato = Math.sign(q.x - c.x) || 1, ez = Math.abs(bb.max.z) > Math.abs(bb.min.z) ? bb.max.z : bb.min.z;
+    t = { x:(q.x + c.x)/2, y:q.y, z:ez/2 };
+    p1 = { x:t.x + lato*1.25, y:q.y + .3, z:t.z + 1.25*sgn };
+  }
+  if(sa.mode==="scorrevole" && isFinite(c.x)){ const ex = sa.dir==="dx" ? bb.min.x : bb.max.x; t = { x:(q.x + ex)/2, y:q.y, z:.03*sgn }; p1 = { x:t.x + dx*2.5, y:q.y + .25, z:1.5*sgn }; }
+  const p0 = v3.camera.position.clone(), t0 = v3.controls.target.clone();
+  let k = 0;
+  const passo = () => { k = Math.min(1, k + .06); const e = 1 - Math.pow(1-k, 3);
+    v3.camera.position.set(p0.x + (p1.x-p0.x)*e, p0.y + (p1.y-p0.y)*e, p0.z + (p1.z-p0.z)*e);
+    v3.controls.target.set(t0.x + (t.x-t0.x)*e, t0.y + (t.y-t0.y)*e, t0.z + (t.z-t0.z)*e); v3.controls.update();
+    if(k < 1) requestAnimationFrame(passo); };
+  passo();
 }
 /* =========================================================================
    ACCESSORI
@@ -1830,6 +1946,7 @@ function refreshWiz(){
     <div class="seg" style="background:var(--surface)"><button data-mode="2d" aria-pressed="${rMode==="2d"}">2D</button><button data-mode="3d" aria-pressed="${rMode==="3d"}">3D</button></div>
     ${rMode==="3d" && g.sashes.some(s=>s.mode!=="fissoScorr") ? `<label class="tool">Apri <input type="range" id="r-apre" min="0" max="100" value="${rApre}"></label>
       ${haRib?`<div class="seg" style="background:var(--surface)"><button data-apm="anta" aria-pressed="${rApreModo==="anta"}">Anta</button><button data-apm="ribalta" aria-pressed="${rApreModo==="ribalta"}">Ribalta</button></div>`:""}` : ""}
+    ${rMode==="3d" && g.sashes.some(s=>s.mode!=="fissoScorr") ? `<button class="btn btn--sm" id="r-dett" title="Apre l'anta e avvicina la vista a chiusure, cerniere e guarnizioni">🔍 Dettagli ferramenta</button>` : ""}
     <div class="seg" style="background:var(--surface)"><button data-lato="int" aria-pressed="${rLato==="int"}">Vista interna</button><button data-lato="est" aria-pressed="${rLato==="est"}">Vista esterna</button></div>
     <label class="check" style="background:var(--surface);padding:5px 9px;border-radius:6px;border:1px solid var(--line);margin:0"><input type="checkbox" id="r-amb" ${rAmb?"checked":""}> Parete</label>
     <button class="btn btn--sm" id="r-png">Scarica immagine</button>` : "";
@@ -2045,6 +2162,7 @@ $("#wiz-tools").addEventListener("click", e=>{
   const md = e.target.closest("[data-mode]"); if(md){ rMode = md.dataset.mode; refreshWiz(); }
   const am = e.target.closest("[data-apm]"); if(am){ rApreModo = am.dataset.apm; if(rApre===0) rApre = 100; refreshWiz(); }
   if(e.target.id==="r-png") scaricaRender();
+  if(e.target.id==="r-dett") dettagli3D();
 });
 $("#wiz-tools").addEventListener("input", e=>{ if(e.target.id==="r-apre"){ rApre = +e.target.value; apri3D(); } });
 $("#wiz-tools").addEventListener("change", e=>{ if(e.target.id==="r-amb"){ rAmb = e.target.checked; refreshWiz(); } });
@@ -2092,7 +2210,7 @@ async function creaRender(it){
     if(!v3 || !v3.renderer.domElement.isConnected){ tmp = document.createElement("div"); tmp.style.cssText = "position:fixed;left:-5000px;top:0;width:900px;height:600px"; document.body.append(tmp); await mostra3D(tmp, it); }
     const { THREE } = T3, R = v3.renderer, cam = v3.camera, sun = v3.sun;
     const oLato = rLato, oAmb = rAmb, oApre = rApre;
-    rLato = RQ.lato; rAmb = RQ.parete; rApre = 0;
+    rLato = RQ.lato; rAmb = RQ.parete;
     if(!usaVista) v3.key = "";
     costruisci3D(it);
     const gl = R.getContext(), lim = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
