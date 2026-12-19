@@ -2329,14 +2329,22 @@ async function passaggiFoto({ R, cam, W, H, N, cx, stage, m }){
       den.kSigma = 2; den.threshold = Math.max(.05, .4/Math.sqrt(n/8));
       q.material = den; R.setRenderTarget(null); q.render(R); q.material = mo;
     };
+    // anteprima immediata: la scena 3D normale finché il raytracing non ha il primo passaggio
+    R.render(scene, cam); lx.drawImage(R.domElement, 0, 0, live.width, live.height);
+    info.textContent = "Avvio del motore di render…";
+    // un passaggio per fotogramma: il browser ridisegna l'anteprima e la pagina resta fluida
+    const fotogramma = () => new Promise(r => document.hidden ? setTimeout(r, 16) : requestAnimationFrame(() => r()));
     while(pt.samples < N && !m._stop){
       pt.renderSample();
+      await fotogramma();
       const ora = performance.now();
-      if(ora - ultimo > 250){
-        ultimo = ora; pulisci(); lx.drawImage(R.domElement, 0, 0, live.width, live.height);
-        const s = Math.floor(pt.samples), sec = (ora - t0)/1000, resto = s > 1 ? Math.round(sec/s*(N - s)) : null;
-        info.textContent = `Passaggio ${s} di ${N} · ${Math.round(sec)} s${resto!=null ? ` · mancano circa ${resto > 90 ? Math.round(resto/60)+" min" : resto+" s"}` : ""}`;
-        await new Promise(r => setTimeout(r, 0));
+      if(ora - ultimo > 400){
+        ultimo = ora;
+        const s = Math.floor(pt.samples), sec = (ora - t0)/1000;
+        if(pt.samples > 0){ pulisci(); lx.drawImage(R.domElement, 0, 0, live.width, live.height); }
+        const resto = s > 1 ? Math.round(sec/s*(N - s)) : null;
+        info.textContent = pt.isCompiling || pt.samples === 0 ? `Preparazione del motore di render… ${Math.round(sec)} s`
+          : `Passaggio ${s} di ${N} · ${Math.round(sec)} s${resto!=null ? ` · mancano circa ${resto > 90 ? Math.round(resto/60)+" min" : resto+" s"}` : ""}`;
       }
     }
     pulisci(); den?.dispose();
