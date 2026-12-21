@@ -9,3 +9,11 @@ if [ ! -x .venv/bin/python ]; then
 fi
 mkdir -p work
 echo "setup ok"
+# Voce gratuita Piper (usata quando il saldo Higgsfield è sotto 10)
+.venv/bin/python -c "import piper" 2>/dev/null || .venv/bin/pip install -q piper-tts
+mkdir -p work/piper
+for e in onnx onnx.json; do
+  [ -s work/piper/it_IT-paola-medium.$e ] || curl -sSL -o work/piper/it_IT-paola-medium.$e \
+    "https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/paola/medium/it_IT-paola-medium.$e"
+done
+echo "piper ok"

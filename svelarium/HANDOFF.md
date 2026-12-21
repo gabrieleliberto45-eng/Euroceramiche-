@@ -14,6 +14,7 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 1. Leggere questo file e la sezione "Stato attuale" qui sotto.
 2. Controllare il saldo Higgsfield. Gli Short con FOTO NASA vere usano Higgsfield solo per la voce (~2,5 crediti):
    si possono fare finché il saldo è sopra 10. Immagini IA solo con saldo sopra 60.
+   **Dal 21/12: se il saldo è sotto 10 NON saltare**: fare lo Short con foto NASA e voce gratuita Piper (`voice_piper.py`, vedi Diario 21/12).
 3. Produrre **1 Short** per il primo giorno YouTube libero (vedi "Stato attuale"); se la coda copre già 5+ giorni, saltare.
 4. **Pubblicarlo io** via Metricool: YouTube giorno D alle **16:00**; TikTok il primo giorno TikTok libero alle **18:00** (orari cambiati il 15/12).
 5. **NON mandare file all'utente** (niente SendUserFile). Alla fine un breve riepilogo testuale in italiano.
@@ -75,7 +76,11 @@ e va comunicato all'utente in una riga nel riepilogo.
   11/12 squali, 12/12 Altamura, 13/12 cuore, 14/12 peso su Giove, 15/12 Marte (uuid 700227539591449282), 16/12 Luna a piedi (uuid -6587276737025523113), 17/12 Proxima (uuid -2223891803864218492),
   18/12 messaggio Marte (3505301230292324109), 19/12 Venere (3734825616094020858), 20/12 Falcon 9 (-3782275426695299015),
   21/12 Sole (-5686392496386454278) [12/12 e 13/12 vuoti: Altamura e cuore messi in bozza], 22/12 Saturno (8569173478335858052), 23/12 più alto (611316091270743494).
-- **Prossimo giorno YouTube libero: 21/12** (TikTok: 24/12). Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
+- 21/12 (sera, richiesta utente "analizza il canale e procedi creando altri contenuti"): fatti 3 Short con VOCE PIPER GRATUITA (0 crediti):
+  YouTube 16:00 → 22/12 Quanti ANNI avresti su Marte (uuid 2261937098688316039), 23/12 prima FOTO di un BUCO NERO (3528993378821818244),
+  24/12 Quanto in ALTO salteresti sulla Luna (6135201368823058310). TikTok 18:00 → 24/12 Marte anni (390445747751373895),
+  25/12 buco nero (-3324728449334755139), 26/12 salto (-727972080993417205). Il 21/12 YouTube è rimasto vuoto.
+- **Prossimo giorno YouTube libero: 25/12** (TikTok: 27/12). Storico: Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
   Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12. 14/12: produzione saltata (coda 15-20/12), 0 crediti. 15/12: saltata (coda 16-20/12), 0 crediti. 16/12: NON prodotto lo Short del 21/12: saldo Higgsfield 0,15 (serve ricarica, regola: sopra 10). 17/12: saltata di nuovo, saldo 0,15. 18/12: saltata, saldo 0,15. 19/12: saltata, saldo 0,15. 20/12: saltata, saldo 0,15 (da domani 21/12 YouTube senza Short). 21/12: saltata, saldo 0,15.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
@@ -120,6 +125,16 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 21/12: **voce gratuita Piper** (it_IT-paola-medium, locale, 0 crediti) quando il saldo Higgsfield è sotto 10, invece di saltare
+  la produzione (l'utente: "procedi creando altri contenuti"). Comando: `bash setup.sh; .venv/bin/pip install piper-tts`; modello in
+  `work/piper/` (scaricato da huggingface.co/rhasspy/piper-voices it/it_IT/paola/medium); voce dallo spec con
+  `.venv/bin/python voice_piper.py SPEC OUT.wav 0.9` (setup.sh installa Piper e scarica la voce). Piper pronuncia male alcune parole
+  ("lassù", "nonno", "gas rovente", "salta mentre"): controllare la trascrizione di align.py e riformulare. Se l'utente ricarica,
+  tornare alla voce ElevenLabs (più naturale). Confrontare le views degli Short Piper (22-26/12) con quelli ElevenLabs.
+- 21/12 analisi (Metricool, YouTube): iscritti 250 (+~5/giorno). Ultimi Short 1.000-2.300 views (Saturno 1.249, Sole 1.628,
+  Falcon 1.032, Venere 1.800, banconote 2.291, Marte msg 1.696), Luna a piedi 5.000. Durata media vista 7-13 s su ~27 s.
+  TikTok: Luna a piedi 3.290, Giove 3.063, Marte 733; Falcon 9 solo 101, Proxima 234 → SpaceX/razzi rende poco, la serie
+  "Quanto… TU" su Luna/pianeti rende di più. La notizia banconote (2.291 YT, 16 commenti) è andata sopra la media.
 - 11/12: analisi dati + via libera dell'utente a tutte le migliorie (sempre e solo spazio/pianeti/Sistema Solare/SpaceX):
   1) **Short da 25-30 s** (~65-80 parole). Atempo massimo 1.1: se la voce supera 30 s, accorciare il testo, non accelerare.
   2) **Serie "Quanto… TU?"** (formato del record Giove 25.720 views): domanda personale + numero confrontabile,

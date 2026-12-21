@@ -54,8 +54,8 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 ## Spazio e notizie scientifiche (foto NASA reali; verificare sempre la notizia prima di scriverla)
 ### Richieste dell'utente (6/12): Musk/SpaceX, Sistema Solare, viaggio della luce, tempi di viaggio, viaggi spaziali
 ### SERIE "Quanto… TU?" (dall'11/12, formato del record Giove 25.720 views; 25-30 s; verificare i numeri)
-- [ ] Quanti ANNI avresti su Marte? (anno marziano 687 giorni: chi ha 30 anni ne ha ~16; su Mercurio ~124, su Giove ~2,5)
-- [ ] Quanto in ALTO salteresti sulla Luna? (gravità 1/6: un salto di 50 cm diventa ~3 m; Apollo 16, John Young)
+- [x] 2026-12-21 (per il 22/12, Piper) Quanti ANNI avresti su Marte? (anno marziano 687 giorni: chi ha 30 anni ne ha ~16; su Mercurio ~124, su Giove ~2,5)
+- [x] 2026-12-21 (per il 24/12, Piper) Quanto in ALTO salteresti sulla Luna? (gravità 1/6: un salto di 50 cm diventa ~3 m; Apollo 16, John Young)
 - [ ] Quanto dureresti nello spazio SENZA tuta? (circa 15 s cosciente, ~2 minuti per sopravvivere; NASA)
 - [ ] Quanto pagheresti per andare nello spazio? (biglietti turismo spaziale; verificare prezzi attuali con WebSearch)
 - [ ] Quanto veloce stai andando ADESSO? (Terra ~1.670 km/h all'equatore, ~1.300 in Italia; 107.000 km/h attorno al Sole)
@@ -85,7 +85,7 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-25 (per il 29/11) Encelado, luna di Saturno: geyser d'acqua dal sottosuolo, oceano nascosto (Cassini).
 - [x] 2026-11-2x (già sul canale, 2.265 views: il migliore) La Luna si allontana dalla Terra di circa 3,8 cm all'anno (misurato con i riflettori laser dell'Apollo).
 - [x] 2026-11-24 (dentro Top 5) La Grande Macchia Rossa di Giove: una tempesta più grande della Terra che dura da secoli e si sta restringendo.
-- [ ] Il primo selfie di un buco nero: M87*, Event Horizon Telescope, 2019.
+- [x] 2026-12-21 (per il 23/12, Piper, immagini EHT/ESO CC BY 4.0) Il primo selfie di un buco nero: M87*, Event Horizon Telescope, 2019.
 - [x] 2026-11-23 (extra) Pale Blue Dot: la foto della Terra scattata da Voyager 1 nel 1990 da 6 miliardi di km.
 - [ ] Notizia recente della settimana (cercare con WebSearch: NASA/ESA/James Webb, ultimi 7 giorni).
 
