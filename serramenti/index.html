@@ -16,7 +16,7 @@
 <style>
 :root{
   --bg:#f2f3f5;--surface:#fff;--surface-2:#f1f3f5;--ink:#15191e;--ink-2:#47505b;--ink-3:#6f7883;
-  --line:#dde1e6;--accent:#1f5c99;--accent-ink:#fff;--accent-soft:#e8eff8;
+  --line:#dde1e6;--accent:#e2700f;--accent-ink:#fff;--accent-soft:#e8eff8;
   --ok:#1d7544;--ok-soft:#e2f1e8;--warn:#94600a;--warn-soft:#fbf1dc;--err:#b42318;--err-soft:#fde9e7;
   --r-s:5px;--r:8px;--shadow:0 1px 2px rgba(16,24,40,.05);
   --side:#1a2028;--side-ink:#c5ccd5;--side-mute:#7e8996;
@@ -112,7 +112,7 @@ fieldset>h3{margin-bottom:8px}
 .cat-map th select{min-width:110px}.cat-map td{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1a2028;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.latt-cv svg{touch-action:none;user-select:none}.latt-cv .lh{cursor:grab;fill:#fff;stroke:#1f5c99}.latt-cv .lh:hover,.latt-cv .lh.on{fill:#ffd36b}.latt-cv .ls{stroke:transparent;cursor:pointer}.latt-cv .ls:hover{stroke:rgba(31,92,153,.15)}.latt-cv .ls.sel{stroke:rgba(181,83,47,.28)}
+.latt-cv svg{touch-action:none;user-select:none}.latt-cv .lh{cursor:grab;fill:#fff;stroke:#e2700f}.latt-cv .lh:hover,.latt-cv .lh.on{fill:#ffd36b}.latt-cv .ls{stroke:transparent;cursor:pointer}.latt-cv .ls:hover{stroke:rgba(226,112,15,.15)}.latt-cv .ls.sel{stroke:rgba(181,83,47,.28)}
 .latt-tb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.latt-mod .type{position:relative}.latt-mod .mod-x{position:absolute;top:2px;right:2px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:13px;line-height:1;padding:3px;border-radius:4px}.latt-mod .mod-x:hover{background:#f6d9d0;color:#b5532f}
 .latt-item{position:relative}.latt-item .it-x{position:absolute;top:4px;right:4px;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:4px}.latt-item .it-x:hover{background:#f6d9d0;color:#b5532f}
 .latt-mod{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px}
@@ -340,6 +340,20 @@ header.topbar{box-shadow:0 1px 0 var(--line)}
 .crumbs b,.crumbs strong{color:#15191e}
 .card{border-radius:12px}
 @media (max-width:1000px){.tab[aria-selected=true]{box-shadow:inset 0 -3px 0 #ef7d1a}}
+/* preventivo, azienda, guida */
+.prev-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:3px solid #ef7d1a;padding-bottom:14px;margin-bottom:14px}
+.az-head{display:flex;gap:14px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.45}.az-head b{display:block;font-size:17px;color:#15191e;margin-bottom:2px}
+.az-head img{max-width:150px;max-height:72px;object-fit:contain}.az-logo0{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#f7a046,#ec7414);color:#fff;font:700 26px/56px var(--font);text-align:center;flex:none}
+.prev-num{text-align:right}.prev-num span{display:block;font-size:11px;letter-spacing:.14em;color:#ef7d1a;font-weight:700}.prev-num b{display:block;font-size:20px}
+.prev-cli{display:flex;gap:40px;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:6px}.prev-cli span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}.prev-cli b{font-size:15px}
+.prev-cond{display:grid;gap:6px;margin-top:18px;padding:12px 14px;background:#fbf8f4;border:1px solid #f1e3d3;border-radius:10px;font-size:12.5px;break-inside:avoid}.prev-cond div{display:grid;grid-template-columns:150px 1fr;gap:10px}.prev-cond b{color:#b85808}
+.prev-firma{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:30px;break-inside:avoid}
+.prev-nota{margin-top:12px;font-size:10.5px;line-height:1.4;break-inside:avoid}
+@media print{.prev-top{padding-bottom:8px;margin-bottom:8px}.prev-cli{padding-bottom:8px}.prev-cond{margin-top:10px;padding:8px 12px;gap:2px;font-size:11px}.prev-firma{margin-top:20px}.prev-nota{margin-top:6px;font-size:9.5px}}.prev-firma div{border-top:1px solid #333;padding-top:6px;font-size:11.5px;color:var(--ink-3)}
+.logo-box{display:grid;gap:8px;justify-items:center;padding:12px;border:1px dashed #e7c7a6;border-radius:12px;background:#fffaf5;text-align:center}.logo-box img{max-width:130px;max-height:90px;object-fit:contain}.logo-box span{font-size:12px;color:var(--ink-3);padding:24px 0}
+.alert.ok{background:var(--ok-soft);color:var(--ok);padding:10px 12px;border-radius:8px}
+details.guida summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}details.guida summary::after{content:"+";font-size:20px;color:#ef7d1a}details.guida[open] summary::after{content:"−"}
+details.guida summary::-webkit-details-marker{display:none}details.guida div{margin-top:8px;font-size:13.5px;line-height:1.6}details.guida li{margin:4px 0}
 /* cruscotto */
 .dash{max-width:1320px}
 .dash-top{display:grid;grid-template-columns:180px repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -370,9 +384,9 @@ header.topbar{box-shadow:0 1px 0 var(--line)}
 <aside class="side">
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="17" height="19" rx="1"/><rect x="6" y="5" width="12" height="14"/><path d="M12 5v14M6 12h12"/></svg>
-    <div><b>SerraLab</b><small>Serramenti · Euroceramiche</small></div>
+    <div><b>SerraLab</b><small id="brand-az">Serramenti · Euroceramiche</small></div>
   </div>
-  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Generale</span><button class="tab" role="tab" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg>Situazione</button><button class="tab" id="btn-libero" title="Configurate serramenti e lattoneria senza creare un cantiere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Progetta subito</button><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button></div><div class="cant-nav" id="cant-nav"><div class="cant-box" id="cant-box"></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div></div><div class="cant-vuoto" id="cant-vuoto">Aprite un cantiere dall'elenco <b>Cantieri</b>, oppure premete <b>Progetta subito</b> per disegnare serramenti e lattoneria senza cantiere.</div></nav>
+  <nav class="tabs" role="tablist"><div class="nav-sec"><span>Generale</span><button class="tab" role="tab" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg>Situazione</button><button class="tab" id="btn-libero" title="Configurate serramenti e lattoneria senza creare un cantiere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Progetta subito</button><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Cantieri</button><button class="tab" role="tab" data-view="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Cataloghi prodotti</button><button class="tab" role="tab" data-view="listino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Listino e sistemi</button><button class="tab" role="tab" data-view="azienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3"/></svg>Azienda e backup</button><button class="tab" role="tab" data-view="guida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg>Guida</button></div><div class="cant-nav" id="cant-nav"><div class="cant-box" id="cant-box"></div><div class="nav-sec"><span>Cantiere</span><button class="tab" role="tab" data-view="commessa" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dati cantiere</button><button class="tab" role="tab" data-view="pianta" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M3 12h7v8M14 4v6h7"/></svg>Planimetria</button><button class="tab" role="tab" data-view="wiz" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>Configuratore</button><button class="tab" role="tab" data-view="editor" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 20h5M4 20v-5"/><path d="m14 4 6 6"/></svg>Disegno tecnico</button><button class="tab" role="tab" data-view="lattoneria" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9h8l5 9"/><path d="M3 17h4M17 17h4"/></svg>Lattoneria</button></div><div class="nav-sec"><span>Produzione</span><button class="tab" role="tab" data-view="officina" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Officina</button><button class="tab" role="tab" data-view="taglio" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Distinta di taglio</button><button class="tab" role="tab" data-view="materiali" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Vetri e accessori</button></div><div class="nav-sec"><span>Vendita e acquisti</span><button class="tab" role="tab" data-view="ordini" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Costi e ordini</button><button class="tab" role="tab" data-view="preventivo" data-c=1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Preventivo</button></div></div><div class="cant-vuoto" id="cant-vuoto">Aprite un cantiere dall'elenco <b>Cantieri</b>, oppure premete <b>Progetta subito</b> per disegnare serramenti e lattoneria senza cantiere.</div></nav>
   <div class="foot">Archivio salvato su questo computer.<br>Nessun dato viene inviato in rete.</div>
 </aside>
 <div class="ws">
@@ -427,6 +441,8 @@ header.topbar{box-shadow:0 1px 0 var(--line)}
   </section>
 
   <!-- ===================== CANTIERI ===================== -->
+  <section class="view" id="view-azienda"><div class="page" id="azienda-pg" style="max-width:1000px"></div></section>
+  <section class="view" id="view-guida"><div class="page" id="guida-pg" style="max-width:900px"></div></section>
   <section class="view" id="view-home"><div class="page dash" id="dash"></div></section>
   <section class="view" id="view-cantieri"><div class="page" style="max-width:1240px">
     <div class="page-head no-print"><div><h1>Cantieri</h1><p>Tutti i lavori salvati su questo computer. Ogni cantiere contiene planimetria, serramenti, distinte, ordini e preventivo.</p></div><div class="actions"><button class="btn btn--sm" id="btn-import">Importa da file…</button><button class="btn btn--sm btn--accent" id="btn-nuovo-cant">+ Nuovo cantiere</button><input type="file" id="file" accept=".json,application/json" hidden></div></div>
@@ -658,7 +674,7 @@ listino.sistemi.forEach(s=>{ const d=DEFAULT_SISTEMI.find(x=>x.id===s.id)||DEFAU
 let P = nuovoProgetto(), sel = null, aperto = false;
 
 function loadLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
-function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(listino)); }
+function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(listino)); localStorage.setItem("serralab.listinoAgg", Date.now()); }
 function uid(){ return Math.random().toString(36).slice(2,9); }
 
 function nuovoProgetto(numero){
@@ -1365,11 +1381,13 @@ function renderPreventivo(){
       <div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(it.pos)} — ${esc(it.nome)}</h2><b class="num">${eur(g.prezzo.tot)}</b></div>
       <p class="muted" style="margin:2px 0 8px">${TIPI[it.tipo].nome} · ${it.L} × ${it.H} mm · ${it.qta} pz × ${eur(g.prezzo.unit)}</p>
       <table><tbody>
-        <tr><td>Sistema</td><td>${esc(S.nome)} (Uf ${S.uf.toFixed(2)})</td></tr>
+        ${g.garage ? `<tr><td>Comando</td><td>${it.garageMotore ? "Motorizzato con 2 telecomandi" : "Manuale"}</td></tr>` : `<tr><td>Sistema</td><td>${esc(S.nome)} (Uf ${S.uf.toFixed(2)})</td></tr>`}
         <tr><td>Colore</td><td>${esc(colore(it.colore).nome)}${it.coloreEst&&it.coloreEst!==it.colore?" int. / "+esc(colore(it.coloreEst).nome)+" est.":""}</td></tr>
-        <tr><td>Vetro</td><td>${esc(g.V.nome)}, canalina ${CANALINE[it.canalina].nome.toLowerCase()} (Ug ${g.V.ug.toFixed(1)})</td></tr>
-        <tr><td>Prestazione</td><td><b>Uw ${r2(g.Uw)} W/m²K</b> ${g.Uw<=g.limite?"— conforme ai limiti zona "+c.zona:"— oltre il limite zona "+c.zona}</td></tr>
-        ${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).length?`<tr><td>Inclusi</td><td>${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.zanzariera?"Zanzariera":"",it.posa?"Posa in opera":""].filter(Boolean).join(", ")}</td></tr>`:""}
+        ${g.garage ? "" : `<tr><td>Vetro</td><td>${esc(g.V.nome)}, canalina ${CANALINE[it.canalina].nome.toLowerCase()} (Ug ${g.V.ug.toFixed(1)})</td></tr>
+        <tr><td>Prestazione</td><td><b>Uw ${r2(g.Uw)} W/m²K</b> ${g.Uw<=g.limite?"— conforme ai limiti zona "+c.zona:"— oltre il limite zona "+c.zona}</td></tr>`}
+        ${it.tapparella && !g.garage ? `<tr><td>Tapparella</td><td>${esc(OSC().telo[it.tapparella]?.nome||"")}, ${({cinghia:"comando a cinghia",manovella:"comando a manovella",motore:"motorizzata"})[it.tappComando]||""}, cassonetto ${it.cassH} mm</td></tr>` : ""}
+        ${it.zanzariera && !g.garage ? `<tr><td>Zanzariera</td><td>${esc(OSC().zanz[it.zanzTipo]?.nome||"")}</td></tr>` : ""}
+        ${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.posa?"Posa in opera":""].filter(Boolean).length?`<tr><td>Inclusi</td><td>${[it.ribalta&&g.sashes.some(s=>s.ribalta)?"Anta-ribalta":"",it.soglia?"Soglia ribassata":"",it.posa?"Posa in opera":""].filter(Boolean).join(", ")}</td></tr>`:""}
         ${(it.extra||[]).length?`<tr><td>Accessori</td><td>${it.extra.map(x=>esc(x.nome)+" ("+fmtQ(x.q,x.um)+")").join(", ")}</td></tr>`:""}
         ${it.note?`<tr><td>Note</td><td>${esc(it.note)}</td></tr>`:""}
       </tbody></table></div></div>`;
@@ -1378,11 +1396,10 @@ function renderPreventivo(){
   const lattHtml = (P.latt||[]).length ? `<div class="quote-item" style="grid-template-columns:1fr"><div><div style="display:flex;justify-content:space-between;gap:10px"><h2>Lattoneria</h2><b class="num">${eur(LTT.vendita)}</b></div>
     <table style="margin-top:6px"><tbody>${P.latt.map(x => { const c = calcoloLatt(x); return `<tr><td>${esc(x.nome)}<div class="muted">${esc(c.M.nome)} ${x.spess} mm, ${esc(x.colore)} · sviluppo ${c.svil} mm${x.posa?" · posa inclusa":""}</div></td><td class="right num">${x.qta} × ${r2(x.lung/1000)} m</td><td class="right num">${eur(c.vendita)}</td></tr>`; }).join("")}</tbody></table></div></div>` : "";
   const sconto = imp*(+p.sconto||0)/100, netto=imp-sconto, iva=netto*(+p.iva||0)/100;
+  const A = AZ(), scad = c.data && A.validita ? new Date(new Date(c.data).getTime() + A.validita*864e5).toLocaleDateString("it-IT") : "";
   $("#preventivo").innerHTML = `
-    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px">
-      <div><h2 style="font-size:20px">Preventivo serramenti</h2><div class="muted">N. ${esc(c.numero)} del ${c.data?new Date(c.data).toLocaleDateString("it-IT"):""}</div></div>
-      <div class="right"><b>${esc(c.cliente)||"<span class='muted'>Cliente</span>"}</b><div>${esc(c.indirizzo)}</div><div>${c.cantiere?"Cantiere: "+esc(c.cantiere):""}</div><div>${esc(c.telefono)}</div></div>
-    </div>
+    <div class="prev-top">${intestazioneAZ()}<div class="prev-num"><span>PREVENTIVO</span><b>N. ${esc(c.numero)}</b><div>del ${c.data?new Date(c.data).toLocaleDateString("it-IT"):""}</div>${scad ? `<div class="muted">valido fino al ${scad}</div>` : ""}</div></div>
+    <div class="prev-cli"><div><span>Spett.le</span><b>${esc(c.cliente)||"<span class='muted'>Cliente</span>"}</b><div>${esc(c.indirizzo)}</div><div>${esc(c.telefono)}</div></div>${c.cantiere ? `<div><span>Cantiere</span><b>${esc(c.cantiere)}</b></div>` : ""}</div>
     ${P.foto?.src && P.foto.items.length ? `<div style="padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid"><h2 style="margin-bottom:8px">La vostra casa con i nuovi serramenti</h2><img id="prev-foto" alt="Simulazione dei nuovi serramenti sulla casa" style="width:100%;border-radius:8px;background:var(--surface-2);min-height:120px"></div>` : ""}
     ${items || (lattHtml ? "" : "<p class='muted'>Nessuna posizione.</p>")}${lattHtml}
     <table class="totals" style="margin-top:14px"><tbody>
@@ -1392,7 +1409,9 @@ function renderPreventivo(){
       <tr class="grand"><td>Totale</td><td class="right num">${eur(netto+iva)}</td></tr>
     </tbody></table>
     ${c.note?`<p style="margin-top:16px;white-space:pre-wrap">${esc(c.note)}</p>`:""}
-    <p class="muted" style="margin-top:16px;font-size:12px">Misure in mm, esterno telaio, disegni in vista interna. Valori Uw calcolati secondo UNI EN ISO 10077-1 con i dati dichiarati dei componenti; i valori certificati sono quelli della dichiarazione di prestazione del produttore. Limiti Uw secondo DM 6 agosto 2020. Misure da verificare con rilievo in cantiere.</p>`;
+    <div class="prev-cond">${[["Pagamento",A.pagamento],["Consegna",A.consegna],["Garanzia",A.garanzia],["Coordinate bancarie",A.iban],["Condizioni",A.condizioni]].filter(x => x[1]).map(([k,v]) => `<div><b>${k}</b><span>${esc(v)}</span></div>`).join("")}</div>
+    ${A.firma ? `<div class="prev-firma"><div><span>Luogo e data</span></div><div><span>Per accettazione — firma del cliente</span></div></div>` : ""}
+    <p class="muted prev-nota">Misure in mm, esterno telaio, disegni in vista interna. Valori Uw calcolati secondo UNI EN ISO 10077-1 con i dati dichiarati dei componenti; i valori certificati sono quelli della dichiarazione di prestazione del produttore. Limiti Uw secondo DM 6 agosto 2020. Misure da verificare con rilievo in cantiere.</p>`;
 }
 
 /* =========================================================================
@@ -2500,7 +2519,7 @@ async function creaRender(it){
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,25,20,.28)"); cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
     // firma discreta in basso
     cx.font = `${Math.round(W/90)}px system-ui,sans-serif`; cx.fillStyle = "rgba(255,255,255,.85)"; cx.textAlign = "right";
-    cx.fillText(`${it.pos} · ${TIPI[it.tipo].nome} ${it.L}×${it.H} mm · Euroceramiche`, W - W/60, H - W/60);
+    cx.fillText(`${it.pos} · ${TIPI[it.tipo].nome} ${it.L}×${it.H} mm · ${AZ().nome || "SerraLab"}`, W - W/60, H - W/60);
     m._png = acc.toDataURL("image/png");
     const sm = document.createElement("canvas"); sm.width = 1400; sm.height = Math.round(1400*H/W); sm.getContext("2d").drawImage(acc, 0, 0, sm.width, sm.height);
     m._jpg = sm.toDataURL("image/jpeg", .86);
@@ -3015,9 +3034,9 @@ const LS_ULT = "serramenti.ultimo";
 const DB = {
   db:null,
   open(){ return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => {
-    const r = indexedDB.open("serramenti", 2);
+    const r = indexedDB.open("serramenti", 3);
     r.onupgradeneeded = () => { const d = r.result;
-      ["cantieri","articoli","documenti"].forEach(n => { if(!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath:"id" }); }); };
+      ["cantieri","articoli","documenti","config"].forEach(n => { if(!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath:"id" }); }); };
     r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error); }); },
   st(nome){ const D = this; return { all:() => D.tx("readonly", s => s.getAll(), nome), put:o => D.tx("readwrite", s => s.put(o), nome), del:id => D.tx("readwrite", s => s.delete(id), nome),
     putMany:l => D.tx("readwrite", s => { l.forEach(o => s.put(o)); }, nome) }; },
@@ -3185,7 +3204,7 @@ $("#cant-lista").addEventListener("click", async e => {
   }
   if(act==="elimina"){
     if(!confirm(`Eliminare definitivamente il cantiere ${p.commessa.numero}${p.commessa.cliente?" – "+p.commessa.cliente:""}?\n\nPlanimetria, serramenti e documenti verranno cancellati da questo computer.`)) return;
-    await DB.del(id);
+    await DB.del(id); segnaEliminato(id);
     if(aperto && P.id===id){ aperto = false; P = nuovoProgetto(); sel = null; localStorage.removeItem(LS_ULT); statoSalv(""); }
     renderCantieri(); aggiornaTesta();
   }
@@ -3348,7 +3367,7 @@ const fogliaAnte = it => {
   }
 };
 function simboloPianta(m, it, on, sw=1.3){
-  const w = Math.max(20, it.L/10), s = m.s || 30, hw = w/2, hs = s/2, l = m.lato || 1, col = on ? "#1f5c99" : "#2a3038";
+  const w = Math.max(20, it.L/10), s = m.s || 30, hw = w/2, hs = s/2, l = m.lato || 1, col = on ? "#e2700f" : "#2a3038";
   const ns = 'vector-effect="non-scaling-stroke"';
   let g = `<g class="pl-mk" data-mk="${m.id}" transform="translate(${r2(m.x)} ${r2(m.y)}) rotate(${r2(m.ang)})">
     <rect x="${-hw}" y="${-hs-.6}" width="${w}" height="${s+1.2}" fill="#fff"/>
@@ -3357,7 +3376,7 @@ function simboloPianta(m, it, on, sw=1.3){
   const yb = l*hs;
   fogliaAnte(it).forEach(a => {
     const xa = -hw + a.f0*w, xb = -hw + a.f1*w, r = xb - xa, hx = a.cern ? xb : xa, d = a.cern ? -1 : 1;
-    g += `<path d="M${hx} ${yb} L${hx} ${yb + l*r} A${r} ${r} 0 0 ${d*l>0?0:1} ${hx + d*r} ${yb}" fill="${on?"rgba(31,92,153,.06)":"rgba(42,48,56,.035)"}" stroke="${col}" stroke-width="${sw*.6}" stroke-dasharray="4 3" ${ns}/>`;
+    g += `<path d="M${hx} ${yb} L${hx} ${yb + l*r} A${r} ${r} 0 0 ${d*l>0?0:1} ${hx + d*r} ${yb}" fill="${on?"rgba(226,112,15,.06)":"rgba(42,48,56,.035)"}" stroke="${col}" stroke-width="${sw*.6}" stroke-dasharray="4 3" ${ns}/>`;
   });
   if(it.tipo==="scomparsa"){   // cassonetto nel muro accanto al vano
     const dx = it.apertura==="sx" ? -1 : 1;
@@ -3374,12 +3393,12 @@ function disegnaDati(){
   const pi = piano(), S = PV.selez, sotto = pianoSotto(pi);
   $("#pl-dati").innerHTML =
     (sotto && PV.guida!==false ? `<g opacity=".55" pointer-events="none">${sotto.muri.map(m => `<line x1="${m.a[0]}" y1="${m.a[1]}" x2="${m.b[0]}" y2="${m.b[1]}" stroke="#c4cad1" stroke-width="${m.s}" stroke-linecap="square"/><line x1="${m.a[0]}" y1="${m.a[1]}" x2="${m.b[0]}" y2="${m.b[1]}" stroke="#7d8894" stroke-width="${Math.max(1.5, 2/PV.k)}" stroke-dasharray="${8/PV.k} ${5/PV.k}"/>`).join("")}</g>` : "") +
-    pi.muri.map(m => `<line data-muro="${m.id}" x1="${m.a[0]}" y1="${m.a[1]}" x2="${m.b[0]}" y2="${m.b[1]}" stroke="${S?.tipo==="muro" && S.id===m.id ? "#1f5c99" : "#323941"}" stroke-width="${m.s}" stroke-linecap="square"/>`).join("") +
+    pi.muri.map(m => `<line data-muro="${m.id}" x1="${m.a[0]}" y1="${m.a[1]}" x2="${m.b[0]}" y2="${m.b[1]}" stroke="${S?.tipo==="muro" && S.id===m.id ? "#e2700f" : "#323941"}" stroke-width="${m.s}" stroke-linecap="square"/>`).join("") +
     pi.mk.map(m => simboloPianta(m, itemById(m.it), S?.tipo==="mk" && S.id===m.id)).join("");
 }
 function etichetta(x, y, it, on, fs=11.5){
   const w = fs*6.6, h = fs*2.8;
-  return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${fs*.4}" fill="${on?"#1f5c99":"#fff"}" stroke="${on?"#1f5c99":"#8e98a3"}" stroke-width="${fs*.09}"/>
+  return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${fs*.4}" fill="${on?"#e2700f":"#fff"}" stroke="${on?"#e2700f":"#8e98a3"}" stroke-width="${fs*.09}"/>
     <text x="${x}" y="${y-fs*.18}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${on?"#fff":"#15191e"}">${esc(it.pos)}${(+it.qta||1)>1?` <tspan font-weight="500" fill="${on?"#cfe0f3":"#6f7883"}">×${it.qta}</tspan>`:""}</text>
     <text x="${x}" y="${y+fs*.95}" text-anchor="middle" font-size="${fs*.85}" fill="${on?"#dbe7f5":"#56606b"}">${it.L}×${it.H}</text>`;
 }
@@ -3394,17 +3413,17 @@ function disegnaUI(){
     h += `<text x="${x}" y="${y}" font-size="10.5" fill="#6f7883" text-anchor="middle" dominant-baseline="middle" transform="rotate(${ang} ${x} ${y})">${cm(L)}</text>`;
   });
   pi.testi.forEach(t => { const [x, y] = aSchermo(t.x, t.y), on = S?.tipo==="testo" && S.id===t.id;
-    h += `<text data-testo="${t.id}" x="${x}" y="${y}" font-size="12.5" font-weight="650" letter-spacing=".06em" fill="${on?"#1f5c99":"#47505b"}" text-anchor="middle" dominant-baseline="middle" style="cursor:move${on?";text-decoration:underline":""}">${esc(t.t.toUpperCase())}</text>`; });
+    h += `<text data-testo="${t.id}" x="${x}" y="${y}" font-size="12.5" font-weight="650" letter-spacing=".06em" fill="${on?"#e2700f":"#47505b"}" text-anchor="middle" dominant-baseline="middle" style="cursor:move${on?";text-decoration:underline":""}">${esc(t.t.toUpperCase())}</text>`; });
   pi.mk.forEach(m => { const it = itemById(m.it); if(!it) return;
     const a = m.ang*Math.PI/180, nx = -Math.sin(a), ny = Math.cos(a), l = m.lato || 1, [cx, cy] = aSchermo(m.x, m.y);
     const off = m.s/2*k + 26, x = cx - l*nx*off, y = cy - l*ny*off, on = S?.tipo==="mk" && S.id===m.id;
-    h += `<g data-mk="${m.id}" class="pl-mk"><line x1="${cx - l*nx*m.s/2*k}" y1="${cy - l*ny*m.s/2*k}" x2="${x}" y2="${y}" stroke="${on?"#1f5c99":"#8e98a3"}" stroke-width="1"/>${etichetta(x, y, it, on)}</g>`; });
+    h += `<g data-mk="${m.id}" class="pl-mk"><line x1="${cx - l*nx*m.s/2*k}" y1="${cy - l*ny*m.s/2*k}" x2="${x}" y2="${y}" stroke="${on?"#e2700f":"#8e98a3"}" stroke-width="1"/>${etichetta(x, y, it, on)}</g>`; });
   if((PV.tool==="serr"||PV.tool==="porta") && PV.ghost){ const G = PV.ghost, it = PV.pend && itemById(PV.pend), w = (it ? it.L : PV.tool==="porta" ? 800 : 1200)/10;
     const [x, y] = aSchermo(G.x, G.y);
-    h += `<g transform="translate(${x} ${y}) rotate(${G.ang})" opacity=".75"><rect x="${-w/2*k}" y="${-G.s/2*k}" width="${w*k}" height="${G.s*k}" fill="rgba(31,92,153,.18)" stroke="#1f5c99" stroke-width="1.5" stroke-dasharray="${G.libero?"4 3":"0"}"/></g>`; }
+    h += `<g transform="translate(${x} ${y}) rotate(${G.ang})" opacity=".75"><rect x="${-w/2*k}" y="${-G.s/2*k}" width="${w*k}" height="${G.s*k}" fill="rgba(226,112,15,.18)" stroke="#e2700f" stroke-width="1.5" stroke-dasharray="${G.libero?"4 3":"0"}"/></g>`; }
   if(PV.tool==="muro" && PV.draw){ const D = PV.draw, [x1, y1] = aSchermo(...D.last), [x2, y2] = aSchermo(...D.cur), L = Math.hypot(D.cur[0]-D.last[0], D.cur[1]-D.last[1]);
-    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(31,92,153,.35)" stroke-width="${Math.max(2, PV.spess*k)}" stroke-linecap="square"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f5c99" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <circle cx="${x1}" cy="${y1}" r="4" fill="#1f5c99"/><g transform="translate(${x2+14} ${y2-14})"><rect x="0" y="-11" width="${PV.buf ? 92 : 62}" height="22" rx="4" fill="#1f5c99"/><text x="8" y="4" font-size="12" font-weight="600" fill="#fff">${PV.buf ? "→ "+PV.buf+" cm" : cm(L)+" cm"}</text></g>`; }
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(226,112,15,.35)" stroke-width="${Math.max(2, PV.spess*k)}" stroke-linecap="square"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e2700f" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <circle cx="${x1}" cy="${y1}" r="4" fill="#e2700f"/><g transform="translate(${x2+14} ${y2-14})"><rect x="0" y="-11" width="${PV.buf ? 92 : 62}" height="22" rx="4" fill="#e2700f"/><text x="8" y="4" font-size="12" font-weight="600" fill="#fff">${PV.buf ? "→ "+PV.buf+" cm" : cm(L)+" cm"}</text></g>`; }
   if(PV.tool==="scala" && PV.cal){ const [x1, y1] = aSchermo(...PV.cal.a), [x2, y2] = aSchermo(...PV.cal.b);
     h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b42318" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="4" fill="#b42318"/><circle cx="${x2}" cy="${y2}" r="4" fill="#b42318"/>`; }
   $("#pl-ui").innerHTML = h;
@@ -4296,7 +4315,7 @@ function svgSezioneEdit(p){
   let s = `<svg viewBox="${vb.join(" ")}" class="latt-big" role="img" aria-label="Sezione ${esc(p.nome)} modificabile">`;
   p.l.forEach((l, i) => { const a = pts[i], b = pts[i+1];
     s += `<line class="ls ${LE.sel===i ? "sel" : ""}" data-s="${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-width="${sw*7}" stroke-linecap="round"/>`; });
-  s += `<polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="#1f5c99" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`;
+  s += `<polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="#e2700f" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`;
   pts.slice(1).forEach((q, i) => { const a = pts[i], mx = (a[0]+q[0])/2, my = (a[1]+q[1])/2, dx = q[0]-a[0], dy = q[1]-a[1], d = Math.hypot(dx,dy)||1, nx = -dy/d, ny = dx/d;
     s += `<text x="${mx + nx*fs*1.1}" y="${my + ny*fs*1.1}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="${LE.sel===i ? "#b5532f" : "#7a3a20"}" font-weight="600" pointer-events="none">${p.l[i]}</text>`; });
   const nrm = (a, b) => { const dx = b[0]-a[0], dy = b[1]-a[1], d = Math.hypot(dx, dy)||1; return [-dy/d, dx/d]; };
@@ -4304,7 +4323,7 @@ function svgSezioneEdit(p){
     const n1 = nrm(pts[i], q), n2 = nrm(q, pts[i+2]); let ox = -(n1[0]+n2[0]), oy = -(n1[1]+n2[1]); const d = Math.hypot(ox, oy);
     if(d < .2){ const dx = q[0]-pts[i][0], dy = q[1]-pts[i][1], dd = Math.hypot(dx,dy)||1; ox = dx/dd; oy = dy/dd; } else { ox /= d; oy /= d; }
     s += `<text x="${q[0] + ox*hr*2.6}" y="${q[1] + oy*hr*2.6}" font-size="${fs*.75}" text-anchor="middle" dominant-baseline="middle" fill="#3d4650" pointer-events="none">${Math.abs(+p.a[i]||0)}°</text>`; });
-  s += `<circle cx="0" cy="0" r="${hr*1.1}" fill="#fff" stroke="#1f5c99" stroke-width="${sw*.6}" class="lh" data-v="0"><title>Inizio: trascinate per ruotare tutto il profilo</title></circle>`;
+  s += `<circle cx="0" cy="0" r="${hr*1.1}" fill="#fff" stroke="#e2700f" stroke-width="${sw*.6}" class="lh" data-v="0"><title>Inizio: trascinate per ruotare tutto il profilo</title></circle>`;
   pts.slice(1).forEach((q, i) => { s += `<circle class="lh ${LE.drag?.k===i+1 ? "on" : ""}" data-v="${i+1}" cx="${q[0]}" cy="${q[1]}" r="${hr}" stroke-width="${sw*.6}"><title>Trascinate: lunghezza e angolo · rotellina: piega ±5°</title></circle>`; });
   return s + `</svg>`;
 }
@@ -4315,12 +4334,12 @@ function svgSezione(p, opt={}){
   const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - Math.min(...xs) + 2*pad, hh = Math.max(...ys) - Math.min(...ys) + 2*pad;
   const fs = Math.max(w, hh) / (opt.mini ? 9 : 26), sw = Math.max(w, hh)/(opt.mini ? 40 : 110);
   let s = `<svg viewBox="${x0} ${y0} ${w} ${hh}" class="${opt.mini ? "latt-mini" : "latt-big"}" role="img" aria-label="Sezione ${esc(p.nome)}">
-    <polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="${opt.mini ? "#3a4450" : "#1f5c99"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    <polyline points="${pts.map(q => q.join(",")).join(" ")}" fill="none" stroke="${opt.mini ? "#3a4450" : "#e2700f"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
   if(!opt.mini){
     pts.slice(1).forEach((q, i) => { const a = pts[i], mx = (a[0]+q[0])/2, my = (a[1]+q[1])/2, dx = q[0]-a[0], dy = q[1]-a[1], d = Math.hypot(dx,dy)||1, nx = -dy/d, ny = dx/d;
       s += `<text x="${mx + nx*fs*1.1}" y="${my + ny*fs*1.1}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="#b5532f" font-weight="600">${i+1}·${p.l[i]}</text>`; });
-    pts.slice(1, -1).forEach((q, i) => { if(+p.a[i]) s += `<circle cx="${q[0]}" cy="${q[1]}" r="${sw*1.4}" fill="#1f5c99"/><text x="${q[0]}" y="${q[1] - fs*1.1}" font-size="${fs*.8}" text-anchor="middle" fill="#56606b">${Math.abs(p.a[i])}°</text>`; });
-    s += `<circle cx="0" cy="0" r="${sw*1.6}" fill="#fff" stroke="#1f5c99" stroke-width="${sw*.6}"/>`;
+    pts.slice(1, -1).forEach((q, i) => { if(+p.a[i]) s += `<circle cx="${q[0]}" cy="${q[1]}" r="${sw*1.4}" fill="#e2700f"/><text x="${q[0]}" y="${q[1] - fs*1.1}" font-size="${fs*.8}" text-anchor="middle" fill="#56606b">${Math.abs(p.a[i])}°</text>`; });
+    s += `<circle cx="0" cy="0" r="${sw*1.6}" fill="#fff" stroke="#e2700f" stroke-width="${sw*.6}"/>`;
   }
   return s + `</svg>`;
 }
@@ -4542,9 +4561,165 @@ $("#btn-off-stampa").onclick = () => { document.querySelectorAll("#officina deta
 /* =========================================================================
    NAVIGAZIONE E STAMPA
    ========================================================================= */
-const VISTE = { home:"Situazione", cantieri:"Cantieri", commessa:"Dati cantiere", pianta:"Planimetria", wiz:"Configuratore", editor:"Disegno tecnico", taglio:"Distinta di taglio", materiali:"Vetri e accessori", ordini:"Costi e ordini", preventivo:"Preventivo", listino:"Listino e sistemi", catalogo:"Cataloghi prodotti", lattoneria:"Lattoneria", officina:"Officina" };
-const RENDER = { home:renderHome, cantieri:renderCantieri, pianta:renderPianta, ordini:renderOrdini, wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino, catalogo:renderCatalogo, lattoneria:renderLattoneria, officina:renderOfficina };
-let vista = "cantieri"; const GLOBALI = ["home","cantieri","listino","catalogo"];
+const VISTE = { azienda:"Azienda e backup", guida:"Guida", home:"Situazione", cantieri:"Cantieri", commessa:"Dati cantiere", pianta:"Planimetria", wiz:"Configuratore", editor:"Disegno tecnico", taglio:"Distinta di taglio", materiali:"Vetri e accessori", ordini:"Costi e ordini", preventivo:"Preventivo", listino:"Listino e sistemi", catalogo:"Cataloghi prodotti", lattoneria:"Lattoneria", officina:"Officina" };
+const RENDER = { azienda:renderAzienda, guida:renderGuida, home:renderHome, cantieri:renderCantieri, pianta:renderPianta, ordini:renderOrdini, wiz:renderWiz, editor:renderAll, commessa:renderCommessa, taglio:renderTaglio, materiali:renderMateriali, preventivo:renderPreventivo, listino:renderListino, catalogo:renderCatalogo, lattoneria:renderLattoneria, officina:renderOfficina };
+let vista = "cantieri"; const GLOBALI = ["home","cantieri","listino","catalogo","azienda","guida"];
+/* ===== AZIENDA: dati per preventivi e documenti, backup completo ===== */
+const LS_AZ = "serralab.azienda", LS_BK = "serralab.ultimoBackup";
+const DEFAULT_AZ = { nome:"Euroceramiche", indirizzo:"", piva:"", telefono:"", email:"", sito:"", iban:"", logo:"",
+  validita:30, pagamento:"40% alla conferma d'ordine, saldo a fine lavori", consegna:"6–8 settimane dalla conferma e dal rilievo definitivo",
+  garanzia:"10 anni sui profili, 5 anni su vetrocamera e ferramenta, secondo le condizioni del produttore", condizioni:"Prezzi IVA esclusa salvo diversa indicazione. Opere murarie, smaltimento dei vecchi serramenti e ponteggi esclusi se non indicati.", firma:true };
+let _az = null;
+function AZ(){ return _az ||= Object.assign({}, DEFAULT_AZ, loadLS(LS_AZ) || {}); }
+function salvaAZ(){ localStorage.setItem(LS_AZ, JSON.stringify(AZ())); localStorage.setItem("serralab.aziendaAgg", Date.now()); aggiornaMarchio(); }
+function aggiornaMarchio(){ const b = $("#brand-az"); if(b) b.textContent = "Serramenti · " + (AZ().nome || "la vostra azienda"); }
+function intestazioneAZ(){
+  const a = AZ(), r = [a.indirizzo, a.piva ? "P.IVA "+a.piva : "", [a.telefono, a.email].filter(Boolean).join(" · "), a.sito].filter(Boolean);
+  return `<div class="az-head">${a.logo ? `<img src="${a.logo}" alt="Logo ${esc(a.nome)}">` : `<div class="az-logo0">${esc((a.nome||"S").slice(0,1))}</div>`}<div><b>${esc(a.nome || "La vostra azienda")}</b>${r.map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
+}
+async function renderAzienda(){
+  const a = AZ(), bk = +localStorage.getItem(LS_BK) || 0;
+  const f = (k, l, ph="", tipo="text") => `<div><label>${l}</label><input data-az="${k}" type="${tipo}" value="${esc(a[k] ?? "")}" placeholder="${esc(ph)}"></div>`;
+  const t = (k, l) => `<div class="full"><label>${l}</label><textarea data-az="${k}" rows="2">${esc(a[k] ?? "")}</textarea></div>`;
+  let nC = 0, nA = 0; try{ nC = (await DB.all()).filter(p => !p.libero).length; nA = (await DB.st("articoli").all()).length; }catch{}
+  $("#azienda-pg").innerHTML = `
+    <div class="page-head"><div><h1>Azienda e backup</h1><p>I vostri dati compaiono sui preventivi. Il backup salva tutto il lavoro in un solo file.</p></div></div>
+    <div class="card"><h2>Dati dell'azienda</h2><p class="muted" style="margin:4px 0 12px">Compaiono nell'intestazione del preventivo e sulle immagini scaricate.</p>
+      <div style="display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start">
+        <div class="logo-box">${a.logo ? `<img src="${a.logo}" alt="Logo">` : `<span>Nessun logo</span>`}
+          <button class="btn btn--sm" data-azlogo="carica">${a.logo ? "Cambia logo" : "Carica logo"}</button>${a.logo ? `<button class="btn btn--sm btn--ghost" data-azlogo="togli">Togli</button>` : ""}<input type="file" id="az-logo" accept="image/*" hidden></div>
+        <div class="fields">${f("nome","Ragione sociale","Euroceramiche s.r.l.")}${f("piva","Partita IVA","01234567890")}${f("indirizzo","Indirizzo","Via …, CAP Città (PR)")}${f("telefono","Telefono")}${f("email","Email","", "email")}${f("sito","Sito web")}${f("iban","IBAN per i pagamenti")}</div>
+      </div></div>
+    <div class="card"><h2>Condizioni sul preventivo</h2><div class="fields" style="margin-top:10px">
+      ${f("validita","Validità dell'offerta (giorni)","30","number")}${f("consegna","Tempi di consegna")}${t("pagamento","Pagamento")}${t("garanzia","Garanzia")}${t("condizioni","Altre condizioni")}
+      <label class="check full"><input type="checkbox" data-az="firma" ${a.firma?"checked":""}> Spazio per la firma del cliente («per accettazione»)</label></div></div>
+    ${boxSync()}
+    <div class="card"><h2>Backup di tutto il lavoro</h2>
+      <p class="muted" style="margin:4px 0 12px">Un solo file con tutti i cantieri (${nC}), il listino, i cataloghi (${nA} articoli) e i dati dell'azienda. Conservatelo su una chiavetta o nel cloud: serve se cambiate computer, se il browser viene ripulito o per passare il lavoro all'iPad.</p>
+      <div class="alert ${!bk ? "warn" : Date.now()-bk > 14*864e5 ? "warn" : "ok"}" style="margin-bottom:12px">${bk ? `Ultimo backup: ${quando(bk)}.` : "Non avete ancora fatto nessun backup."}${!bk || Date.now()-bk > 14*864e5 ? " Fatene uno adesso." : ""}</div>
+      <div class="actions"><button class="btn btn--accent" data-bk="scarica">Scarica backup completo</button><button class="btn" data-bk="ripristina">Ripristina da un backup…</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Il ripristino aggiunge i cantieri del file a quelli che ci sono già; quelli con lo stesso codice vengono sostituiti dalla versione del backup.</p></div>`;
+}
+document.addEventListener("input", e => { const k = e.target.dataset?.az; if(!k) return; AZ()[k] = e.target.type==="checkbox" ? e.target.checked : e.target.type==="number" ? +e.target.value : e.target.value; salvaAZ(); });
+document.addEventListener("change", async e => {
+  if(e.target.dataset?.az && e.target.type==="checkbox"){ AZ()[e.target.dataset.az] = e.target.checked; salvaAZ(); }
+  if(e.target.id==="az-logo"){ const f = e.target.files[0]; if(!f) return;
+    const img = new Image(); img.src = URL.createObjectURL(f); await img.decode().catch(()=>{});
+    const sc = Math.min(1, 480/Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); AZ().logo = c.toDataURL("image/png"); salvaAZ(); renderAzienda(); toast("Logo salvato: compare sui preventivi"); }
+  if(e.target.id==="bk-file"){ const f = e.target.files[0]; e.target.value = ""; if(f) ripristinaBackup(f); }
+});
+document.addEventListener("click", e => {
+  const l = e.target.closest("[data-azlogo]")?.dataset.azlogo; if(l==="carica") $("#az-logo").click(); if(l==="togli"){ AZ().logo = ""; salvaAZ(); renderAzienda(); }
+  const b = e.target.closest("[data-bk]")?.dataset.bk; if(b==="scarica") scaricaBackup(); if(b==="ripristina") $("#bk-file").click();
+});
+async function scaricaBackup(){
+  if(aperto) await salvaOra();
+  const dati = await pacchettoDati();
+  const d = new Date(), nome = `SerraLab-backup-${d.toISOString().slice(0,10)}.json`;
+  download(nome, JSON.stringify(dati), "application/json");
+  localStorage.setItem(LS_BK, Date.now()); toast(`Backup scaricato: ${dati.cantieri.length} cantieri`); if(vista==="azienda") renderAzienda();
+}
+async function ripristinaBackup(f){
+  let d; try{ d = JSON.parse(await f.text()); }catch{ return alert("Il file non si legge: non è un backup di SerraLab."); }
+  if(d.tipo!=="serralab-backup") return alert("Questo file non è un backup completo di SerraLab. Per un singolo cantiere usate «Importa da file…» nella pagina Cantieri.");
+  if(!confirm(`Ripristinare il backup del ${new Date(d.creato).toLocaleString("it-IT")}${d.dispositivo ? " ("+d.dispositivo+")" : ""}?\n\n${d.cantieri?.length||0} cantieri, ${d.articoli?.length||0} articoli di catalogo, listino e dati azienda.\nDi ogni cantiere si tiene la versione più recente.`)) return;
+  const r = await unisciDati(d, true);
+  toast(`Backup ripristinato: ${r.nuovi} cantieri nuovi, ${r.agg} aggiornati`); show("home");
+}
+/* ===== SINCRONIZZAZIONE TRA DISPOSITIVI (in locale, tramite una cartella condivisa) =====
+   Ogni dispositivo scrive il proprio file «SerraLab-<dispositivo>.json» nella cartella e legge quelli degli altri.
+   Di ogni cantiere si tiene la versione modificata più di recente; le eliminazioni passano agli altri dispositivi. */
+const LS_DEV = "serralab.dispositivo", LS_ELIM = "serralab.eliminati", LS_SYNC = "serralab.ultimaSync";
+function nomeDispositivo(){ let n = localStorage.getItem(LS_DEV); if(!n){ n = /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "iPad" : /iPhone/.test(navigator.userAgent) ? "iPhone" : "Computer"; n += "-" + Math.random().toString(36).slice(2,6); localStorage.setItem(LS_DEV, n); } return n; }
+function eliminati(){ return loadLS(LS_ELIM) || {}; }
+function segnaEliminato(id){ const e = eliminati(); e[id] = Date.now(); localStorage.setItem(LS_ELIM, JSON.stringify(e)); }
+async function pacchettoDati(){
+  if(aperto) await salvaOra();
+  return { tipo:"serralab-backup", versione:2, creato:new Date().toISOString(), dispositivo:nomeDispositivo(),
+    azienda:AZ(), aziendaAgg:+localStorage.getItem("serralab.aziendaAgg")||0, listino, listinoAgg:+localStorage.getItem("serralab.listinoAgg")||0,
+    eliminati:eliminati(), cantieri:await DB.all(), articoli:await DB.st("articoli").all(), documenti:await DB.st("documenti").all() };
+}
+async function unisciDati(d, forzaImpostazioni=false){
+  const r = { nuovi:0, agg:0, tolti:0 }, elLoc = eliminati(), elRem = d.eliminati || {};
+  for(const [id, t] of Object.entries(elRem)){ const loc = await DB.get(id); if(loc && (loc.agg||0) <= t){ await DB.del(id); r.tolti++; if(aperto && P.id===id){ aperto = false; P = nuovoProgetto(); sel = null; } } if(!elLoc[id] || elLoc[id] < t) elLoc[id] = t; }
+  localStorage.setItem(LS_ELIM, JSON.stringify(elLoc));
+  for(const p of d.cantieri || []){
+    if(elLoc[p.id] && elLoc[p.id] >= (p.agg||0)) continue;
+    const loc = await DB.get(p.id);
+    if(!loc){ await DB.put(p); r.nuovi++; }
+    else if((p.agg||0) > (loc.agg||0)){ await DB.put(p); r.agg++; if(aperto && P.id===p.id){ P = normalizza(p); } }
+  }
+  if(d.articoli?.length){ const loc = new Map((await DB.st("articoli").all()).map(a => [a.id, a])); const su = d.articoli.filter(a => !loc.has(a.id) || (a.agg||0) > (loc.get(a.id).agg||0)); if(su.length) await DB.st("articoli").putMany(su); }
+  if(d.documenti?.length){ const loc = new Set((await DB.st("documenti").all()).map(x => x.id)); const su = d.documenti.filter(x => !loc.has(x.id)); if(su.length) await DB.st("documenti").putMany(su); }
+  if(d.listino && (forzaImpostazioni && !d.listinoAgg || (d.listinoAgg||0) > (+localStorage.getItem("serralab.listinoAgg")||0))){ listino = d.listino; localStorage.setItem(LS_LIST, JSON.stringify(listino)); localStorage.setItem("serralab.listinoAgg", d.listinoAgg || Date.now()); }
+  if(d.azienda && (forzaImpostazioni && !d.aziendaAgg || (d.aziendaAgg||0) > (+localStorage.getItem("serralab.aziendaAgg")||0))){ _az = Object.assign({}, DEFAULT_AZ, d.azienda); localStorage.setItem(LS_AZ, JSON.stringify(_az)); localStorage.setItem("serralab.aziendaAgg", d.aziendaAgg || Date.now()); aggiornaMarchio(); }
+  await caricaCatalogo();
+  return r;
+}
+const SYNC = { dir:null, perm:"", busy:false, t:null };
+const puoCartella = () => "showDirectoryPicker" in window;
+async function cfg(id, v){ if(v===undefined) return (await DB.st("config").all()).find(x => x.id===id)?.v; return DB.st("config").put({ id, v }); }
+async function initSync(){ if(!puoCartella()) return; try{ SYNC.dir = await cfg("cartellaSync"); if(SYNC.dir) SYNC.perm = await SYNC.dir.queryPermission({ mode:"readwrite" }); }catch{ SYNC.dir = null; }
+  if(SYNC.perm==="granted") sincronizza(true); }
+async function scegliCartella(){
+  try{ const d = await showDirectoryPicker({ id:"serralab", mode:"readwrite" }); SYNC.dir = d; SYNC.perm = "granted"; await cfg("cartellaSync", d); await sincronizza(); }
+  catch(e){ if(e.name!=="AbortError") alert("Non riesco a usare questa cartella: " + e.message); }
+}
+async function sincronizza(silenzioso=false){
+  if(!SYNC.dir || SYNC.busy) return; SYNC.busy = true;
+  try{
+    if(SYNC.perm!=="granted"){ SYNC.perm = await SYNC.dir.requestPermission({ mode:"readwrite" }); if(SYNC.perm!=="granted") throw new Error("permesso negato"); }
+    const mio = `SerraLab-${nomeDispositivo()}.json`, tot = { nuovi:0, agg:0, tolti:0 }; let altri = 0;
+    for await (const [nome, h] of SYNC.dir.entries()){
+      if(h.kind!=="file" || !/^SerraLab-.+\.json$/.test(nome) || nome===mio) continue;
+      try{ const d = JSON.parse(await (await h.getFile()).text()); if(d.tipo!=="serralab-backup") continue; altri++; const r = await unisciDati(d); tot.nuovi += r.nuovi; tot.agg += r.agg; tot.tolti += r.tolti; }catch{}
+    }
+    const fh = await SYNC.dir.getFileHandle(mio, { create:true }), w = await fh.createWritable();
+    await w.write(JSON.stringify(await pacchettoDati())); await w.close();
+    localStorage.setItem(LS_SYNC, Date.now()); localStorage.setItem(LS_BK, Date.now());
+    const cambi = tot.nuovi + tot.agg + tot.tolti;
+    if(!silenzioso || cambi) toast(cambi ? `Sincronizzato: ${tot.nuovi} nuovi, ${tot.agg} aggiornati${tot.tolti ? `, ${tot.tolti} eliminati` : ""}` : altri ? "Sincronizzato: tutto già allineato" : "Salvato nella cartella. Gli altri dispositivi lo prenderanno da lì.");
+    if(cambi && ["home","cantieri"].includes(vista)) RENDER[vista]();
+  }catch(e){ if(!silenzioso) alert("Sincronizzazione non riuscita: " + e.message); }
+  SYNC.busy = false; if(vista==="azienda") renderAzienda();
+}
+// sul computer: ogni 2 minuti e quando si lascia la finestra
+setInterval(() => { if(SYNC.dir && SYNC.perm==="granted" && !document.hidden) sincronizza(true); }, 120000);
+addEventListener("visibilitychange", () => { if(document.hidden && SYNC.dir && SYNC.perm==="granted") sincronizza(true); });
+// su iPad (e dove la cartella non si può collegare): file da scambiare
+async function scaricaPerSync(){ const d = await pacchettoDati(); download(`SerraLab-${nomeDispositivo()}.json`, JSON.stringify(d), "application/json"); localStorage.setItem(LS_SYNC, Date.now()); localStorage.setItem(LS_BK, Date.now()); toast("File salvato: mettetelo nella cartella condivisa"); }
+async function leggiPerSync(files){ const tot = { nuovi:0, agg:0, tolti:0 };
+  for(const f of files){ try{ const d = JSON.parse(await f.text()); if(d.tipo!=="serralab-backup") continue; if(d.dispositivo===nomeDispositivo()) continue; const r = await unisciDati(d); tot.nuovi += r.nuovi; tot.agg += r.agg; tot.tolti += r.tolti; }catch{} }
+  toast(`Presi dagli altri dispositivi: ${tot.nuovi} nuovi, ${tot.agg} aggiornati${tot.tolti ? `, ${tot.tolti} eliminati` : ""}`); if(vista==="azienda") renderAzienda(); }
+function boxSync(){
+  const ult = +localStorage.getItem(LS_SYNC) || 0;
+  return `<div class="card"><h2>Collegamento tra dispositivi</h2>
+    <p class="muted" style="margin:4px 0 12px">Computer e iPad lavorano sugli stessi cantieri passando da una <b>cartella condivisa</b> che già usate: iCloud Drive, OneDrive, Google Drive, Dropbox, una cartella di rete o anche una chiavetta. Nessun server: i dati restano vostri. Di ogni cantiere vince la versione modificata più di recente.</p>
+    <div class="alert ${ult ? "ok" : "warn"}" style="margin-bottom:12px">Questo dispositivo si chiama <b>${esc(nomeDispositivo())}</b>. ${ult ? "Ultima sincronizzazione: "+quando(ult)+"." : "Non ancora sincronizzato."}</div>
+    ${puoCartella() ? `<div class="actions">${SYNC.dir ? `<button class="btn btn--accent" data-sync="ora">Sincronizza adesso</button><button class="btn" data-sync="cartella">Cambia cartella</button><span class="muted" style="font-size:12.5px">Cartella collegata: <b>${esc(SYNC.dir.name)}</b> · si sincronizza da sola ogni 2 minuti</span>` : `<button class="btn btn--accent" data-sync="cartella">Scegli la cartella condivisa…</button>`}</div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Scegliete per esempio la cartella «SerraLab» dentro OneDrive o iCloud Drive. Ogni dispositivo ci scrive il suo file; il computer li legge da solo.</p>`
+    : `<ol style="margin:0 0 12px 18px;font-size:13px;line-height:1.6"><li><b>Prendi dagli altri</b>: aprite la cartella condivisa (iCloud Drive, OneDrive…) e selezionate i file «SerraLab-…json» degli altri dispositivi.</li><li><b>Manda il mio</b>: salva il file di questo dispositivo; mettetelo nella stessa cartella (sostituendo quello vecchio).</li></ol>
+      <div class="actions"><button class="btn btn--accent" data-sync="prendi">Prendi dagli altri…</button><button class="btn" data-sync="manda">Manda il mio</button><input type="file" id="sync-file" accept=".json,application/json" multiple hidden></div>`}
+    <p style="font-size:12px;margin-top:10px" class="muted">Nome del dispositivo: <input data-dev style="width:200px;display:inline-block;padding:3px 6px" value="${esc(nomeDispositivo())}"></p></div>`;
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-sync]")?.dataset.sync; if(!a) return;
+  if(a==="cartella") scegliCartella(); if(a==="ora") sincronizza(); if(a==="manda") scaricaPerSync(); if(a==="prendi") $("#sync-file").click(); });
+document.addEventListener("change", e => { if(e.target.id==="sync-file"){ const f = [...e.target.files]; e.target.value = ""; if(f.length) leggiPerSync(f); }
+  if(e.target.matches?.("[data-dev]")){ const v = e.target.value.trim().replace(/[^\w-]+/g, "-"); if(v) localStorage.setItem(LS_DEV, v); renderAzienda(); } });
+function renderGuida(){
+  const sez = (t, h) => `<details class="card guida" ${t.startsWith("1")?"open":""}><summary><h2>${t}</h2></summary><div>${h}</div></details>`;
+  $("#guida-pg").innerHTML = `<div class="page-head"><div><h1>Guida</h1><p>Come si usa SerraLab, passo per passo.</p></div></div>
+  ${sez("1 · Prima di cominciare", `<ol><li>In <b>Azienda e backup</b> inserite ragione sociale, logo e condizioni: compaiono sui preventivi.</li><li>In <b>Listino e sistemi</b> mettete i vostri prezzi d'acquisto e il ricarico. I valori di partenza sono solo di esempio.</li><li>In <b>Cataloghi prodotti</b> caricate i listini Excel o CSV dei rivenditori: gli articoli si salvano con codici e prezzi.</li></ol>`)}
+  ${sez("2 · Un cantiere dall'inizio alla fine", `<ol><li><b>Cantieri › + Nuovo cantiere</b>, poi <b>Dati cantiere</b>: cliente, indirizzo, zona climatica.</li><li><b>Planimetria</b>: disegnate i muri (o caricate la pianta del geometra) e posizionate i serramenti. Con <b>+</b> aggiungete i piani: il perimetro si copia da quello sotto.</li><li><b>Configuratore</b>: per ogni serramento misure, vetri, accessori (tapparella, zanzariera), colore. Il programma calcola vetri, fermavetri e prezzo.</li><li><b>Render</b>: vista 2D, 3D e <b>Avvia render</b> per l'immagine realistica. <b>Sulla foto</b>: i serramenti sulla foto della casa del cliente.</li><li><b>Preventivo</b>: stampatelo o salvatelo in PDF e mandatelo al cliente. Cambiate lo stato del cantiere in «Preventivo inviato».</li></ol>`)}
+  ${sez("3 · Produzione e ordini", `<ul><li><b>Costi e ordini</b>: l'elenco del materiale da ordinare a ogni rivenditore, con i costi e il margine.</li><li><b>Distinta di taglio</b> e <b>Officina</b>: le misure dei profili da tagliare e i passaggi di assemblaggio.</li><li><b>Vetri e accessori</b>: misure dei vetri interi da ordinare e dei fermavetri.</li><li><b>Lattoneria</b>: disegnate i profili trascinando i punti con il mouse; rotella per i gradi, doppio clic per aggiungere una piega.</li></ul>`)}
+  ${sez("4 · Progettare senza cantiere", `<p><b>Progetta subito</b> apre un progetto libero per provare serramenti e lattoneria. Quando serve, <b>Salva come cantiere</b> lo trasforma in un cantiere vero; <b>Sposta in…</b> manda un singolo serramento in un cantiere esistente.</p>`)}
+  ${sez("5 · Backup e cambio di computer", `<ul><li>Tutto si salva da solo <b>su questo computer</b>, nel browser. Nessun dato va in rete.</li><li>Ogni settimana fate <b>Azienda e backup › Scarica backup completo</b> e tenete il file su una chiavetta o nel cloud.</li><li>Su un altro computer o sull'iPad: aprite SerraLab e fate <b>Ripristina da un backup</b>.</li><li>Non cancellate i dati di navigazione del browser senza aver fatto prima il backup.</li></ul>`)}
+  ${sez("6 · Computer e iPad insieme", `<ol><li>Create una cartella «SerraLab» in iCloud Drive, OneDrive, Google Drive o Dropbox (quella che già usate su tutti e due).</li><li>Sul computer: <b>Azienda e backup › Scegli la cartella condivisa</b>. Da lì in poi si sincronizza da solo.</li><li>Sull'iPad: <b>Prendi dagli altri</b> quando iniziate a lavorare (scegliete i file del computer nella cartella) e <b>Manda il mio</b> quando finite (salvatelo nella stessa cartella).</li><li>Se lo stesso cantiere è stato modificato su due dispositivi, vince la modifica più recente: lavorate un cantiere alla volta su un dispositivo solo.</li></ol>`)}
+  ${sez("7 · Sull'iPad", `<ol><li>Aprite SerraLab in Safari (da un indirizzo web o con a-Shell e <code>python3 avvia.py</code>).</li><li><b>Condividi › Aggiungi alla schermata Home</b>.</li><li>Da quel momento si apre dall'icona, anche senza internet. I cantieri dell'iPad restano sull'iPad: per portarli altrove usate il backup.</li></ol>`)}
+  ${sez("8 · Da controllare sempre", `<ul><li>Misure in mm, esterno telaio; i disegni sono in vista interna.</li><li>Prima di tagliare, verificate le misure con il rilievo e le tabelle del vostro sistema di profili: le detrazioni predefinite sono indicative.</li><li>I valori Uw sono calcolati (UNI EN ISO 10077-1): per le pratiche valgono quelli dichiarati dal produttore.</li></ul>`)}`;
+}
+
 /* ===== SITUAZIONE: cruscotto di tutti i cantieri ===== */
 let DASH = { anno:new Date().getFullYear(), conf:false };
 const MESI = ["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
@@ -4577,6 +4752,7 @@ async function renderHome(){
   box.innerHTML = `
     <div class="page-head no-print" style="margin-bottom:12px"><div><h1>Situazione</h1><p>Andamento di preventivi e lavori di tutti i cantieri salvati.</p></div>
       <div class="actions"><button class="btn btn--sm" data-dash="cantieri">Elenco cantieri</button><button class="btn btn--sm btn--accent" data-dash="nuovo">+ Nuovo cantiere</button></div></div>
+    ${(() => { const bk = +localStorage.getItem(LS_BK) || 0; return tutti.length && (!bk || Date.now()-bk > 14*864e5) ? `<div class="alert warn no-print" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><span>${bk ? `L'ultimo backup è del ${new Date(bk).toLocaleDateString("it-IT")}.` : "Non avete ancora fatto un backup."} Tutto il lavoro è solo su questo dispositivo: salvatene una copia.</span><button class="btn btn--sm btn--accent" data-bk="scarica">Scarica backup</button></div>` : ""; })()}
     <div class="dash-top">
       <div class="anno"><label>Anno</label><select id="dash-anno">${anni.map(a => `<option ${a===anno?"selected":""}>${a}</option>`).join("")}</select>
         <p class="muted" style="font-size:11.5px;margin:8px 0 0">${lista.length} cantieri · ${somma(lista,pz)} pezzi</p></div>
@@ -4645,7 +4821,7 @@ function aggiornaTesta(){
   $("#btn-libero").setAttribute("aria-selected", !!(aperto && P.libero && !GLOBALI.includes(vista)));
   $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : P.libero ? `<b>Progetto libero</b><i>/</i><b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
   $("#btn-save").hidden = glob;
-  document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "SerraLab — Euroceramiche";
+  document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "SerraLab — " + (AZ().nome || "Serramenti");
 }
 document.querySelector(".tabs").addEventListener("click", e=>{ const t=e.target.closest(".tab"); if(t && !t.disabled && t.dataset.view) show(t.dataset.view); });
 /* PROGETTO LIBERO: un'area di lavoro sempre pronta, senza dati del cliente.
@@ -4721,6 +4897,7 @@ async function avvio(){
   }catch(e){ console.error(e); }
   const ult = lista.find(p => p.id===localStorage.getItem(LS_ULT));
   if(ult){ P = normalizza(ult); sel = P.items[0]?.id; aperto = true; }
+  aggiornaMarchio(); initSync();
   show("home");
 }
 avvio();
