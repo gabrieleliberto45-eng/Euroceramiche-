@@ -177,7 +177,7 @@ html:not(.js) .stanza { display: none; }
 @media (max-width: 860px) {
   .cubo-linee path, .esa > svg path { stroke-width: .42; }
   .apertura-testo { padding-bottom: calc(var(--mbar-h) + 24px); }
-  .apertura .velo { background: linear-gradient(to top, rgb(12 33 28 / .96) 8%, rgb(12 33 28 / .74) 42%, rgb(12 33 28 / .5) 60%, rgb(12 33 28 / .08) 78%, rgb(12 33 28 / .5) 100%); }
+  .apertura .velo { background: linear-gradient(to top, rgb(12 33 28 / .96) 8%, rgb(12 33 28 / .76) 42%, rgb(12 33 28 / .58) 62%, rgb(12 33 28 / .1) 80%, rgb(12 33 28 / .5) 100%); }
   .apertura-riga { grid-template-columns: 1fr; gap: 22px; }
   .didascalia { min-width: 0; font-size: .95rem; }
   .fx .manifesto { left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: calc(var(--mbar-h) + 22px); transform: none; }
@@ -322,10 +322,11 @@ html:not(.js) .abbina-nota p { grid-area: auto; opacity: 1; }
 .page-foto, .page-foto img, .page-head .cubi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .page-foto { z-index: -1; overflow: hidden; }
 .page-head .cubi { z-index: -1; }
-.page-foto .velo { background: linear-gradient(to top, rgb(12 33 28 / .95) 12%, rgb(12 33 28 / .7) 48%, rgb(12 33 28 / .2) 82%, rgb(12 33 28 / .5)); }
+.page-foto .velo { background: linear-gradient(to top, rgb(12 33 28 / .95) 12%, rgb(12 33 28 / .74) 46%, rgb(12 33 28 / .6) 66%, rgb(12 33 28 / .24) 86%, rgb(12 33 28 / .55)); }
+@media (min-width: 861px) { .page-foto .velo::after, .apertura .velo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 90% at 12% 62%, rgb(12 33 28 / .56), rgb(12 33 28 / .4) 45%, transparent); } }
 .page-head h1 { max-width: 15ch; font-size: clamp(2.6rem, 6.2vw, 5.8rem); }
 .page-head .lead { margin-top: 24px; color: var(--calacatta); }
-.crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; font-size: .95rem; color: var(--salvia); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; font-size: .95rem; color: var(--calacatta); }
 .crumbs a { text-underline-offset: 4px; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(48px, 9vw, 150px); align-items: center; }

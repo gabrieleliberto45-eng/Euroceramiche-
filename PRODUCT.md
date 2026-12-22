@@ -41,46 +41,38 @@ Parliamo come un consulente esperto: diretto, cordiale, senza superlativi vuoti.
 Il registro è il **voi** di cortesia per i testi generali, il **tu** solo nei
 pulsanti brevi ("Scrivici su WhatsApp").
 
-## Direzione visiva (versione attuale, 24/10/2026)
+## Direzione visiva (versione attuale, dicembre 2026)
 
-Rifacimento del **sito originale** euroceramiche-niscemi.it migliorato con la skill
-UI/UX Pro Max (vedi `design-system/euroceramiche/`). Le versioni precedenti sono in `archivio/`.
+Tutto nasce dal **cubo del marchio**: ripetuto diventa un pavimento a cubi (esagoni a tre
+facce), e quel modulo torna in ogni grafica: dissolvenze a tessere, foto a esagono, cubo 3D
+dei prodotti, stanza degli abbinamenti, sfondo del modulo. Le versioni precedenti sono in `archivio/`.
 
-- **Identità dell'originale mantenuta**: bianco e nero, logo a cubo, motto "progettare
-  insieme", titoli che alternano sottile e **grassetto**, quadrato nero sfalsato dietro le foto.
-- **Stile** (skill): Minimalism & Swiss Style, fondo bianco caldo, accento oro preso dalle
-  stelle del logo. Angoli vivi.
-- **Struttura**: le stesse pagine dell'originale (Home, Chi siamo, Arredo bagno, Pavimenti e
-  rivestimenti, Sanitari e rubinetteria, Servizi, Contatti) + privacy.
-- **Migliorie principali**: testo dell'hero su pannello pieno invece che sopra la foto;
-  carosello con frecce, contatore e pausa; modulo preventivo vero (prima il riquadro era
-  vuoto) in ogni pagina; marchi leggibili in testo; pulsanti grandi; orari con stato
-  "aperto ora"; WhatsApp e barra azioni su mobile; niente banner cookie (nessun cookie di terze parti).
+- **Palette dai materiali**: verde Alpi (#0c211c, #14362e, #1f4a3f), Calacatta (#f0ece4),
+  travertino (#e3dbcd, #d3c8b5), ottone (#cfa968 sul scuro, #76571f sul chiaro), salvia (#a9bdb1).
+  Mai bianco puro come fondo; l'ottone solo per accenti e azione principale.
+- **Caratteri**: Marcellus per i titoli, Hanken Grotesk per i testi (self-hosted).
+- **Struttura**: Home, Chi siamo, Arredo bagno, Pavimenti e rivestimenti, Sanitari e
+  rubinetteria, Servizi, Contatti + privacy.
+- **Scene della home**: foto che ruotano da sole e si chiudono nel cubo; cubo 3D dei prodotti;
+  "Dal disegno alla casa" (il disegno diventa foto); "Trovate l'abbinamento giusto" (4 palette
+  di materiali, la scelta passa nel messaggio del preventivo).
 
 ## Principi di interazione (motion)
 
-- Lento e misurato: rivelazioni a sipario delle foto (clip-path + leggero
-  zoom che si assesta), titoli che salgono parola per parola, testo del
-  manifesto che si "accende" leggendo, parallasse leggera.
-- Apertura cinematografica: "viaggio" di 4 scene bloccato durante lo scroll; la
-  foto fa zoom in avanti, si scurisce, e la scena successiva entra da una
-  "porta" che si apre fino a tutto schermo; indicatore di avanzamento laterale. Solo transform e clip-path: fluido anche su iPhone.
-- Galleria "Ambienti" orizzontale bloccata durante lo scroll (su mobile diventa
-  uno scorrimento a scatto).
-- Header trasparente sulla foto, solido dopo; si nasconde scendendo e riappare
-  salendo.
-- Hover solo su dispositivi con puntatore fine; feedback alla pressione discreto.
-- `prefers-reduced-motion` rispettato ovunque.
+- Ingresso: cubo, EUROCERAMICHE, "progettiamo insieme", poi dissolvenza a cubi. Una volta per
+  visita; si salta con un tocco.
+- Lo scroll guida le scene bloccate; tra una sezione e l'altra le tessere del nuovo colore
+  coprono il vecchio. Mai testo che dipende dall'animazione per essere letto.
+- Solo canvas 2D, transform e opacity. Si disegna soltanto la parte visibile.
+- Con movimento ridotto, telefono in orizzontale o senza JavaScript la pagina è ferma e completa.
 
 ## Vincoli tecnici
 
-- Un solo `index.html` con CSS e JS inline, nessuna dipendenza, nessun build.
-- HTML < 30 KB compressi; foto in WebP con `srcset` e caricamento lazy (~850 KB totali, scaricate solo quando servono); nessun cookie di terze parti
-  → nessun banner cookie necessario.
-- Accessibilità: contrasto AA, focus visibile, target touch ≥ 44 px,
-  form con etichette ed errori leggibili dagli screen reader.
-- SEO locale: dati strutturati `HomeGoodsStore`, titolo e description con
-  "Niscemi", orari e indirizzo in chiaro.
+- HTML statico generato da `tools/build.py`; CSS e JS comuni; nessuna dipendenza.
+- Foto in WebP con caricamento lazy; nessun cookie di terze parti, quindi nessun banner.
+- Accessibilità: contrasto AA, focus visibile, target touch ≥ 44 px, form con etichette ed
+  errori leggibili dagli screen reader.
+- SEO locale: dati strutturati `HomeGoodsStore`, titoli e description con "Niscemi".
 
 ## Dati reali (fonte: sito attuale euroceramiche-niscemi.it, ottobre 2026)
 

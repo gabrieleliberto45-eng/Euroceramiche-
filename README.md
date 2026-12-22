@@ -1,8 +1,7 @@
 # Euroceramiche Niscemi — sito web
 
-Nuova versione del sito **euroceramiche-niscemi.it**: stessa struttura e stessa identità
-(bianco e nero, logo a cubo, motto "progettare insieme"), migliorata con la skill
-**UI/UX Pro Max** (`.claude/skills/ui-ux-pro-max`). Testi riscritti da zero; dal vecchio
+Nuova versione del sito **euroceramiche-niscemi.it**: stesse pagine, logo a cubo e
+motto "progettare insieme", con una veste nuova costruita sul cubo del marchio (vedi `PRODUCT.md`). Testi riscritti da zero; dal vecchio
 sito sono presi solo i dati (contatti, servizi, categorie, marchi).
 
 ## Struttura
@@ -18,8 +17,9 @@ contatti.html                 Contatti, orari, indicazioni
 privacy.html                  Informativa privacy (da far verificare)
 assets/css/site.css           stile comune
 assets/js/site.js             script comune + CONFIG (contatti, WhatsApp)
-assets/img, assets/fonts      foto (stock Pexels, provvisorie) e carattere self-hosted
+assets/img, assets/fonts      foto (stock Pexels, provvisorie), materiali e caratteri self-hosted
 tools/build.py                genera tutte le pagine (header, footer e modulo condivisi)
+tools/materiali.py            genera i materiali disegnati e il disegno del bagno (numpy, scipy, Pillow)
 design-system/euroceramiche/  sistema di design della skill + decisioni applicate
 archivio/                     versioni precedenti (scura cinematografica, chiara)
 ```
@@ -30,6 +30,7 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
 - Contatti e numero WhatsApp: blocco `CONFIG` in `assets/js/site.js`.
 - Orari: tabella in `contatti()` dentro `tools/build.py` (formato `HH:MM-HH:MM`).
 - Foto: sostituire i file in `assets/img/` mantenendo gli stessi nomi.
+  Se cambia `bagno.webp`, rilanciare `python3 tools/materiali.py` per rifare il disegno.
 
 ## Prima di pubblicare
 

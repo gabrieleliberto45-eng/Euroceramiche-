@@ -1,15 +1,12 @@
 # Decisioni sul sistema di design (rispetto a MASTER.md)
 
-MASTER.md è l'output grezzo della skill UI/UX Pro Max. Sul sito sono state applicate queste scelte:
+MASTER.md è l'output grezzo della skill UI/UX Pro Max. Sul sito valgono queste scelte
+(ridisegno di dicembre 2026, dettagli in `PRODUCT.md`):
 
-- **Stile**: Minimalism & Swiss Style — adottato.
-- **Colori**: fondo caldo (#faf7f3) e accento oro adottati, ma come oro si usa quello delle
-  stelle del logo Euroceramiche (#a87b2d, #85601f per il testo piccolo) e il nero (#111) resta
-  il colore principale, come nel sito originale.
-- **Tipografia**: Cinzel / Josefin Sans **non** adottati (troppo distanti dall'identità del
-  marchio). Si usa Hanken Grotesk con titoli che alternano peso sottile e grassetto, come
-  nell'originale.
-- **Motion**: stagger standard 300–450 ms adottato in CSS (senza GSAP), con prefers-reduced-motion.
-- **Regole UX applicate**: carosello con frecce, pausa e stop su hover/focus; testo dell'hero su
-  pannello pieno (contrasto); etichette visibili e validazione all'uscita dal campo; target touch
-  ≥ 44 px; header fisso con scroll-padding.
+- **Colori**: non adottati quelli di MASTER.md. La palette viene dai materiali venduti: verde
+  Alpi, Calacatta, travertino, ottone, salvia (variabili in testa a `assets/css/site.css`).
+- **Tipografia**: Marcellus (titoli) e Hanken Grotesk (testi) al posto di Cinzel / Josefin Sans.
+- **Forma**: esagono e cubo del marchio al posto dei riquadri; angoli dei pulsanti appena smussati.
+- **Motion**: scene legate allo scroll in canvas 2D, senza librerie; ferme con prefers-reduced-motion.
+- **Regole UX applicate**: etichette visibili e validazione all'uscita dal campo; target touch
+  ≥ 44 px; header fisso con scroll-padding; velo scuro sotto i testi sopra le foto.
