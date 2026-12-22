@@ -156,3 +156,4 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-28 (per il 29/11, foto NASA) Il tramonto blu su Marte (Curiosity, 2015).
 - [x] 2026-11-29 (per il 3/12, foto NASA) Io, luna di Giove: oltre 400 vulcani attivi, riscaldamento mareale.
 - [x] 2026-11-30 (per il 5/12) L'Uomo di Altamura: Neanderthal nella grotta di Lamalunga, scoperto nel 1993, DNA estratto nel 2015.
+- [x] 2026-12-22 (per il 25/12, Piper, foto NASA) James Webb lanciato il 25/12/2021: 10 miliardi, 48 g d'oro, 344 punti critici.

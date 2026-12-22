@@ -80,7 +80,9 @@ e va comunicato all'utente in una riga nel riepilogo.
   YouTube 16:00 → 22/12 Quanti ANNI avresti su Marte (uuid 2261937098688316039), 23/12 prima FOTO di un BUCO NERO (3528993378821818244),
   24/12 Quanto in ALTO salteresti sulla Luna (6135201368823058310). TikTok 18:00 → 24/12 Marte anni (390445747751373895),
   25/12 buco nero (-3324728449334755139), 26/12 salto (-727972080993417205). Il 21/12 YouTube è rimasto vuoto.
-- **Prossimo giorno YouTube libero: 25/12** (TikTok: 27/12). Storico: Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
+- 22/12 (routine, voce Piper, 0 crediti, saldo 0,15): Webb, il regalo di NATALE da 10 miliardi → YouTube 25/12 16:00 (uuid -7014194893161280461),
+  TikTok 25/12 18:00 (5703875023059763241); per farlo uscire a Natale, il buco nero su TikTok è spostato dal 25/12 al 27/12 (stesso uuid).
+- **Prossimo giorno YouTube libero: 26/12** (TikTok: 28/12). Storico: Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
   Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12. 14/12: produzione saltata (coda 15-20/12), 0 crediti. 15/12: saltata (coda 16-20/12), 0 crediti. 16/12: NON prodotto lo Short del 21/12: saldo Higgsfield 0,15 (serve ricarica, regola: sopra 10). 17/12: saltata di nuovo, saldo 0,15. 18/12: saltata, saldo 0,15. 19/12: saltata, saldo 0,15. 20/12: saltata, saldo 0,15 (da domani 21/12 YouTube senza Short). 21/12: saltata, saldo 0,15.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
