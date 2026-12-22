@@ -98,8 +98,8 @@ def head(title, desc, extra=''):
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Marcellus"; src: url(assets/fonts/marcellus.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face {{ font-family: "Hanken Grotesk"; src: url(assets/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }}
+@font-face {{ font-family: "Marcellus"; src: url(assets/fonts/marcellus.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }}
 </style>
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
