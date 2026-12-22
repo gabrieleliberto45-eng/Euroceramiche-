@@ -23,17 +23,17 @@ VIDEOS = [
   S("Tu usciresti a fare un giro? Sì o no?", "as17-148-22727", ("SÌ o NO?", "nei commenti"), **GL)]),
  # F: volume Giove ~1.300 Terre, Sole ~1,3 milioni (NASA)
  dict(id="d1228", song="output012.mp3", shots=[
-  S("Quante Terre entrano dentro Giove?", "x", ("QUANTE", "TERRE in GIOVE?"), cmp=[("PIA04866", 860, "", 540, 860), ("as17-148-22727", 78, "TERRA", 170, 480 + 640)]),
+  S("Quante Terre entrano dentro Giove?", "x", ("QUANTE", "TERRE in GIOVE?"), cmp=[("PIA04866", 740, "", 630, 880), ("as17-148-22727", 82, "TERRA", 120, 880)]),
   S("Dieci? Cento?", "c:d1228", ("10? 100?",)),
   S("No. Circa {milletrecento|1.300}.", "c:d1228", ("1300", "Terre intere"), count=(0, 1300, "#"), z=(1.2, 1.35)),
   S("La sola Macchia Rossa è più grande del nostro pianeta.", "PIA21775", ("1 TEMPESTA", "più grande della Terra")),
-  S("Ma vicino al Sole, Giove è una pallina.", "x", ("GIOVE", "vicino al SOLE"), cmp=[("GSFC_20171208_Archive_e000920", 900, "", 540, 880), ("PIA04866", 92, "GIOVE", 170, 1130)]),
+  S("Ma vicino al Sole, Giove è una pallina.", "x", ("GIOVE", "vicino al SOLE"), cmp=[("GSFC_20171208_Archive_e000920", 800, "", 650, 880), ("PIA04866", 78, "GIOVE", 120, 880)]),
   S("E dentro il Sole, di Terre, ne entrano {un milione e trecentomila|1.300.000}.", "GSFC_20171208_Archive_e000920", ("1300000", "Terre nel Sole"), count=(1300, 1300000, "#"), fit=1.3, z=(1.0, 1.2)),
   S("Ti senti piccolo? Dimmelo con una parola.", "eso_mw", ("NOI", "siamo qui"), z=(1.3, 1.0))]),
  # F: rotazione 1.670 km/h equatore x cos(42) = ~1.240; orbita 107.000 km/h (29,8 km/s); Sole nella galassia ~800.000 km/h
  dict(id="d1229", song="output005.mp3", shots=[
   S("Pensi di essere fermo? Sbagliato.", "c:d1229", ("SEI FERMO?", "no!")),
-  S("In questo istante l'Italia gira a circa {milleduecento|1.200} chilometri orari.", "iss072e000922", ("1200", "km/h: l'Italia gira"), count=(0, 1200, "#"), fx=.5, z=(1.0, 1.2)),
+  S("In questo istante l'Italia gira a circa {milleduecento|1.200} chilometri orari.", "iss065e045974", ("1200", "km/h: l'Italia gira"), count=(0, 1200, "#"), crop=(.2, .1, .85, 1), fit=1.2, z=(1.0, 1.15)),
   S("E la Terra corre attorno al Sole a {centosettemila|107.000}.", "as17-148-22727", ("107000", "km/h attorno al Sole"), count=(1200, 107000, "#"), **GL),
   S("Da quando è iniziato questo video, hai già fatto quasi trecento chilometri.", "c:d1229", ("300 KM", "dall'inizio del video"), z=(1.1, 1.3)),
   S("Ma non è finita: tutto il Sistema Solare gira nella galassia a {ottocentomila|800.000}.", "eso_mw", ("800000", "km/h nella galassia"), count=(107000, 800000, "#"), z=(1.0, 1.35)),
@@ -43,10 +43,10 @@ VIDEOS = [
  dict(id="d1230", song="output012.mp3", shots=[
   S("Nel {duemilaventisei|2026} quattro persone sono andate più lontano di chiunque altro.", "art002e021007", ("4 PERSONE", "più lontane di tutti"), fx=.5, z=(1.0, 1.2)),
   S("Più di {quattrocentoseimila|406.000} chilometri dalla Terra.", "art002e015231", ("406000", "km dalla Terra"), count=(0, 406000, "#"), fx=.5, z=(1.35, 1.1)),
-  S("Hanno battuto il record dell'Apollo {tredici|13}, che resisteva dal {millenovecentosettanta|1970}.", "as13-62-8929", ("RECORD", "dopo 56 anni")),
+  S("Hanno battuto il record dell'Apollo {tredici|13}, che resisteva dal {millenovecentosettanta|1970}.", "c:d1230", ("RECORD", "dopo 56 anni")),
   S("Dietro la Luna sono rimasti soli: nessun contatto con la Terra.", "art002e021169", ("SILENZIO", "dietro la Luna"), fx=.75, z=(1.0, 1.25)),
   S("E questa foto è vera: laggiù ci siamo tutti noi.", "art002e021007", ("FOTO VERA", "quella è la Terra"), fx=.47, fy=.25, z=(1.9, 1.5)),
-  S("Dopo quasi dieci giorni, erano di nuovo a casa.", "JB5_0746", ("10 GIORNI", "e di nuovo a casa")),
+  S("Dopo quasi dieci giorni, erano di nuovo a casa.", "DSC_3427", ("10 GIORNI", "e di nuovo a casa")),
   S("Tu ci saliresti? Sì o no?", "art002e009567", ("SÌ o NO?", "nei commenti"), fx=.3)]),
  # F: ISS ~90 min/orbita, 16 albe al giorno, ~28.000 km/h; ora ufficiale UTC = Londra d'inverno
  dict(id="d1231", song="output008.mp3", shots=[
@@ -113,7 +113,7 @@ VIDEOS = [
   S("Il {sette gennaio|7 gennaio} {milleseicentodieci|1610}, a Padova, un uomo punta il cannocchiale su Giove.", "c:d0107", ("PADOVA", "7 gennaio 1610")),
   S("Accanto vede tre stelline. Qualche notte dopo, sono quattro.", "a:d0107b", ("3… 4", "strane stelline"), z=(2.6, 3.4), fx=.44, fy=.49),
   S("Ma si spostano insieme a Giove. Non sono stelle.", "PIA04866", ("NON SONO", "stelle"), **GL),
-  S("Sono le sue lune: Io, Europa, Ganimede, Callisto.", "PIA01299", ("4 LUNE", "di GIOVE"), per={}, fit=1.0),
+  S("Sono le sue lune: Io, Europa, Ganimede, Callisto.", ["PIA00600"] + ["PIA01299"] * 4, ("4 LUNE", "di GIOVE"), per={1: dict(crop=(.018, .15, .222, .83), fit=.9), 2: dict(crop=(.233, .2, .42, .78), fit=.8), 3: dict(crop=(.437, .06, .705, .94), fit=1.0), 4: dict(crop=(.711, .1, .98, .9), fit=.95)}),
   S("Per la prima volta si vede qualcosa che non gira attorno alla Terra.", "as17-148-22727", ("ADDIO", "centro dell'Universo"), **GL),
   S("Quell'uomo era Galileo. E quelle lune le vedi anche tu, con un binocolo.", "PIA00600", ("GALILEO", "ti basta un binocolo"), crop=(.03, .02, .97, .98), fx=.7),
   S("Le hai mai viste? Sì o no?", "PIA19048", ("SÌ o NO?", "nei commenti"), **GL)]),
@@ -155,7 +155,7 @@ VIDEOS = [
  dict(id="d0112", song="output008.mp3", shots=[
   S("Questa stella esploderà. E la vedremo anche di giorno.", "c:d0112", ("ESPLODERÀ", "e la vedremo")),
   S("Si chiama Betelgeuse. Questa è la sua superficie, fotografata davvero.", "eso_betalma", ("FOTO VERA", "BETELGEUSE"), fit=1.2, z=(1.0, 1.15)),
-  S("È così grande che, al posto del Sole, ingoierebbe la Terra e anche Marte.", "x", ("INGOIA", "Terra e Marte"), cmp=[("eso_betalma", 980, "BETELGEUSE", 540, 850), ("GSFC_20171208_Archive_e000920", 12, "SOLE", 160, 1120)]),
+  S("È così grande che, al posto del Sole, ingoierebbe la Terra e anche Marte.", "x", ("INGOIA", "Terra e Marte"), cmp=[("eso_betalma", 980, "BETELGEUSE", 540, 850), ("ring", 270, "TERRA", 540, 850), ("ring", 415, "MARTE", 540, 850)]),
   S("Stasera la trovi facilmente: è la stella arancione di Orione.", "c:d0112b", ("STASERA", "cercala in ORIONE")),
   S("Quando esploderà? Entro {centomila|100.000} anni. Per una stella, è domani.", "eso_betalma", ("100000", "o anche prima"), count=(0, 100000, "# ANNI"), fit=2.0, z=(1.0, 1.25)),
   S("Vorresti vederla? Sì o no?", "c:d0112", ("SÌ o NO?", "vorresti vederla"))]),
@@ -194,13 +194,13 @@ VIDEOS = [
   S("Con quella velocità, tu dove andresti?", "GSFC_20171208_Archive_e000920", ("E TU?", "dove andresti?"), **GL)]),
  # F: Viking 1, 25/7/1976, Cydonia, ~2 km; HiRISE 2007, PIA09654 (NASA)
  dict(id="d0117", song="output008.mp3", shots=[
-  S("Questa foto è vera. È una faccia, su Marte.", "PIA01141", ("FOTO VERA", "una FACCIA su MARTE"), crop=(.36, .14, .70, .56), z=(1.0, 1.2)),
+  S("Questa foto è vera. È una faccia, su Marte.", "PIA01141", ("FOTO VERA", "una FACCIA su MARTE"), crop=(.44, .07, .64, .55), z=(1.0, 1.2)),
   S("La scatta una sonda della NASA, nel {millenovecentosettantasei|1976}. È lunga due chilometri.", "PIA01141", ("1976", "sonda Viking 1"), z=(1.0, 1.25), fx=.55),
-  S("Occhi, naso, bocca. E c'è chi giura: l'hanno costruita gli alieni.", "PIA01141", ("ALIENI?", "in tanti ci credono"), crop=(.42, .20, .64, .50), z=(1.0, 1.25)),
+  S("Occhi, naso, bocca. E c'è chi giura: l'hanno costruita gli alieni.", "PIA01141", ("ALIENI?", "in tanti ci credono"), crop=(.465, .12, .615, .48), z=(1.0, 1.25)),
   S("Poi un'altra sonda la fotografa di nuovo, molto più da vicino.", "PIA00407", ("ANNI DOPO", "da vicino"), **GL),
   S("Eccola. È una collina.", "PIA09654", ("UNA COLLINA",), z=(1.0, 1.2), hit=True),
-  S("Era un gioco di ombre. E il tuo cervello, che vede facce ovunque.", ["PIA01141", "PIA09654"], ("OMBRE", "e il tuo cervello"), per={0: dict(crop=(.36, .14, .70, .56))}),
-  S("Tu ci avevi creduto? Sì o no?", "PIA01141", ("SÌ o NO?", "ci avevi creduto"), crop=(.36, .14, .70, .56))]),
+  S("Era un gioco di ombre. E il tuo cervello, che vede facce ovunque.", ["PIA01141", "PIA09654"], ("OMBRE", "e il tuo cervello"), per={0: dict(crop=(.44, .07, .64, .55))}),
+  S("Tu ci avevi creduto? Sì o no?", "PIA01141", ("SÌ o NO?", "ci avevi creduto"), crop=(.44, .07, .64, .55))]),
  # F: Apophis, venerdi' 13/4/2029, <32.000 km, ~340-375 m, visibile a occhio nudo in Europa, impatto escluso per almeno 100 anni (NASA/ESA)
  dict(id="d0118", song="output012.mp3", shots=[
   S("Venerdì {tredici aprile duemilaventinove|13 aprile 2029}, un asteroide sfiorerà la Terra.", "c:d0118", ("VENERDÌ 13", "aprile 2029")),
@@ -212,7 +212,7 @@ VIDEOS = [
   S("Con chi lo guarderesti? Taggalo qui sotto.", "c:d0118c", ("CON CHI", "lo guarderesti?"))]),
  # F: New Horizons 19/1/2006, ~58.000 km/h, orbita lunare in ~9 ore, Plutone 14/7/2015, ceneri di Tombaugh (NASA)
  dict(id="d0119", song="output005.mp3", shots=[
-  S("Quanto ci vuole per arrivare alla Luna? A questa sonda, nove ore.", "KSC-06pd0107", ("9 ORE", "fino alla LUNA"), fx=.62, z=(1.0, 1.25)),
+  S("Quanto ci vuole per arrivare alla Luna? A questa sonda, nove ore.", "a:d0119", ("9 ORE", "fino alla LUNA"), z=(1.0, 1.35), fy=.45),
   S("Agli astronauti dell'Apollo servirono tre giorni.", "as11-40-5903", ("3 GIORNI", "gli astronauti")),
   S("Il {diciannove gennaio duemilasei|19 gennaio 2006} New Horizons parte a {cinquantottomila|58.000} chilometri orari.", "KSC-06pd0068", ("58000", "km/h alla partenza"), count=(0, 58000, "#")),
   S("Supera la Luna, supera Giove. Eppure, per Plutone, servono nove anni e mezzo.", ["GSFC_20171208_Archive_e000868", "PIA04866", "PIA19952"], ("9 ANNI", "e mezzo"), **GL),
@@ -223,14 +223,14 @@ VIDEOS = [
   S("Sulla Luna ci sono {novantasei|96} sacchetti di bisogni umani.", "c:d0120", ("96", "di… sì, quella"), count=(80, 96, "# SACCHETTI")),
   S("Li hanno lasciati gli astronauti dell'Apollo, per ripartire più leggeri.", "as11-40-5903", ("LASCIATI LÌ", "dagli astronauti")),
   S("Ma non c'è solo quello: ci sono due palline da golf.", "c:d0120b", ("2 PALLINE", "da GOLF")),
-  S("E la foto della famiglia di un astronauta, appoggiata sulla polvere.", "as16-117-18825", ("UNA FOTO", "della famiglia Duke")),
+  S("E la foto della famiglia di un astronauta, appoggiata sulla polvere.", "a:d0120c", ("UNA FOTO", "della famiglia Duke")),
   S("Poi degli specchi, che usiamo ancora oggi per misurare quanto è lontana.", "as11-40-5948", ("SPECCHI", "usati ancora oggi"), fx=.45),
   S("Niente vento, niente pioggia: resteranno lì per milioni di anni.", "as16-113-18339", ("PER SEMPRE", "o quasi"), z=(1.0, 1.2)),
   S("Tu cosa lasceresti sulla Luna?", "GSFC_20171208_Archive_e000868", ("E TU?", "cosa lasceresti?"), **GL)]),
  # F: spaghettificazione; per buchi neri supermassicci le maree all'orizzonte sono deboli (NASA)
  dict(id="d0121", song="output005.mp3", shots=[
   S("Se cadessi in un buco nero, diventeresti uno spaghetto.", "c:d0121", ("SPAGHETTO", "in un BUCO NERO")),
-  S("Non è uno scherzo: gli scienziati la chiamano spaghettificazione.", "PIA22355", ("SI CHIAMA", "spaghettificazione"), fx=.35),
+  S("Non è uno scherzo: gli scienziati la chiamano spaghettificazione.", "PIA22355", ("SI CHIAMA", "spaghettificazione"), crop=(.12, .3, .72, 1), fit=1.15),
   S("I piedi verrebbero tirati molto più della testa. E tu ti allungheresti.", "c:d0121b", ("TI ALLUNGHI", "sempre di più")),
   S("Ma c'è un trucco: più il buco nero è grande, più è gentile.", "eso_bh", ("PIÙ GRANDE", "più gentile"), z=(1.3, 1.7)),
   S("In uno gigante passeresti il confine senza accorgertene.", "c:d0121", ("IL CONFINE", "non te ne accorgi"), z=(1.2, 1.6)),
@@ -261,4 +261,24 @@ VIDEOS = [
   S("Ci è passata una sola sonda: Voyager {due|2}, il {ventiquattro gennaio millenovecentottantasei|24 gennaio 1986}.", "PIA00346", ("24/1/1986", "Voyager 2"), fit=.9),
   S("Da allora non è più tornato nessuno.", "PIA18182", ("NESSUNO", "è più tornato"), **G2),
   S("Tu chi ci manderesti?", "c:d0124", ("CHI", "ci manderesti?"))]),
+ # ---- TEST ANIMATI (cartone 3D, tutte le scene sono clip con personaggi) ----
+ # F: luce del Sole 8 min 20 s; anche la gravita' viaggia alla velocita' della luce; superficie sotto zero in circa una settimana; vita chemiosintetica alle sorgenti idrotermali
+ dict(id="a01", song="output005.mp3", shots=[
+  S("E se il Sole sparisse, adesso?", "c:a01a", ("SENZA SOLE", "che succede?")),
+  S("Per otto minuti, non te ne accorgeresti.", "c:a01b", ("8 MINUTI", "tutto normale")),
+  S("Poi, buio. Di colpo.", "c:a01c", ("BUIO", "di colpo"), hit=True),
+  S("In una settimana, la Terra finirebbe sotto zero.", "c:a01d", ("SOTTO ZERO", "in una settimana"), col=(120, 225, 255)),
+  S("E senza la sua gravità, volerebbe via, dritta nello spazio.", "c:a01e", ("VIA!", "dritti nello spazio")),
+  S("Qualcuno però ce la farebbe: i batteri, vicino ai vulcani in fondo al mare.", "c:a01f", ("I BATTERI", "ce la fanno")),
+  S("Tu cosa faresti, in quegli otto minuti?", "c:a01g", ("E TU?", "cosa faresti?"))]),
+ # F: Mercurio 47,4 km/s = ~170.500 km/h; Venere giorno 243 gg > anno 225; Giove ~2,5 volte la massa degli altri pianeti insieme; Urano inclinato 98 gradi; Plutone pianeta nano dal 2006 (NASA)
+ dict(id="a02", song="output012.mp3", shots=[
+  S("E se i pianeti fossero persone?", "c:a02a", ("I PIANETI", "se fossero persone")),
+  S("Mercurio sarebbe quello sempre di corsa: {centosettantamila|170.000} chilometri orari.", "c:a02b", ("170000", "km/h: di corsa"), count=(0, 170000, "#")),
+  S("Venere, la lunatica: il suo giorno dura più del suo anno.", "c:a02c", ("VENERE", "la lunatica")),
+  S("Giove, il fratello maggiore: pesa più di tutti gli altri messi insieme.", "c:a02d", ("GIOVE", "il fratellone")),
+  S("Saturno, la diva, con gli anelli sempre in mostra.", "c:a02e", ("SATURNO", "la diva")),
+  S("Urano, il pigro: gira sdraiato.", "c:a02f", ("URANO", "il pigro")),
+  S("E Plutone? Lo hanno cacciato dal gruppo nel {duemilasei|2006}.", "c:a02g", ("PLUTONE", "cacciato nel 2006")),
+  S("Tu quale pianeta sei? Scrivilo qui sotto.", "c:a02a", ("E TU?", "quale sei?"))]),
 ]

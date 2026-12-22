@@ -95,9 +95,10 @@ class Clip:
         return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 class Cmp:
     fit = None
-    def __init__(s, items):
-        s.it = []
+    def __init__(s, items, t0=0):
+        s.it = []; s.t0 = t0  # t0: nel primo fotogramma il globo grande c'e' gia'
         for i, dia, lab, x, y in items:
+            if i == "ring": s.it.append((None, text_img(lab, 40, WHT), dia, (x, y))); continue
             d = disc(i); d = grade(cv2.resize(d, (int(dia), int(dia * d.shape[0] / d.shape[1])), interpolation=cv2.INTER_AREA))
             s.it.append((d, text_img(lab, 52, WHT) if lab else None, x, y))
         r = np.random.default_rng(3); s.bg = np.zeros((H, W, 3), np.uint8)
@@ -105,8 +106,12 @@ class Cmp:
     def frame(s, z, fx, fy, dx=0, dy=0, t=0):
         f = s.bg.copy()
         for n, (d, lab, x, y) in enumerate(s.it):
-            p = ease_back(min(1, max(0, (t - .12 - .35 * n) / .4)))
+            p = ease_back(min(1, max(0, (t + s.t0 - .12 - .35 * n) / .4)))
             if p <= .02: continue
+            if d is None:  # orbita: (None, etichetta, diametro, centro)
+                c, R = (int(y[0]), int(y[1])), int(x / 2 * p * (1 + .015 * t)); cv2.circle(f, c, R + 1, (0, 0, 0), 9, cv2.LINE_AA); cv2.circle(f, c, R, (255, 255, 255), 4, cv2.LINE_AA)
+                if p > .9: paste(f, lab, c[0], c[1] + R)
+                continue
             q = p * (1 + .015 * t); e = cv2.resize(d, None, fx=q, fy=q, interpolation=cv2.INTER_LINEAR); h, w = e.shape[:2]
             x0, y0 = int(x - w / 2), int(y - h / 2); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
             if X1 > X0 and Y1 > Y0: f[Y0:Y1, X0:X1] = np.maximum(f[Y0:Y1, X0:X1], e[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0])
@@ -172,7 +177,7 @@ for k, s in enumerate(V["shots"]):
         a1, b1 = a + (b - a) * j / n, a + (b - a) * (j + 1) / n
         if j == n - 1: b1 = b
         o = {**s, **(s.get("per", {}).get(j, {}))}
-        src = Cmp(o["cmp"]) if o.get("cmp") else Clip(im, b1 - a1) if im[:2] == "c:" else Still(im, o.get("fit"), o.get("crop"))
+        src = Cmp(o["cmp"], .5 if not segs else 0) if o.get("cmp") else Clip(im, b1 - a1) if im[:2] == "c:" else Still(im, o.get("fit"), o.get("crop"))
         segs.append(dict(a=a1, b=b1, k=k, j=j, src=src, fx=o.get("fx", .5), fy=o.get("fy", .5),
                          z=o.get("z") or ((1.02, 1.10) if im[:2] == "c:" else (1.0, 1.22) if len(segs) % 2 == 0 else (1.25, 1.04))))
 if "--check" in sys.argv: print(VID, round(TOTAL, 1), f"{ratio:.2f}", [round(b, 1) for b in bounds]); sys.exit()
