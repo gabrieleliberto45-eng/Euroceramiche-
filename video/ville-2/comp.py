@@ -1,0 +1,25 @@
+import numpy as np,os,sys
+from PIL import Image,ImageFilter
+from scipy.ndimage import gaussian_filter,zoom
+W,H=1080,1920;SC=sys.argv.pop(1);k,n=int(sys.argv[1]),int(sys.argv[2]);os.makedirs('out_'+SC,exist_ok=True);LAST=350
+BL={'mare':(.30,[1,.9,.74]),'chalet':(.34,[1,.84,.62]),'notte':(.36,[.86,.92,1]),'giardino':(.32,[1,.92,.76])}[SC];VG={'mare':.20,'chalet':.34,'notte':.36,'giardino':.22}[SC]
+yy,xx=np.mgrid[0:H,0:W];vig=1-VG*np.clip(np.hypot((xx-W/2)/W,(yy-H/2)/H*.9)*1.35-.35,0,1)**1.5
+ONLY=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else range(k,420,n)
+for i in ONLY:
+    o=f'out_{SC}/{i:04d}.jpg'
+    if os.path.exists(o) and len(sys.argv)<4:continue
+    im=Image.open(f'fr_{SC}/{min(i,LAST):04d}.png').convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4,55,2))
+    e=max(0,i-LAST)/24;x=min(1,e/1.1);x=x*x*(3-2*x)
+    if e>0:
+        s=1+.035*(e/3.3);w2,h2=W/s,H/s;im=im.transform((W,H),Image.AFFINE,(1/s,0,(W-w2)/2,0,1/s,(H-h2)/2),Image.BICUBIC).filter(ImageFilter.GaussianBlur(13*x))
+    a=np.asarray(im).astype('f')/255
+    q=a[::4,::4];hl=np.clip(q-.72,0,1)*2.2;bl=sum(gaussian_filter(hl,(r,r,0))*g for r,g in((4,.30),(14,.28),(38,.22)));bl=np.asarray(Image.fromarray((np.clip(bl,0,1)*255).astype('u1')).resize((W,H),Image.BICUBIC)).astype('f')/255
+    a=1-(1-a)*(1-bl*np.array(BL[1]));a*=vig[...,None]*(1-.72*x)
+    a+=np.random.default_rng(i).normal(0,.011,(H,W,1))
+    t=i/24
+    if t<.6:a*=(t/.6)**1.5
+    if t>16.9:a*=max(0,1-(t-16.9)/.55)
+    p=f'ov_{SC}/{i:04d}.png'
+    if os.path.exists(p):
+        v=np.asarray(Image.open(p)).astype('f')/255;al=v[...,3:]*(max(0,1-(t-16.9)/.55) if t>16.9 else 1);a=a*(1-al)+v[...,:3]*al
+    Image.fromarray((np.clip(a,0,1)*255).astype('u1')).save(o,quality=95,subsampling=0)
