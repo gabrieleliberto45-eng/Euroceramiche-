@@ -157,3 +157,35 @@ Segnare `[x] AAAA-MM-GG` quando usato. Fatti chiave indicati per non sbagliare.
 - [x] 2026-11-29 (per il 3/12, foto NASA) Io, luna di Giove: oltre 400 vulcani attivi, riscaldamento mareale.
 - [x] 2026-11-30 (per il 5/12) L'Uomo di Altamura: Neanderthal nella grotta di Lamalunga, scoperto nel 1993, DNA estratto nel 2015.
 - [x] 2026-12-22 (per il 25/12, Piper, foto NASA) James Webb lanciato il 25/12/2021: 10 miliardi, 48 g d'oro, 344 punti critici.
+- [x] 2026-12-22 (per il 26/12/2026, motore 2) Cadere dentro Giove.
+- [x] 2026-12-22 (per il 27/12/2026, motore 2) Nello spazio senza tuta.
+- [x] 2026-12-22 (per il 28/12/2026, motore 2) Quante Terre dentro Giove.
+- [x] 2026-12-22 (per il 29/12/2026, motore 2) Pensi di essere fermo (velocita' della Terra).
+- [x] 2026-12-22 (per il 30/12/2026, motore 2) Artemis II record di distanza.
+- [x] 2026-12-22 (per il 31/12/2026, motore 2) Capodanno sulla ISS.
+- [x] 2026-12-22 (per il 01/01/2027, motore 2) Cerere e Piazzi a Palermo.
+- [x] 2026-12-22 (per il 02/01/2027, motore 2) Perielio, piu' vicini al Sole.
+- [x] 2026-12-22 (per il 03/01/2027, motore 2) Valles Marineris.
+- [x] 2026-12-22 (per il 04/01/2027, motore 2) Europa e il suo oceano.
+- [x] 2026-12-22 (per il 05/01/2027, motore 2) Venera 13 su Venere.
+- [x] 2026-12-22 (per il 06/01/2027, motore 2) Cometa di Halley e Giotto.
+- [x] 2026-12-22 (per il 07/01/2027, motore 2) Galileo e le lune di Giove.
+- [x] 2026-12-22 (per il 08/01/2027, motore 2) Pioggia di vetro HD 189733 b.
+- [x] 2026-12-22 (per il 09/01/2027, motore 2) Diamanti su Nettuno.
+- [x] 2026-12-22 (per il 10/01/2027, motore 2) Stella di neutroni, un cucchiaino.
+- [x] 2026-12-22 (per il 11/01/2027, motore 2) Apollo 13 e il nastro adesivo.
+- [x] 2026-12-22 (per il 12/01/2027, motore 2) Betelgeuse esplodera'.
+- [x] 2026-12-22 (per il 13/01/2027, motore 2) Fobos e gli anelli di Marte.
+- [x] 2026-12-22 (per il 14/01/2027, motore 2) Volare su Titano.
+- [x] 2026-12-22 (per il 15/01/2027, motore 2) Odore dello spazio.
+- [x] 2026-12-22 (per il 16/01/2027, motore 2) Parker Roma-Milano.
+- [x] 2026-12-22 (per il 17/01/2027, motore 2) Faccia su Marte.
+- [x] 2026-12-22 (per il 18/01/2027, motore 2) Apophis 13/4/2029.
+- [x] 2026-12-22 (per il 19/01/2027, motore 2) New Horizons, Luna in 9 ore.
+- [x] 2026-12-22 (per il 20/01/2027, motore 2) Oggetti lasciati sulla Luna.
+- [x] 2026-12-22 (per il 21/01/2027, motore 2) Spaghettificazione.
+- [x] 2026-12-22 (per il 22/01/2027, motore 2) Andromeda 50%.
+- [x] 2026-12-22 (per il 23/01/2027, motore 2) Ghiaccio su Mercurio.
+- [x] 2026-12-22 (per il 24/01/2027, motore 2) Urano puzza di uova marce.
+- [x] 2026-12-22 (test animato, 29/12) E se i pianeti fossero persone.
+- [x] 2026-12-22 (test animato, 02/01) E se il Sole sparisse adesso.

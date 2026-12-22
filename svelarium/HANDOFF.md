@@ -65,6 +65,20 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Budget: ~20 crediti al giorno con 3 Short (piano ~1.010 crediti/mese).
 
 ## Stato attuale (aggiornare a ogni esecuzione)
+- **22/12 sera (richiesta utente: "crea video per un mese intero uno al giorno... programma senza chiedermi nulla"): MESE COMPLETO.**
+  30 Short nuovi (id dMMDD in `month.py`). YouTube 16:00, uno al giorno dal 26/12 al 24/1. TikTok 18:00: stesso video e stesso giorno
+  dal 28/12 al 24/1, poi 25/1 (cadere in Giove) e 26/1 (senza tuta). Saldo Higgsfield 648,75 (speso ~351 su 1000).
+  **Prossimo giorno libero: YouTube 25/1/2027, TikTok 27/1/2027.** Fino a circa il 19/1 la routine NON deve produrre: solo controllare
+  che i post escano e leggere i dati.
+- **2 test animati (cartone 3D), in piu' rispetto allo Short del giorno**: `a02` "E se i pianeti fossero persone" YouTube 29/12 19:30, TikTok 20:30;
+  `a01` "E se il Sole sparisse adesso" (alieno mascotte) YouTube 2/1 19:30, TikTok 20:30. DA FARE dal 5/1: confrontare views, durata media
+  e commenti con gli Short del mese (tenere conto dell'orario diverso); se vanno meglio, farne una serie. Costo ~35 crediti l'uno.
+- **MOTORE 2** (usare questo per i nuovi video): scrivere il video in `month.py` (VIDEOS), voce in `work/m/ID/voice.mp3`, poi
+  `HF_HUB_CACHE=$PWD/hfcache .venv/bin/python -I align_batch.py work/m/ID`, `.venv/bin/python build2.py ID --frames` (guardare la griglia),
+  `.venv/bin/python build2.py ID`. Massimo 3-4 montaggi insieme (memoria). Clip animate: Higgsfield `minimax_hailuo`, variant
+  `minimax-2.3-fast`, 6 s, resolution "768", start_image = job_id dell'immagine (~4 crediti).
+  `work/` non e' nel repository: in un container nuovo vanno riscaricati immagini, clip e voci (Higgsfield le conserva).
+- IA dichiarata in tutti i post (isAiGeneratedContent/isAigc). Eccezione: 17/1 "faccia su Marte" su YouTube, solo foto vere + voce IA (scritto in descrizione).
 - Coda YouTube (tutti alle 12:00): 5/12 QUANTO PESERESTI SU GIOVE (primo con lo stile nuovo), 6/12 Giove Grande Macchia Rossa, 7/12 impronta Aldrin,
   8/12 cuore di Plutone, 9/12 Uomo di Altamura, 10/12 cuore 100.000 battiti, 11/12 Top 5 scoperte per sbaglio,
   12/12 Quanto ci metteresti ad arrivare su MARTE (uuid -1132893774389229504), 13/12 a PIEDI fino alla Luna (uuid 2690882506055107963),
@@ -82,7 +96,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   25/12 buco nero (-3324728449334755139), 26/12 salto (-727972080993417205). Il 21/12 YouTube è rimasto vuoto.
 - 22/12 (routine, voce Piper, 0 crediti, saldo 0,15): Webb, il regalo di NATALE da 10 miliardi → YouTube 25/12 16:00 (uuid -7014194893161280461),
   TikTok 25/12 18:00 (5703875023059763241); per farlo uscire a Natale, il buco nero su TikTok è spostato dal 25/12 al 27/12 (stesso uuid).
-- **Prossimo giorno YouTube libero: 26/12** (TikTok: 28/12). Storico: Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
+- Storico: Saldo Higgsfield 0,15 al 16/12 (prima: 4,5 al 13/12) (~3,5 crediti a voce; 16,75 spesi per il pilota "Leo nel tempo").
   Con la coda che copre 5+ giorni la routine salta la produzione fino a circa il 16/12. 14/12: produzione saltata (coda 15-20/12), 0 crediti. 15/12: saltata (coda 16-20/12), 0 crediti. 16/12: NON prodotto lo Short del 21/12: saldo Higgsfield 0,15 (serve ricarica, regola: sopra 10). 17/12: saltata di nuovo, saldo 0,15. 18/12: saltata, saldo 0,15. 19/12: saltata, saldo 0,15. 20/12: saltata, saldo 0,15 (da domani 21/12 YouTube senza Short). 21/12: saltata, saldo 0,15.
 - 8/12: voce di 46 s accelerata con atempo=1.15 → 40 s (va bene). Prossimo tema in lista: messaggio da Marte 3-22 min / rover che guidano da soli, poi Starship, Sole che sparisce (8 min).
 - Notizia vera utile: Voyager 1 a un giorno luce dalla Terra (NASA, 17/11/2026; foto NHQ20261117xxxx).
@@ -127,6 +141,10 @@ e va comunicato all'utente in una riga nel riepilogo.
 - Da applicare: titoli a domanda o "E se...", spazio + "tu" (cosa ti succederebbe su Giove), miti dello spazio smentiti.
 
 ## Diario dei cambiamenti
+- 22/12: **stile nuovo (motore 2)**: titoli grandi Montserrat Black, contatori di numeri, confronti di grandezza, scene IA in movimento alternate
+  a foto vere, sottotitoli a parole evidenziate, bollino ISCRIVITI, transizioni rapide, domanda finale facile. Voce ElevenLabs. Confrontare
+  dal 2/1 views e durata media con gli Short vecchi (media 1.000-2.300 views, 7-13 s visti).
+- 22/12: **test animati** richiesti dall'utente (a01, a02), in orario serale separato per non rubare lo spazio allo Short delle 16:00.
 - 21/12: **voce gratuita Piper** (it_IT-paola-medium, locale, 0 crediti) quando il saldo Higgsfield è sotto 10, invece di saltare
   la produzione (l'utente: "procedi creando altri contenuti"). Comando: `bash setup.sh; .venv/bin/pip install piper-tts`; modello in
   `work/piper/` (scaricato da huggingface.co/rhasspy/piper-voices it/it_IT/paola/medium); voce dallo spec con
