@@ -1,7 +1,7 @@
 import bpy,math,os,random,sys
 from mathutils import Vector,Euler
 import numpy as np
-R='/tmp/claude-0/s/937815556084/scratchpad';PH=R+'/ph'
+R=os.environ.get('EURO_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PH=R+'/ph';QUI=os.path.dirname(os.path.abspath(__file__))
 random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;D=bpy.data
@@ -155,7 +155,7 @@ from mathutils import Matrix
 flame=flat('flame',(1,1,1),em=(1,.55,.18),es=40)
 globe=flat('globe',(1,1,1),em=(1,.80,.55),es=6)
 def tilemat(name,file,rough=.045,coat=.35,con=1,sat=1,val=1,bump=0):
-    m,n,b=nt(name);x=n.nodes.new('ShaderNodeTexImage');x.image=img(R+'/tiles/'+file);x.interpolation='Cubic';h=n.nodes.new('ShaderNodeHueSaturation');h.inputs['Saturation'].default_value=sat;h.inputs['Value'].default_value=val;n.links.new(x.outputs[0],h.inputs['Color']);n.links.new(h.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=rough;b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.02
+    m,n,b=nt(name);x=n.nodes.new('ShaderNodeTexImage');x.image=img(next(p for p in (R+'/tiles/'+file,QUI+'/tiles/'+file[:-4]+'.jpg') if os.path.exists(p)));x.interpolation='Cubic';h=n.nodes.new('ShaderNodeHueSaturation');h.inputs['Saturation'].default_value=sat;h.inputs['Value'].default_value=val;n.links.new(x.outputs[0],h.inputs['Color']);n.links.new(h.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=rough;b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.02
     if bump:
         p=n.nodes.new('ShaderNodeBump');p.inputs['Strength'].default_value=bump;p.inputs['Distance'].default_value=.002;n.links.new(x.outputs[0],p.inputs['Height']);n.links.new(p.outputs[0],b.inputs['Normal'])
     return m
@@ -286,7 +286,7 @@ def world(hdr):
     o=n.nodes.get('World Output') or n.nodes.new('ShaderNodeOutputWorld');n.links.new(bg.outputs[0],o.inputs[0])
 def finish(name):
     cam=D.cameras.new('cam');co=link(D.objects.new('cam',cam));S.camera=co;cam.sensor_fit='VERTICAL';cam.sensor_height=36;cam.clip_end=3000;cam.clip_start=.02
-    bpy.ops.wm.save_as_mainfile(filepath=f'{R}/v4/{name}.blend',compress=False);print('saved',len(D.objects))
+    bpy.ops.wm.save_as_mainfile(filepath=f'{QUI}/{name}.blend',compress=False);print('saved',len(D.objects))
 info={}
 def load(*names):
     for a in names:

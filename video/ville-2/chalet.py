@@ -94,7 +94,7 @@ def build():
         ball(x*.8,3.9+.4*math.sin(i*2),z,.13,L.globe);point(x*.8,3.9+.4*math.sin(i*2),z,26,.13);cyl(x*.8,3.9+.4*math.sin(i*2),z+.12,RZ-abs(x*.8)*sl-.1,.005,black,n=8)
     # wall console + art
     box(-1.5,.35,7.18,7.6,.42,.80,oak,.006);box(-1.48,.33,7.17,7.185,.60,.606,black);put('ceramic_vase_01',(-1.2,7.4,.80),0,.36);put('ceramic_vase_02',(-.9,7.42,.80),1,.24);put('book_encyclopedia_set_01',(-.1,7.4,.80),0,.22);put('bronze_whale_statue',(-.45,7.38,.80),0,.16)
-    art=L.D.materials.new('art');art.use_nodes=True;tx=art.node_tree.nodes.new('ShaderNodeTexImage');tx.image=L.img(L.R+'/v4/art.jpg');pb=next(q for q in art.node_tree.nodes if q.type=='BSDF_PRINCIPLED');art.node_tree.links.new(tx.outputs[0],pb.inputs['Base Color']);pb.inputs['Roughness'].default_value=.7
+    art=L.D.materials.new('art');art.use_nodes=True;tx=art.node_tree.nodes.new('ShaderNodeTexImage');tx.image=L.img(L.QUI+'/art.jpg');pb=next(q for q in art.node_tree.nodes if q.type=='BSDF_PRINCIPLED');art.node_tree.links.new(tx.outputs[0],pb.inputs['Base Color']);pb.inputs['Roughness'].default_value=.7
     mesh('art',[(-1.4,7.555,1.35),(.25,7.555,1.35),(.25,7.555,2.75),(-1.4,7.555,2.75)],[(0,1,2,3)],art,[(0,0),(1,0),(1,1),(0,1)]);[box(a,b_,7.54,7.6,c,d,black) for a,b_,c,d in((-1.43,-1.4,1.32,2.78),(.25,.28,1.32,2.78),(-1.4,.25,1.32,1.35),(-1.4,.25,2.75,2.78))];spot(-.55,6.3,4.2,45,-.55,7.6,1.8,42)
     # bedroom
     slats=[box(-W+.02+i*.13,-W+.02+i*.13+.075,13.38,13.45,0,EZ+min(i*.13,2*W-i*.13)*sl-.1,oak) for i in range(int(2*W/.13)) if abs(-W+.02+i*.13-(-1.0))<2.15]
