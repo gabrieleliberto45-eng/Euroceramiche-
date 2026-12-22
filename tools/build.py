@@ -97,6 +97,10 @@ def head(title, desc, extra=''):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%230c211c'/><path d='M12 4l7 3.9v8.2L12 20l-7-3.9V7.9z M5 7.9L12 12l7-4.1 M12 12v8' fill='none' stroke='%23cfa968' stroke-width='1.4' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Marcellus"; src: url(assets/fonts/marcellus.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+</style>
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 <body>
