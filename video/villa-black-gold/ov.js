@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/ov.html');await p.waitForFunction(()=>window.ready);fs.mkdirSync(__dirname+'/ov',{recursive:true});
+for(let i=0;i<420;i++){const t=i/24;if((t<.5)||(t>3.2&&t<7.1)||(t>10.8&&t<10.95)||(t>14&&t<14.4))continue;await p.evaluate(t=>frameAt(t),t);await p.screenshot({path:__dirname+`/ov/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await b.close()})()

@@ -164,3 +164,15 @@ Ultimo aggiornamento: 29/11/2026.
 - File originale del logo.
 
 > ⚠️ La cartella scratchpad (`/tmp/claude-0/.../scratchpad`) è temporanea: se il container viene ricreato si perde. Per conservare motori e risorse bisogna copiarli nel repository o in un altro archivio.
+
+## 8. Aggiornamento 22/12/2026 – NUOVO MOTORE BLENDER (da preferire)
+
+- Il container è stato ricreato: **scratchpad, catalogo PDF, mobili ritagliati e vecchi motori sono persi**. I PNG Higgsfield si riscaricano dai link nella cronologia; il catalogo va richiesto al cliente.
+- **Crediti Higgsfield: esauriti (0,15).**
+- `pip install bpy` funziona (Blender 5.3, Python 3.13): render **Cycles** reale, luce e riflessi veri. Modelli, materiali e cieli gratis da Poly Haven (`api.polyhaven.com`, `dl.polyhaven.org`).
+- Progetto completo in `video/villa-black-gold/`: `dl.py` (asset) → `build.py` (scena villa) → `render.py`/`loop.sh` (frame, riparte da solo) → `ov.js` (titoli) → `music.py` → `comp.py` (bloom, grana, titoli) → ffmpeg. I percorsi presuppongono `scratchpad/ph` e `scratchpad/villa`, con la lastra in `villa/tile.png`.
+- Tempi: 720x1280 a 7 campioni + denoise = circa 20 s/frame su 4 core (circa 2 ore per 14 s). Prima fai sempre un'anteprima a W=180.
+- Lastra Black Gold in `black-gold-tile.jpg`: **ricostruita** da un vecchio render (`rect.py`), da sostituire con la foto del catalogo quando torna disponibile.
+- Il logo in `ov.html` è ridisegnato in vettoriale: serve il file originale.
+- Per cambiare piastrella basta sostituire `tile.png` e rifare `build.py`.
+- Video fatto: **villa di lusso, piano sequenza esterno → salone, Black Gold, 17,5 s**.
