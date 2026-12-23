@@ -198,5 +198,5 @@ Ultimo aggiornamento: 29/11/2026.
 - `curva.py` = onice avorio (4 facce), villa bianca curva di giorno, scala elicoidale, piscina interna; carattere Italiana, pianoforte e arpa.
 - `duo.py` = i due insieme, villa nel bosco: galleria con pavimento avorio e pareti grigie, poi bar con pavimento grigio e pareti avorio; Cormorant Garamond, violoncello.
 - `lib2.py` contiene i pezzi nuovi: piastrelle a più facce senza due uguali vicine, solai curvi, scala, divani curvi, pianoforte, acqua di piscina, città.
-- **Nomi "Onice Grigio" e "Onice Avorio" provvisori**, come formato, spessore e finitura: chiedere al cliente. Si cambiano in `ov.html` senza rifare i fotogrammi.
+- **Nomi confermati dal cliente: Onice Brown (il grigio/tortora) e Onice Beige (l'avorio).** Formato, spessore e finitura non ancora confermati: non scriverli. I testi si cambiano in `ov.html` senza rifare i fotogrammi.
 - Memoria: `heavy.py <scena>` elenca gli oggetti più pesanti. Tenere ogni scena sotto circa 4 milioni di poligoni (con 10 milioni un processo è stato chiuso dal sistema).
