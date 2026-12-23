@@ -200,3 +200,5 @@ Ultimo aggiornamento: 29/11/2026.
 - `lib2.py` contiene i pezzi nuovi: piastrelle a più facce senza due uguali vicine, solai curvi, scala, divani curvi, pianoforte, acqua di piscina, città.
 - **Nomi confermati dal cliente: Onice Brown (il grigio/tortora) e Onice Beige (l'avorio).** Formato, spessore e finitura non ancora confermati: non scriverli. I testi si cambiano in `ov.html` senza rifare i fotogrammi.
 - Memoria: `heavy.py <scena>` elenca gli oggetti più pesanti. Tenere ogni scena sotto circa 4 milioni di poligoni (con 10 milioni un processo è stato chiuso dal sistema).
+
+**Onice Beige consegnato (23/12).** Pavimenti chiari: in `comp.py` usare `CL` (nitidezza venature) e `BT` (soglia bagliore) e confrontare sempre pavimento e foto (rapporto rosso/blu della piastrella ≈1,11). Attico: la torre in primo piano ha facciata vera (`tower`, `roommat`, `streetmat` in `lib2.py`), niente finestre piatte giganti.

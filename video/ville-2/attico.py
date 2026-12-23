@@ -24,14 +24,15 @@ def build():
             if d<95 or (y<0 and d<120) or R.random()<.08:continue
             w,l=R.uniform(11,19),R.uniform(11,19);h=-172+R.uniform(40,150)*(1.0 if d>150 else .8)
             if R.random()<.16 and y>150:h=R.uniform(-5,62)
+            if h>-8 and y<330 and abs(x)<100:h=R.uniform(-60,-14)  # no bulky neighbour right behind the villa
             B.append((x-w,x+w,y-l,y+l,-175,h))
             if R.random()<.4:B.append((x-w*.6,x+w*.6,y-l*.6,y+l*.6,h,h+R.uniform(5,14)))
             if h>-60:TOPS.append((x,y,h))
     boxes('citym',B,city);red=flat('red',(1,0,0),em=(1,.05,.02),es=30);Q.nosample(red,L.fire)
     for x,y,h in TOPS[:40]:cyl(x,y,h,h+16,.35,metal,n=8);ball(x,y,h+16.5,.8,red)
-    g,n,b=nt('street');b.inputs['Base Color'].default_value=(.01,.01,.014,1);nz=n.nodes.new('ShaderNodeTexBrick');gg=n.nodes.new('ShaderNodeNewGeometry');mp=n.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/52,)*3;mp.inputs['Location'].default_value=(.5,.5,0);n.links.new(gg.outputs['Position'],mp.inputs[0]);n.links.new(mp.outputs[0],nz.inputs[0]);nz.offset=0;nz.inputs['Scale'].default_value=1;nz.inputs['Brick Width'].default_value=1;nz.inputs['Row Height'].default_value=1;nz.inputs['Mortar Size'].default_value=.12;nz.inputs['Color1'].default_value=nz.inputs['Color2'].default_value=(0,0,0,1);nz.inputs['Mortar'].default_value=(1,.42,.12,1);n.links.new(nz.outputs[0],b.inputs['Emission Color']);Q.nosample(g);b.inputs['Emission Strength'].default_value=.9
+    g=Q.streetmat()
     mesh('gr',[(-900,-600,-174),(900,-600,-174),(900,1400,-174),(-900,1400,-174)],[(0,1,2,3)],g)
-    box(-13.2,13.2,-15.6,14.4,-174,-.5,tow)
+    bronze=flat('bronzefin',(.060,.040,.026),.34,.85);edge=flat('twled',(1,1,1),em=(1,.70,.40),es=2.2);Q.nosample(edge);Q.tower(-13.2,13.2,-15.6,14.4,-174,-.5,Q.roommat(off=1.1),bronze,edge)
     # ---- terrace
     box(-13.4,13.4,-9.0,.05,-.5,-.02,pav);box(4.2,13.4,-15.8,-9.0,-.5,-.02,pav);box(-13.4,-11.2,-15.8,-9.0,-.5,-.02,pav)
     pw=Q.pool('pw',(.004,.05,.07),.12,2.2);waterplane(-11.2,4.2,-15.62,-9.0,-.035,pw);box(-11.2,4.2,-15.8,-15.6,-1.4,-.05,metal);box(-11.2,4.2,-9.02,-8.94,-.05,-.012,metal);box(-11.2,4.2,-8.93,-8.91,-.02,-.008,warm)

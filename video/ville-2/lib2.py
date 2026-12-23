@@ -205,3 +205,42 @@ def lounger(x,y,rot,mat,base):
     for w in(o,q):
         m=w.modifiers.new('b','BEVEL');m.width=.02;m.segments=3;m.limit_method='ANGLE';m.angle_limit=1.0
     return par([o,q],'chaise',(x,y,0),rot)
+# ---- the villa's own tower seen from above: glazed rooms, bronze fins, lit slab edges, and a dark street with traffic
+def _math(N,K):
+    def M(op,a,c=None):
+        q=N.new('ShaderNodeMath');q.operation=op
+        for i,x in enumerate((a,c)):
+            if x is None:continue
+            if isinstance(x,(int,float)):q.inputs[i].default_value=x
+            else:K.new(x,q.inputs[i])
+        return q.outputs[0]
+    return M
+def roommat(name='rooms',rw=3.3,fh=3.5,off=0,lit=.42,es=1.5):
+    m,n,b=nt(name);N=n.nodes;K=n.links;M=_math(N,K);b.inputs['Base Color'].default_value=(.010,.012,.018,1);b.inputs['Roughness'].default_value=.10;b.inputs['Specular IOR Level'].default_value=.45
+    g=N.new('ShaderNodeNewGeometry');s=N.new('ShaderNodeSeparateXYZ');K.new(g.outputs['Position'],s.inputs[0]);u=M('DIVIDE',M('ADD',M('ADD',s.outputs[0],s.outputs[1]),500.0),rw);v=M('DIVIDE',M('ADD',s.outputs[2],700.0+off),fh)
+    def rnd(a,c,z):
+        o=N.new('ShaderNodeCombineXYZ');K.new(a,o.inputs[0]);K.new(c,o.inputs[1]);o.inputs[2].default_value=z;w=N.new('ShaderNodeTexWhiteNoise');K.new(o.outputs[0],w.inputs[0]);return w.outputs[0]
+    fu,fv=M('FRACT',u),M('FRACT',v);U,V=M('FLOOR',u),M('FLOOR',v);on=M('LESS_THAN',rnd(U,V,1.5),lit);br=rnd(U,V,4.5);cu=rnd(U,V,7.5)
+    # curtains cover a random share of the bay, ceiling line brighter than the floor
+    drape=M('ADD',.38,M('MULTIPLY',M('GREATER_THAN',fu,M('MULTIPLY',cu,.75)),.62));fold=M('ADD',.88,M('MULTIPLY',M('SINE',M('MULTIPLY',u,95.0)),.12));grad=M('ADD',.22,M('POWER',fv,1.8));furn=M('ADD',.30,M('MULTIPLY',M('GREATER_THAN',M('ADD',fv,M('MULTIPLY',M('GREATER_THAN',M('ABSOLUTE',M('SUBTRACT',fu,cu)),.22),.4)),.34),.70))
+    k=M('MULTIPLY',M('MULTIPLY',on,M('MULTIPLY',drape,fold)),M('MULTIPLY',M('MULTIPLY',grad,furn),M('MULTIPLY',M('ADD',.35,br),es)))
+    cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].color=(1,.50,.20,1);e[1].color=(1,.80,.58,1);K.new(rnd(U,V,9.5),cr.inputs[0]);K.new(cr.outputs[0],b.inputs['Emission Color']);K.new(k,b.inputs['Emission Strength']);nosample(m);return m
+def tower(x0,x1,y0,y1,z0,z1,glass,fin,led,fh=3.5,fw=1.65):
+    box(x0,x1,y0,y1,z0,z1,glass,0,'twglass');F=[];S=[];E=[];d=.42;z=z1-.6
+    nx=round((x1-x0)/fw);ny=round((y1-y0)/fw)
+    for i in range(nx+1):
+        x=x0+(x1-x0)*i/nx;F+=[(x-.05,x+.05,y0-d,y0,z0,z1)]
+    for i in range(ny+1):
+        y=y0+(y1-y0)*i/ny;F+=[(x0-d,x0,y-.05,y+.05,z0,z1),(x1,x1+d,y-.05,y+.05,z0,z1)]
+    while z>z0:
+        S.append((x0-d*.8,x1+d*.8,y0-d*.8,y1,z-.34,z));E+=[(x0-d*.8,x1+d*.8,y0-d*.8-.02,y0-d*.8,z-.19,z-.14),(x0-d*.8-.02,x0-d*.8,y0-d*.8,y1,z-.19,z-.14)];z-=fh
+    boxes('twfin',F,fin);boxes('twslab',S,fin);boxes('twled',E,led)
+def streetmat(name='street',step=52):
+    m,n,b=nt(name);N=n.nodes;K=n.links;M=_math(N,K);b.inputs['Base Color'].default_value=(.012,.012,.016,1);b.inputs['Roughness'].default_value=.5
+    g=N.new('ShaderNodeNewGeometry');s=N.new('ShaderNodeSeparateXYZ');K.new(g.outputs['Position'],s.inputs[0]);tot=[];glow=[]
+    for a,c in((0,1),(1,0)):
+        p=M('ADD',s.outputs[a],step*20.5);q=M('ADD',s.outputs[c],5000.0);r=M('SUBTRACT',M('MULTIPLY',M('FRACT',M('DIVIDE',p,step)),step),step/2);r=M('SUBTRACT',step/2,M('ABSOLUTE',r)) # distance from the axis of the street
+        lane=M('FLOOR',M('DIVIDE',p,3.2));car=M('FLOOR',M('DIVIDE',q,9.0));o=N.new('ShaderNodeCombineXYZ');K.new(lane,o.inputs[0]);K.new(car,o.inputs[1]);o.inputs[2].default_value=a+.5;w=N.new('ShaderNodeTexWhiteNoise');K.new(o.outputs[0],w.inputs[0])
+        h=M('MULTIPLY',M('LESS_THAN',M('ABSOLUTE',M('SUBTRACT',M('FRACT',M('DIVIDE',p,3.2)),.5)),.28),M('LESS_THAN',M('ABSOLUTE',M('SUBTRACT',M('FRACT',M('DIVIDE',q,9.0)),.5)),.10));tot.append(M('MULTIPLY',M('MULTIPLY',h,M('GREATER_THAN',w.outputs[0],.55)),M('LESS_THAN',r,6.4)))
+        lamp=M('POWER',M('ABSOLUTE',M('COSINE',M('MULTIPLY',q,math.pi/24))),6.0);glow.append(M('MULTIPLY',M('LESS_THAN',r,8.0),M('ADD',.02,M('MULTIPLY',lamp,.10))))
+    car=M('MAXIMUM',*tot);gl=M('MAXIMUM',*glow);mx=N.new('ShaderNodeMix');mx.data_type='RGBA';K.new(car,mx.inputs[0]);mx.inputs[6].default_value=(1,.50,.20,1);mx.inputs[7].default_value=(1,.84,.62,1);K.new(mx.outputs[2],b.inputs['Emission Color']);K.new(M('ADD',gl,M('MULTIPLY',car,2.2)),b.inputs['Emission Strength']);nosample(m);return m
