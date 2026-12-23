@@ -349,7 +349,7 @@ def home():
     {tappa(9, 10, 400, f'''<h2>Fino all’ultima goccia.</h2>
         <p class="lead">Rubinetteria che dura nel tempo e consuma meno acqua.</p>''', 'bagno-marmo.webp', 'Lavabo con rubinetto', v0=9.1, v1=9.96, titolo='L’acqua')}
     {tappa(10, 11, 300, f'''<h2>Questa potrebbe essere la vostra.</h2>
-        <p class="lead">Toccate un abbinamento: le piastrelle si girano da sole.</p>
+        <p class="lead solo-3d">Toccate un abbinamento: le piastrelle si girano da sole.</p>
         <div class="campioni" role="group" aria-label="Combinazioni di materiali">{tasti}</div>
         <a class="btn" href="#preventivo" data-quote="Progetto e rendering 3D" data-porta-abbinamento>Partiamo da questa {ic("arrow")}</a>''', 'hero.webp', 'Bagno con rivestimenti in marmo', v0=10.42, v1=11.06, titolo='La casa finita')}
     <nav class="guida" aria-label="Capitoli del viaggio"><ol>{guida}</ol></nav>

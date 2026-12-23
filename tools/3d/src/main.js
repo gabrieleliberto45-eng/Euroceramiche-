@@ -17,7 +17,7 @@ function avvia() {
   const tela = document.createElement('canvas'); tela.className = 'mondo'; tela.setAttribute('aria-hidden', 'true');
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); } catch { return rinuncia(); }
   (viaggio ? document.body : testata).prepend(tela);
-  renderer.toneMapping = THREE[new URLSearchParams(location.search).get('tm') || 'ACESFilmicToneMapping']; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 400); scena.environment = studio(renderer); scena.fog = new THREE.Fog('#0c211c', 8, 40);
   const sole = new THREE.DirectionalLight('#fff', 2), cielo = new THREE.HemisphereLight('#eaf1ea', '#6d5f48', .6), dirSole = V(1.25, 1.35, .95).normalize(), dirSera = V(1.3, .85, .8).normalize(); sole.castShadow = true; sole.shadow.mapSize.setScalar(mobile ? 1024 : 2048); sole.shadow.radius = 3; sole.shadow.normalBias = .02; scena.add(sole, sole.target, cielo);
   // cielo: due colori che seguono l'orizzonte
@@ -42,19 +42,21 @@ function avvia() {
   if (L.stanza) L.stanza.g.position.y = Y0;
 
   /* ---- telecamera ---- */
-  let W = 0, H = 0, q = Math.min(devicePixelRatio || 1, mobile ? 1.7 : 1.75), mx = 0, my = 0, px = 0, py = 0; const mira = V(0, 0, 0);
+  let spazi = []; const libero = T => { let i = 0; while (i < spazi.length - 2 && T > spazi[i + 1][0]) i++; const a = spazi[i], b = spazi[i + 1]; return a ? mix(a[1], b[1], liscio(seg(T, a[0], b[0]))) : H * .64; };
+  let lontano = 0, W = 0, H = 0, q = Math.min(devicePixelRatio || 1, mobile ? 1.7 : 1.75), mx = 0, my = 0, px = 0, py = 0; const mira = V(0, 0, 0);
   const misura = () => { const w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(q); renderer.setSize(w, h, false); };
   const punta = ([T, x, y, z, az, el, s, fov, o]) => {
-    let su = 0; if (viaggio && piccolo()) { const c = liscio(seg(T, 10.3, 10.7)) * (1 - liscio(seg(T, 11, 11.2))), a = 1 - liscio(seg(T, .1, .5)); s *= 1 + c * .2 + a * .07; su = c * .055 + a * .012; }
+    // sul telefono il soggetto si centra (e si rimpicciolisce) nello spazio libero sopra il testo
+    lontano = 0; let su = .17 * o * H; if (viaggio && piccolo()) { const cima = libero(T), alto = Math.max(110, cima - 62); su = H / 2 - (62 + cima) / 2; const r = Math.max(1, .5 * H / alto); s *= r; lontano = s * (1 - 1 / r) / Math.tan(fov * Math.PI / 360); }
     const k = W / H < 1.1 ? Math.max(1, .86 / (W / H)) : 1, tg = Math.tan(fov * Math.PI / 360), d = s / tg, a = (az + px * 3) * Math.PI / 180, e = (el + py * 2) * Math.PI / 180;
     mira.set(x, y, z); cam.position.set(x + Math.sin(a) * Math.cos(e) * d, y + Math.sin(e) * d, z + Math.cos(a) * Math.cos(e) * d); cam.lookAt(mira);
     cam.fov = Math.atan(tg * k) * 360 / Math.PI; cam.aspect = W / H; cam.near = clamp(d * .06, .01, .6); cam.far = Math.max(60, d * 6 + 260);
-    const sx = piccolo() ? 0 : -.19 * o * W, sy = piccolo() ? (.17 * o + su) * H : 0; cam.setViewOffset(W, H, sx, sy, W, H); cam.updateMatrixWorld();
+    const sx = piccolo() ? 0 : -.19 * o * W, sy = piccolo() ? su : 0; cam.setViewOffset(W, H, sx, sy, W, H); cam.updateMatrixWorld();
   };
   let ombraR = 0;
   const illumina = (T, raggio) => {
     const [, a, b, fn, ff, si, sc, he, en, ex, fin] = atmosfera(T);
-    volta.material.uniforms.a.value.copy(a); volta.material.uniforms.b.value.copy(b); volta.material.uniforms.st.value = seg(T, 9.9, 11.2) * .9; scena.fog.color.copy(b); scena.fog.near = fn; scena.fog.far = ff;
+    volta.material.uniforms.a.value.copy(a); volta.material.uniforms.b.value.copy(b); volta.material.uniforms.st.value = seg(T, 9.9, 11.2) * .9; scena.fog.color.copy(b); scena.fog.near = fn + lontano; scena.fog.far = ff + lontano;
     sole.intensity = si; sole.color.copy(sc); cielo.intensity = he; cielo.color.set(T > TAGLIO && T < 9 ? '#9fbfcb' : '#eaf1ea'); scena.environmentIntensity = en; renderer.toneMappingExposure = ex;
     if (L.paese) { L.paese.luciCase.emissiveIntensity = fin;  }
     sole.target.position.copy(mira); sole.position.copy(mira).addScaledVector(T > TAGLIO && T < 11 ? dirSera : dirSole, raggio * 2.2);
@@ -65,7 +67,7 @@ function avvia() {
   const istante = (T, t, dt) => {
     const K = inquadra(T); punta(K);
     const primo = T < TAGLIO;
-    L.cubo.g.visible = T < 1.3 || T > 10.95; L.progetto.g.visible = T > .55 && T < 2.4; L.galleria.g.visible = T > 1.7 && primo; L.stanza.g.visible = !primo; L.paese.g.visible = !primo && T < 10.32; L.paese.furgone.g.visible = T < 9.05;
+    L.cubo.g.visible = T < 1.3 || T > 10.95; L.progetto.g.visible = T > .55 && T < 2.4; L.galleria.g.visible = T > 1.7 && primo; L.stanza.g.visible = !primo; L.paese.g.visible = !primo && T < 10.32 && !(T > 9.12 && T < 9.98); L.paese.furgone.g.visible = T < 9.05;
     if (L.cubo.g.visible) {
       const fine = T > 5; L.cubo.g.position.set(0, fine ? 17 : 0, 0); L.cubo.g.scale.setScalar(fine ? 1.15 : .92); L.cubo.g.rotation.set(0, fine ? (12 - T) * 1.1 - .3 : -.12 + T * .5, 0);
       L.cubo.muovi(fine ? 1 - liscio(seg(T, 11.05, 11.62)) : liscio(seg(T, .12, .95)), t);
@@ -94,13 +96,13 @@ function avvia() {
   /* ---- scorrimento → tempo del racconto, con inerzia da ripresa al rallentatore ---- */
   const tappe = $$('.tappa').map(el => ({ el, box: $('.tappa-testo', el), t0: +el.dataset.da, t1: +el.dataset.a, v0: +(el.dataset.v0 ?? el.dataset.da), v1: +(el.dataset.v1 ?? el.dataset.a), top: 0, h: 1, o: -1 }));
   const coda = $('.epilogo'); let codaTop = 1e9, fondo = 1;
-  const geometria = () => { tappe.forEach(s => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; }); if (coda) codaTop = coda.getBoundingClientRect().top + scrollY; fondo = Math.max(codaTop + 1, root.scrollHeight - innerHeight); };
+  const geometria = () => { tappe.forEach(s => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; }); if (coda) codaTop = coda.getBoundingClientRect().top + scrollY; spazi = tappe.flatMap(s => { const y = innerHeight - $('.tappa-in', s.box).offsetHeight - (parseFloat(getComputedStyle(s.box).paddingBottom) || 0); return [[s.v0, y], [s.v1, y]]; }); spazi.push([11.25, innerHeight * .78]); fondo = Math.max(codaTop + 1, root.scrollHeight - innerHeight); };
   const daScroll = () => { const y = scrollY; if (y >= codaTop - innerHeight * .5) return 11 + clamp((y - codaTop + innerHeight * .5) / Math.max(innerHeight * 1.6, fondo - codaTop)); for (const s of tappe) if (y < s.top + s.h) return mix(s.t0, s.t1, clamp((y - s.top) / s.h)); return 11; };
   const velo = document.createElement('div'); velo.className = 'velo3d'; velo.setAttribute('aria-hidden', 'true'); if (viaggio) tela.after(velo);
-  let salto = 0, veloOra = -1;
+  let salto = 0, veloOra = -1, quieto = 0, mPrima = 0;
   const mostra = T => {
     for (const s of tappe) {
-      const e = liscio(seg(T, s.v0, s.v0 + .13)) * (s.t0 === 0 ? 1 : 1), u = liscio(seg(T, s.v1 - .12, s.v1)), k = s.v0 <= 0 ? 1 : e, o = k * (1 - u); if (o === s.o) continue; s.o = o;
+      const e = liscio(seg(T, s.v0, s.v0 + .13)) * (s.t0 === 0 ? 1 : 1), u = liscio(seg(T, s.v1 - .12, s.v1)), k = s.v0 <= 0 ? 1 : e, o = k * (1 - u) * (1 - salto); if (o === s.o) continue; s.o = o;
       s.box.style.opacity = o.toFixed(3); s.box.style.setProperty('--gira', ((1 - k) * 34 - u * 28).toFixed(2) + 'deg'); s.box.style.setProperty('--sale', ((1 - k) * 60 - u * 70).toFixed(1) + 'px'); s.box.style.setProperty('--fondo', (-(1 - o) * 220).toFixed(1) + 'px'); s.box.classList.toggle('e-viva', o > .5);
     }
     const w = Math.max(liscio(seg(T, 5.9, 6.07)) * (1 - liscio(seg(T, 6.11, 6.3))), 0), v = Math.max(w, salto); if (v !== veloOra) { veloOra = v; velo.style.opacity = v.toFixed(3); velo.style.background = salto > w ? '#0c211c' : '#dcae72'; }
@@ -108,20 +110,23 @@ function avvia() {
   };
   const guida = $$('.guida a');
 
-  let T = 0, vel = 0, t = 0, prima = 0, fermo = 0, saltando = false, attivo = true, medie = [], ultimoCambio = 0, kk = 0, inizio = false;
+  let giroPal = 0, T = 0, vel = 0, t = 0, prima = 0, fermo = 0, saltando = false, attivo = true, medie = [], ultimoCambio = 0, kk = 0, inizio = false;
   const segui = dt => {
     const m = daScroll(), d = m - T;
-    if (Math.abs(d) > 2.6 && !saltando) { saltando = true; }
-    if (saltando) { salto = Math.min(1, salto + dt * 3.4); if (salto >= 1) { T = daScroll(); vel = 0; saltando = false; } return; }
+    // salto lungo (link, indice, colpo di dito fino in fondo): si abbassa il sipario, si aspetta che la pagina sia ferma e si riparte da lì
+    quieto = Math.abs(m - mPrima) < 1e-3 ? quieto + dt : 0; mPrima = m;
+    if (!saltando && (Math.abs(d) > 2.6 || (m > 11.12 && T < 10.7))) saltando = true;
+    if (saltando) { salto = Math.min(1, salto + dt * 3.4); if (salto >= 1 && quieto > .12) { T = m; vel = 0; saltando = false; } return; }
     if (salto > 0) salto = Math.max(0, salto - dt * 1.7);
-    const w = 3.1; let r = dt; while (r > 1e-5) { const p = Math.min(r, 1 / 120); vel += (w * w * (m - T) - 2 * w * vel) * p; vel = clamp(vel, -.95, .95); T += vel * p; r -= p; }
+    const w = 3.1; let r = dt; while (r > 1e-5) { const p = Math.min(r, 1 / 120); vel += (w * w * (m - T) - 2 * w * vel) * p; const lim = .95 + Math.max(0, Math.abs(m - T) - .9) * 1.3; vel = clamp(vel, -lim, lim); T += vel * p; r -= p; }
     if (Math.abs(m - T) < 1e-5 && Math.abs(vel) < 1e-4) { T = m; vel = 0; }
   };
   const qualita = ms => {                                          // se il telefono fatica si abbassa la definizione, mai la fluidità
     if (ms > 200) return; medie.push(ms); if (medie.length < 45) return; medie.sort((a, b) => a - b); const med = medie[22]; medie = [];
     if (med > 21 && q > .8 && prima - ultimoCambio > 1200) { q = Math.max(.8, q * .84); ultimoCambio = prima; W = 0; misura(); }
   };
-  const disegna = () => renderer.render(scena, cam);
+  let ultimaT = -1, giri = 0; sole.shadow.autoUpdate = false;
+  const disegna = () => { giri++; if (Math.abs(T - ultimaT) > 2e-5 || giri % 4 === 0 || !viaggio || giroPal > t) { sole.shadow.needsUpdate = true; ultimaT = T; } renderer.render(scena, cam); };
   const ciclo = ora => {
     requestAnimationFrame(ciclo); if (!attivo || document.hidden) { prima = ora; return; }
     const ms = ora - prima, dt = Math.min(.05, ms / 1000); prima = ora; qualita(ms); misura();
@@ -133,7 +138,7 @@ function avvia() {
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   if (testata) new IntersectionObserver(e => { attivo = e[0].isIntersecting; }).observe(testata);
-  $$('[data-abbina3d]').forEach(b => b.addEventListener('click', () => { const n = b.dataset.abbina3d; $$('[data-abbina3d]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('[data-nota3d]').forEach(x => x.classList.toggle('is-active', x.dataset.nota3d === n)); L.stanza.cambia(n); const c = $('[data-porta-abbinamento]'); if (c) c.dataset.note = `Mi piace l’abbinamento ${b.textContent.trim()}.`; }));
+  $$('[data-abbina3d]').forEach(b => b.addEventListener('click', () => { const n = b.dataset.abbina3d; $$('[data-abbina3d]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('[data-nota3d]').forEach(x => x.classList.toggle('is-active', x.dataset.nota3d === n)); L.stanza.cambia(n); giroPal = t + 3; const c = $('[data-porta-abbinamento]'); if (c) c.dataset.note = `Mi piace l’abbinamento ${b.textContent.trim()}.`; }));
   const vaiA = v => { const s = tappe.find(s => v < s.t1) || tappe[tappe.length - 1]; scrollTo({ top: s.top + s.h * (v - s.t0) / (s.t1 - s.t0), behavior: 'instant' }); };
   tappe.forEach(s => s.box.addEventListener('focusin', () => { if (s.o < .5) vaiA(mix(s.v0, s.v1, .45)); }));
   guida.forEach(a => a.addEventListener('click', e => { e.preventDefault(); vaiA(+a.dataset.vai); }));
@@ -146,7 +151,7 @@ function avvia() {
     for (const x of giro) { if (viaggio) istante(x, 0, 0); else capo(1, 0, 0); disegna(); await new Promise(r => setTimeout(r, 0)); }
     if (viaggio) { T = daScroll(); istante(T, 0, 0); mostra(T); } else capo(0, 0, 0); disegna();
     root.classList.add('tre-pronto'); dispatchEvent(new Event('viaggio-pronto')); setTimeout(() => { inizio = true; }, 250);
-    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q };
+    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q, conta: () => ({ chiamate: renderer.info.render.calls, triangoli: renderer.info.render.triangles, texture: renderer.info.memory.textures }) };
     prima = performance.now(); requestAnimationFrame(ciclo);
   };
   let partito = false; const parti = () => { if (!partito) { partito = true; Promise.resolve(document.fonts?.ready).then(scalda); } };
