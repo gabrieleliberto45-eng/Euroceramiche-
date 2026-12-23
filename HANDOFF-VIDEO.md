@@ -184,3 +184,10 @@ Ultimo aggiornamento: 29/11/2026.
 - 864×1536 a 5 campioni, ingrandito a 1080×1920 in `comp.py`: circa 25 s a fotogramma con due processi da 2 thread. Non spegnere `use_light_tree`: di notte le luci sfarfallano.
 - Il contenitore si spegne quando la sessione resta inattiva: tenere sempre un'attesa in background attiva durante il rendering, altrimenti si ferma (i fotogrammi già fatti restano).
 - Sito nuovo nella radice del repository; i recapiti si completano nel blocco `NEGOZIO` in `js/site.js`.
+
+### Stato reel in villa (23/12): tutti e quattro consegnati
+- Mare = Onix Gold, notte = Diamond Dark Blue, chalet = V Miele, giardino = Diamond Smeraldo. Per i prossimi cambiare piastrella, architettura, stanza, carattere e musica.
+- **Colore fedele**: prima di consegnare confrontare il pavimento del video con la foto della piastrella. Le luci calde lo fanno virare (Smeraldo diventava oliva): si corregge in `comp.py`, solo dagli interni in poi, senza rifare i fotogrammi.
+- Se gli interni sono scuri, schiarire la sola luminosità in `comp.py`, così il legno resta caldo.
+- `finish_noov.sh` rimonta senza rigenerare i titoli (prima cancellare i fotogrammi da rifare in `out_<scena>/`).
+- Memoria: due processi di rendering occupano circa 13 GB su 16. Non lanciare il montaggio di un reel mentre se ne renderizza un altro.
