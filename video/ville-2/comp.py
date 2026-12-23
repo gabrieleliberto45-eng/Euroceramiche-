@@ -13,6 +13,8 @@ for i in ONLY:
     if e>0:
         s=1+.035*(e/3.3);w2,h2=W/s,H/s;im=im.transform((W,H),Image.AFFINE,(1/s,0,(W-w2)/2,0,1/s,(H-h2)/2),Image.BICUBIC).filter(ImageFilter.GaussianBlur(13*x))
     a=np.asarray(im).astype('f')/255
+    if SC=='chalet':
+        u=min(1,max(0,(i-108)/55));u=u*u*(3-2*u);L=np.clip(a@np.array([.2126,.7152,.0722],'f'),1e-3,1);a=np.clip(a*(L**(-.30*u*(1-L)))[...,None],0,1)*(1+(np.array([.99,1.0,1.03],'f')-1)*u)
     q=a[::4,::4];hl=np.clip(q-.72,0,1)*2.2;bl=sum(gaussian_filter(hl,(r,r,0))*g for r,g in((4,.30),(14,.28),(38,.22)));bl=np.asarray(Image.fromarray((np.clip(bl,0,1)*255).astype('u1')).resize((W,H),Image.BICUBIC)).astype('f')/255
     a=1-(1-a)*(1-bl*np.array(BL[1]));a*=vig[...,None]*(1-.72*x)
     a+=np.random.default_rng(i).normal(0,.011,(H,W,1))
