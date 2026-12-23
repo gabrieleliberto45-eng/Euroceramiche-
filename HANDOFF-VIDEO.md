@@ -176,3 +176,11 @@ Ultimo aggiornamento: 29/11/2026.
 - Il logo in `ov.html` è ridisegnato in vettoriale: serve il file originale.
 - Per cambiare piastrella basta sostituire `tile.png` e rifare `build.py`.
 - Video fatto: **villa di lusso, piano sequenza esterno → salone, Black Gold, 17,5 s**.
+
+## 9. Aggiornamento 23/12/2026 – quattro ville (`video/ville-2/`)
+
+- Un reel per villa: mare (Onix Gold), notte (Diamond Dark Blue), chalet (V Miele opaco), giardino (Diamond Smeraldo). **Non ripetere** queste combinazioni di piastrella, ambiente e carattere tipografico.
+- `tutti.sh` fa rendering, titoli, musica e MP4 in catena e riprende da dove si era fermato.
+- 864×1536 a 5 campioni, ingrandito a 1080×1920 in `comp.py`: circa 22 s a fotogramma con due processi da 2 thread.
+- Il contenitore si spegne quando la sessione resta inattiva: tenere sempre un'attesa in background attiva durante il rendering, altrimenti si ferma (i fotogrammi già fatti restano).
+- Sito nuovo nella radice del repository; i recapiti si completano nel blocco `NEGOZIO` in `js/site.js`.
