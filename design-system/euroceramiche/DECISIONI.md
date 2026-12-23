@@ -10,3 +10,12 @@ MASTER.md è l'output grezzo della skill UI/UX Pro Max. Sul sito valgono queste 
 - **Motion**: scene legate allo scroll in canvas 2D, senza librerie; ferme con prefers-reduced-motion.
 - **Regole UX applicate**: etichette visibili e validazione all'uscita dal campo; target touch
   ≥ 44 px; header fisso con scroll-padding; velo scuro sotto i testi sopra le foto.
+
+## Home come viaggio in 3D (dicembre 2026)
+
+- Richiesta: sito tutto in 3D, un percorso da vivere che racconti il lavoro per immagini, con uno slow motion molto fluido.
+- Una sola scena WebGL dietro alla pagina, dodici tempi, telecamera a fotogrammi chiave interpolati senza strappi.
+- Il paese è al crepuscolo: i testi chiari restano leggibili e il verde e l'ottone continuano la palette.
+- Il lavabo è scuro perché l'acqua si vede solo contro uno sfondo scuro.
+- Sul telefono il soggetto si centra nello spazio libero sopra il testo, misurato capitolo per capitolo.
+- Le foto dello showroom sono provvisorie (Pexels): quando arrivano quelle vere basta sostituire `faccia-*.webp`.

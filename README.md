@@ -17,8 +17,10 @@ contatti.html                 Contatti, orari, indicazioni
 privacy.html                  Informativa privacy (da far verificare)
 assets/css/site.css           stile comune
 assets/js/site.js             script comune + CONFIG (contatti, WhatsApp)
+assets/js/viaggio.js          viaggio in 3D (file compilato: non modificarlo a mano)
 assets/img, assets/fonts      foto (stock Pexels, provvisorie), materiali e caratteri self-hosted
 tools/build.py                genera tutte le pagine (header, footer e modulo condivisi)
+tools/3d/                     sorgenti del viaggio in 3D (three.js)
 tools/materiali.py            genera i materiali disegnati e il disegno del bagno (numpy, scipy, Pillow)
 design-system/euroceramiche/  sistema di design della skill + decisioni applicate
 archivio/                     versioni precedenti (scura cinematografica, chiara)
@@ -27,6 +29,9 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
 ## Modificare il sito
 
 - Testi e pagine: modificare `tools/build.py`, poi `python3 tools/build.py`.
+- Viaggio in 3D: sorgenti in `tools/3d/src` (`regia.js` = telecamera e luci di ogni capitolo,
+  `stanza.js`, `paese.js`, `galleria.js`, `progetto.js`, `cubo.js` = i luoghi). Poi, in `tools/3d`:
+  `npm install` la prima volta e `npm run build`.
 - Contatti e numero WhatsApp: blocco `CONFIG` in `assets/js/site.js`.
 - Orari: tabella in `contatti()` dentro `tools/build.py` (formato `HH:MM-HH:MM`).
 - Foto: sostituire i file in `assets/img/` mantenendo gli stessi nomi.

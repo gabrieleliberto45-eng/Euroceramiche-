@@ -157,4 +157,6 @@ function avvia() {
   let partito = false; const parti = () => { if (!partito) { partito = true; Promise.resolve(document.fonts?.ready).then(scalda); } };
   caricamento.onLoad = parti; setTimeout(parti, 7000);
 }
-avvia();
+// durante l'intro si lascia prima comparire la scritta, poi si costruisce il mondo dietro al sipario
+const intro = $('.splash');
+if (intro && !root.classList.contains('splash-done') && getComputedStyle(intro).display !== 'none') setTimeout(avvia, 1150); else avvia();

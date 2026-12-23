@@ -536,5 +536,8 @@ PAGES = {'index.html': home, 'chi-siamo.html': chi_siamo, 'arredo-bagno.html': a
 
 if __name__ == '__main__':
     for name, fn in PAGES.items():
-        (ROOT / name).write_text(fn(), encoding='utf-8')
+        html = fn()
+        if 'data-scena' not in html and 'class="viaggio"' not in html:   # niente 3D dove non serve
+            html = ''.join(l for l in html.splitlines(True) if 'assets/js/viaggio.js' not in l)
+        (ROOT / name).write_text(html, encoding='utf-8')
         print('scritto', name)

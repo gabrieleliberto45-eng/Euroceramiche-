@@ -53,22 +53,31 @@ dei prodotti, stanza degli abbinamenti, sfondo del modulo. Le versioni precedent
 - **Caratteri**: Marcellus per i titoli, Hanken Grotesk per i testi (self-hosted).
 - **Struttura**: Home, Chi siamo, Arredo bagno, Pavimenti e rivestimenti, Sanitari e
   rubinetteria, Servizi, Contatti + privacy.
-- **Scene della home**: foto che ruotano da sole e si chiudono nel cubo; cubo 3D dei prodotti;
-  "Dal disegno alla casa" (il disegno diventa foto); "Trovate l'abbinamento giusto" (4 palette
-  di materiali, la scelta passa nel messaggio del preventivo).
+- **Home = viaggio in 3D** (WebGL, una sola scena continua guidata dallo scroll). Racconta il
+  lavoro per immagini: 1 il cubo di marmi del marchio si apre · 2 il progetto si disegna e si alza ·
+  3 lo showroom con le quattro categorie · 4 il furgone consegna attraversando Niscemi al tramonto ·
+  5 le piastrelle volano al loro posto · 6 l'arredo si posa e si accende la lampada · 7 l'ultima
+  goccia al rallentatore · 8 la stanza vista in assonometria diventa il cubo del marchio, con quattro
+  abbinamenti da provare (la scelta passa nel messaggio del preventivo) · poi marchi e modulo.
+- **Pagine interne**: ogni testata è uno di quei luoghi, vivo (vasca, piastrelle, rubinetto,
+  progetto, paese, cubo).
 
 ## Principi di interazione (motion)
 
 - Ingresso: cubo, EUROCERAMICHE, "progettiamo insieme", poi dissolvenza a cubi. Una volta per
   visita; si salta con un tocco.
-- Lo scroll guida le scene bloccate; tra una sezione e l'altra le tessere del nuovo colore
-  coprono il vecchio. Mai testo che dipende dall'animazione per essere letto.
-- Solo canvas 2D, transform e opacity. Si disegna soltanto la parte visibile.
-- Con movimento ridotto, telefono in orizzontale o senza JavaScript la pagina è ferma e completa.
+- Lo scroll sposta il *tempo* del racconto; la telecamera lo insegue con inerzia (molla smorzata,
+  velocità massima limitata): è questo che dà il rallentatore fluido anche con uno scroll nervoso.
+- Salti lunghi (link, indice): sipario scuro e ripartenza diretta, mai capitoli in accelerazione.
+- Se il telefono fatica si abbassa la definizione, mai la fluidità. Nessuna post-produzione.
+- I testi sono HTML vero sopra la scena: leggibili, selezionabili, raggiungibili da tastiera.
+- Con movimento ridotto, senza WebGL, in orizzontale o senza JavaScript ogni capitolo è una
+  sezione ferma con la sua foto.
 
 ## Vincoli tecnici
 
-- HTML statico generato da `tools/build.py`; CSS e JS comuni; nessuna dipendenza.
+- HTML statico generato da `tools/build.py`; CSS e JS comuni; unica libreria three.js,
+  già compilata in `assets/js/viaggio.js` (circa 215 KB compressi): il sito non scarica nulla da altri domini.
 - Foto in WebP con caricamento lazy; nessun cookie di terze parti, quindi nessun banner.
 - Accessibilità: contrasto AA, focus visibile, target touch ≥ 44 px, form con etichette ed
   errori leggibili dagli screen reader.
