@@ -104,7 +104,7 @@ def head(title, desc, extra=''):
 <link rel="stylesheet" href="assets/css/site.css">
 {extra}</head>
 <body>
-<script>(function(d){{d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480)d.classList.add('fx');try{{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}}catch(e){{}}}})(document.documentElement)</script>
+<script>(function(d){{d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480){{d.classList.add('fx');try{{var k=document.createElement('canvas');if(k.getContext('webgl2'))d.classList.add('tre')}}catch(e){{}}}}try{{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}}catch(e){{}}}})(document.documentElement)</script>
 <div class="splash" aria-hidden="true"><div class="splash-in"><svg class="splash-cube" viewBox="0 0 24 24"><path pathLength="1" d="{CUBO}" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></svg><p class="splash-name">EUROCERAMICHE</p><p class="splash-tag">progettiamo insieme</p></div></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 '''
@@ -172,6 +172,7 @@ FOOTER = f'''</main>
 </nav>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/site.js" defer onerror="document.documentElement.className=''"></script>
+<script src="assets/js/viaggio.js" defer onerror="document.documentElement.classList.remove('tre');dispatchEvent(new Event('viaggio-pronto'))"></script>
 </body>
 </html>
 '''
@@ -214,12 +215,12 @@ def quote_form(prefill=''):
   </section>
 '''
 
-def page_head(crumb, title, lead, image=None, alt='', pos=''):
+def page_head(crumb, title, lead, image=None, alt='', pos='', scena=''):
     if image:
         foto = img(image, alt, 1600, 900, lazy=False)
         if pos: foto = foto.replace('<img ', f'<img style="object-position:{pos}" ')
         foto = f'<div class="page-foto">{foto}<div class="velo"></div></div>'
-    return f'''  <section class="page-head{"" if image else " page-head--breve con-cubi"}">
+    return f'''  <section class="page-head{"" if image else " page-head--breve con-cubi"}"{f' data-scena="{scena}"' if scena else ""}>
     {foto if image else ""}
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso" data-reveal><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
@@ -302,91 +303,68 @@ LOCAL_BUSINESS = '''<script type="application/ld+json">
 '''
 
 # ---------------------------------------------------------------- pagine
+def tappa(da, a, h, corpo, foto, alt, v0=None, v1=None, id_='', titolo=''):
+    """Un capitolo del viaggio. Senza 3D resta una normale sezione con la sua foto."""
+    v = (f' data-v0="{v0}"' if v0 is not None else '') + (f' data-v1="{v1}"' if v1 is not None else '')
+    return f'''<section class="tappa"{f' id="{id_}"' if id_ else ""} data-da="{da}" data-a="{a}"{v} style="--h:{h}" aria-label="{titolo}">
+      <div class="tappa-foto">{img(foto, alt, 1600, 1000, lazy=da > 0)}</div>
+      <div class="tappa-testo"><div class="tappa-in">{corpo}</div></div>
+    </section>
+    '''
+
 def home():
-    foto = [('hero.webp', 'Bagno con rivestimenti in marmo e vasca', '48% 50%', 'Arredo bagno'),
-            ('living-marmo.webp', 'Soggiorno con parete rivestita in grandi lastre', '42% 50%', 'Rivestimenti in grandi lastre'),
-            ('legno.webp', 'Soggiorno con pavimento in legno a spina di pesce', '30% 50%', 'Pavimenti in legno')]
-    imgs = ''.join(img(s, a, 1600, 1000, lazy=k > 0).replace('<img ', f'<img{" class=\"is-active\"" if k == 0 else ""} style="object-position:{pos}" ') for k, (s, a, pos, _) in enumerate(foto))
-    nomi = ''.join(f'<span{" class=\"is-active\"" if k == 0 else ""}>{t}</span>' for k, (*_, t) in enumerate(foto))
-    voci = [
-        ('Arredo bagno', 'faccia-arredo.webp', 'Bagno con vasca freestanding', 'Mobili, lavabi, specchiere, box doccia e vasche, fino agli accessori che completano la stanza.', [('arredo-bagno.html', 'Vedi l’arredo bagno'), ('arredo-bagno.html#accessori', 'Accessori')]),
-        ('Rivestimenti', 'faccia-rivestimenti.webp', 'Parete di bagno rivestita in marmo', 'Decori, effetti materici e pietre per bagni, cucine e pareti d’arredo.', [('pavimenti-rivestimenti.html#rivestimenti', 'Vedi i rivestimenti')]),
-        ('Pavimenti', 'faccia-pavimenti.webp', 'Pavimento in legno posato a spina di pesce', 'Gres porcellanato, parquet e laminati, per gli interni e per gli esterni.', [('pavimenti-rivestimenti.html', 'Vedi i pavimenti')]),
-        ('Sanitari e rubinetteria', 'faccia-sanitari.webp', 'Lavabo e rubinetto su top in marmo nero', 'Vasi, bidet, miscelatori e colonne doccia fatti per durare e per consumare meno acqua.', [('sanitari-rubinetteria.html', 'Vedi sanitari e rubinetti')]),
-    ]
-    vv = ''.join(f'<article class="voce">{img(s, a, 900, 900)}<h3>{t}</h3><p>{d}</p><div class="voce-link">{"".join(f"<a class=\"more\" href=\"{h}\">{l} {ic("arrow")}</a>" for h, l in ln)}</div></article>' for t, s, a, d, ln in voci)
-    facce = ''.join(f'<div class="faccia">{img(s, "", 900, 900)}<i></i></div>' for _, s, *_ in voci) + f'<div class="faccia">{img("materiali/calacatta.webp", "", 720, 720)}</div>'
-    nastro = lambda lst: '<ul class="nastro">' + ''.join(f'<li>{b}{CUBE}</li>' for b in lst) + '</ul>'
+    piu = lambda h, t: f'<a class="more" href="{h}">{t} {ic("arrow")}</a>'
+    tasti = ''.join(f'<button class="campione" type="button" data-abbina3d="{k}" aria-pressed="{"true" if k == "alpi" else "false"}">{cubetto(x, y, z)}<span>{t}</span></button>' for k, t, x, y, z, _ in ABBINA)
+    capitoli = [(0, 'Inizio'), (1.45, 'Il progetto'), (2.55, 'Lo showroom'), (6.6, 'La consegna'), (7.6, 'La posa dei materiali'), (8.5, 'L’arredo'), (9.4, 'L’acqua'), (10.88, 'La casa finita')]
+    guida = ''.join(f'<li><a href="#viaggio" data-vai="{v}"><span>{t}</span></a></li>' for v, t in capitoli)
+    tutti = BRANDS_CER + BRANDS_BAGNO + BRANDS_RUB
+    anello = lambda lst, k: f'<ul class="anello" style="--n:{len(lst)};--v:{k}">' + ''.join(f'<li style="--k:{i}">{b}</li>' for i, b in enumerate(lst)) + '</ul>'
     return (head('Euroceramiche Niscemi — Arredo bagno, pavimenti, rivestimenti e rubinetteria',
                  'Showroom Euroceramiche in Via Paolo VI a Niscemi: arredo bagno, pavimenti, rivestimenti, sanitari e rubinetteria. Preventivi e rendering 3D gratuiti, consegna a domicilio inclusa.', LOCAL_BUSINESS)
-            + header('index.html') + f'''  <section class="apertura" aria-label="Benvenuti">
-    <div class="apertura-scena">
-      <div class="apertura-media">
-        <div class="apertura-in">{imgs}</div>
-        <div class="velo"></div>
-      </div>
-      <svg class="cubo-linee" viewBox="0 0 86.6 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M43.3 0L86.6 25V75L43.3 100L0 75V25Z"/><path pathLength="1" d="M43.3 50L0 25"/><path pathLength="1" d="M43.3 50L86.6 25"/><path pathLength="1" d="M43.3 50V100"/></svg>
-      <div class="apertura-testo">
-        <div class="wrap">
-          <h1>Il gusto di arredare, la cura di progettare insieme.</h1>
-          <div class="apertura-riga">
-            <div>
-              <p class="lead" data-reveal style="--i:5">Arredo bagno, pavimenti e rivestimenti nello showroom di Niscemi.</p>
-              <div class="azioni" data-reveal style="--i:6">
-                <a class="btn" href="#preventivo">Preventivo gratuito {ic('arrow')}</a>
-                <a class="btn btn--linea" href="#prodotti">Scoprite i prodotti</a>
-              </div>
-            </div>
-            <div class="didascalia" data-reveal style="--i:7" aria-hidden="true">
-              <div class="didascalia-testo">{nomi}</div>
-              <div class="barre"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="manifesto">
-        <div class="wrap">
-          <p>Ascoltiamo come vivete la casa, vi proponiamo poche soluzioni giuste e ve le mostriamo in 3D, finché non trovate la vostra.</p>
-          <a class="more" href="chi-siamo.html">Scoprite chi siamo {ic('arrow')}</a>
-        </div>
-      </div>
-    </div>
-  </section>
+            + header('index.html') + f'''  <div class="viaggio" id="viaggio">
+    {tappa(0, 1, 170, f'''<h1>Il gusto di arredare, la cura di progettare insieme.</h1>
+        <p class="lead">Scorrete piano: vi portiamo dentro una casa, dal primo segno all’ultima goccia.</p>
+        <div class="azioni"><a class="btn" href="#preventivo">Preventivo gratuito {ic("arrow")}</a></div>''', 'hero.webp', 'Bagno con rivestimenti in marmo e vasca', v0=0, v1=.42, titolo='Benvenuti')}
+    {tappa(1, 2, 260, f'''<h2>Tutto comincia da un segno.</h2>
+        <p class="lead">Ascoltiamo come vivete la casa e la disegniamo in 3D. Per chi acquista da noi il progetto è gratis.</p>
+        {piu("servizi.html", "Come lavoriamo")}''', 'disegno-bagno.webp', 'Disegno a linee di un bagno', v0=1.12, v1=1.9, titolo='Il progetto')}
+    {tappa(2, 3, 190, f'''<h2>Arredo bagno</h2>
+        <p class="lead">Mobili, lavabi, specchiere, box doccia e vasche, fino agli accessori che completano la stanza.</p>
+        {piu("arredo-bagno.html", "Vedi l’arredo bagno")}''', 'faccia-arredo.webp', 'Bagno con vasca freestanding', v0=2.2, v1=2.86, id_='prodotti', titolo='Arredo bagno')}
+    {tappa(3, 4, 190, f'''<h2>Rivestimenti</h2>
+        <p class="lead">Decori, effetti materici e pietre per bagni, cucine e pareti d’arredo.</p>
+        {piu("pavimenti-rivestimenti.html#rivestimenti", "Vedi i rivestimenti")}''', 'faccia-rivestimenti.webp', 'Parete di bagno rivestita in marmo', v0=3.2, v1=3.86, titolo='Rivestimenti')}
+    {tappa(4, 5, 190, f'''<h2>Pavimenti</h2>
+        <p class="lead">Gres porcellanato, parquet e laminati, per gli interni e per gli esterni.</p>
+        {piu("pavimenti-rivestimenti.html", "Vedi i pavimenti")}''', 'faccia-pavimenti.webp', 'Pavimento in legno posato a spina di pesce', v0=4.2, v1=4.86, titolo='Pavimenti')}
+    {tappa(5, 6, 190, f'''<h2>Sanitari e rubinetteria</h2>
+        <p class="lead">Vasi, bidet, miscelatori e colonne doccia fatti per durare.</p>
+        {piu("sanitari-rubinetteria.html", "Vedi sanitari e rubinetti")}''', 'faccia-sanitari.webp', 'Lavabo e rubinetto su top in marmo nero', v0=5.2, v1=5.86, titolo='Sanitari e rubinetteria')}
+    {tappa(6, 7, 260, f'''<h2>Portiamo tutto a casa vostra.</h2>
+        <p class="lead">La consegna a domicilio è già compresa nel prezzo.</p>''', 'campioni.webp', 'Campioni di marmo e pietra', v0=6.24, v1=6.96, titolo='La consegna')}
+    {tappa(7, 8, 260, f'''<h2>Ogni pezzo trova il suo posto.</h2>
+        <p class="lead">Pavimento e pareti, proprio come li avete visti nel progetto.</p>''', 'marmo-bianco.webp', 'Lastra di marmo bianco', v0=7.2, v1=7.96, titolo='I materiali')}
+    {tappa(8, 9, 230, f'''<h2>Poi la stanza prende vita.</h2>
+        <p class="lead">Vasca, mobili, specchi e luci dei marchi che trattiamo, scelti per stare bene insieme.</p>''', 'bagno.webp', 'Bagno finito con marmo chiaro e luci calde', v0=8.1, v1=8.84, titolo='L’arredo')}
+    {tappa(9, 10, 400, f'''<h2>Fino all’ultima goccia.</h2>
+        <p class="lead">Rubinetteria che dura nel tempo e consuma meno acqua.</p>''', 'bagno-marmo.webp', 'Lavabo con rubinetto', v0=9.1, v1=9.96, titolo='L’acqua')}
+    {tappa(10, 11, 300, f'''<h2>Questa potrebbe essere la vostra.</h2>
+        <p class="lead">Toccate un abbinamento: le piastrelle si girano da sole.</p>
+        <div class="campioni" role="group" aria-label="Combinazioni di materiali">{tasti}</div>
+        <a class="btn" href="#preventivo" data-quote="Progetto e rendering 3D" data-porta-abbinamento>Partiamo da questa {ic("arrow")}</a>''', 'hero.webp', 'Bagno con rivestimenti in marmo', v0=10.42, v1=11.06, titolo='La casa finita')}
+    <nav class="guida" aria-label="Capitoli del viaggio"><ol>{guida}</ol></nav>
+  </div>
 
-  <section class="section su-chiaro prodotti" id="prodotti" data-tessere>
-    <div class="wrap head">
-      <h2>Tutto per la casa, in un solo showroom.</h2>
-      <p class="lead" data-reveal>Collezioni da vedere e toccare dal vivo, con un consulente al vostro fianco.</p>
-    </div>
-    <div class="prodotti-pista">
-      <div class="prodotti-scena">
-        <div class="voci">{vv}</div>
-        <div class="cubo-scena" aria-hidden="true"><div class="cubo-ombra"></div><div class="cubo">{facce}</div></div>
-        <div class="tappe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </section>
-
-''' + cantiere() + abbinamenti() + f'''  <section class="section su-chiaro" data-tessere style="background:var(--calacatta)">
+  <div class="epilogo">
+  <section class="section marchi">
     <div class="wrap">
-      <div class="head">
-        <h2>Vi seguiamo prima, durante e dopo.</h2>
-        <p class="lead" data-reveal>Quattro cose comprese quando scegliete i materiali da noi.</p>
-      </div>
-      {SERVICES}
-    </div>
-  </section>
-
-  <section class="section su-chiaro marchi" data-tessere>
-    <div class="wrap head">
       <h2>I marchi che trattiamo.</h2>
       <p class="lead" data-reveal>Ceramiche, arredo bagno e rubinetteria di produttori affermati.</p>
     </div>
-    {nastro(BRANDS_CER + BRANDS_BAGNO[:5])}
-    {nastro(BRANDS_BAGNO[5:] + BRANDS_RUB)}
+    <div class="giostra">{anello(tutti[:12], 0)}{anello(tutti[12:], 1)}</div>
   </section>
 
-''' + quote_form() + FOOTER)
+''' + quote_form() + '</div>\n' + FOOTER)
 
 def split(titolo, corpo, foto, rev=False, id_=''):
     return f'''<div class="split{" split--rev" if rev else ""}"{f' id="{id_}"' if id_ else ""}>
@@ -413,7 +391,7 @@ def chi_siamo():
     return (head('Chi siamo — Euroceramiche Niscemi', 'Euroceramiche: showroom di arredo bagno, pavimenti, rivestimenti, sanitari e rubinetteria a Niscemi. Professionalità, esperienza e passione per la ceramica.')
             + header('chi-siamo.html')
             + page_head('Chi siamo', 'Esperienza e passione per la ceramica.', 'Uno showroom a Niscemi dove scegliere con calma, insieme a chi conosce davvero i materiali.',
-                        'living-marmo.webp', 'Soggiorno con parete in grandi lastre effetto marmo', '40% 50%')
+                        'living-marmo.webp', 'Soggiorno con parete in grandi lastre effetto marmo', '40% 50%', 'cubo')
             + sezione(
                 split('Un punto di riferimento per la casa.',
                       testo('Siamo specializzati in pavimenti e rivestimenti, arredo bagno, sanitari, rubinetteria e accessori. Nel tempo ci siamo guadagnati la fiducia di tante famiglie di Niscemi, Gela e dintorni, con materiali di prima scelta e un servizio attento.')
@@ -428,7 +406,7 @@ def arredo_bagno():
     return (head('Arredo bagno a Niscemi e Gela — Euroceramiche', 'Arredo bagno a Niscemi: mobili, lavabi, specchiere, box doccia, vasche, idromassaggio e accessori. Palombini, Royo, Blue Life, Vica, Eban e altri marchi.')
             + header('arredo-bagno.html')
             + page_head('Arredo bagno', 'Un bagno che vi somiglia.', 'Mobili, sanitari, docce e accessori dei marchi più apprezzati, scelti insieme a un consulente e pensati per il vostro spazio.',
-                        'hero.webp', 'Bagno elegante con rivestimenti in marmo e vasca', '60% 50%')
+                        'hero.webp', 'Bagno elegante con rivestimenti in marmo e vasca', '60% 50%', 'vasca')
             + sezione(
                 split('Bello, pratico, su misura.',
                       testo('Qui trovate l’assortimento completo per il bagno. Teniamo conto di tutto: spazio disponibile, stile della casa, abitudini di chi lo usa, incontro tra vecchio e nuovo.')
@@ -445,7 +423,7 @@ def pavimenti():
     return (head('Pavimenti e rivestimenti a Niscemi e Gela — Euroceramiche', 'Pavimenti e rivestimenti a Niscemi: gres porcellanato, parquet e laminati, pietre naturali e ricostruite, ceramiche decorative. Imola, Dado Ceramica, Herberia, FAP.')
             + header('pavimenti-rivestimenti.html')
             + page_head('Pavimenti e rivestimenti', 'Superfici per ogni stanza.', 'Gres porcellanato, parquet e laminati, pietre naturali e ricostruite: per interni ed esterni, in tanti formati e finiture.',
-                        'legno.webp', 'Soggiorno con pavimento in legno posato a spina di pesce', '30% 60%')
+                        'legno.webp', 'Soggiorno con pavimento in legno posato a spina di pesce', '30% 60%', 'piastrelle')
             + sezione(
                 split('Gres porcellanato.',
                       testo('Resistente, impermeabile e facile da pulire, si adatta a qualunque stile. Lo trovate smaltato, lappato o levigato, per la casa e per gli spazi professionali.')
@@ -465,7 +443,7 @@ def sanitari():
     return (head('Sanitari e rubinetteria a Niscemi e Gela — Euroceramiche', 'Sanitari e rubinetteria a Niscemi: vasi, bidet, lavabi, miscelatori e colonne doccia. Carlo Frattini, Mamoli, Morini, Keller Taps, Gattoni, Paffoni e altri.')
             + header('sanitari-rubinetteria.html')
             + page_head('Sanitari e rubinetteria', 'Belli oggi, affidabili ogni giorno.', 'Sanitari e rubinetteria scelti per durare, funzionare bene ogni giorno e ridurre lo spreco d’acqua.',
-                        'bagno.webp', 'Bagno con lavabo, specchio illuminato e rubinetteria')
+                        'bagno.webp', 'Bagno con lavabo, specchio illuminato e rubinetteria', '', 'rubinetto')
             + sezione(
                 split('Bella da vedere, fatta per durare.',
                       testo('La rubinetteria incide sull’aspetto del bagno, sulla comodità di tutti i giorni e sui consumi. Per questo proponiamo solo prodotti realizzati con materiali e tecnologie affidabili.')
@@ -485,7 +463,7 @@ def servizi():
     return (head('Servizi — Rendering 3D, preventivi gratuiti e consegna — Euroceramiche Niscemi', 'Progettazione e rendering 3D gratuiti, preventivi gratuiti, consegna a domicilio inclusa, assistenza pre e post vendita. Showroom Euroceramiche a Niscemi.')
             + header('servizi.html')
             + page_head('Servizi', 'La casa che avete in mente, prima di costruirla.', 'Progettazione, rendering 3D e preventivi gratuiti, consegna inclusa e assistenza prima e dopo la vendita.',
-                        'campioni.webp', 'Mani che confrontano campioni di materiali su un tavolo di progetto', '50% 40%')
+                        'campioni.webp', 'Mani che confrontano campioni di materiali su un tavolo di progetto', '50% 40%', 'progetto')
             + sezione(SERVICES, stile=' style="padding-bottom:clamp(130px,16vw,230px)"') + cantiere(False)
             + sezione(
                 split('Niente lasciato all’immaginazione.',
@@ -508,7 +486,7 @@ def contatti():
     return (head('Contatti e orari — Euroceramiche, Via Paolo VI 23, Niscemi', 'Euroceramiche, Via Paolo VI 23, 93015 Niscemi (CL). Tel. 0933 953210, cell. 320 3513244, infoeuroceramiche@gmail.com. Orari e preventivo gratuito.', LOCAL_BUSINESS)
             + header('contatti.html')
             + page_head('Contatti', 'Parliamo della vostra casa.',
-                        'Venite in showroom, chiamateci o scriveteci: più dettagli ci date sul progetto, più precisa sarà la nostra risposta.')
+                        'Venite in showroom, chiamateci o scriveteci: più dettagli ci date sul progetto, più precisa sarà la nostra risposta.', scena='paese')
             + f'''  <section class="section su-chiaro" data-tessere>
     <div class="wrap contact">
       <div class="info" data-reveal>

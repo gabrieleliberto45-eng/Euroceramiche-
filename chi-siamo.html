@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<script>(function(d){d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480)d.classList.add('fx');try{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480){d.classList.add('fx');try{var k=document.createElement('canvas');if(k.getContext('webgl2'))d.classList.add('tre')}catch(e){}}try{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}catch(e){}})(document.documentElement)</script>
 <div class="splash" aria-hidden="true"><div class="splash-in"><svg class="splash-cube" viewBox="0 0 24 24"><path pathLength="1" d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></svg><p class="splash-name">EUROCERAMICHE</p><p class="splash-tag">progettiamo insieme</p></div></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="header">
@@ -38,7 +38,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="page-head">
+  <section class="page-head" data-scena="cubo">
     <div class="page-foto"><img style="object-position:40% 50%" src="assets/img/living-marmo.webp" alt="Soggiorno con parete in grandi lastre effetto marmo" width="1600" height="900" fetchpriority="high"><div class="velo"></div></div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso" data-reveal><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Chi siamo</span></nav>
@@ -147,5 +147,6 @@
 </nav>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/site.js" defer onerror="document.documentElement.className=''"></script>
+<script src="assets/js/viaggio.js" defer onerror="document.documentElement.classList.remove('tre');dispatchEvent(new Event('viaggio-pronto'))"></script>
 </body>
 </html>

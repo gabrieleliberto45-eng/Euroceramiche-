@@ -149,9 +149,10 @@ const CONFIG = {
   const passaggio = s => (scrollY + innerHeight - s.top) / (s.h + innerHeight);                 // elementi che attraversano lo schermo
   let giro = 0, ultimo = 0;
   const misura = () => { scene.forEach(s => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = r.height; s.cur = s.cur === null ? null : s.cur; }); sveglia(); };
+  const coda = $('.epilogo');
   const ciclo = t => {
     const dt = Math.min(64, t - ultimo || 16); ultimo = t; let vivo = false;
-    header.classList.toggle('is-scrolled', scrollY > innerHeight * .5 || (!$('.apertura') && scrollY > 40));
+    header.classList.toggle('is-scrolled', scrollY > (coda ? coda.offsetTop - 120 : 40));
     css(header, '--sp', clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
     for (const s of scene) {
       const vicina = s.top - scrollY < innerHeight * 1.3 && s.top + s.h - scrollY > -innerHeight * .3;
@@ -176,7 +177,7 @@ const CONFIG = {
     testo.split(' ').forEach((t, k) => { vis.append(dentro(t, k), ' '); });
     h.replaceChildren(sr, vis);
   };
-  if (!reduce) $$('h1, .head h2, .prose h2, .band h2, .quote-aside h2').forEach(h => {
+  if (!reduce) $$('h1, .head h2, .marchi h2, .prose h2, .band h2, .quote-aside h2').forEach(h => {
     spezza(h, (t, k) => {
       const w = document.createElement('span'), i = document.createElement('span');
       w.className = 'w'; i.textContent = t; css(i, '--wi', k); w.append(i); return w;
@@ -184,90 +185,6 @@ const CONFIG = {
     h.classList.add('righe');
     if (h.matches('h1')) css(h, '--wd', '200ms');
   });
-
-  /* ---------- Apertura della home: foto che si alternano da sole, poi si chiudono nel cubo ---------- */
-  const apertura = $('.apertura');
-  if (apertura) {
-    const dentro = $('.apertura-in'), imgs = $$('.apertura-in > img'), nomi = $$('.didascalia-testo span'), barre = $$('.barre i'), attesa = 5000;
-    const tela = document.createElement('canvas'); tela.setAttribute('aria-hidden', 'true'); dentro.append(tela);
-    let i = 0, timer = 0, ferma = false, occupato = false;
-    const segna = () => {
-      nomi.forEach((n, k) => n.classList.toggle('is-active', k === i));
-      barre.forEach((b, k) => { b.classList.remove('is-run'); b.classList.toggle('is-done', k < i); });
-      clearTimeout(timer);
-      if (ferma) return;
-      void dentro.offsetWidth; barre[i]?.classList.add('is-run');
-      timer = setTimeout(() => vai(i + 1), attesa);
-    };
-    const vai = async n => {
-      if (occupato) return; occupato = true;
-      n = (n + imgs.length) % imgs.length; const im = imgs[n]; await pronta(im);
-      const scambia = () => { imgs.forEach((m, k) => m.classList.toggle('is-active', k === n)); };
-      i = n; segna();
-      if (reduce || !im.naturalWidth) { scambia(); occupato = false; return; }
-      const { x, w, h } = fit(tela, 1.5), R = Math.max(w, h) / 11, celle = reticolo(w, h, R), pos = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-      celle.forEach(e => e.d = clamp((e.x / w * .6 + (1 - e.y / h) * .4) * .85 + caso(e.r, e.c + n) * .15));
-      anima(1500, p => {
-        x.clearRect(0, 0, w, h); x.save(); x.beginPath();
-        for (const e of celle) { const r = R * 1.03 * inOut(clamp((p * 1.55 - e.d) / .55)); if (r > .4) esagono(x, e.x, e.y, r); }
-        x.clip(); cover(x, im, w, h, pos[0], pos[1]); x.restore();
-      }, () => { scambia(); requestAnimationFrame(() => { x.clearRect(0, 0, w, h); occupato = false; }); });
-    };
-    document.addEventListener('visibilitychange', () => { ferma = document.hidden; segna(); });
-    let x0 = null;
-    dentro.parentElement.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    dentro.parentElement.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(dx) > 50) vai(i + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
-    segna();
-
-    if (!reduce) {
-      const media = $('.apertura-media'), testo = $('.apertura-testo'), velo = $('.velo', media), man = $('.manifesto'), linee = $('.cubo-linee');
-      const par = $('p', man), parole = [];
-      spezza(par, t => { const s = document.createElement('span'); s.className = 'p'; s.textContent = t; parole.push(s); return s; });
-      let g;
-      const geo = () => {
-        const w = media.clientWidth, h = media.clientHeight, m = small(), alto = header.offsetHeight;
-        const R = m ? Math.min(w * .44, h * (h < 640 ? .19 : .235)) : Math.min(h * .4, w * .245), cx = m ? w / 2 : w * .74, cy = m ? alto + R + h * .025 : h * .53;
-        const a = S3 * R, s = Math.max(2 * R / h, 2 * a / w) * 1.06;
-        g = { w, h, R, a, cx, cy, s, tx: cx - w * s / 2, ty: cy - h * s / 2 };
-        css(linee, 'width', 2 * a + 'px'); css(linee, 'height', 2 * R + 'px'); css(linee, 'transform', `translate(${cx - a}px, ${cy - R}px)`);
-      };
-      geo(); addEventListener('resize', () => { geo(); });
-      scena(apertura, percorso, p => {
-        const k = inOut(seg(p, .06, .56)), { w, h, R, a, cx, cy } = g, P = (x, y, X, Y) => `${mix(x, X, k).toFixed(1)}px ${mix(y, Y, k).toFixed(1)}px`;
-        media.style.clipPath = k === 0 ? 'none' : `polygon(${[P(w / 2, 0, cx, cy - R), P(w, 0, cx + a, cy - R / 2), P(w, h, cx + a, cy + R / 2), P(w / 2, h, cx, cy + R), P(0, h, cx - a, cy + R / 2), P(0, 0, cx - a, cy - R / 2)].join()})`;
-        dentro.style.transform = `translate(${mix(0, g.tx, k).toFixed(1)}px, ${mix(0, g.ty, k).toFixed(1)}px) scale(${mix(1, g.s, k).toFixed(4)})`;
-        const via = seg(p, .02, .2);
-        testo.style.opacity = 1 - via; testo.style.transform = `translateY(${-via * 60}px)`; testo.style.visibility = via === 1 ? 'hidden' : '';
-        velo.style.opacity = 1 - seg(p, .12, .45);
-        man.style.visibility = p > .5 ? 'visible' : 'hidden';
-        const l = seg(p, .54, .86) * (parole.length + 3);
-        parole.forEach((s, n) => css(s, '--o', (clamp((l - n) / 3) * seg(p, .5, .58)).toFixed(3)));
-        css(man, '--link', seg(p, .84, .9).toFixed(3));
-        linee.style.opacity = seg(p, .46, .54); css(linee, '--d', (1 - smooth(seg(p, .48, .8))).toFixed(4));
-      });
-    }
-  }
-
-  /* ---------- Prodotti: il cubo gira, una faccia per famiglia ---------- */
-  const pista = $('.prodotti-pista');
-  if (pista && !reduce) {
-    const cubo = $('.cubo'), ombre = $$('.faccia i', cubo).slice(0, 4), voci = $$('.voce'), tappe = $$('.tappe i'), n = voci.length;
-    let attiva = -1;
-    $$('.faccia img', cubo).forEach(im => im.decoding = 'async');
-    const posa = p => {
-      const x = Math.min(p * n, n - .0001), base = Math.floor(x), f = x - base;
-      const giro = base < n - 1 ? smooth(seg(f, .52, 1)) : 0, ry = -(base + giro) * 90 + 24;
-      cubo.style.transform = `rotateX(${(-17 - Math.sin(giro * Math.PI) * 12).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      ombre.forEach((o, k) => { const ang = (ry + k * 90 + 14) * Math.PI / 180; o.style.opacity = clamp(.62 * (1 - Math.cos(ang))).toFixed(3); });
-      tappe.forEach((t, k) => css(t, '--t', clamp(x - k).toFixed(3)));
-      const a = Math.min(n - 1, base + (giro > .5 ? 1 : 0));
-      if (a !== attiva) { attiva = a; voci.forEach((v, k) => { v.classList.toggle('is-active', k === a); v.style.pointerEvents = k === a ? '' : 'none'; }); }
-    };
-    posa(0); scena(pista, percorso, posa);
-    // da tastiera: portando il fuoco su una voce la pagina scorre fino alla sua faccia
-    voci.forEach((v, k) => v.addEventListener('focusin', () => { if (k !== attiva) scrollTo({ top: pista.getBoundingClientRect().top + scrollY + (k + .3) / n * (pista.offsetHeight - innerHeight), behavior: 'instant' }); }));
-    voci.forEach(v => { v.style.visibility = 'visible'; });
-  }
 
   /* ---------- Dal disegno alla casa: la foto si posa tessera per tessera sul disegno ---------- */
   const cantiere = $('.cantiere');
@@ -459,17 +376,13 @@ const CONFIG = {
       });
     });
     $$('.esa-foto').forEach(f => { const im = $('img', f); scena(f, passaggio, p => css(im, '--py', ((p - .5) * -13).toFixed(2) + '%')); });
-    $$('.nastro').forEach((n, k) => {
-      const li = $$('li', n); li.forEach(l => { const d = l.cloneNode(true); d.setAttribute('aria-hidden', 'true'); n.append(d); });
-      scena(n, passaggio, p => { const lung = n.scrollWidth - innerWidth, corsa = Math.min(lung, innerWidth * 1.1); n.style.transform = `translateX(${(k % 2 ? -corsa * (1 - p) : -corsa * p).toFixed(1)}px)`; });
-    });
     const insegna = $('.insegna');
     if (insegna) { insegna.replaceChildren(...[...insegna.textContent].map((l, k) => { const s = document.createElement('span'); s.textContent = l; css(s, '--k', k % 5); return s; })); scena(insegna, s => (scrollY + innerHeight - s.top) / (s.h * 1.6), p => css(insegna, '--f', smooth(p).toFixed(3))); }
   }
 
   /* Comparse all'ingresso nello schermo */
   const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); e.target.scopri?.(); } }), { rootMargin: '0px 0px -12% 0px' });
-  const iniziali = '.apertura, .page-head';
+  const iniziali = '.viaggio, .page-head';
   if (!reduce) $$('.esa-foto').forEach(f => {
     const c = document.createElement('canvas'); css(c, 'position', 'absolute'); css(c, 'inset', '0'); css(c, 'width', '100%'); css(c, 'height', '100%'); f.append(c);
     const im = $('img', f), sez = f.closest('.section');
@@ -479,7 +392,7 @@ const CONFIG = {
   $$('.righe, [data-reveal], .service, .esa, .esa-foto').forEach(el => { if (!el.closest(iniziali)) io.observe(el); });
 
   /* Apertura della pagina: subito, oppure quando l'intro si dissolve */
-  const testata = $('.page-foto');
+  const testata = root.classList.contains('tre') && $('.page-head[data-scena]') ? null : $('.page-foto');
   let scopriTestata;
   if (testata && !reduce) {
     const c = document.createElement('canvas'); css(c, 'position', 'absolute'); css(c, 'inset', '0'); css(c, 'width', '100%'); css(c, 'height', '100%'); testata.append(c);
@@ -499,7 +412,9 @@ const CONFIG = {
     const finish = () => { if (fatto) return; fatto = true; intro.classList.add('is-out'); sciogli(); setTimeout(start, 420); };
     intro.addEventListener('click', finish);
     addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') finish(); }, { once: true });
-    setTimeout(finish, 2300);
+    // il sipario si alza quando la scena 3D è pronta, e comunque entro 9 secondi
+    const pronto = !root.classList.contains('tre') || root.classList.contains('tre-pronto') ? Promise.resolve() : new Promise(ok => addEventListener('viaggio-pronto', ok, { once: true }));
+    Promise.all([pronto, new Promise(ok => setTimeout(ok, 2300))]).then(finish); setTimeout(finish, 9000);
   } else { intro?.remove(); requestAnimationFrame(() => requestAnimationFrame(start)); }
 
   misura();

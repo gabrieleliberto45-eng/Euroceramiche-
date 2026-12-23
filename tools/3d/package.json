@@ -1,0 +1,9 @@
+{
+  "name": "euroceramiche-viaggio-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --target=safari15 --legal-comments=none --outfile=../../assets/js/viaggio.js"
+  },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.185.1" }
+}

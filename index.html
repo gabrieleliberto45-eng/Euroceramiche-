@@ -27,7 +27,7 @@
 </script>
 </head>
 <body>
-<script>(function(d){d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480)d.classList.add('fx');try{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.classList.add('js');var c=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c&&innerHeight>=480){d.classList.add('fx');try{var k=document.createElement('canvas');if(k.getContext('webgl2'))d.classList.add('tre')}catch(e){}}try{if(c||sessionStorage.getItem('ec-splash'))d.classList.add('splash-done');else sessionStorage.setItem('ec-splash','1')}catch(e){}})(document.documentElement)</script>
 <div class="splash" aria-hidden="true"><div class="splash-in"><svg class="splash-cube" viewBox="0 0 24 24"><path pathLength="1" d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/></svg><p class="splash-name">EUROCERAMICHE</p><p class="splash-tag">progettiamo insieme</p></div></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="header">
@@ -44,105 +44,91 @@
   </div>
 </header>
 <main id="main">
-  <section class="apertura" aria-label="Benvenuti">
-    <div class="apertura-scena">
-      <div class="apertura-media">
-        <div class="apertura-in"><img class="is-active" style="object-position:48% 50%" src="assets/img/hero.webp" alt="Bagno con rivestimenti in marmo e vasca" width="1600" height="1000" fetchpriority="high"><img style="object-position:42% 50%" src="assets/img/living-marmo.webp" alt="Soggiorno con parete rivestita in grandi lastre" width="1600" height="1000" loading="lazy" decoding="async"><img style="object-position:30% 50%" src="assets/img/legno.webp" alt="Soggiorno con pavimento in legno a spina di pesce" width="1600" height="1000" loading="lazy" decoding="async"></div>
-        <div class="velo"></div>
-      </div>
-      <svg class="cubo-linee" viewBox="0 0 86.6 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M43.3 0L86.6 25V75L43.3 100L0 75V25Z"/><path pathLength="1" d="M43.3 50L0 25"/><path pathLength="1" d="M43.3 50L86.6 25"/><path pathLength="1" d="M43.3 50V100"/></svg>
-      <div class="apertura-testo">
-        <div class="wrap">
-          <h1>Il gusto di arredare, la cura di progettare insieme.</h1>
-          <div class="apertura-riga">
-            <div>
-              <p class="lead" data-reveal style="--i:5">Arredo bagno, pavimenti e rivestimenti nello showroom di Niscemi.</p>
-              <div class="azioni" data-reveal style="--i:6">
-                <a class="btn" href="#preventivo">Preventivo gratuito <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                <a class="btn btn--linea" href="#prodotti">Scoprite i prodotti</a>
-              </div>
-            </div>
-            <div class="didascalia" data-reveal style="--i:7" aria-hidden="true">
-              <div class="didascalia-testo"><span class="is-active">Arredo bagno</span><span>Rivestimenti in grandi lastre</span><span>Pavimenti in legno</span></div>
-              <div class="barre"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="manifesto">
-        <div class="wrap">
-          <p>Ascoltiamo come vivete la casa, vi proponiamo poche soluzioni giuste e ve le mostriamo in 3D, finché non trovate la vostra.</p>
-          <a class="more" href="chi-siamo.html">Scoprite chi siamo <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="viaggio" id="viaggio">
+    <section class="tappa" data-da="0" data-a="1" data-v0="0" data-v1="0.42" style="--h:170" aria-label="Benvenuti">
+      <div class="tappa-foto"><img src="assets/img/hero.webp" alt="Bagno con rivestimenti in marmo e vasca" width="1600" height="1000" fetchpriority="high"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h1>Il gusto di arredare, la cura di progettare insieme.</h1>
+        <p class="lead">Scorrete piano: vi portiamo dentro una casa, dal primo segno all’ultima goccia.</p>
+        <div class="azioni"><a class="btn" href="#preventivo">Preventivo gratuito <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+    </section>
+    
+    <section class="tappa" data-da="1" data-a="2" data-v0="1.12" data-v1="1.9" style="--h:260" aria-label="Il progetto">
+      <div class="tappa-foto"><img src="assets/img/disegno-bagno.webp" alt="Disegno a linee di un bagno" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Tutto comincia da un segno.</h2>
+        <p class="lead">Ascoltiamo come vivete la casa e la disegniamo in 3D. Per chi acquista da noi il progetto è gratis.</p>
+        <a class="more" href="servizi.html">Come lavoriamo <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <section class="tappa" id="prodotti" data-da="2" data-a="3" data-v0="2.2" data-v1="2.86" style="--h:190" aria-label="Arredo bagno">
+      <div class="tappa-foto"><img src="assets/img/faccia-arredo.webp" alt="Bagno con vasca freestanding" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Arredo bagno</h2>
+        <p class="lead">Mobili, lavabi, specchiere, box doccia e vasche, fino agli accessori che completano la stanza.</p>
+        <a class="more" href="arredo-bagno.html">Vedi l’arredo bagno <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <section class="tappa" data-da="3" data-a="4" data-v0="3.2" data-v1="3.86" style="--h:190" aria-label="Rivestimenti">
+      <div class="tappa-foto"><img src="assets/img/faccia-rivestimenti.webp" alt="Parete di bagno rivestita in marmo" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Rivestimenti</h2>
+        <p class="lead">Decori, effetti materici e pietre per bagni, cucine e pareti d’arredo.</p>
+        <a class="more" href="pavimenti-rivestimenti.html#rivestimenti">Vedi i rivestimenti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <section class="tappa" data-da="4" data-a="5" data-v0="4.2" data-v1="4.86" style="--h:190" aria-label="Pavimenti">
+      <div class="tappa-foto"><img src="assets/img/faccia-pavimenti.webp" alt="Pavimento in legno posato a spina di pesce" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Pavimenti</h2>
+        <p class="lead">Gres porcellanato, parquet e laminati, per gli interni e per gli esterni.</p>
+        <a class="more" href="pavimenti-rivestimenti.html">Vedi i pavimenti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <section class="tappa" data-da="5" data-a="6" data-v0="5.2" data-v1="5.86" style="--h:190" aria-label="Sanitari e rubinetteria">
+      <div class="tappa-foto"><img src="assets/img/faccia-sanitari.webp" alt="Lavabo e rubinetto su top in marmo nero" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Sanitari e rubinetteria</h2>
+        <p class="lead">Vasi, bidet, miscelatori e colonne doccia fatti per durare.</p>
+        <a class="more" href="sanitari-rubinetteria.html">Vedi sanitari e rubinetti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <section class="tappa" data-da="6" data-a="7" data-v0="6.24" data-v1="6.96" style="--h:260" aria-label="La consegna">
+      <div class="tappa-foto"><img src="assets/img/campioni.webp" alt="Campioni di marmo e pietra" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Portiamo tutto a casa vostra.</h2>
+        <p class="lead">La consegna a domicilio è già compresa nel prezzo.</p></div></div>
+    </section>
+    
+    <section class="tappa" data-da="7" data-a="8" data-v0="7.2" data-v1="7.96" style="--h:260" aria-label="I materiali">
+      <div class="tappa-foto"><img src="assets/img/marmo-bianco.webp" alt="Lastra di marmo bianco" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Ogni pezzo trova il suo posto.</h2>
+        <p class="lead">Pavimento e pareti, proprio come li avete visti nel progetto.</p></div></div>
+    </section>
+    
+    <section class="tappa" data-da="8" data-a="9" data-v0="8.1" data-v1="8.84" style="--h:230" aria-label="L’arredo">
+      <div class="tappa-foto"><img src="assets/img/bagno.webp" alt="Bagno finito con marmo chiaro e luci calde" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Poi la stanza prende vita.</h2>
+        <p class="lead">Vasca, mobili, specchi e luci dei marchi che trattiamo, scelti per stare bene insieme.</p></div></div>
+    </section>
+    
+    <section class="tappa" data-da="9" data-a="10" data-v0="9.1" data-v1="9.96" style="--h:400" aria-label="L’acqua">
+      <div class="tappa-foto"><img src="assets/img/bagno-marmo.webp" alt="Lavabo con rubinetto" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Fino all’ultima goccia.</h2>
+        <p class="lead">Rubinetteria che dura nel tempo e consuma meno acqua.</p></div></div>
+    </section>
+    
+    <section class="tappa" data-da="10" data-a="11" data-v0="10.42" data-v1="11.06" style="--h:300" aria-label="La casa finita">
+      <div class="tappa-foto"><img src="assets/img/hero.webp" alt="Bagno con rivestimenti in marmo" width="1600" height="1000" loading="lazy" decoding="async"></div>
+      <div class="tappa-testo"><div class="tappa-in"><h2>Questa potrebbe essere la vostra.</h2>
+        <p class="lead">Toccate un abbinamento: le piastrelle si girano da sole.</p>
+        <div class="campioni" role="group" aria-label="Combinazioni di materiali"><button class="campione" type="button" data-abbina3d="calacatta" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#e4e4e6" d="M23 26V0L0 13v26z"/><path fill="#cfd0d3" d="M23 26V0l23 13v26z"/><path fill="#b18a5f" d="M23 26l23 13-23 13L0 39z"/></svg><span>Calacatta, rovere e ottone</span></button><button class="campione" type="button" data-abbina3d="alpi" aria-pressed="true"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#ddd5c6" d="M23 26V0L0 13v26z"/><path fill="#1f4e41" d="M23 26V0l23 13v26z"/><path fill="#d6c5a8" d="M23 26l23 13-23 13L0 39z"/></svg><span>Verde Alpi, travertino e ottone</span></button><button class="campione" type="button" data-abbina3d="marquinia" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#98958f" d="M23 26V0L0 13v26z"/><path fill="#242326" d="M23 26V0l23 13v26z"/><path fill="#b18a5f" d="M23 26l23 13-23 13L0 39z"/></svg><span>Nero Marquinia, cemento e rame</span></button><button class="campione" type="button" data-abbina3d="maiolica" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#e4dccb" d="M23 26V0L0 13v26z"/><path fill="#2c4f8f" d="M23 26V0l23 13v26z"/><path fill="#b26d4a" d="M23 26l23 13-23 13L0 39z"/></svg><span>Maiolica, cotto e bianco</span></button></div>
+        <a class="btn" href="#preventivo" data-quote="Progetto e rendering 3D" data-porta-abbinamento>Partiamo da questa <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </section>
+    
+    <nav class="guida" aria-label="Capitoli del viaggio"><ol><li><a href="#viaggio" data-vai="0"><span>Inizio</span></a></li><li><a href="#viaggio" data-vai="1.45"><span>Il progetto</span></a></li><li><a href="#viaggio" data-vai="2.55"><span>Lo showroom</span></a></li><li><a href="#viaggio" data-vai="6.6"><span>La consegna</span></a></li><li><a href="#viaggio" data-vai="7.6"><span>La posa dei materiali</span></a></li><li><a href="#viaggio" data-vai="8.5"><span>L’arredo</span></a></li><li><a href="#viaggio" data-vai="9.4"><span>L’acqua</span></a></li><li><a href="#viaggio" data-vai="10.88"><span>La casa finita</span></a></li></ol></nav>
+  </div>
 
-  <section class="section su-chiaro prodotti" id="prodotti" data-tessere>
-    <div class="wrap head">
-      <h2>Tutto per la casa, in un solo showroom.</h2>
-      <p class="lead" data-reveal>Collezioni da vedere e toccare dal vivo, con un consulente al vostro fianco.</p>
-    </div>
-    <div class="prodotti-pista">
-      <div class="prodotti-scena">
-        <div class="voci"><article class="voce"><img src="assets/img/faccia-arredo.webp" alt="Bagno con vasca freestanding" width="900" height="900" loading="lazy" decoding="async"><h3>Arredo bagno</h3><p>Mobili, lavabi, specchiere, box doccia e vasche, fino agli accessori che completano la stanza.</p><div class="voce-link"><a class="more" href="arredo-bagno.html">Vedi l’arredo bagno <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="more" href="arredo-bagno.html#accessori">Accessori <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="voce"><img src="assets/img/faccia-rivestimenti.webp" alt="Parete di bagno rivestita in marmo" width="900" height="900" loading="lazy" decoding="async"><h3>Rivestimenti</h3><p>Decori, effetti materici e pietre per bagni, cucine e pareti d’arredo.</p><div class="voce-link"><a class="more" href="pavimenti-rivestimenti.html#rivestimenti">Vedi i rivestimenti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="voce"><img src="assets/img/faccia-pavimenti.webp" alt="Pavimento in legno posato a spina di pesce" width="900" height="900" loading="lazy" decoding="async"><h3>Pavimenti</h3><p>Gres porcellanato, parquet e laminati, per gli interni e per gli esterni.</p><div class="voce-link"><a class="more" href="pavimenti-rivestimenti.html">Vedi i pavimenti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="voce"><img src="assets/img/faccia-sanitari.webp" alt="Lavabo e rubinetto su top in marmo nero" width="900" height="900" loading="lazy" decoding="async"><h3>Sanitari e rubinetteria</h3><p>Vasi, bidet, miscelatori e colonne doccia fatti per durare e per consumare meno acqua.</p><div class="voce-link"><a class="more" href="sanitari-rubinetteria.html">Vedi sanitari e rubinetti <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article></div>
-        <div class="cubo-scena" aria-hidden="true"><div class="cubo-ombra"></div><div class="cubo"><div class="faccia"><img src="assets/img/faccia-arredo.webp" alt="" width="900" height="900" loading="lazy" decoding="async"><i></i></div><div class="faccia"><img src="assets/img/faccia-rivestimenti.webp" alt="" width="900" height="900" loading="lazy" decoding="async"><i></i></div><div class="faccia"><img src="assets/img/faccia-pavimenti.webp" alt="" width="900" height="900" loading="lazy" decoding="async"><i></i></div><div class="faccia"><img src="assets/img/faccia-sanitari.webp" alt="" width="900" height="900" loading="lazy" decoding="async"><i></i></div><div class="faccia"><img src="assets/img/materiali/calacatta.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div></div>
-        <div class="tappe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cantiere" data-tessere aria-label="Dal disegno alla casa">
-    <div class="cantiere-scena">
-      <div class="cantiere-foto"><img src="assets/img/disegno-bagno.webp" alt="Disegno a linee di un bagno con specchio centrale, doccia e vasca" width="1600" height="900" loading="lazy" decoding="async"><img src="assets/img/bagno.webp" alt="Lo stesso bagno finito, con marmo chiaro e luci calde" width="1600" height="900" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
-      <div class="cantiere-testi">
-        <h2>Dal disegno alla casa.</h2>
-        <ol class="passi">
-          <li><b>Le vostre misure</b><span>Partiamo dalla piantina e da come vivete lo spazio, non dal catalogo.</span></li>
-          <li><b>I materiali al loro posto</b><span>Con il rendering 3D li vedete sulle vostre pareti prima di decidere.</span></li>
-          <li><b>Il bagno che avevate in mente</b><span>Consegniamo tutto a domicilio e restiamo disponibili anche dopo.</span></li>
-        </ol>
-        <a class="more" href="servizi.html">Come lavoriamo <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
-  </section>
-  <section class="section su-chiaro abbina" id="abbinamenti" data-tessere>
-    <div class="wrap abbina-griglia">
-      <div class="stanza"><canvas role="img" aria-label="Un bagno disegnato in assonometria: pareti, pavimento e finiture cambiano con l'abbinamento scelto."></canvas></div>
-      <div class="abbina-testo">
-        <div class="prose">
-          <h2>Trovate l’abbinamento giusto.</h2>
-          <p class="lead" data-reveal>Toccate una combinazione: pareti, pavimento e finiture cambiano insieme.</p>
-        </div>
-        <div class="campioni" role="group" aria-label="Combinazioni di materiali" data-reveal style="--i:1"><button class="campione" type="button" data-abbina="calacatta" aria-pressed="true"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#e4e4e6" d="M23 26V0L0 13v26z"/><path fill="#cfd0d3" d="M23 26V0l23 13v26z"/><path fill="#b18a5f" d="M23 26l23 13-23 13L0 39z"/></svg><span>Calacatta, rovere e ottone</span></button><button class="campione" type="button" data-abbina="alpi" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#ddd5c6" d="M23 26V0L0 13v26z"/><path fill="#1f4e41" d="M23 26V0l23 13v26z"/><path fill="#d6c5a8" d="M23 26l23 13-23 13L0 39z"/></svg><span>Verde Alpi, travertino e ottone</span></button><button class="campione" type="button" data-abbina="marquinia" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#98958f" d="M23 26V0L0 13v26z"/><path fill="#242326" d="M23 26V0l23 13v26z"/><path fill="#b18a5f" d="M23 26l23 13-23 13L0 39z"/></svg><span>Nero Marquinia, cemento e rame</span></button><button class="campione" type="button" data-abbina="maiolica" aria-pressed="false"><svg viewBox="0 0 46 52" aria-hidden="true"><path fill="#e4dccb" d="M23 26V0L0 13v26z"/><path fill="#2c4f8f" d="M23 26V0l23 13v26z"/><path fill="#b26d4a" d="M23 26l23 13-23 13L0 39z"/></svg><span>Maiolica, cotto e bianco</span></button></div>
-        <div class="abbina-nota" aria-live="polite"><p data-abbina="calacatta" class="is-active">Il marmo chiaro allarga la stanza, il rovere la scalda. Un solo mobile verde scuro dà carattere senza appesantire.</p><p data-abbina="alpi">Una parete sola in marmo verde fa da protagonista. Travertino e intonaco restano caldi e neutri, l’ottone li lega.</p><p data-abbina="marquinia">Nero e grigio stanno bene insieme se il pavimento è in legno: toglie freddezza, e il rame aggiunge luce.</p><p data-abbina="maiolica">La tradizione di casa nostra: blu e ocra su una parete, cotto a terra e tutto il resto bianco, per lasciarli parlare.</p></div>
-        <div><a class="btn" href="#preventivo" data-quote="Progetto e rendering 3D">Partiamo da questo <svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        <small>Disegno indicativo. In showroom trovate i campioni veri da accostare con le mani.</small>
-      </div>
-    </div>
-  </section>
-  <section class="section su-chiaro" data-tessere style="background:var(--calacatta)">
+  <div class="epilogo">
+  <section class="section marchi">
     <div class="wrap">
-      <div class="head">
-        <h2>Vi seguiamo prima, durante e dopo.</h2>
-        <p class="lead" data-reveal>Quattro cose comprese quando scegliete i materiali da noi.</p>
-      </div>
-      <div class="services">
-        <div class="service"><svg class="iso" viewBox="0 0 150 150" aria-hidden="true"><g style="--k:0;--x:0px;--y:0px"><polyline class="n" points="23.0,125.0 75.0,155.0 127.0,125.0 127.0,65.0 75.0,35.0 23.0,65.0 23.0,125.0"/><polyline class="n" points="23.0,65.0 75.0,95.0 127.0,65.0"/><polyline class="n" points="75.0,95.0 75.0,155.0"/></g><g style="--k:1;--x:-26px;--y:14px"><polygon class="l" points="23.0,125.0 49.0,140.0 49.0,110.0 23.0,95.0"/><polygon class="r" points="75.0,125.0 49.0,140.0 49.0,110.0 75.0,95.0"/><polygon class="t" points="49.0,80.0 75.0,95.0 49.0,110.0 23.0,95.0"/></g><g style="--k:2;--x:0px;--y:28px"><polygon class="l" points="49.9,140.5 75.0,155.0 75.0,125.0 49.9,110.5"/><polygon class="r" points="101.0,140.0 75.0,155.0 75.0,125.0 101.0,110.0"/><polygon class="t" points="75.9,95.5 101.0,110.0 75.0,125.0 49.9,110.5"/></g><g style="--k:3;--x:26px;--y:14px"><polygon class="l" points="76.7,125.0 101.8,139.5 101.8,109.5 76.7,95.0"/><polygon class="r" points="127.0,125.0 101.8,139.5 101.8,109.5 127.0,95.0"/><polygon class="t" points="101.8,80.5 127.0,95.0 101.8,109.5 76.7,95.0"/></g><g style="--k:5;--x:0px;--y:-34px"><polygon class="ol" points="49.9,109.5 75.0,124.0 75.0,95.0 49.9,80.5"/><polygon class="or" points="101.0,109.0 75.0,124.0 75.0,95.0 101.0,80.0"/><polygon class="o" points="75.9,65.5 101.0,80.0 75.0,95.0 49.9,80.5"/></g></svg><h3>Progetto e rendering 3D</h3><p>Immagini realistiche dei vostri ambienti, gratis per chi acquista da noi.</p></div>
-        <div class="service"><svg class="iso" viewBox="0 0 150 150" aria-hidden="true"><g style="--k:0;--x:0px;--y:24px"><polygon class="l" points="23.0,115.0 75.0,145.0 75.0,141.0 23.0,111.0"/><polygon class="r" points="127.0,115.0 75.0,145.0 75.0,141.0 127.0,111.0"/><polygon class="t" points="75.0,81.0 127.0,111.0 75.0,141.0 23.0,111.0"/></g><g style="--k:1;--x:0px;--y:4px"><polygon class="l" points="23.0,101.0 75.0,131.0 75.0,127.0 23.0,97.0"/><polygon class="r" points="127.0,101.0 75.0,131.0 75.0,127.0 127.0,97.0"/><polygon class="t" points="75.0,67.0 127.0,97.0 75.0,127.0 23.0,97.0"/></g><g style="--k:2;--x:0px;--y:-24px"><polygon class="ol" points="23.0,87.0 75.0,117.0 75.0,113.0 23.0,83.0"/><polygon class="or" points="127.0,87.0 75.0,117.0 75.0,113.0 127.0,83.0"/><polygon class="o" points="75.0,53.0 127.0,83.0 75.0,113.0 23.0,83.0"/><polyline class="n" points="73.3,64.0 106.2,83.0"/><polyline class="n" points="61.1,71.0 94.1,90.0"/><polyline class="n" points="49.0,78.0 68.1,89.0"/></g></svg><h3>Preventivi gratuiti</h3><p>Chiari e senza impegno, per confrontare le soluzioni con calma.</p></div>
-        <div class="service"><svg class="iso" viewBox="0 0 150 150" aria-hidden="true"><g style="--k:0;--x:0px;--y:20px"><polygon class="l" points="19.6,115.0 75.0,147.0 75.0,142.0 19.6,110.0"/><polygon class="r" points="130.4,115.0 75.0,147.0 75.0,142.0 130.4,110.0"/><polygon class="t" points="75.0,78.0 130.4,110.0 75.0,142.0 19.6,110.0"/></g><g style="--k:1;--x:-30px;--y:-18px"><polygon class="l" points="50.8,96.0 75.0,110.0 75.0,82.0 50.8,68.0"/><polygon class="r" points="99.2,96.0 75.0,110.0 75.0,82.0 99.2,68.0"/><polygon class="t" points="75.0,54.0 99.2,68.0 75.0,82.0 50.8,68.0"/></g><g style="--k:2;--x:30px;--y:-18px"><polygon class="l" points="76.7,111.0 99.2,124.0 99.2,100.0 76.7,87.0"/><polygon class="r" points="123.5,110.0 99.2,124.0 99.2,100.0 123.5,86.0"/><polygon class="t" points="101.0,73.0 123.5,86.0 99.2,100.0 76.7,87.0"/></g><g style="--k:3;--x:-30px;--y:18px"><polygon class="l" points="26.5,110.0 75.0,138.0 75.0,117.0 26.5,89.0"/><polygon class="r" points="97.5,125.0 75.0,138.0 75.0,117.0 97.5,104.0"/><polygon class="t" points="49.0,76.0 97.5,104.0 75.0,117.0 26.5,89.0"/></g><g style="--k:5;--x:0px;--y:-46px"><polygon class="ol" points="61.1,76.0 83.7,89.0 83.7,67.0 61.1,54.0"/><polygon class="or" points="106.2,76.0 83.7,89.0 83.7,67.0 106.2,54.0"/><polygon class="o" points="83.7,41.0 106.2,54.0 83.7,67.0 61.1,54.0"/></g></svg><h3>Consegna a domicilio</h3><p>È già compresa nel prezzo: portiamo i materiali a casa vostra.</p></div>
-        <div class="service"><svg class="iso" viewBox="0 0 150 150" aria-hidden="true"><g style="--k:0;--x:-34px;--y:-20px"><polygon class="l" points="30.8,106.5 60.3,123.5 60.3,89.5 30.8,72.5"/><polygon class="r" points="89.7,106.5 60.3,123.5 60.3,89.5 89.7,72.5"/><polygon class="t" points="60.3,55.5 89.7,72.5 60.3,89.5 30.8,72.5"/></g><g style="--k:1;--x:34px;--y:20px"><polygon class="ol" points="61.1,124.0 90.6,141.0 90.6,107.0 61.1,90.0"/><polygon class="or" points="120.0,124.0 90.6,141.0 90.6,107.0 120.0,90.0"/><polygon class="o" points="90.6,73.0 120.0,90.0 90.6,107.0 61.1,90.0"/></g></svg><h3>Assistenza</h3><p>Lo stesso consulente vi segue prima, durante e dopo l'acquisto.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section su-chiaro marchi" data-tessere>
-    <div class="wrap head">
       <h2>I marchi che trattiamo.</h2>
       <p class="lead" data-reveal>Ceramiche, arredo bagno e rubinetteria di produttori affermati.</p>
     </div>
-    <ul class="nastro"><li>Imola<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Dado Ceramica<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Herberia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>FAP<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Faetano<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Flab<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Palombini<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Royo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Blue Life<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Vica<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Eban<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li></ul>
-    <ul class="nastro"><li>Legno Bagno<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Global Trade<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Progetto Idea Stella<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Carlo Frattini<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Mamoli<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Morini<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Keller Taps<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Gattoni<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Paffoni<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>CSA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>New Flag<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li><li>Azzurra<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z M3.5 7.25L12 12l8.5-4.75 M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></li></ul>
+    <div class="giostra"><ul class="anello" style="--n:12;--v:0"><li style="--k:0">Imola</li><li style="--k:1">Dado Ceramica</li><li style="--k:2">Herberia</li><li style="--k:3">FAP</li><li style="--k:4">Faetano</li><li style="--k:5">Flab</li><li style="--k:6">Palombini</li><li style="--k:7">Royo</li><li style="--k:8">Blue Life</li><li style="--k:9">Vica</li><li style="--k:10">Eban</li><li style="--k:11">Legno Bagno</li></ul><ul class="anello" style="--n:11;--v:1"><li style="--k:0">Global Trade</li><li style="--k:1">Progetto Idea Stella</li><li style="--k:2">Carlo Frattini</li><li style="--k:3">Mamoli</li><li style="--k:4">Morini</li><li style="--k:5">Keller Taps</li><li style="--k:6">Gattoni</li><li style="--k:7">Paffoni</li><li style="--k:8">CSA</li><li style="--k:9">New Flag</li><li style="--k:10">Azzurra</li></ul></div>
   </section>
 
 <section class="section con-cubi" id="preventivo" data-tessere>
@@ -177,6 +163,7 @@
       </form>
     </div>
   </section>
+</div>
 </main>
 <footer class="footer">
   <div class="wrap">
@@ -222,5 +209,6 @@
 </nav>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/site.js" defer onerror="document.documentElement.className=''"></script>
+<script src="assets/js/viaggio.js" defer onerror="document.documentElement.classList.remove('tre');dispatchEvent(new Event('viaggio-pronto'))"></script>
 </body>
 </html>
