@@ -62,7 +62,7 @@ export const faiGalleria = () => {
         m.rotation.y = -lato * mix(1.5 + caso(n) * .5, .5, k) + Math.sin(t * .3 + n) * .05; m.rotation.z = (1 - k) * (caso(n, 2) - .5) * .5; m.rotation.x = (1 - k) * (caso(n, 3) - .5) * .4;
         m.position.y = m.userData.y + (1 - k) * (.5 + caso(n, 1) * 1.1) + Math.sin(t * .45 + n * 2.1) * .045;
       }
-      for (const q of quadri) { const d = zc - q.userData.z, k = liscio(seg(d, 17, 6)); q.rotation.y = -q.userData.lato * mix(1.15, .2, k); q.position.y = PIANO + 1.95 + Math.sin(t * .4 + q.userData.i) * .03; q.userData.mat.uniforms.luce.value = mix(.25, 1.06, k); }
+      for (const q of quadri) { const d = zc - q.userData.z, k = liscio(seg(d, 17, 6)); const apre = liscio(seg(d, 4.7, 1.3)); q.rotation.y = -q.userData.lato * mix(mix(1.15, .2, k), 1.5, apre); q.position.x = q.userData.lato * (2 + apre * .75); q.position.y = PIANO + 1.95 + Math.sin(t * .4 + q.userData.i) * .03; q.userData.mat.uniforms.luce.value = mix(.25, 1.06, k); }
       alone.material.opacity = luce;
     },
   };

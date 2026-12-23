@@ -40,6 +40,8 @@ function avvia() {
   servono.forEach(k => { L[k] = fai[k](); scena.add(L[k].g); });
   if (L.progetto && viaggio) L.progetto.g.position.set(0, -5, -22);
   if (L.stanza) L.stanza.g.position.y = Y0;
+  // il paese sa svanire: serve al finale, quando resta solo la stanza
+  const tinte = new Set(); if (L.paese) L.paese.g.traverse(o => { if (o.isMesh && !L.paese.furgone.g.getObjectById(o.id)) { o.renderOrder = o.geometry.type === 'CircleGeometry' ? -7 : -6; o.material.transparent = true; tinte.add(o.material); } });
 
   /* ---- telecamera ---- */
   let spazi = []; const libero = T => { let i = 0; while (i < spazi.length - 2 && T > spazi[i + 1][0]) i++; const a = spazi[i], b = spazi[i + 1]; return a ? mix(a[1], b[1], liscio(seg(T, a[0], b[0]))) : H * .64; };
@@ -70,12 +72,12 @@ function avvia() {
     L.cubo.g.visible = T < 1.3 || T > 10.95; L.progetto.g.visible = T > .55 && T < 2.4; L.galleria.g.visible = T > 1.7 && primo; L.stanza.g.visible = !primo; L.paese.g.visible = !primo && T < 10.32 && !(T > 9.12 && T < 9.98); L.paese.furgone.g.visible = T < 9.05;
     if (L.cubo.g.visible) {
       const fine = T > 5; L.cubo.g.position.set(0, fine ? 17 : 0, 0); L.cubo.g.scale.setScalar(fine ? 1.15 : .92); L.cubo.g.rotation.set(0, fine ? (12 - T) * 1.1 - .3 : -.12 + T * .5, 0);
-      L.cubo.muovi(fine ? 1 - liscio(seg(T, 11.05, 11.62)) : liscio(seg(T, .12, .95)), t);
+      L.cubo.muovi(fine ? 1 - liscio(seg(T, 11.05, 11.62)) : liscio(seg(T, .12, .95)), t, fine ? null : cam);
     }
-    if (L.progetto.g.visible) L.progetto.muovi(seg(T, 1.0, 1.86), t);
+    if (L.progetto.g.visible) L.progetto.muovi(seg(T, .84, 1.86), t);
     if (L.galleria.g.visible) L.galleria.muovi(cam.position.z, t, liscio(seg(T, 5.5, 6)));
     if (!primo) {
-      L.paese.muovi(furgoneU(T), T < 7.02 ? t : 0);
+      L.paese.muovi(furgoneU(T), T < 7.02 ? t : 0); const vivo = 1 - liscio(seg(T, 9.99, 10.31)); tinte.forEach(m => { m.opacity = vivo; });
       L.stanza.muovi({ posa: seg(T, 7.1, 8.02), arredo: seg(T, 7.98, 8.86), w: seg(T, 9.0, 10.04), acceso: liscio(seg(T, 8.62, 8.9)), cornice: seg(T, 10.36, 10.74) * (1 - seg(T, 11, 11.2)) }, t, dt);
       if (L.stanza.g.visible && T > 11.15) L.cubo.g.visible = true;
     }
