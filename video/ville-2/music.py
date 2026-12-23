@@ -85,4 +85,75 @@ def giardino():
         if t>4.8:add(strs((r+12,x,y),3*q+.5,1700,.25,.45),t,.30)
     for t,k in((1.6,74),(2.8,79),(4.0,78),(5.2,79),(6.0,83),(6.4,86),(7.6,84),(8.4,83),(8.8,81),(10,79),(10.8,83),(11.2,86),(12.4,88),(13.2,86),(13.6,84),(14.4,83),(14.8,79)):add(strs((k,),1.25,3200,.12,.5),t,.16 if t<5 else .26,.15);add(piano(k),t,.22,-.2)
     door(3.3,5.6,.035);riser(5.4,6.9,.04);add(boom(),6.9,.45);add(boom(),14.6,.55);add(strs((43,55,59,62,67,74),3.2,2300,.4),14.5,.46);add(piano(43,6),14.5,.5);end('giardino',.40,2)
+def rhodes(k,d=3.5):
+    t=T(d);f=m(k);return .34*np.sin(2*np.pi*f*t+(1.5*np.exp(-t*3)+.25)*np.sin(2*np.pi*f*t)+.35*np.exp(-t*9)*np.sin(2*np.pi*f*14*t))*np.exp(-t*.95)*np.minimum(t/.004,1)*(1+.12*np.sin(2*np.pi*4.6*t))*np.minimum((d-t)/.3,1)
+def ubass(k,d=1.1):t=T(d);f=m(k)*(1+.012*np.exp(-t*30));p=2*np.pi*np.cumsum(f)/SR;return .6*(np.sin(p)+.45*np.sin(2*p)*np.exp(-t*4)+.18*np.sin(3*p)*np.exp(-t*8))*np.exp(-t*1.9)*np.minimum(t/.006,1)*np.minimum((d-t)/.08,1)
+def brush(d=.22,g=1):x=T(d);return g*filt(nz(len(x)),1800,9000)*np.sin(np.pi*np.minimum(x/d,1))**.6*np.exp(-x*7)
+def ride():x=T(1.1);return filt(nz(len(x)),5500,12000)*np.exp(-x*5)*np.minimum(x/.002,1)+.25*np.sin(2*np.pi*5210*x)*np.exp(-x*7)
+def harp(k,d=3):return guitar(k,d,.28)*np.exp(-T(d)*.6)
+def cello(k,d,fc=1500,at=.09,rl=.18):
+    t=T(d);v=2*np.pi*np.cumsum(m(k)*(1+.0045*np.sin(2*np.pi*5.3*t)*np.clip((t-.25)/.4,0,1)))/SR;y=sum(np.sin(h*v+h)*a for h,a in((1,1),(2,.72),(3,.52),(4,.38),(5,.24),(6,.18),(7,.10),(8,.07)));return .30*filt(y,50,fc)*np.minimum(t/at,1)*np.minimum((d-t)/rl,1)
+def taiko(v=1):t=T(1.4);return v*(np.sin(2*np.pi*np.cumsum(58+60*np.exp(-t*22))/SR)*np.exp(-t*4.2)+.18*filt(nz(len(t)),200,1800)*np.exp(-t*26))
+def attico():
+    # late-night jazz trio above the city: electric piano, double bass, brushes
+    make('attico',21);bt=60/76;sw=.66
+    amb(filt(nz(),50,420),np.clip((6-tt)/2.6,.10,1)*np.clip(tt/.8,0,1)*.045,1500);door(3.1,5.4,.045);riser(5.4,6.7,.035)
+    CH=[(38,(53,57,60,64)),(43,(53,57,59,64)),(36,(52,55,59,62)),(45,(49,55,58,64)),(38,(53,57,60,64)),(43,(53,57,59,64)),(36,(52,55,59,64))]
+    for j,k in enumerate((76,74,69,72,67,64)):add(rhodes(k,4),.5+j*bt*.75,.34,(-.35,.35)[j%2])
+    add(strs((38,45,53,57),7,700,2.5,1.5),0,.24)
+    t0=6.7-4*bt
+    for b,(r,c) in enumerate(CH[:3+1]):
+        t=t0+b*4*bt
+        if t>14.4:break
+        for i,k in enumerate(c):add(rhodes(k,3.6),t+i*.018,.42,(-.3,-.1,.1,.3)[i])
+        for i,k in enumerate(c[1:]):add(rhodes(k,1.4),t+(2+sw)*bt+i*.012,.24,.2)
+        for i,(k,g) in enumerate(((r,1),(r+7,.8),(r+12,.75),(r+(10 if b%2 else 11),.7))):add(ubass(k),t+i*bt,.62*g)
+        if b:
+            for i in range(4):
+                add(ride(),t+i*bt,.085,.35)
+                if i%2:add(ride(),t+(i+sw)*bt,.05,.35);add(brush(.2),t+i*bt,.34,-.2)
+                add(brush(.34),t+i*bt,.10,-.35)
+            add(kick(),t,.34);add(kick(),t+(2+sw)*bt,.20)
+        add(strs((r+12,)+c,4*bt+.8,1500,1,.9),t,.22)
+    for b,k in ((0,76),(sw,79),(1.5,81),(2.4,84),(3,81),(4,79),(4+sw,76),(5.5,74),(7,72),(8,74),(8+sw,76),(9.5,79),(10.3,83)):
+        t=6.7+b*bt*.93
+        if t<14.5:add(rhodes(k,2.6),t,.36,.18);add(celesta(k+12,2),t+.01,.06,-.3)
+    for i,k in enumerate((38,50,57,60,64,69,76)):add(rhodes(k,3.2),14.65+i*.055,.40,(-.3,.3)[i%2])
+    add(boom(),6.7,.4);add(boom(),14.65,.5);add(ubass(26,2.5),14.65,.7);end('attico',.30,2.6)
+def curva():
+    # solo grand piano over harp and strings, opening like light
+    make('curva',23);q=.2885
+    amb(filt(nz(),700,3600)*(.7+.3*filt(nz(),1,5)*40),np.clip((5.4-tt)/2.4,0,1)*np.clip(tt/.7,0,1)*.022,2600)
+    B=[(40,56,59,63,68),(37,56,59,64,68),(45,57,61,64,68),(47,57,59,63,66),(40,56,59,63,68),(44,56,59,63,66),(45,57,61,64,71)]
+    pat=(0,1,2,3,4,3,2,1)
+    for b,c in enumerate(B):
+        for i in range(8):
+            t=.35+(b*8+i)*q
+            if t<14.5:
+                g=.34+.22*min(1,max(0,(t-3)/4));add(piano(c[pat[i]],4.5),t,g*(1.25 if i==0 else .8),(-.3,-.1,.1,.2,.3)[pat[i]])
+                if t>5 and i%2==0:add(harp(c[pat[i]]+12,2),t+q/2,.20,(.45,-.45)[i//2%2])
+        t=.35+b*8*q
+        if t>4.5:add(strs((c[0]+12,)+c[1:],8*q+.9,1500+130*b,.9,.9),t,.34)
+    for t,k in((2.65,75),(3.8,76),(4.95,80),(6.1,78),(6.7,80),(7.27,83),(8.4,80),(9.0,78),(9.58,76),(10.73,75),(11.3,78),(11.9,83),(12.5,87),(13.05,85),(13.6,83)):add(piano(k,5),t,.46,.12);add(celesta(k+12),t+.01,.05,-.4)
+    for i,k in enumerate((52,59,64,68,71,75,76,80,83,87,88)):add(harp(k,3),14.05+i*.055,.26,-.5+i*.1)
+    add(piano(40,6),14.65,.6);add(piano(28,6),14.65,.4);add(strs((52,56,59,63,68,75),3,2300,.5),14.55,.42);riser(4.9,6.1,.03,1500,7000);add(boom(),14.65,.4);end('curva',.46,1.6)
+def duo():
+    # two voices: low cello ostinato (stone, dark) answered by a high one (ivory, light)
+    make('duo',29);q=60/92/2
+    amb(filt(nz(),150,800)*(.55+.45*np.sin(2*np.pi*.17*tt)),np.clip((6-tt)/2,.05,1)*np.clip(tt/.8,0,1)*.05);amb(filt(nz(),80,500)*.6+filt(nz()*(rg.random(N)<.0008)*14,900,6000)*7,np.clip((5.2-tt)/2,0,1)*np.clip(tt/.8,0,1)*.035,300);door(3.1,5.5,.06);riser(5.0,6.7,.09,300,6000)
+    add(cello(36,3.4,500,1.2,1),.3,.5);add(cello(43,3.2,600,1.2,1),3.2,.5);add(strs((36,43,51),7,520,2,1),.2,.30)
+    H=[(48,55,60,63),(44,51,60,63),(51,55,58,63),(46,53,58,62),(48,55,60,63),(44,51,60,63),(43,50,59,62)]
+    t0=6.7-8*q*1
+    for b,c in enumerate(H):
+        for i,j in enumerate((0,0,2,0,1,0,2,1)):
+            t=t0+(b*8+i)*q
+            if t<14.55:add(cello(c[j],q*.86,900+(700 if t>6.6 else 0),.02,.06),t,(.46 if i%4==0 else .30)*(1 if t>6.6 else .6),-.25)
+        t=t0+b*8*q
+        if b and t<14.4:
+            add(taiko(),t,.75);add(taiko(.6),t+3*q,.5,.25);add(taiko(.5),t+6*q,.5,-.25)
+            add(strs((c[0]-12,)+c,8*q+.8,1500,.7,.8),t,.34);add(syn(c[0]-12,1.6,260),t,.7)
+            for i in range(8):add(filt(nz(int(.05*SR)),5000,13000)*np.exp(-T(.05)*90),t+i*q,.09 if i%2 else .05,.4)
+    for t,k,d in((6.7,67,1.2),(7.95,72,1.2),(9.3,70,.8),(10.1,68,.5),(10.6,67,1.2),(11.9,75,1.2),(13.2,74,.8),(13.95,71,.65)):add(cello(k,d+.15,2600,.14,.25),t,.42,.3);add(celesta(k+12,3),t,.10,-.3)
+    for k,p in((36,-.3),(48,-.1),(55,.1),(60,.2),(64,.3),(72,.35)):add(cello(k,2.9,1900,.25,1.4),14.62,.30,p)
+    add(boom(1.1),6.7,.7);add(boom(1.1),14.62,.8);add(taiko(1.2),14.62,.8);end('duo',.42,1.8)
 for s in sys.argv[1:] or('mare','chalet','notte','giardino'):globals()[s]()

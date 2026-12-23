@@ -191,3 +191,12 @@ Ultimo aggiornamento: 29/11/2026.
 - Se gli interni sono scuri, schiarire la sola luminosità in `comp.py`, così il legno resta caldo.
 - `finish_noov.sh` rimonta senza rigenerare i titoli (prima cancellare i fotogrammi da rifare in `out_<scena>/`).
 - Memoria: due processi di rendering occupano circa 13 GB su 16. Non lanciare il montaggio di un reel mentre se ne renderizza un altro.
+
+## 10. Aggiornamento 23/12/2026 sera – tre reel in onice (`video/ville-2/`)
+
+- `attico.py` = onice grigio (9 facce), attico notturno sulla città, cabina armadio; carattere Syncopate, musica jazz.
+- `curva.py` = onice avorio (4 facce), villa bianca curva di giorno, scala elicoidale, piscina interna; carattere Italiana, pianoforte e arpa.
+- `duo.py` = i due insieme, villa nel bosco: galleria con pavimento avorio e pareti grigie, poi bar con pavimento grigio e pareti avorio; Cormorant Garamond, violoncello.
+- `lib2.py` contiene i pezzi nuovi: piastrelle a più facce senza due uguali vicine, solai curvi, scala, divani curvi, pianoforte, acqua di piscina, città.
+- **Nomi "Onice Grigio" e "Onice Avorio" provvisori**, come formato, spessore e finitura: chiedere al cliente. Si cambiano in `ov.html` senza rifare i fotogrammi.
+- Memoria: `heavy.py <scena>` elenca gli oggetti più pesanti. Tenere ogni scena sotto circa 4 milioni di poligoni (con 10 milioni un processo è stato chiuso dal sistema).

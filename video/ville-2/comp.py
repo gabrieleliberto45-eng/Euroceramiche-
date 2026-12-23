@@ -2,7 +2,7 @@ import numpy as np,os,sys
 from PIL import Image,ImageFilter
 from scipy.ndimage import gaussian_filter,zoom
 W,H=1080,1920;SC=sys.argv.pop(1);k,n=int(sys.argv[1]),int(sys.argv[2]);os.makedirs('out_'+SC,exist_ok=True);LAST=350
-BL={'mare':(.30,[1,.9,.74]),'chalet':(.34,[1,.84,.62]),'notte':(.36,[.86,.92,1]),'giardino':(.32,[1,.92,.76])}[SC];VG={'mare':.20,'chalet':.34,'notte':.36,'giardino':.22}[SC]
+BL={'mare':(.30,[1,.9,.74]),'chalet':(.34,[1,.84,.62]),'notte':(.36,[.86,.92,1]),'giardino':(.32,[1,.92,.76]),'attico':(.34,[1,.88,.74]),'curva':(.22,[1,.96,.88]),'duo':(.34,[1,.90,.76])}[SC];VG={'mare':.20,'chalet':.34,'notte':.36,'giardino':.22,'attico':.32,'curva':.14,'duo':.32}[SC]
 yy,xx=np.mgrid[0:H,0:W];vig=1-VG*np.clip(np.hypot((xx-W/2)/W,(yy-H/2)/H*.9)*1.35-.35,0,1)**1.5
 ONLY=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else range(k,420,n)
 for i in ONLY:

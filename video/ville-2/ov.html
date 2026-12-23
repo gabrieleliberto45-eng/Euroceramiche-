@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Marcellus&family=Young+Serif&family=Jost:wght@200;300;400;500&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Instrument+Sans:wght@500;600&display=swap" rel=stylesheet>
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Marcellus&family=Young+Serif&family=Jost:wght@200;300;400;500&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Syncopate:wght@400;700&family=Italiana&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@500;600&display=swap" rel=stylesheet>
 <style>body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;color:#f8f2e8;text-align:center}.a{position:absolute;left:60px;right:60px;opacity:0}.a span{display:inline-block;white-space:pre}
 .sh{text-shadow:0 2px 26px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.4)}#sc{left:0;right:0}#t1{white-space:nowrap;left:0;right:0}</style>
 <div class=a id=sc style="top:0;height:1000px"></div><div class="a sh" id=p1></div><div class="a sh" id=p2></div><div class="a sh" id=t1></div><div class="a sh" id=ln style="height:3px;width:560px;left:260px;right:auto"></div><div class="a sh" id=t2></div><div class="a sh" id=s1></div><div class="a sh" id=s2></div>
@@ -7,6 +7,9 @@
 <script>
 const Q=new URLSearchParams(location.search).get('s'),$=i=>document.getElementById(i),P=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo=x=>1-(1-x)**3;
 const C={
+attico:{scr:'14,12,18',ac:'#e9c9a8',f:'Syncopate',b:'Instrument Sans',t:'ONICE GRIGIO',ts:'400 112px/1.12 Syncopate',ls:4,br:1,d:'gres porcellanato effetto onice',ds:'500 46px "Instrument Sans"',l1:'9 GRAFICHE DIVERSE',l2:'PAVIMENTO  ·  RIVESTIMENTO',pre:'presenta',anim:'stringe',es:'50px/1',els:6},
+curva:{scr:'62,44,28',ac:'#ffdfae',f:'Italiana',b:'Instrument Sans',t:'Onice Avorio',ts:'400 168px/1 Italiana',ls:0,d:'gres porcellanato effetto onice',ds:'500 46px "Instrument Sans"',l1:'4 GRAFICHE DIVERSE',l2:'PAVIMENTO  ·  RIVESTIMENTO',pre:'presenta',anim:'iride',es:'92px/1',els:0},
+duo:{scr:'16,13,12',ac:'#eac48e',f:'Cormorant Garamond',b:'Instrument Sans',t:'Avorio & Grigio',ts:'italic 600 150px/.95 "Cormorant Garamond"',ls:-2,d:'due effetti onice, una sola villa',ds:'600 54px "Cormorant Garamond"',l1:'GRIGIO A PAVIMENTO',l2:'AVORIO A PARETE',pre:'presenta',anim:'incontro',es:'86px/1',els:-1},
 mare:{scr:'58,34,14',ac:'#ffd9a0',f:'Marcellus',b:'Instrument Sans',t:'ONIX GOLD',ts:'400 124px/1 Marcellus',ls:12,d:'gres porcellanato effetto onice',ds:'400 50px Marcellus',f1:'LUCIDO',pre:'presenta',anim:'su'},
 chalet:{scr:'16,16,24',ac:'#f3c08a',f:'Young Serif',b:'Instrument Sans',t:'V Miele',ts:'400 172px/1 "Young Serif"',ls:-2,d:'gres porcellanato effetto legno',ds:'400 50px "Young Serif"',f1:'OPACO',pre:'presenta',anim:'neve'},
 notte:{scr:'4,8,22',ac:'#9fc6ff',f:'Jost',b:'Jost',t:'DIAMOND DARK BLUE',ts:'300 92px/1.05 Jost',ls:16,br:1,d:'gres porcellanato effetto pietra preziosa',ds:'400 44px Jost',f1:'LUCIDO',pre:'presenta',anim:'lama'},
@@ -20,8 +23,8 @@ const ty=C.br?215:250;set('t1',ty,C.ts,'',C.ls);let n=0;$('t1').innerHTML=C.t.sp
 const h=$('t1').getBoundingClientRect().height;
 document.fonts.ready.then(()=>0);
 const kb=`600 42px "${C.b}"`;
-set('s1',290,kb,'60 × 120 CM  ·  10 MM',6);set('s2',368,kb,`RETTIFICATO  ·  ${C.f1}`,6,C.ac);
-set('e1',1066,C.ts.replace(/\d+px\/[\d.]+/,Q=='notte'?'60px/1':'82px/1'),C.t,Q=='notte'?10:Math.max(0,C.ls*.7));set('e2',1188,C.ds.replace(/\d+px/,'66px'),'Render 3D gratuito',0,C.ac);set('e3',1312,`600 32px "${C.b}"`,'SHOWROOM  ·  NISCEMI',9);
+set('s1',290,kb,C.l1||'60 × 120 CM  ·  10 MM',6);set('s2',368,kb,C.l2||`RETTIFICATO  ·  ${C.f1}`,6,C.ac);
+set('e1',1066,C.ts.replace(/\d+px\/[\d.]+/,C.es||(Q=='notte'?'60px/1':'82px/1')),C.t,C.els!=null?C.els:Q=='notte'?10:Math.max(0,C.ls*.7));set('e2',1188,C.ds.replace(/\d+px/,'66px'),'Render 3D gratuito',0,C.ac);set('e3',1312,`600 32px "${C.b}"`,'SHOWROOM  ·  NISCEMI',9);
 $('ln').style.background=C.ac;
 function f(id,t,a,b,dy=24,d=.7){const i=eo(P(t,a,a+d)),o=b?1-P(t,b-.5,b):1,s=$(id).style;s.opacity=i*o;s.transform=`translateY(${(1-i)*dy}px)`;s.filter=i<1?`blur(${(1-i)*8}px)`:'none'}
 window.init=()=>{const b=$('t1').getBoundingClientRect().bottom;set('t2',b+34,C.ds,C.d,0,C.ac);$('ln').style.top=b+12+'px'};
@@ -30,8 +33,11 @@ const s1=$('t1').style;s1.opacity=1-P(t,10.2,10.7);$('ln').style.opacity=0;
 $('t1').querySelectorAll('[data-n]').forEach(s=>{const i=+s.dataset.n;let q;if(C.anim=='su'){q=eo(P(t,7.2+i*.07,8+i*.07));s.style.transform=`translateY(${(1-q)*56}px)`}
  else if(C.anim=='neve'){q=eo(P(t,7.2+((i*5)%7)*.09,8.3+((i*5)%7)*.09));s.style.transform=`translateY(${-(1-q)*70}px) rotate(${(1-q)*(i%2?9:-9)}deg)`;s.style.filter=q<1?`blur(${(1-q)*9}px)`:'none'}
  else if(C.anim=='gira'){q=eo(P(t,7.2+i*.05,8.1+i*.05));s.style.transform=`perspective(700px) rotateY(${(1-q)*-85}deg)`;s.style.transformOrigin='0 50%'}
+ else if(C.anim=='stringe'){const w=i<5?i-2:i-7.5;q=eo(P(t,7.2+Math.abs(w)*.06,8.5+Math.abs(w)*.06));s.style.transform=`translateX(${w*(1-q)*46}px)`;s.style.filter=q<1?`blur(${(1-q)*10}px)`:'none'}
+ else if(C.anim=='incontro'){const w=i<6?-1:i>6?1:0;q=eo(P(t,w?7.2:8,w?8.5:8.8));s.style.transform=w?`translateX(${w*(1-q)*170}px)`:`scale(${.4+.6*q})`;s.style.filter=q<1?`blur(${(1-q)*6}px)`:'none'}
  else q=1;s.style.opacity=q});
+if(C.anim=='iride'){const q=eo(P(t,7.2,8.9));s1.webkitMaskImage=q<1?`radial-gradient(circle at 50% 50%,#000 ${q*620-90}px,transparent ${q*620}px)`:'none';s1.transform=`scale(${.94+.06*q})`}
 if(C.anim=='lama'){const q=P(t,7.2,8.3),w=1-(1-q)**2;s1.clipPath=`inset(-20px ${(1-w)*100}% -20px 0)`;if(q>0){const l=$('ln').style;l.opacity=(1-P(t,10.2,10.7));l.width=960*w+'px';l.left='60px'}}
 f('t2',t,8.1,10.7);f('s1',t,11,14);f('s2',t,11.35,14);f('lg',t,14.8,0,30,.9);f('e1',t,15.3);f('e2',t,15.6);f('e3',t,15.9)};
-Promise.all(['500 40px "EB Garamond"','400 40px Marcellus','400 40px "Young Serif"','200 40px Jost','300 40px Jost','400 40px Jost','500 40px Jost','600 40px "Instrument Sans"','500 40px "Bodoni Moda"','italic 500 40px "Bodoni Moda"'].map(x=>document.fonts.load(x))).then(()=>{init();window.ready=1})
+Promise.all(['500 40px "EB Garamond"','400 40px Syncopate','400 40px Italiana','600 40px "Cormorant Garamond"','italic 600 40px "Cormorant Garamond"','400 40px Marcellus','400 40px "Young Serif"','200 40px Jost','300 40px Jost','400 40px Jost','500 40px Jost','600 40px "Instrument Sans"','500 40px "Bodoni Moda"','italic 500 40px "Bodoni Moda"'].map(x=>document.fonts.load(x))).then(()=>{init();window.ready=1})
 </script>
