@@ -3,6 +3,7 @@ from PIL import Image,ImageFilter
 from scipy.ndimage import gaussian_filter,zoom
 W,H=1080,1920;SC=sys.argv.pop(1);k,n=int(sys.argv[1]),int(sys.argv[2]);os.makedirs('out_'+SC,exist_ok=True);LAST=350
 BL={'mare':(.30,[1,.9,.74]),'chalet':(.34,[1,.84,.62]),'notte':(.36,[.86,.92,1]),'giardino':(.32,[1,.92,.76]),'attico':(.34,[1,.88,.74]),'curva':(.22,[1,.96,.88]),'duo':(.34,[1,.90,.76])}[SC];VG={'mare':.20,'chalet':.34,'notte':.36,'giardino':.22,'attico':.32,'curva':.14,'duo':.32}[SC]
+ONX={'curva':(98,[1.005,1,.985],.26,.14),'attico':(112,[.955,1.0,1.06],.10,.0),'duo':(118,[.985,1,1.02],.14,.04)}  # start frame, white balance, lift, saturation (interiors only)
 yy,xx=np.mgrid[0:H,0:W];vig=1-VG*np.clip(np.hypot((xx-W/2)/W,(yy-H/2)/H*.9)*1.35-.35,0,1)**1.5
 ONLY=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else range(k,420,n)
 for i in ONLY:
@@ -17,6 +18,8 @@ for i in ONLY:
         u=min(1,max(0,(i-108)/55));u=u*u*(3-2*u);L=np.clip(a@np.array([.2126,.7152,.0722],'f'),1e-3,1);a=np.clip(a*(L**(-.30*u*(1-L)))[...,None],0,1)*(1+(np.array([.99,1.0,1.03],'f')-1)*u)
     if SC=='giardino':
         u=min(1,max(0,(i-100)/55));u=u*u*(3-2*u);a=np.clip(a*(1+(np.array([.925,1.01,1.115],'f')-1)*u),0,1);l=(a@np.array([.2126,.7152,.0722],'f'))[...,None];a=np.clip((l+(a-l)*(1+.14*u))*np.clip(l,1e-3,1)**(-.18*u*(1-l)),0,1)
+    if SC in ONX:
+        i0,wb,sh,st=ONX[SC];u=min(1,max(0,(i-i0)/45));u=u*u*(3-2*u);a=np.clip(a*(1+(np.array(wb,'f')-1)*u),0,1);a=1-(1-a)**(1+sh*u);l=(a@np.array([.2126,.7152,.0722],'f'))[...,None];a=np.clip(l+(a-l)*(1+st*u),0,1)
     q=a[::4,::4];hl=np.clip(q-.72,0,1)*2.2;bl=sum(gaussian_filter(hl,(r,r,0))*g for r,g in((4,.30),(14,.28),(38,.22)));bl=np.asarray(Image.fromarray((np.clip(bl,0,1)*255).astype('u1')).resize((W,H),Image.BICUBIC)).astype('f')/255
     a=1-(1-a)*(1-bl*np.array(BL[1]));a*=vig[...,None]*(1-.72*x)
     a+=np.random.default_rng(i).normal(0,.011,(H,W,1))
