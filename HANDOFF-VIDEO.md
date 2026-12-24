@@ -204,3 +204,5 @@ Ultimo aggiornamento: 29/11/2026.
 **Onice Beige consegnato (23/12).** Pavimenti chiari: in `comp.py` usare `CL` (nitidezza venature) e `BT` (soglia bagliore) e confrontare sempre pavimento e foto (rapporto rosso/blu della piastrella ≈1,11). Attico: la torre in primo piano ha facciata vera (`tower`, `roommat`, `streetmat` in `lib2.py`), niente finestre piatte giganti.
 
 **Onice Brown consegnato (24/12).** Pavimento corretto con `ONX` fino a rosso/blu ≈1,17 (piastrella 1,155): la luce calda di camino e tramonto lo rendeva rosato. Resta da consegnare il mix (`duo`).
+
+**Traiettoria camera:** la curva tra i punti chiave può uscire di lato e attraversare stipiti o muri (successo in `duo` tra 6,3 e 6,7 s: 8 fotogrammi neri). Prima del rendering stampare x/y della camera ogni 0,2 s vicino alle porte e fare fotogrammi di prova proprio nel passaggio; per ritoccare un solo tratto usare `fix(t,v)` nella scena. A montaggio finito cercare sempre i salti di luminosità tra fotogrammi. `W2` in `comp.py` = secondo bilanciamento quando cambia stanza.

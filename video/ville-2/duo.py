@@ -3,6 +3,9 @@ LAST=350
 CFG=dict(hdr='belfast_sunset_puresky',sky=.55,rot=0,gam=1.2,sat=1.1,exp=.62)
 K=[(0,-9.5,-22.5,3.4, .8,0,2.1,24),(2.8,-3.0,-13.6,1.5, .2,2,2.2,21),(5.0,.35,-5.0,1.4, 0,8,2.0,20),(6.9,1.35,.5,1.0, -2.1,6.6,1.2,19.5),(8.9,-.9,4.6,.95, .8,13,1.05,19.5),(10.6,0,9.0,1.2, .2,18,1.0,19.5),(12.6,2.1,12.6,1.5, -.7,19.6,.85,19),(14.6,2.9,13.1,1.72, -.9,19.6,.62,19)]
 from lib2 import ss,fireanim,wavewater
+def fix(t,v):
+    # keeps the camera inside the doorway (the spline overshoots into the jamb between 5 and 9 s)
+    q=lambda x:(lambda u:u*u*u*(u*(6*u-15)+10))(min(1,max(0,x)));b=q((t-4.6)/1.6)*(1-q((t-6.9)/2.1));v=list(v);v[0]-=.98*b;v[3]-=.35*b;return v
 def anim(D,t):
     D.objects['door'].rotation_euler=(0,0,math.radians(94)*ss((t-3.1)/2.4))
     wavewater(D,'pond',t,.28,.03,.05);fireanim(D,t)

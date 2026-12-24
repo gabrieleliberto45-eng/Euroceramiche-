@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__));N=sys.argv[1];M=importlib.import_mo
 bpy.ops.wm.open_mainfile(filepath=f'{H}/{N}.blend');S=bpy.context.scene;D=bpy.data
 K=np.array(M.K);P=CubicSpline(K[:,0],K[:,1:],bc_type='clamped')
 def setup(t):
-    v=P(t);c=S.camera;c.location=v[:3];q=(Vector(v[3:6])-Vector(v[:3])).to_track_quat('-Z','Y').to_euler();c.rotation_euler=q;c.data.lens=float(v[6]);M.anim(D,t)
+    v=M.fix(t,P(t)) if hasattr(M,'fix') else P(t);c=S.camera;c.location=v[:3];q=(Vector(v[3:6])-Vector(v[:3])).to_track_quat('-Z','Y').to_euler();c.rotation_euler=q;c.data.lens=float(v[6]);M.anim(D,t)
 S.render.engine='CYCLES';C=S.cycles;C.device='CPU';C.samples=int(E.get('SPP','6'));C.use_adaptive_sampling=True;C.adaptive_threshold=float(E.get('TH','.08'));C.use_denoising=E.get('DN','1')=='1';C.denoiser='OPENIMAGEDENOISE';C.denoising_input_passes='RGB_ALBEDO_NORMAL'
 C.max_bounces=7;C.diffuse_bounces=3;C.glossy_bounces=4;C.transparent_max_bounces=16;C.transmission_bounces=4;C.sample_clamp_indirect=4;C.sample_clamp_direct=20;C.caustics_reflective=False;C.caustics_refractive=False;C.use_light_tree=E.get('TREE','1')=='1';C.denoising_quality='BALANCED'
 w=int(E.get('W','360'));S.render.resolution_x=w;S.render.resolution_y=w*16//9;S.render.resolution_percentage=100;S.render.use_persistent_data=True
