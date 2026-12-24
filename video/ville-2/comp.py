@@ -3,7 +3,7 @@ from PIL import Image,ImageFilter
 from scipy.ndimage import gaussian_filter,zoom
 W,H=1080,1920;SC=sys.argv.pop(1);k,n=int(sys.argv[1]),int(sys.argv[2]);os.makedirs('out_'+SC,exist_ok=True);LAST=350
 BL={'mare':(.30,[1,.9,.74]),'chalet':(.34,[1,.84,.62]),'notte':(.36,[.86,.92,1]),'giardino':(.32,[1,.92,.76]),'attico':(.34,[1,.88,.74]),'curva':(.22,[1,.96,.88]),'duo':(.34,[1,.90,.76])}[SC];VG={'mare':.20,'chalet':.34,'notte':.36,'giardino':.22,'attico':.32,'curva':.14,'duo':.32}[SC]
-ONX={'curva':(98,[1.008,1,.98],.42,.0),'attico':(112,[.955,1.0,1.06],.10,.0),'duo':(118,[.985,1,1.02],.14,.04)}  # start frame, white balance, lift, saturation (interiors only)
+ONX={'curva':(98,[1.008,1,.98],.42,.0),'attico':(100,[.922,1.010,1.082],.12,.0),'duo':(118,[.985,1,1.02],.14,.04)}  # start frame, white balance, lift, saturation (interiors only)
 CL={'curva':.9}  # clarity amount
 BT={'curva':.90}  # bloom threshold indoors (pale floor must not glow)
 yy,xx=np.mgrid[0:H,0:W];vig=1-VG*np.clip(np.hypot((xx-W/2)/W,(yy-H/2)/H*.9)*1.35-.35,0,1)**1.5

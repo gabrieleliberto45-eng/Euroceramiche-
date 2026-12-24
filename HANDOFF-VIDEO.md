@@ -202,3 +202,5 @@ Ultimo aggiornamento: 29/11/2026.
 - Memoria: `heavy.py <scena>` elenca gli oggetti più pesanti. Tenere ogni scena sotto circa 4 milioni di poligoni (con 10 milioni un processo è stato chiuso dal sistema).
 
 **Onice Beige consegnato (23/12).** Pavimenti chiari: in `comp.py` usare `CL` (nitidezza venature) e `BT` (soglia bagliore) e confrontare sempre pavimento e foto (rapporto rosso/blu della piastrella ≈1,11). Attico: la torre in primo piano ha facciata vera (`tower`, `roommat`, `streetmat` in `lib2.py`), niente finestre piatte giganti.
+
+**Onice Brown consegnato (24/12).** Pavimento corretto con `ONX` fino a rosso/blu ≈1,17 (piastrella 1,155): la luce calda di camino e tramonto lo rendeva rosato. Resta da consegnare il mix (`duo`).
