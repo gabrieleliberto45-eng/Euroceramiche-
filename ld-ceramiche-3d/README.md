@@ -1,0 +1,14 @@
+# LD Ceramiche · Dall'idea alla posa (sito 3D)
+
+`site/` è il sito pronto da pubblicare (statico, nessuna compilazione).
+
+- `index.html` testi e struttura · `a/stile.css` grafica
+- `a/percorso.js` percorso della camera, tappe, dettagli toccabili, cambio pavimento, visita guidata
+- `a/materie.js` materiali: piastrelle con fuga, riflessi, acqua, pianeta, cielo
+- `a/villa.json` + `a/casa.json` villa 3D · `a/lm_*.webp` luci calcolate in Blender
+- `a/foto-*.jpg` immagini della versione senza 3D (si attiva da sola se il dispositivo non ha WebGL)
+
+`sorgenti/` contiene gli script con cui sono state create la villa e le luci (Blender / Python) e le prove automatiche.
+Gli script usano percorsi della macchina di lavoro: vanno adattati prima di rilanciarli.
+
+Crediti: three.js (MIT, `a/three-LICENZA.txt`), piante e vasi Poly Haven (CC0).
