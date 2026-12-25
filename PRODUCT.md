@@ -47,8 +47,8 @@ Tutto nasce dal **cubo del marchio**: ripetuto diventa un pavimento a cubi (esag
 facce), e quel modulo torna in ogni grafica: dissolvenze a tessere, foto a esagono, cubo 3D
 dei prodotti, stanza degli abbinamenti, sfondo del modulo. Le versioni precedenti sono in `archivio/`.
 
-- **Palette dai materiali**: verde Alpi (#0c211c, #14362e, #1f4a3f), Calacatta (#f0ece4),
-  travertino (#e3dbcd, #d3c8b5), ottone (#cfa968 sul scuro, #76571f sul chiaro), salvia (#a9bdb1).
+- **Palette dai materiali**: blu maiolica (#0a1733, #122a5c, #1d428a), Calacatta (#f0ece4),
+  travertino (#e3dbcd, #d3c8b5), ottone (#cfa968 sul scuro, #76571f sul chiaro), nebbia (#b0bfd9).
   Mai bianco puro come fondo; l'ottone solo per accenti e azione principale.
 - **Caratteri**: Marcellus per i titoli, Hanken Grotesk per i testi (self-hosted).
 - **Struttura**: Home, Chi siamo, Arredo bagno, Pavimenti e rivestimenti, Sanitari e

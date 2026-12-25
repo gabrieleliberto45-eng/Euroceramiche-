@@ -38,10 +38,12 @@ def veins(scale, seed, width, amount=60):
     f = warp(fbm(scale, seed, 4), fbm(70, seed + 20) * amount, fbm(70, seed + 40) * amount)
     return np.exp(-(np.abs(f) / width) ** 1.1)
 
-# marmo verde Alpi
-base = ramp(.5 + fbm(60, 11) * .24, [(0, (12, 34, 29)), (.5, (24, 62, 52)), (1, (52, 98, 82))])
+# marmo blu con vene chiare e un filo d'oro
+base = ramp(.5 + fbm(60, 11) * .24, [(0, (9, 20, 52)), (.5, (20, 50, 118)), (1, (50, 94, 172))])
 v = veins(80, 31, .035) * np.clip(.55 + fbm(50, 71) * .5, 0, 1) + veins(38, 51, .03) * .35 * np.clip(.3 + fbm(40, 72) * .7, 0, 1)
-save('verde-alpi', base + np.clip(v, 0, 1)[..., None] * (np.array([196, 214, 198]) - base) * .8 + noise(.7, 5)[..., None] * 2)
+a = base + np.clip(v, 0, 1)[..., None] * (np.array([206, 218, 238]) - base) * .72
+v = veins(95, 61, .016, 85) * np.clip(.35 + fbm(55, 73) * .9, 0, 1)
+save('marmo-blu', a + np.clip(v * 1.25, 0, 1)[..., None] * (np.array([222, 176, 98]) - a) * .92 + noise(.7, 5)[..., None] * 2)
 
 # nero Marquinia
 base = ramp(.5 + fbm(50, 111) * .22, [(0, (14, 14, 16)), (1, (44, 43, 46))])
@@ -87,11 +89,11 @@ for i in range(6):
         a[s] = ramp(.5 + f[s] + rng.uniform(-.2, .2), [(0, (140, 74, 48)), (.5, (178, 103, 69)), (1, (208, 141, 101))])
 save('cotto', a)
 
-# maiolica: disegno originale a quarto di giro (blu cobalto, ocra, verde ramina su bianco stannifero)
+# maiolica: disegno originale a quarto di giro (blu cobalto, ocra, azzurro su bianco stannifero)
 S = 960
 def tile():
     im = Image.new('RGB', (S, S), (240, 232, 214)); d = ImageDraw.Draw(im)
-    B, O, G = (30, 62, 122), (205, 142, 46), (70, 116, 84); c = S / 2
+    B, O, G = (30, 62, 122), (205, 142, 46), (92, 134, 190); c = S / 2
     def rot(pts, k): 
         a = np.pi / 2 * k; return [(c + (x - c) * np.cos(a) - (y - c) * np.sin(a), c + (x - c) * np.sin(a) + (y - c) * np.cos(a)) for x, y in pts]
     def petal(ang, r0, r1, w, col):
@@ -116,7 +118,7 @@ save('maiolica', a + (fbm(20, 601) * 5)[..., None], 58)
 im = Image.open(IMG.parent.parent / 'archivio/img/marmo-texture.webp').convert('RGB')
 im.crop((330, 60, 1130, 860)).resize((N, N), Image.LANCZOS).save(OUT / 'calacatta.webp', quality=78, method=6)
 
-# ---- disegno a matita chiara su fondo verde dalla foto del bagno
+# ---- disegno a matita chiara su fondo blu dalla foto del bagno
 src = Image.open(IMG / 'bagno.webp').convert('RGB').resize((2560, 1440), Image.LANCZOS)
 g = np.array(src.convert('L'), float) / 255
 def contorni(sigma, soglia, minimo):
@@ -131,8 +133,8 @@ lines = np.maximum(contorni(3.4, .0055, 100), contorni(2.2, .018, 60) * .8)
 lines = np.clip(gaussian_filter(lines, .75) * 2.1, 0, 1)
 tone = np.clip(g, 0, 1) ** 1.4
 H, W = g.shape
-bg = np.array([13, 36, 31.]); fg = np.array([226, 205, 164.])
-a = bg + tone[..., None] * np.array([12, 24, 21]) + lines[..., None] * (fg - bg) * .92
+bg = np.array([12, 27, 60.]); fg = np.array([226, 205, 164.])
+a = bg + tone[..., None] * np.array([12, 19, 34]) + lines[..., None] * (fg - bg) * .92
 y, x = np.mgrid[0:H, 0:W]
 grid = ((x % 120 == 0) | (y % 120 == 0))
 a = np.where(grid[..., None], a + 9, a)

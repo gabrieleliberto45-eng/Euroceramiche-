@@ -1,12 +1,12 @@
 /* Lo showroom: lastre sospese che si girano al passaggio e quattro foto come finestre */
-import { THREE, V, RoundedBoxGeometry, marmo, ottone, oro, texture, dipinta, caso, mix, liscio, clamp, seg } from './base.js';
+import { THREE, V, RoundedBoxGeometry, marmo, ottone, oro, texture, caso, mix, liscio, clamp, seg } from './base.js';
 
 export const PASSO = 13, INIZIO = -40, PIANO = -5;
 const VOCI = [
-  { foto: 'faccia-arredo', col: '#8b918e', lastre: ['calacatta', 'verde-alpi', 'rovere'] },
+  { foto: 'faccia-arredo', col: '#8b918e', lastre: ['calacatta', 'marmo-blu', 'rovere'] },
   { foto: 'faccia-rivestimenti', col: '#b8b0a6', lastre: ['marquinia', 'maiolica', 'calacatta'] },
   { foto: 'faccia-pavimenti', col: '#6d6a5c', lastre: ['rovere', 'cotto', 'travertino'] },
-  { foto: 'faccia-sanitari', col: '#7c8a86', lastre: ['cemento', 'verde-alpi', 'marquinia'] },
+  { foto: 'faccia-sanitari', col: '#7c818a', lastre: ['cemento', 'marmo-blu', 'marquinia'] },
 ];
 /* foto con profondità: lo sguardo si sposta e l'immagine scorre dietro alla cornice, come da una finestra */
 const finestra = map => new THREE.ShaderMaterial({
@@ -28,14 +28,27 @@ const finestra = map => new THREE.ShaderMaterial({
 
 export const faiGalleria = () => {
   const g = new THREE.Group(), lastre = [], quadri = [];
-  // pavimento a cubi lucido
-  const R = 64, W = Math.round(Math.sqrt(3) * R * 2), T = dipinta(W * 2, R * 6, (x, w, h) => {
-    const a = Math.sqrt(3) / 2 * R * (w / (Math.sqrt(3) * R * 4)); const toni = ['#1d463c', '#143a31', '#0f2c25'];
-    for (let r = -1; r < 6; r++) for (let c = -1; c < 6; c++) { const cx = c * a * 2 + (r % 2 ? a : 0), cy = r * 1.5 * R;
-      [[[0, -R], [a, -R / 2], [0, 0], [-a, -R / 2]], [[-a, -R / 2], [0, 0], [0, R], [-a, R / 2]], [[a, -R / 2], [0, 0], [0, R], [a, R / 2]]].forEach((q, f) => { x.beginPath(); q.forEach(([X, Y], i) => x[i ? 'lineTo' : 'moveTo'](cx + X, cy + Y)); x.closePath(); x.fillStyle = toni[f]; x.fill(); x.strokeStyle = 'rgba(207,169,104,.4)'; x.lineWidth = 1.4; x.stroke(); }); }
-  });
-  T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set(9, 34);
-  const pav = new THREE.Mesh(new THREE.PlaneGeometry(26, 92), new THREE.MeshStandardMaterial({ map: T, roughness: .4, metalness: 0, envMapIntensity: .32 })); pav.rotation.x = -Math.PI / 2; pav.position.set(0, PIANO, -66); pav.receiveShadow = true; g.add(pav);
+  // pavimento: ogni esagono sale dal buio, arriva rovente d'oro e si raffredda quando si posa
+  const Rg = .55, La = Math.sqrt(3) * Rg, eg = new THREE.CylinderGeometry(Rg - .012, Rg - .012, .16, 6, 1).translate(0, -.08, 0), dati = [];
+  for (let j = 0; j < 112; j++) for (let i = -13; i <= 13; i++) dati.push([(i + (j % 2) / 2) * La, -20.5 - j * 1.5 * Rg]);
+  const uZ = { value: 0 }, uT = { value: 0 }, em = new THREE.MeshStandardMaterial({ roughness: .42, metalness: .05, envMapIntensity: .22 });
+  em.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { uZ, uT });
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+      uniform float uZ, uT; varying vec3 vL; varying float vCal, vCaso; float ca(vec2 p){ return fract(sin(dot(p, vec2(12.98, 78.23))) * 43758.5); }
+      float arrivo, sorte; mat3 giro(float a, float b){ float c = cos(a), s = sin(a), d = cos(b), e = sin(b); return mat3(1., 0., 0., 0., c, s, 0., -s, c) * mat3(d, e, 0., -e, d, 0., 0., 0., 1.); }`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      vec2 cen = instanceMatrix[3].xz; sorte = ca(cen); float lon = uZ - cen.y + abs(cen.x) * .55 + sorte * 5.; arrivo = 1. - smoothstep(9.5, 25., lon); arrivo = 1. - pow(1. - arrivo, 2.2); mat3 G = giro((1. - arrivo) * (1.5 + sorte * 2.5), (1. - arrivo) * (sorte - .5) * 4.); objectNormal = G * objectNormal;`)
+      .replace('#include <begin_vertex>', `vec3 transformed = G * position; vL = position; vCaso = sorte; vCal = (1. - arrivo) + .5 * smoothstep(.9, .985, arrivo) * (1. - smoothstep(.985, 1., arrivo));
+      transformed.y -= (1. - arrivo) * (4.5 + sorte * 5.); transformed.y += .035 * sin(uT * .8 + cen.y * .5 + cen.x * .7) * smoothstep(1.5, 5., abs(cen.x));`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL; varying float vCal, vCaso;')
+      .replace('#include <map_fragment>', `vec2 e = vL.xz / ${Rg.toFixed(3)}; float an = atan(e.x, -e.y) / 6.28318 + 1.; float sp = fract(an + 1. / 6.) * 3.; float fa = floor(sp);
+        vec3 tono = fa < .5 ? vec3(.009, .036, .16) : fa < 1.5 ? vec3(.003, .011, .05) : vec3(.005, .02, .09); tono *= .82 + vCaso * .4;
+        vec2 ae = abs(e); float bordo = max(ae.x * 1.1547, ae.y + ae.x * .57735); float rr = length(e), raggio = min(fract(sp), 1. - fract(sp)) * 2.0944 * rr; float larg = fwidth(bordo) * .8 + .008;
+        float linea = max(smoothstep(.965 - larg, .975, bordo), 1. - smoothstep(.012, .012 + larg * 1.4, raggio)) * step(-.01, vL.y); diffuseColor.rgb = mix(tono, vec3(.5, .27, .06), linea * .7);`)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .5, .1) * (linea * (.05 + min(vCal * 1.6, 1.) * 3.6) + vCal * .16);');
+  };
+  const pav = new THREE.InstancedMesh(eg, em, dati.length), mm = new THREE.Matrix4(); dati.forEach(([x, z], i) => pav.setMatrixAt(i, mm.makeTranslation(x, PIANO, z))); pav.frustumCulled = false; pav.receiveShadow = true; g.add(pav);
   [-3.9, 3.9].forEach(x => { const f = new THREE.Mesh(new THREE.BoxGeometry(.035, .012, 92), oro); f.position.set(x, PIANO + .008, -66); g.add(f); });
 
   const gl = new RoundedBoxGeometry(1.5, 2.9, .05, 2, .012), uv = gl.attributes.uv;
@@ -57,6 +70,7 @@ export const faiGalleria = () => {
     g, quadri,
     /* z della telecamera: le lastre si aprono quando ci si avvicina */
     muovi(zc, t, luce) {
+      uZ.value = zc; uT.value = t;
       for (const m of lastre) {
         const d = zc - m.userData.z, k = liscio(seg(d, 15, 3.2)), { lato, n } = m.userData;
         m.rotation.y = -lato * mix(1.5 + caso(n) * .5, .5, k) + Math.sin(t * .3 + n) * .05; m.rotation.z = (1 - k) * (caso(n, 2) - .5) * .5; m.rotation.x = (1 - k) * (caso(n, 3) - .5) * .4;

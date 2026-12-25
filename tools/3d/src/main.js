@@ -5,6 +5,7 @@ import { faiProgetto } from './progetto.js';
 import { faiGalleria } from './galleria.js';
 import { faiPaese } from './paese.js';
 import { faiStanza } from './stanza.js';
+import { faiSguardo } from './sguardo.js';
 import { vista, inquadra, atmosfera, furgoneU, TAGLIO, Y0 } from './regia.js';
 
 const root = document.documentElement, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -15,11 +16,11 @@ function avvia() {
   if (!root.classList.contains('tre') || !(viaggio || testata)) return rinuncia();
   const piccolo = () => innerWidth <= 860, mobile = piccolo() || matchMedia('(pointer: coarse)').matches;
   const tela = document.createElement('canvas'); tela.className = 'mondo'; tela.setAttribute('aria-hidden', 'true');
-  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, powerPreference: 'high-performance' }); } catch { return rinuncia(); }
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: false, powerPreference: 'high-performance' }); } catch { return rinuncia(); }
   (viaggio ? document.body : testata).prepend(tela);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 400); scena.environment = studio(renderer); scena.fog = new THREE.Fog('#0c211c', 8, 40);
-  const sole = new THREE.DirectionalLight('#fff', 2), cielo = new THREE.HemisphereLight('#eaf1ea', '#6d5f48', .6), dirSole = V(1.25, 1.35, .95).normalize(), dirSera = V(1.3, .85, .8).normalize(); sole.castShadow = true; sole.shadow.mapSize.setScalar(mobile ? 1024 : 2048); sole.shadow.radius = 3; sole.shadow.normalBias = .02; scena.add(sole, sole.target, cielo);
+  const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 400); scena.environment = studio(renderer); scena.fog = new THREE.Fog('#0a1733', 8, 40);
+  const sole = new THREE.DirectionalLight('#fff', 2), cielo = new THREE.HemisphereLight('#eaecf1', '#55536a', .6), dirSole = V(1.25, 1.35, .95).normalize(), dirSera = V(1.3, .85, .8).normalize(); sole.castShadow = true; sole.shadow.mapSize.setScalar(mobile ? 1024 : 2048); sole.shadow.radius = 3; sole.shadow.normalBias = .02; scena.add(sole, sole.target, cielo);
   // cielo: due colori che seguono l'orizzonte
   const volta = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, st: { value: 0 } },
     vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position * 10., 1.); }',
@@ -34,6 +35,8 @@ function avvia() {
     vertexShader: 'uniform float t, k, h; uniform vec3 c; varying float o; void main(){ vec3 b = vec3(9.); vec3 p = position * b + vec3(sin(t * .11 + position.y * 40.) * .4, t * .05, cos(t * .09 + position.x * 40.) * .4); p = mod(p - c, b) - b * .5 + c; vec4 m = viewMatrix * vec4(p, 1.); float z = -m.z; o = smoothstep(.5, 1.6, z) * smoothstep(4.6, 2.6, z) * (.35 + .65 * abs(sin(t * .4 + position.z * 50.))) * k; gl_PointSize = h * .0075 * (.5 + position.x) / max(z, .3); gl_Position = projectionMatrix * m; }',
     fragmentShader: 'varying float o; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vec3(.95, .8, .52) * smoothstep(.5, 0., d) * o * .5, 1.); }' })); pulv.frustumCulled = false; scena.add(pulv);
 
+  const occhio = faiSguardo(renderer), U = occhio.U, pp = V(0, 0, 0), suSchermo = (x, y, z, dove) => { pp.set(x, y, z).project(cam); dove.set(pp.x * .5 + .5, pp.y * .5 + .5); };
+
   /* ---- i luoghi ---- */
   const L = {}, fai = { cubo: faiCubo, progetto: faiProgetto, galleria: faiGalleria, paese: () => faiPaese(vista), stanza: faiStanza };
   const modo = testata?.dataset.scena, servono = viaggio ? Object.keys(fai) : ({ cubo: ['cubo'], progetto: ['progetto'], paese: ['paese', 'stanza'] }[modo] || ['stanza']);
@@ -46,7 +49,7 @@ function avvia() {
   /* ---- telecamera ---- */
   let spazi = []; const libero = T => { let i = 0; while (i < spazi.length - 2 && T > spazi[i + 1][0]) i++; const a = spazi[i], b = spazi[i + 1]; return a ? mix(a[1], b[1], liscio(seg(T, a[0], b[0]))) : H * .64; };
   let lontano = 0, W = 0, H = 0, q = Math.min(devicePixelRatio || 1, mobile ? 1.7 : 1.75), mx = 0, my = 0, px = 0, py = 0; const mira = V(0, 0, 0);
-  const misura = () => { const w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(q); renderer.setSize(w, h, false); };
+  const misura = () => { const w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(q); renderer.setSize(w, h, false); occhio.misura(Math.round(w * q), Math.round(h * q), w / h); };
   const punta = ([T, x, y, z, az, el, s, fov, o]) => {
     // sul telefono il soggetto si centra (e si rimpicciolisce) nello spazio libero sopra il testo
     lontano = 0; let su = .17 * o * H; if (viaggio && piccolo()) { const cima = libero(T), alto = Math.max(110, cima - 62); su = H / 2 - (62 + cima) / 2; const r = Math.max(1, .5 * H / alto); s *= r; lontano = s * (1 - 1 / r) / Math.tan(fov * Math.PI / 360); }
@@ -59,7 +62,7 @@ function avvia() {
   const illumina = (T, raggio) => {
     const [, a, b, fn, ff, si, sc, he, en, ex, fin] = atmosfera(T);
     volta.material.uniforms.a.value.copy(a); volta.material.uniforms.b.value.copy(b); volta.material.uniforms.st.value = seg(T, 9.9, 11.2) * .9; scena.fog.color.copy(b); scena.fog.near = fn + lontano; scena.fog.far = ff + lontano;
-    sole.intensity = si; sole.color.copy(sc); cielo.intensity = he; cielo.color.set(T > TAGLIO && T < 9 ? '#9fbfcb' : '#eaf1ea'); scena.environmentIntensity = en; renderer.toneMappingExposure = ex;
+    sole.intensity = si; sole.color.copy(sc); cielo.intensity = he; cielo.color.set(T > TAGLIO && T < 7.9 ? '#7598ff' : '#eaecf1'); scena.environmentIntensity = en; renderer.toneMappingExposure = ex;
     if (L.paese) { L.paese.luciCase.emissiveIntensity = fin;  }
     sole.target.position.copy(mira); sole.position.copy(mira).addScaledVector(T > TAGLIO && T < 11 ? dirSera : dirSole, raggio * 2.2);
     if (raggio !== ombraR) { ombraR = raggio; const c = sole.shadow.camera; c.left = c.bottom = -raggio; c.right = c.top = raggio; c.near = .1; c.far = raggio * 5; c.updateProjectionMatrix(); }
@@ -83,6 +86,12 @@ function avvia() {
     }
     illumina(T, T < 1.4 ? 5 : primo ? 7 : T < 7 ? 30 : T > 11 ? 16 : 4.6);
     pulv.material.uniforms.t.value = t; pulv.material.uniforms.c.value.copy(cam.position); pulv.material.uniforms.k.value = T > 9 && T < 10.05 ? 0 : 1; pulv.material.uniforms.h.value = H * q;
+    // lo sguardo: a fuoco il soggetto, il resto si scioglie; raggi quando il cubo si apre e in fondo alla galleria
+    suSchermo(mira.x, mira.y, mira.z, U.centro.value); const s = L.cubo.g.visible ? L.cubo.scoppio : 0, porta = liscio(seg(T, 5.3, 5.95));
+    if (porta > 0 && primo) suSchermo(0, 0, -111, U.luce.value); else suSchermo(0, L.cubo.g.position.y, 0, U.luce.value);
+    U.raggi.value = primo ? Math.max(s * 1.5, porta * .5) : s * 1.4; U.lampo.value = s * .42;
+    U.sfoca.value = T < 1 ? .5 : T < 2 ? .35 : primo ? .42 : T < 7.1 ? .3 : T < 8.95 ? .18 : T < 10.05 ? .85 : mix(.85, .12, liscio(seg(T, 10.05, 10.4))); U.tilt.value = primo ? 0 : .55 * (1 - liscio(seg(T, 6.75, 7.1)));
+    U.bagliore.value = T > 5.6 && primo ? mix(1, .35, seg(T, 5.6, 6)) : 1; U.corsa.value = clamp((Math.abs(vel) - .5) * 1.1);
   };
 
   /* ---- testate delle pagine interne: un luogo solo, che si anima all'ingresso ---- */
@@ -107,7 +116,7 @@ function avvia() {
       const e = liscio(seg(T, s.v0, s.v0 + .13)) * (s.t0 === 0 ? 1 : 1), u = liscio(seg(T, s.v1 - .12, s.v1)), k = s.v0 <= 0 ? 1 : e, o = k * (1 - u) * (1 - salto); if (o === s.o) continue; s.o = o;
       s.box.style.opacity = o.toFixed(3); s.box.style.setProperty('--gira', ((1 - k) * 34 - u * 28).toFixed(2) + 'deg'); s.box.style.setProperty('--sale', ((1 - k) * 60 - u * 70).toFixed(1) + 'px'); s.box.style.setProperty('--fondo', (-(1 - o) * 220).toFixed(1) + 'px'); s.box.classList.toggle('e-viva', o > .5);
     }
-    const w = Math.max(liscio(seg(T, 5.9, 6.07)) * (1 - liscio(seg(T, 6.11, 6.3))), 0), v = Math.max(w, salto); if (v !== veloOra) { veloOra = v; velo.style.opacity = v.toFixed(3); velo.style.background = salto > w ? '#0c211c' : '#dcae72'; }
+    const w = Math.max(liscio(seg(T, 5.9, 6.07)) * (1 - liscio(seg(T, 6.11, 6.3))), 0), v = Math.max(w, salto); if (v !== veloOra) { veloOra = v; velo.style.opacity = v.toFixed(3); velo.style.background = salto > w ? '#0a1733' : '#dcae72'; }
     guida.forEach((g, i) => g.classList.toggle('e-qui', i === (T < 1 ? 0 : T < 2 ? 1 : T < 6 ? 2 : T < 7 ? 3 : T < 8 ? 4 : T < 9 ? 5 : T < 10 ? 6 : 7)));
   };
   const guida = $$('.guida a');
@@ -125,10 +134,10 @@ function avvia() {
   };
   const qualita = ms => {                                          // se il telefono fatica si abbassa la definizione, mai la fluidità
     if (ms > 200) return; medie.push(ms); if (medie.length < 45) return; medie.sort((a, b) => a - b); const med = medie[22]; medie = [];
-    if (med > 21 && q > .8 && prima - ultimoCambio > 1200) { q = Math.max(.8, q * .84); ultimoCambio = prima; W = 0; misura(); }
+    if (med > 21 && prima - ultimoCambio > 1200 && (q > .8 || occhio.attivo)) { if (q < 1.15 && occhio.attivo) occhio.attivo = false; else q = Math.max(.8, q * .84); ultimoCambio = prima; W = 0; misura(); }
   };
   let ultimaT = -1, giri = 0; sole.shadow.autoUpdate = false;
-  const disegna = () => { giri++; if (Math.abs(T - ultimaT) > 2e-5 || giri % 4 === 0 || !viaggio || giroPal > t) { sole.shadow.needsUpdate = true; ultimaT = T; } renderer.render(scena, cam); };
+  const disegna = () => { giri++; if (Math.abs(T - ultimaT) > 2e-5 || giri % 4 === 0 || !viaggio || giroPal > t) { sole.shadow.needsUpdate = true; ultimaT = T; } occhio.disegna(scena, cam); };
   const ciclo = ora => {
     requestAnimationFrame(ciclo); if (!attivo || document.hidden) { prima = ora; return; }
     const ms = ora - prima, dt = Math.min(.05, ms / 1000); prima = ora; qualita(ms); misura();
@@ -136,7 +145,7 @@ function avvia() {
     if (viaggio) { segui(dt); istante(T, t, dt); mostra(T); } else { if (inizio) kk = Math.min(1, kk + dt / (modo === 'rubinetto' ? 5 : 7.5)); capo(kk, t, dt); }
     disegna();
   };
-  const capo = (k, t, dt) => { const v = VISTE[modo], e = 1 - (1 - k) ** 2.6, s = clamp(scrollY / Math.max(1, H)); const K = v.da.map((x, i) => mix(x, v.a[i], e)); K[4] -= s * 26; K[5] += s * 14; punta(K); v.muovi(modo === 'rubinetto' ? 1 : liscio(k) * .5 + k * .5, t, dt); illumina(v.luce, modo === 'paese' ? 26 : modo === 'cubo' || modo === 'progetto' ? 7 : 4.6); if (modo !== 'paese') { volta.material.uniforms.a.value.set('#0a1b17'); volta.material.uniforms.b.value.set('#17392f'); scena.fog.color.set('#17392f'); scena.fog.near = 60; scena.fog.far = 200; } pulv.material.uniforms.t.value = t; pulv.material.uniforms.c.value.copy(cam.position); pulv.material.uniforms.k.value = modo === 'rubinetto' ? 0 : 1; pulv.material.uniforms.h.value = H * q; };
+  const capo = (k, t, dt) => { const v = VISTE[modo], e = 1 - (1 - k) ** 2.6, s = clamp(scrollY / Math.max(1, H)); const K = v.da.map((x, i) => mix(x, v.a[i], e)); K[4] -= s * 26; K[5] += s * 14; punta(K); v.muovi(modo === 'rubinetto' ? 1 : liscio(k) * .5 + k * .5, t, dt); illumina(v.luce, modo === 'paese' ? 26 : modo === 'cubo' || modo === 'progetto' ? 7 : 4.6); if (modo !== 'paese') { volta.material.uniforms.a.value.set('#081224'); volta.material.uniforms.b.value.set('#14284c'); scena.fog.color.set('#14284c'); scena.fog.near = 60; scena.fog.far = 200; } pulv.material.uniforms.t.value = t; pulv.material.uniforms.c.value.copy(cam.position); pulv.material.uniforms.k.value = modo === 'rubinetto' ? 0 : 1; pulv.material.uniforms.h.value = H * q; suSchermo(mira.x, mira.y, mira.z, U.centro.value); U.luce.value.copy(U.centro.value); const sc = modo === 'cubo' ? L.cubo.scoppio : 0; U.raggi.value = sc * 1.3; U.lampo.value = sc * .5; U.sfoca.value = modo === 'rubinetto' ? .8 : .35; U.tilt.value = modo === 'paese' ? .3 : 0; };
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   if (testata) new IntersectionObserver(e => { attivo = e[0].isIntersecting; }).observe(testata);
@@ -153,7 +162,7 @@ function avvia() {
     for (const x of giro) { if (viaggio) istante(x, 0, 0); else capo(1, 0, 0); disegna(); await new Promise(r => setTimeout(r, 0)); }
     if (viaggio) { T = daScroll(); istante(T, 0, 0); mostra(T); } else capo(0, 0, 0); disegna();
     root.classList.add('tre-pronto'); dispatchEvent(new Event('viaggio-pronto')); setTimeout(() => { inizio = true; }, 250);
-    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q, conta: () => ({ chiamate: renderer.info.render.calls, triangoli: renderer.info.render.triangles, texture: renderer.info.memory.textures }) };
+    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q, occhio, conta: () => ({ chiamate: renderer.info.render.calls, triangoli: renderer.info.render.triangles, texture: renderer.info.memory.textures }) };
     prima = performance.now(); requestAnimationFrame(ciclo);
   };
   let partito = false; const parti = () => { if (!partito) { partito = true; Promise.resolve(document.fonts?.ready).then(scalda); } };

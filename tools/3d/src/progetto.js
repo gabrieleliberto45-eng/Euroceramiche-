@@ -30,14 +30,14 @@ export const faiProgetto = () => {
 
   // foglio con quadrettatura
   const carta = dipinta(1024, 1024, (x, w) => {
-    x.fillStyle = '#12332b'; x.fillRect(0, 0, w, w);
+    x.fillStyle = '#0e2145'; x.fillRect(0, 0, w, w);
     for (let i = 0; i <= 64; i++) { x.strokeStyle = i % 8 ? 'rgba(207,169,104,.07)' : 'rgba(207,169,104,.2)'; x.lineWidth = i % 8 ? 1 : 1.6; x.beginPath(); x.moveTo(i * 16, 0); x.lineTo(i * 16, w); x.moveTo(0, i * 16); x.lineTo(w, i * 16); x.stroke(); }
-    const v = x.createRadialGradient(w / 2, w / 2, w * .18, w / 2, w / 2, w * .52); v.addColorStop(0, 'rgba(12,33,28,0)'); v.addColorStop(1, 'rgba(12,33,28,1)'); x.fillStyle = v; x.fillRect(0, 0, w, w);
+    const v = x.createRadialGradient(w / 2, w / 2, w * .18, w / 2, w / 2, w * .52); v.addColorStop(0, 'rgba(10,23,51,0)'); v.addColorStop(1, 'rgba(10,23,51,1)'); x.fillStyle = v; x.fillRect(0, 0, w, w);
   });
   const foglio = new THREE.Mesh(new THREE.PlaneGeometry(17, 17), new THREE.MeshBasicMaterial({ map: carta, toneMapped: false })); foglio.rotation.x = -Math.PI / 2; foglio.position.y = -.015; g.add(foglio);
 
   // pareti di vetro che salgono
-  const vetro = new THREE.MeshBasicMaterial({ color: '#4f8a78', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const vetro = new THREE.MeshBasicMaterial({ color: '#5374b1', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
   const parete = (w, x, z, ry) => { const p = new THREE.PlaneGeometry(w, 1); p.translate(0, .5, 0); const m = new THREE.Mesh(p, vetro); m.position.set(x, 0, z); m.rotation.y = ry; g.add(m); return m; };
   const pareti = [parete(L * 2, 0, -L, 0), parete(L * 2, -L, 0, Math.PI / 2)];
 

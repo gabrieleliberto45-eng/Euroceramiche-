@@ -12,10 +12,10 @@ export const posato = t => 1 - (1 - t) ** 4;                       // arriva dec
 export const caso = (n, k = 0) => { const v = Math.sin(n * 127.1 + k * 311.7 + 74.7) * 43758.5453; return v - Math.floor(v); };
 export const spec = c => new THREE.Color(c);
 
-export const COL = { notte: '#0c211c', alpi: '#14362e', alpi2: '#1f4a3f', salvia: '#a9bdb1', calacatta: '#f0ece4', travertino: '#e3dbcd', ottone: '#cfa968' };
+export const COL = { notte: '#0a1733', blu: '#122a5c', blu2: '#1d428a', nebbia: '#b0bfd9', calacatta: '#f0ece4', travertino: '#e3dbcd', ottone: '#cfa968' };
 
 /* ---- texture: se una foto non arriva resta un colore pieno, la scena funziona lo stesso ---- */
-const MEDIA = { calacatta: '#dcdcdc', cemento: '#98958f', cotto: '#b26d4a', intonaco: '#ddd5c6', maiolica: '#8fa0b4', marquinia: '#242326', rovere: '#b18a5f', travertino: '#d6c5a8', 'verde-alpi': '#1f4e41' };
+const MEDIA = { calacatta: '#dcdcdc', cemento: '#98958f', cotto: '#b26d4a', intonaco: '#ddd5c6', maiolica: '#8fa0b4', marquinia: '#242326', rovere: '#b18a5f', travertino: '#d6c5a8', 'marmo-blu': '#1e4287' };
 const cache = new Map();
 export const caricamento = new THREE.LoadingManager();
 const loader = new THREE.TextureLoader(caricamento);
@@ -33,7 +33,7 @@ export const dipinta = (w, h, disegna, srgb = true) => {
 };
 
 /* ---- materiali ---- */
-export const LUCIDO = { calacatta: .2, marquinia: .16, 'verde-alpi': .16, travertino: .42, rovere: .5, cotto: .62, cemento: .55, intonaco: .8, maiolica: .18 };
+export const LUCIDO = { calacatta: .2, marquinia: .16, 'marmo-blu': .16, travertino: .42, rovere: .5, cotto: .62, cemento: .55, intonaco: .8, maiolica: .18 };
 export const marmo = (nome, extra = {}) => new THREE.MeshStandardMaterial({ map: pietra(nome), roughness: LUCIDO[nome] ?? .4, metalness: 0, ...extra });
 export const ottone = new THREE.MeshStandardMaterial({ color: '#d3a75c', roughness: .22, metalness: 1 });
 export const ottoneSat = new THREE.MeshStandardMaterial({ color: '#c79d58', roughness: .42, metalness: 1 });
@@ -42,7 +42,7 @@ export const tintaUnita = (color, roughness = .7, extra = {}) => new THREE.MeshS
 
 /* ---- luci riflesse: uno studio fotografico con pannelli morbidi, trasformato in mappa ambiente ---- */
 export const studio = renderer => {
-  const s = new THREE.Scene(); s.background = new THREE.Color('#34403b');
+  const s = new THREE.Scene(); s.background = new THREE.Color('#343840');
   const pan = (w, h, x, y, z, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   pan(9, 6, 0, 8, 1, '#fff4e2', 7); pan(3, 9, -9, 2, 3, '#dfeeff', 4.5); pan(2, 10, 8, 1, 5, '#ffe0b0', 6);
   pan(10, 2.4, 0, 1.5, -9, '#fff0dc', 3); pan(14, 14, 0, -8, 0, '#6a604f', 1); pan(18, 7, 2, -1, 12, '#b8ab92', .85); pan(8, 9, 13, 0, -2, '#c9b48c', .5); pan(1, 7, 3.4, 3, 9, '#ffffff', 5);
@@ -70,7 +70,7 @@ export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 /* ombra di contatto: macchia morbida sotto agli oggetti */
 let macchia;
 export const contatto = (w, d, forza = .5) => {
-  macchia ??= dipinta(128, 128, (x, a) => { const g = x.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, 'rgba(8,14,12,1)'); g.addColorStop(.5, 'rgba(8,14,12,.5)'); g.addColorStop(1, 'rgba(8,14,12,0)'); x.fillStyle = g; x.fillRect(0, 0, a, a); });
+  macchia ??= dipinta(128, 128, (x, a) => { const g = x.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, 'rgba(8,12,18,1)'); g.addColorStop(.5, 'rgba(8,12,18,.5)'); g.addColorStop(1, 'rgba(8,12,18,0)'); x.fillStyle = g; x.fillRect(0, 0, a, a); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: macchia, transparent: true, opacity: forza, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   m.rotation.x = -Math.PI / 2; m.renderOrder = 1; return m;
 };

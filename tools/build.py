@@ -88,13 +88,13 @@ def head(title, desc, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0c211c">
+<meta name="theme-color" content="#0a1733">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="assets/img/hero.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%230c211c'/><path d='M12 4l7 3.9v8.2L12 20l-7-3.9V7.9z M5 7.9L12 12l7-4.1 M12 12v8' fill='none' stroke='%23cfa968' stroke-width='1.4' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%230a1733'/><path d='M12 4l7 3.9v8.2L12 20l-7-3.9V7.9z M5 7.9L12 12l7-4.1 M12 12v8' fill='none' stroke='%23cfa968' stroke-width='1.4' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -231,7 +231,7 @@ def page_head(crumb, title, lead, image=None, alt='', pos='', scena=''):
 '''
 
 def cta_band(title, text, href='contatti.html#preventivo', label='Contattateci'):
-    return f'''  <section class="section su-alpi con-cubi" data-tessere>
+    return f'''  <section class="section su-blu con-cubi" data-tessere>
     <div class="wrap band">
       <h2>{title}</h2>
       <p class="lead" data-reveal>{text}</p>
@@ -249,8 +249,8 @@ SERVICES = f'''<div class="services">
 
 # ---- abbinamenti: colori delle tre facce del cubetto = parete sinistra, parete destra, pavimento
 ABBINA = [
-    ('calacatta', 'Calacatta, rovere e ottone', '#e4e4e6', '#cfd0d3', '#b18a5f', 'Il marmo chiaro allarga la stanza, il rovere la scalda. Un solo mobile verde scuro dà carattere senza appesantire.'),
-    ('alpi', 'Verde Alpi, travertino e ottone', '#ddd5c6', '#1f4e41', '#d6c5a8', 'Una parete sola in marmo verde fa da protagonista. Travertino e intonaco restano caldi e neutri, l’ottone li lega.'),
+    ('calacatta', 'Calacatta, rovere e ottone', '#e4e4e6', '#cfd0d3', '#b18a5f', 'Il marmo chiaro allarga la stanza, il rovere la scalda. Un solo mobile blu notte dà carattere senza appesantire.'),
+    ('blu', 'Marmo blu, travertino e ottone', '#ddd5c6', '#1e4287', '#d6c5a8', 'Una parete sola in marmo blu fa da protagonista. Travertino e intonaco restano caldi e neutri, l’ottone li lega.'),
     ('marquinia', 'Nero Marquinia, cemento e rame', '#98958f', '#242326', '#b18a5f', 'Nero e grigio stanno bene insieme se il pavimento è in legno: toglie freddezza, e il rame aggiunge luce.'),
     ('maiolica', 'Maiolica, cotto e bianco', '#e4dccb', '#2c4f8f', '#b26d4a', 'La tradizione di casa nostra: blu e ocra su una parete, cotto a terra e tutto il resto bianco, per lasciarli parlare.'),
 ]
@@ -314,7 +314,7 @@ def tappa(da, a, h, corpo, foto, alt, v0=None, v1=None, id_='', titolo=''):
 
 def home():
     piu = lambda h, t: f'<a class="more" href="{h}">{t} {ic("arrow")}</a>'
-    tasti = ''.join(f'<button class="campione" type="button" data-abbina3d="{k}" aria-pressed="{"true" if k == "alpi" else "false"}">{cubetto(x, y, z)}<span>{t}</span></button>' for k, t, x, y, z, _ in ABBINA)
+    tasti = ''.join(f'<button class="campione" type="button" data-abbina3d="{k}" aria-pressed="{"true" if k == "blu" else "false"}">{cubetto(x, y, z)}<span>{t}</span></button>' for k, t, x, y, z, _ in ABBINA)
     capitoli = [(0, 'Inizio'), (1.45, 'Il progetto'), (2.55, 'Lo showroom'), (6.6, 'La consegna'), (7.6, 'La posa dei materiali'), (8.5, 'L’arredo'), (9.4, 'L’acqua'), (10.88, 'La casa finita')]
     guida = ''.join(f'<li><a href="#viaggio" data-vai="{v}"><span>{t}</span></a></li>' for v, t in capitoli)
     tutti = BRANDS_CER + BRANDS_BAGNO + BRANDS_RUB

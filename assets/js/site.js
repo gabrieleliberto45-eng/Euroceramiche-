@@ -77,7 +77,7 @@ const CONFIG = {
   /* ==========================================================================
      Grafica: tutto nasce dal cubo del marchio (esagono con tre facce)
      ========================================================================== */
-  const NOTTE = '#0c211c', TONI = [[31, 74, 63], [20, 54, 46], [15, 41, 35]];
+  const NOTTE = '#0a1733', TONI = [[29, 66, 138], [18, 42, 92], [12, 27, 55]];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -121,7 +121,7 @@ const CONFIG = {
   const dissolvi = (c, { colore = NOTTE, ms = 1300, cx = .5, cy = .5, cubi = false, fine } = {}) => {
     const { x, w, h } = fit(c, 1.5), R = Math.max(26, Math.max(w, h) / 13), far = Math.hypot(Math.max(cx, 1 - cx) * w, Math.max(cy, 1 - cy) * h);
     const celle = reticolo(w, h, R).map(e => ({ ...e, d: clamp(Math.hypot(e.x - cx * w, e.y - cy * h) / far * .85 + caso(e.r, e.c) * .15) }));
-    const base = [12, 33, 28];
+    const base = [10, 23, 51];
     const disegna = p => {
       x.clearRect(0, 0, w, h);
       if (p <= 0) { x.fillStyle = colore; x.fillRect(0, 0, w, h); return; }
@@ -230,8 +230,8 @@ const CONFIG = {
   if (abbina) {
     const N = 6, tela = $('canvas', abbina), tasti = $$('.campione', abbina), note = $$('.abbina-nota p', abbina), richiesta = $('[data-quote]', abbina);
     const PAL = {
-      calacatta: { sx: 'calacatta', dx: 'calacatta', pav: 'rovere', mobile: [38, 80, 68], metallo: '#c79a52', fondo: '#dcd5c8', panca: [120, 84, 52], telo: '#e9e2d4' },
-      alpi: { sx: 'intonaco', dx: 'verde-alpi', pav: 'travertino', mobile: [134, 93, 58], metallo: '#cfa257', fondo: '#cdd4c9', panca: [134, 93, 58], telo: '#24594b' },
+      calacatta: { sx: 'calacatta', dx: 'calacatta', pav: 'rovere', mobile: [36, 60, 106], metallo: '#c79a52', fondo: '#dcd5c8', panca: [120, 84, 52], telo: '#e9e2d4' },
+      blu: { sx: 'intonaco', dx: 'marmo-blu', pav: 'travertino', mobile: [134, 93, 58], metallo: '#cfa257', fondo: '#c9cdd4', panca: [134, 93, 58], telo: '#2450a3' },
       marquinia: { sx: 'cemento', dx: 'marquinia', pav: 'rovere', mobile: [58, 56, 56], metallo: '#bd7548', fondo: '#d3cfc9', panca: [44, 43, 45], telo: '#c98a63' },
       maiolica: { sx: 'intonaco', dx: 'maiolica', pav: 'cotto', mobile: [236, 228, 211], metallo: '#a8782f', fondo: '#e4d3ba', panca: [150, 104, 64], telo: '#23467f' }
     };
@@ -246,7 +246,7 @@ const CONFIG = {
       const A = PAL[sel], B = prima && PAL[prima], tinta = k => B ? A[k].map((v, n) => mix(B[k][n], v, prog)) : A[k], legno = tinta('panca');
       x.clearRect(0, 0, w, h);
       // ombra a terra
-      const g0 = x.createRadialGradient(0, 0, 0, 0, 0, 5.2 * u); g0.addColorStop(0, 'rgba(16,32,27,.3)'); g0.addColorStop(1, 'rgba(16,32,27,0)');
+      const g0 = x.createRadialGradient(0, 0, 0, 0, 0, 5.2 * u); g0.addColorStop(0, 'rgba(15,26,48,.3)'); g0.addColorStop(1, 'rgba(15,26,48,0)');
       x.save(); x.translate(cx, cy + 5.1 * u); x.scale(1, .36); x.fillStyle = g0; x.fillRect(-w, -h, w * 2, h * 2); x.restore();
       const facce = [
         ['pav', (a, b) => P(a, b), c, s, -c, s, (a, b) => [a, b], (a, b) => (a + b) / (2 * N)],
@@ -266,7 +266,7 @@ const CONFIG = {
       const v = B ? 1 : seg(prog, .55, 1); if (!v) return;
       x.globalAlpha = v;
       // luce: parete sinistra in ombra, angoli più scuri
-      const vel = (pt, x0, y0, x1, y1, a0, a1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `rgba(10,24,20,${a0})`); g.addColorStop(1, `rgba(10,24,20,${a1})`); poli(pt, g); };
+      const vel = (pt, x0, y0, x1, y1, a0, a1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `rgba(9,17,32,${a0})`); g.addColorStop(1, `rgba(9,17,32,${a1})`); poli(pt, g); };
       const O = P(0, 0), T = P(0, 0, N);
       vel([O, P(0, N), P(0, N, N), T], O[0], 0, P(0, N)[0], 0, .42, .16);
       vel([O, P(N, 0), P(N, 0, N), T], O[0], 0, P(2.6, 0)[0], 0, .26, 0);
@@ -284,26 +284,26 @@ const CONFIG = {
         const [px] = P(i, j), g = x.createLinearGradient(px - 1.2 * r1 * u, 0, px + 1.2 * r1 * u, 0); g.addColorStop(0, rgb(col, .7)); g.addColorStop(.6, rgb(col, 1.02)); g.addColorStop(1, rgb(col, .86));
         for (let t = 0; t <= 1; t += .04) ell(i, j, mix(k0, k1, t), mix(r0, r1, Math.sqrt(t)), g); ell(i, j, k1, r1, sopra);
       };
-      const ombra = (i0, i1, j0, j1, k, m = .2) => { x.save(); x.filter = `blur(${u * .14}px)`; poli([P(i0, j0, k), P(i1, j0, k), P(i1, j1, k), P(i0, j1, k)], `rgba(8,20,16,${m})`); x.restore(); };
+      const ombra = (i0, i1, j0, j1, k, m = .2) => { x.save(); x.filter = `blur(${u * .14}px)`; poli([P(i0, j0, k), P(i1, j0, k), P(i1, j1, k), P(i0, j1, k)], `rgba(7,14,27,${m})`); x.restore(); };
 
       // specchio tondo a parete
       piano(P(0, 0), c, s, 0, -u);
-      x.beginPath(); x.arc(3.1, 4.15, 1.12, 0, 7); x.fillStyle = 'rgba(8,20,16,.28)'; x.fill();
+      x.beginPath(); x.arc(3.1, 4.15, 1.12, 0, 7); x.fillStyle = 'rgba(7,14,27,.28)'; x.fill();
       x.beginPath(); x.arc(3.02, 4.2, 1.1, 0, 7); x.fillStyle = A.metallo; x.fill();
-      const gs = x.createLinearGradient(2, 5.2, 4, 3.2); gs.addColorStop(0, '#f4f3ee'); gs.addColorStop(.48, '#bcc6c1'); gs.addColorStop(.52, '#d6dcd7'); gs.addColorStop(1, '#93a39c');
+      const gs = x.createLinearGradient(2, 5.2, 4, 3.2); gs.addColorStop(0, '#f4f3ee'); gs.addColorStop(.48, '#bcc0c6'); gs.addColorStop(.52, '#d6d8dc'); gs.addColorStop(1, '#9399a3');
       x.beginPath(); x.arc(3.02, 4.2, 1.02, 0, 7); x.fillStyle = gs; x.fill(); x.setTransform(base);
       // mobile sospeso, piano, lavabo, rubinetto
       ombra(1.2, 5, 0, 1.5, 0, .3);
       scatola(1.3, 4.8, 0, 1.25, 1.35, 2.2, tinta('mobile')); scatola(1.25, 4.85, 0, 1.3, 2.2, 2.32, [233, 228, 218]);
-      x.strokeStyle = 'rgba(8,20,16,.35)'; x.lineWidth = Math.max(1, u * .02); x.beginPath(); x.moveTo(...P(3.05, 1.25, 1.35)); x.lineTo(...P(3.05, 1.25, 2.2)); x.stroke();
-      cilindro(3.05, .66, 2.32, 2.72, .3, .5, [240, 238, 232], '#fbfaf6'); ell(3.05, .66, 2.71, .43, '#cfd1cb'); ell(3.05, .69, 2.66, .34, '#e6e7e1');
+      x.strokeStyle = 'rgba(7,14,27,.35)'; x.lineWidth = Math.max(1, u * .02); x.beginPath(); x.moveTo(...P(3.05, 1.25, 1.35)); x.lineTo(...P(3.05, 1.25, 2.2)); x.stroke();
+      cilindro(3.05, .66, 2.32, 2.72, .3, .5, [240, 238, 232], '#fbfaf6'); ell(3.05, .66, 2.71, .43, '#cbcdd1'); ell(3.05, .69, 2.66, .34, '#e6e7e1');
       x.strokeStyle = A.metallo; x.lineWidth = u * .085; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(...P(3.05, .04, 3.12)); x.lineTo(...P(3.05, .5, 3.12)); x.lineTo(...P(3.05, .5, 2.98)); x.stroke();
       // vasca ovale: strati sovrapposti
       const vasca = (k, d) => { x.beginPath(); for (let n = 0; n <= 48; n++) { const a = n / 48 * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), e = .8; const q = P(1.45 + Math.sign(ca) * Math.abs(ca) ** e * (.88 * d), 3.75 + Math.sign(sa) * Math.abs(sa) ** e * (1.72 * d), k); n ? x.lineTo(...q) : x.moveTo(...q); } x.closePath(); };
       ombra(.7, 2.5, 2.1, 5.6, 0, .32);
       const [va] = P(1.45, 5.4), [vb] = P(2.4, 2.2), gv = x.createLinearGradient(va, 0, vb, 0); gv.addColorStop(0, '#b9bab2'); gv.addColorStop(.55, '#efede6'); gv.addColorStop(1, '#d6d5cd');
       for (let t = 0; t <= 1; t += .025) { vasca(t * 1.28, .8 + .2 * Math.sqrt(t)); x.fillStyle = gv; x.fill(); }
-      vasca(1.29, 1); x.fillStyle = '#fcfbf7'; x.fill(); vasca(1.28, .88); x.fillStyle = '#aeb5ae'; x.fill(); vasca(1.02, .8); x.fillStyle = '#d9ddd6'; x.fill();
+      vasca(1.29, 1); x.fillStyle = '#fcfbf7'; x.fill(); vasca(1.28, .88); x.fillStyle = '#aeb5ae'; x.fill(); vasca(1.02, .8); x.fillStyle = '#d6d8dd'; x.fill();
       // rubinetto della vasca
       x.strokeStyle = A.metallo; x.lineWidth = u * .085; x.beginPath(); x.moveTo(...P(.32, 3.75)); x.lineTo(...P(.32, 3.75, 2.05)); x.lineTo(...P(.85, 3.75, 2.05)); x.lineTo(...P(.85, 3.75, 1.85)); x.stroke();
       // sgabello con asciugamani
@@ -330,7 +330,7 @@ const CONFIG = {
       requestAnimationFrame(f);
     };
     tasti.forEach(t => t.addEventListener('click', () => { if (t.dataset.abbina !== sel) posa(t.dataset.abbina); }));
-    new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); prog = 0; posa(sel, 2100).then(() => ['alpi', 'marquinia', 'maiolica'].forEach(n => ['sx', 'dx', 'pav'].forEach(k => carica(PAL[n][k])))); } }, { rootMargin: '0px 0px -28% 0px' }).observe(tela);
+    new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); prog = 0; posa(sel, 2100).then(() => ['blu', 'marquinia', 'maiolica'].forEach(n => ['sx', 'dx', 'pav'].forEach(k => carica(PAL[n][k])))); } }, { rootMargin: '0px 0px -28% 0px' }).observe(tela);
     addEventListener('resize', () => { if (tex[PAL[sel].pav]) disegna(); });
   }
 
@@ -351,7 +351,7 @@ const CONFIG = {
         const l = (onda > 0 ? onda ** 3 : 0) * .55 + vic * .75, a = S3 * R, r = R;
         [[0, -r, a, -r / 2, 0, 0, -a, -r / 2], [-a, -r / 2, 0, 0, 0, r, -a, r / 2], [a, -r / 2, 0, 0, 0, r, a, r / 2]].forEach((q, f) => {
           const k = l * [1, .35, .12][f]; x.beginPath(); x.moveTo(e.x + q[0], e.y + q[1]); x.lineTo(e.x + q[2], e.y + q[3]); x.lineTo(e.x + q[4], e.y + q[5]); x.lineTo(e.x + q[6], e.y + q[7]); x.closePath();
-          x.fillStyle = `rgb(${[[17, 45, 38], [14, 38, 32], [12, 33, 28]][f].map((v, i) => Math.round(v + k * [38, 52, 44][i])).join()})`; x.fill(); x.strokeStyle = `rgba(207,169,104,${(.07 + l * .22).toFixed(3)})`; x.lineWidth = 1; x.stroke();
+          x.fillStyle = `rgb(${[[14, 30, 60], [11, 25, 51], [10, 23, 51]][f].map((v, i) => Math.round(v + k * [38, 43, 52][i])).join()})`; x.fill(); x.strokeStyle = `rgba(207,169,104,${(.07 + l * .22).toFixed(3)})`; x.lineWidth = 1; x.stroke();
         });
       }
       const g = x.createLinearGradient(0, h * .72, 0, h); g.addColorStop(0, trasp); g.addColorStop(1, fondo); x.fillStyle = g; x.fillRect(0, h * .72, w, h * .28); x.restore();

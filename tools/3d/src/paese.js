@@ -10,9 +10,9 @@ const falda = (w, d, h, y, hex) => { const s = new THREE.Shape(); s.moveTo(-w / 
 export const strada = new THREE.CatmullRomCurve3([V(-58, 0, 26), V(-44, 0, 34), V(-28, 0, 31), V(-14, 0, 22), V(0, 0, 20), V(12, 0, 19), V(18.6, 0, 12.5), V(18, 0, 5.5), V(14, 0, 1.2), V(9.6, 0, -.6)], false, 'centripetal');
 
 const faiFurgone = () => {
-  const g = new THREE.Group(), verde = tintaUnita('#2b6552', .26), vetri = tintaUnita('#0b1512', .08), nero = tintaUnita('#161616', .7);
+  const g = new THREE.Group(), smalto = tintaUnita('#2450a3', .26), vetri = tintaUnita('#0b111b', .08), nero = tintaUnita('#161616', .7);
   const p = new THREE.Shape(); p.moveTo(-2.55, .42); p.lineTo(-2.55, 2.3); p.quadraticCurveTo(-2.55, 2.55, -2.3, 2.55); p.lineTo(1.05, 2.55); p.quadraticCurveTo(1.35, 2.55, 1.5, 2.3); p.lineTo(2.02, 1.45); p.lineTo(2.55, 1.25); p.quadraticCurveTo(2.72, 1.18, 2.72, .95); p.lineTo(2.72, .42); p.closePath();
-  const cassa = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth: 1.72, bevelEnabled: true, bevelSize: .1, bevelThickness: .12, bevelSegments: 4, curveSegments: 10 }).translate(0, 0, -.86), verde); cassa.castShadow = true; g.add(cassa);
+  const cassa = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth: 1.72, bevelEnabled: true, bevelSize: .1, bevelThickness: .12, bevelSegments: 4, curveSegments: 10 }).translate(0, 0, -.86), smalto); cassa.castShadow = true; g.add(cassa);
   // vetri: parabrezza e finestrini
   const v = new THREE.Shape(); v.moveTo(.62, 1.5); v.lineTo(.62, 2.25); v.lineTo(1.24, 2.25); v.lineTo(1.72, 1.5); v.closePath();
   [-1, 1].forEach(l => { const m = new THREE.Mesh(new THREE.ShapeGeometry(v), vetri); m.position.z = l * .987; if (l < 0) m.material = vetri.clone(), m.material.side = THREE.BackSide; g.add(m); });
@@ -38,9 +38,9 @@ const faiFurgone = () => {
 export const faiPaese = vista => {
   const linee = Array.from({ length: 26 }, (_, i) => vista(6.16 + i * .036)), libera = (x, z, raggio, alto) => linee.every(([a, b]) => { const dx = b.x - a.x, dz = b.z - a.z, k = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz)), l = Math.hypot(a.x + dx * k - x, a.z + dz * k - z); return l > raggio || a.y + (b.y - a.y) * k > alto; });
   const g = new THREE.Group();
-  const terra = new THREE.Mesh(new THREE.CircleGeometry(190, 64), tintaUnita('#aaa285', .97)); { const t = pietra('cemento').clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(34, 34); terra.material.map = t; } terra.rotation.x = -Math.PI / 2; terra.position.y = -.06; terra.receiveShadow = true; g.add(terra);
+  const terra = new THREE.Mesh(new THREE.CircleGeometry(190, 64), tintaUnita('#8089ab', .97)); { const t = pietra('cemento').clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(34, 34); terra.material.map = t; } terra.rotation.x = -Math.PI / 2; terra.position.y = -.06; terra.receiveShadow = true; g.add(terra);
   // colline
-  const coll = tintaUnita('#3f4a3b', 1);
+  const coll = tintaUnita('#2c3856', 1);
   for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + caso(i) * .3, r = 120 + caso(i, 1) * 40, m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14), coll); m.scale.set(34 + caso(i, 2) * 24, 9 + caso(i, 3) * 13, 34 + caso(i, 4) * 20); m.position.set(Math.cos(a) * r, -3, Math.sin(a) * r); g.add(m); }
   // strada
   const nastro = (curva, largo, y, mat, n = 160) => { const P = curva.getSpacedPoints(n), pos = [], idx = []; P.forEach((p, i) => { const t = curva.getTangentAt(i / n), nx = -t.z, nz = t.x, l = Math.hypot(nx, nz); pos.push(p.x + nx / l * largo, y, p.z + nz / l * largo, p.x - nx / l * largo, y, p.z - nz / l * largo); if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }); const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setIndex(idx); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat); m.material.side = THREE.DoubleSide; m.receiveShadow = true; g.add(m); };
@@ -75,12 +75,23 @@ export const faiPaese = vista => {
   });
   // chiesa madre con cupola
   const ch = mergeGeometries([scatola(9, 9, 15, 0, 4.5, 0, '#efe2c8'), falda(9, 15, 2, 9, '#c0714a'), scatola(10, 11.4, 1.2, 0, 5.7, 7.6, '#f4ead6'), scatola(4, 1.6, 1.1, 0, 12.1, 7.6, '#f4ead6'), scatola(3, 17, 3, 5.6, 8.5, 6.4, '#ecdfc6'), scatola(3.4, .4, 3.4, 5.6, 13, 6.4, '#d9c7a4'), scatola(3.4, .4, 3.4, 5.6, 17, 6.4, '#d9c7a4'),
-    colora(new THREE.CylinderGeometry(3.2, 3.2, 3, 24).translate(0, 11.4, -3), '#efe2c8'), colora(new THREE.SphereGeometry(3.3, 28, 14, 0, 6.2832, 0, 1.5708).translate(0, 12.9, -3), '#8fa58f'), colora(new THREE.CylinderGeometry(.5, .5, 1.2, 12).translate(0, 16.6, -3), '#efe2c8'), colora(new THREE.ConeGeometry(2, 2.6, 4).rotateY(q / 2).translate(5.6, 18.5, 6.4), '#8fa58f')].map(x => { x.deleteAttribute('normal'); x.computeVertexNormals(); return x; }));
+    colora(new THREE.CylinderGeometry(3.2, 3.2, 3, 24).translate(0, 11.4, -3), '#efe2c8'), colora(new THREE.SphereGeometry(3.3, 28, 14, 0, 6.2832, 0, 1.5708).translate(0, 12.9, -3), '#3d6bb5'), colora(new THREE.CylinderGeometry(.5, .5, 1.2, 12).translate(0, 16.6, -3), '#efe2c8'), colora(new THREE.ConeGeometry(2, 2.6, 4).rotateY(q / 2).translate(5.6, 18.5, 6.4), '#3d6bb5')].map(x => { x.deleteAttribute('normal'); x.computeVertexNormals(); return x; }));
   const cm = new THREE.Mesh(ch, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9 })); cm.position.copy(chiesa); cm.rotation.y = .75; cm.castShadow = cm.receiveShadow = true; g.add(cm);
   // alberi
   const alb = (geo, col, n, k, alto) => { const m = new THREE.InstancedMesh(geo, tintaUnita(col, .95, { flatShading: false }), n); let c = 0; for (let i = 0; c < n && i < n * 12; i++) { const a = caso(i, k) * 6.283, r = 9 + caso(i, k + 1) ** .7 * 92, x = Math.cos(a) * r, z = Math.sin(a) * r, d = Math.atan2(x, z) * 180 / Math.PI; if ((alto && d > 2 && d < 88 && r < 50) || pista.some(p => Math.hypot(p.x - x, p.z - z) < 3.8) || !libera(x, z, 3.4, 7) || posti.flat().some(p => Math.hypot(p[0] - x, p[1] - z) < 4.6) || chiesa.distanceTo(V(x, 0, z)) < 10) continue; const s = .7 + caso(i, k + 2) * .7; _m.compose(V(x, 0, z), _q.setFromAxisAngle(Y, a), _s.set(s, s * (.9 + caso(i, k + 3) * .3), s)); m.setMatrixAt(c++, _m); } m.count = c; m.castShadow = true; m.frustumCulled = false; g.add(m); };
-  alb(mergeGeometries([...Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, r = i ? .42 + caso(i, 71) * .5 : 0; return new THREE.IcosahedronGeometry(.5 + caso(i, 72) * .34, 1).translate(Math.cos(a) * r, 1.75 + caso(i, 73) * .85, Math.sin(a) * r); }), new THREE.CylinderGeometry(.1, .18, 1.6, 7).translate(0, .7, 0).toNonIndexed()]), '#5a6a4b', 130, 11, false);
-  alb(new THREE.LatheGeometry([[0, 0], [.5, .25], [.78, 1.6], [.62, 3.8], [.26, 5.8], [0, 6.8]].map(p => new THREE.Vector2(...p)), 12), '#20382a', 64, 31, true);
+  alb(mergeGeometries([...Array.from({ length: 9 }, (_, i) => { const a = i * 2.4, r = i ? .42 + caso(i, 71) * .5 : 0; return new THREE.IcosahedronGeometry(.5 + caso(i, 72) * .34, 1).translate(Math.cos(a) * r, 1.75 + caso(i, 73) * .85, Math.sin(a) * r); }), new THREE.CylinderGeometry(.1, .18, 1.6, 7).translate(0, .7, 0).toNonIndexed()]), '#6d7468', 130, 11, false);
+  alb(new THREE.LatheGeometry([[0, 0], [.5, .25], [.78, 1.6], [.62, 3.8], [.26, 5.8], [0, 6.8]].map(p => new THREE.Vector2(...p)), 12), '#1d2b45', 64, 31, true);
+
+  // luminarie: archi di lampadine sulla strada, come nelle feste di paese
+  const lampi = [], fili = [], colL = ['#ffc65e', '#ffe7b8', '#7fb0ff'];
+  for (let i = 0; i < 7; i++) {
+    const u = .25 + i * .068, p = strada.getPointAt(u), tg = strada.getTangentAt(u), nx = -tg.z, nz = tg.x, r = 3.1, P = (a, k, y0 = 0) => V(p.x + nx * Math.cos(a) * r * k, 3.1 + y0 + Math.sin(a) * r * .82 * k, p.z + nz * Math.cos(a) * r * k);
+    [-1, 1].forEach(l => fili.push(new THREE.CylinderGeometry(.045, .06, 3.2, 6).translate(p.x + nx * r * l, 1.55, p.z + nz * r * l)));
+    [[1, 26, 0], [.8, 21, 1], [.6, 15, 2]].forEach(([k, n, c]) => { for (let j = 0; j <= n; j++) lampi.push([P(j / n * Math.PI, k), c, .072]); fili.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 17 }, (_, j) => P(j / 16 * Math.PI, k))), 24, .014, 4)); });
+    for (let j = 1; j < 10; j++) { const a = j / 10 * Math.PI; lampi.push([P(a, 1.13 + .06 * (j % 2)), j % 2 ? 0 : 1, .1]); }
+  }
+  const lum = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }), lampi.length); lampi.forEach(([p, c, s], i) => { lum.setMatrixAt(i, _m.compose(p, _q.identity(), _s.setScalar(s))); lum.setColorAt(i, new THREE.Color(colL[c])); }); lum.frustumCulled = false; g.add(lum);
+  g.add(new THREE.Mesh(mergeGeometries(fili.map(f => { f.deleteAttribute('uv'); return f; })), tintaUnita('#4a4334', .8)));
 
   const furgone = faiFurgone(); g.add(furgone.g); const p1 = V(0, 0, 0), t1 = V(0, 0, 0), lung = strada.getLength();
   return {
