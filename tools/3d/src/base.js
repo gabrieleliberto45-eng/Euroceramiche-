@@ -27,7 +27,7 @@ export const texture = (url, colore = '#777', piena) => {
 };
 /* a sipario alzato arrivano le superfici a definizione piena, una alla volta e senza fermare il movimento */
 export const affina = async renderer => {
-  while (attesa.length) { const [t, url] = attesa.shift(), im = new Image(); im.src = url; try { await im.decode(); } catch { continue; } await new Promise(r => requestAnimationFrame(r)); t.dispose(); t.image = im; t.needsUpdate = true; renderer.initTexture(t); await new Promise(r => setTimeout(r, 60)); }
+  while (attesa.length) { const [t, url] = attesa.shift(), prima = t.image, im = new Image(); im.crossOrigin = 'anonymous'; im.src = url; try { await im.decode(); } catch { continue; } await new Promise(r => requestAnimationFrame(r)); t.dispose(); t.image = im; t.needsUpdate = true; try { renderer.initTexture(t); } catch { t.image = prima; t.needsUpdate = true; } await new Promise(r => setTimeout(r, 60)); }
 };
 const tinta = c => { const k = document.createElement('canvas'); k.width = k.height = 4; const x = k.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 4, 4); return k; };
 export const pietra = nome => texture(`assets/img/materiali/${nome}.webp`, MEDIA[nome], `assets/img/materiali/hd/${nome}.webp`);
