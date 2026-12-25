@@ -36,7 +36,7 @@ section{position:relative;height:calc(var(--h)*1vh);height:calc(var(--h)*1svh)}
 h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(40px,5.6vw,84px)}h2{font-size:clamp(34px,4.4vw,64px)}h2.picc{font-size:clamp(28px,3.2vw,46px)}h3{font-size:clamp(28px,2.7vw,40px);font-weight:400;letter-spacing:-.035em;line-height:1.05}
 .scena{position:fixed;z-index:5;left:clamp(18px,5vw,84px);bottom:clamp(56px,13vh,140px);width:min(440px,calc(100vw - 36px));opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
 .scena.via{transform:translateY(-22px)}.scena.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .08s,transform .9s .05s cubic-bezier(.2,.7,.2,1)}
-.tre .scena,.carica .scena{pointer-events:none}.scena.on button,.scena.on a,.scena.on address{pointer-events:auto}
+.tre .scena,.carica .scena{pointer-events:none}.scena.on button,.scena.on a,.scena.on address{pointer-events:auto}.scena.on button{cursor:pointer}
 .scena>p{margin-top:16px;max-width:34ch;text-wrap:pretty;color:#44403c}
 .stanza{padding:24px 26px 26px;border-radius:14px;background:var(--foglio);width:min(400px,calc(100vw - 36px));left:clamp(18px,3.2vw,44px);bottom:clamp(24px,5vh,48px)}.stanza h2{font-size:clamp(28px,2.7vw,40px)}.stanza>p{margin-top:10px}
 .apertura{left:0;right:0;width:auto;text-align:center;bottom:clamp(44px,8vh,90px);padding:0 18px}.apertura::before{content:"";position:fixed;inset:45% 0 -200px;z-index:-1;background:linear-gradient(0deg,var(--fondo) 38%,rgba(250,249,247,.80) 58%,rgba(250,249,247,0))}.apertura>p{margin:14px auto 24px;max-width:none}.apertura h1{font-size:clamp(34px,4.4vw,64px)}
@@ -69,3 +69,4 @@ footer{margin-top:14px;font-size:13px;color:var(--tenue)}footer button{text-deco
 .piatto .scena:has(#campioni){display:none}
 .nw{white-space:nowrap}.guida,#apri-menu{flex-shrink:0;white-space:nowrap}
 @media(max-width:899px){.fine address div{gap:18px;font-size:14px}}
+#sch-n{margin:0 8px 8px 0}

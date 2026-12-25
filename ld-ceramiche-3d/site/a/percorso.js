@@ -58,16 +58,16 @@ function herm(A,TT,p,out){let i=0;while(i<KT.length-2&&p>KT[i+1])i++;const h=KT[
 
 /* ---------- dettagli da toccare lungo il percorso ---------- */
 const DET=[
- {p:[3.2,3.8],at:[6.9,7.74,2.2],cam:[5.9,5.2,1.7],t:'Parete a lastre',d:'Grandi lastre e poche fughe: la venatura corre libera. La luce radente, nascosta dietro il bordo, ne accende le venature.'},
- {p:[3.2,3.8],at:[3.1,3.2,.02],cam:[2.6,1.4,.95],t:'Posa e disegno',d:'Ogni lastra ha una venatura diversa e viene ruotata: il disegno resta naturale e la fuga quasi scompare.'},
+ {p:[3.2,3.8],at:[6.9,7.74,2.2],cam:[5.9,5.2,1.7],t:'Parete a lastre',n:'v-brown',d:'Grandi lastre e poche fughe: la venatura corre libera. La luce radente, nascosta dietro il bordo, ne accende le venature.'},
+ {p:[3.2,3.8],at:[3.1,3.2,.02],cam:[2.6,1.4,.95],t:'Posa e disegno',n:'*',d:'Ogni lastra ha una venatura diversa e viene ruotata: il disegno resta naturale e la fuga quasi scompare.'},
  {p:[3.2,3.8],at:[6.3,7.4,.45],cam:[5.3,5.5,1.0],t:'Base sospesa',d:'Il mobile staccato da terra lascia correre il pavimento fino al muro e fa sembrare la stanza più grande.'},
- {p:[4.05,4.75],at:[11.1,4.9,.6],cam:[10.0,2.9,1.25],t:'Isola rivestita',d:'Piano e fianchi nello stesso effetto onice: un unico blocco, facile da pulire e pronto per l’uso di ogni giorno.'},
- {p:[4.05,4.75],at:[13.3,7.95,1.25],cam:[12.9,5.9+.5,1.5],t:'Schienale',d:'Tra base e pensili la lastra sostituisce le piastrelline: meno fughe, più disegno.'},
- {p:[5.02,5.76],at:[17.6,5.35,.5],cam:[16.7,3.2,1.25],t:'Vasca freestanding ovale',d:'170×80 cm, bianco opaco. In abbinamento il miscelatore a pavimento, finitura bronzo spazzolato.'},
- {p:[5.02,5.76],at:[16.35,7.6,.72],cam:[16.4,5.0,1.45],t:'Mobile sospeso',d:'Mobili bagno, lavabi d’appoggio e rubinetteria: dallo showroom esci con il bagno completo, non solo con le piastrelle.'},
- {p:[5.02,5.76],at:[19.7,7.2,2.5],cam:[18.7,4.5,1.75],t:'Zona doccia',d:'Set doccia con soffione a soffitto, finitura bronzo. Il rivestimento continua anche dentro la doccia.'},
- {p:[6.05,6.55],at:[23.6,1.4,.02],cam:[22.4,.0,1.2],t:'Effetto legno a spina',d:'Il disegno della spina francese su gres porcellanato: il calore del legno, la resistenza della ceramica.'},
- {p:[6.05,6.55],at:[23.6,3.3,.0],cam:[22.2,1.9,1.35],t:'Bordo vasca',d:'Il pavimento arriva fino all’acqua: una sola linea tra dentro e fuori.'}
+ {p:[4.05,4.75],at:[11.1,4.9,.6],cam:[10.0,2.9,1.25],t:'Isola rivestita',n:'v-gold',d:'Piano e fianchi nello stesso effetto onice: un unico blocco, facile da pulire e pronto per l’uso di ogni giorno.'},
+ {p:[4.05,4.75],at:[13.3,7.95,1.25],cam:[12.9,5.9+.5,1.5],t:'Schienale',n:'v-smeraldo',d:'Tra base e pensili la lastra sostituisce le piastrelline: meno fughe, più disegno.'},
+ {p:[5.02,5.76],at:[17.6,5.35,.5],cam:[16.7,3.2,1.25],t:'Vasca freestanding ovale',n:'vasca-ovale',d:'170×80 cm, bianco opaco. In abbinamento il miscelatore a pavimento, finitura bronzo spazzolato.'},
+ {p:[5.02,5.76],at:[16.35,7.6,.72],cam:[16.4,5.0,1.45],t:'Mobile sospeso',n:'mobili',d:'Mobili bagno, lavabi d’appoggio e rubinetteria: dallo showroom esci con il bagno completo, non solo con le piastrelle.'},
+ {p:[5.02,5.76],at:[19.7,7.2,2.5],cam:[18.7,4.5,1.75],t:'Zona doccia',n:'docce',d:'Set doccia con soffione a soffitto, finitura bronzo. Il rivestimento continua anche dentro la doccia.'},
+ {p:[6.05,6.55],at:[23.6,1.4,.02],cam:[22.4,.0,1.2],t:'Effetto legno a spina',n:'v-miele',d:'Il disegno della spina francese su gres porcellanato: il calore del legno, la resistenza della ceramica.'},
+ {p:[6.05,6.55],at:[23.6,3.3,.0],cam:[22.2,1.9,1.35],t:'Bordo vasca',n:'v-miele',d:'Il pavimento arriva fino all’acqua: una sola linea tra dentro e fuori.'}
 ];
 const FL={avorio:['avorio',4,1],brown:['brown',4,1],gold:['gold',1,1],smeraldo:['smeraldo',1,1],blu:['blu',1,1],miele:['miele',1,0]};
 const GAL=[['avorio',4],['brown',4],['smeraldo',1],['blu',1],['gold',1],['miele',1]];
@@ -191,17 +191,17 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag){mx=e.clien
 $('#percorso').addEventListener('pointerdown',e=>{if(e.target.closest('a,button,summary,details,.scheda'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,gx,gy};root.classList.add('trascina')});
 const su=()=>{drag=null;root.classList.remove('trascina')};addEventListener('pointerup',su);addEventListener('pointercancel',su);
 const punti=$('#punti');DET.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='punto';b.setAttribute('aria-label','Dettaglio: '+d.t);b.innerHTML='<i></i><span>'+d.t+'</span>';b.onclick=()=>apri(i);punti.append(b);d.b=b;d.v=V(...d.at);d.c=V(...d.cam);b.hidden=true});
-function apri(i){det=DET[i];ferma();gx=gy=0;$('#sch-t').textContent=det.t;$('#sch-d').textContent=det.d;$('#scheda').classList.add('su');$('#scheda').inert=false;root.classList.add('dettaglio');setTimeout(()=>$('#sch-x').focus({preventScroll:true}),320)}
+function apri(i){det=DET[i];ferma();gx=gy=0;$('#sch-t').textContent=det.t;$('#sch-d').textContent=det.d;$('#sch-n').hidden=!det.n;$('#sch-n').dataset.neg=det.n==='*'?'v-'+pav:det.n||'';$('#scheda').classList.add('su');$('#scheda').inert=false;root.classList.add('dettaglio');setTimeout(()=>$('#sch-x').focus({preventScroll:true}),320)}
 function chiudi(f){if(!det)return;const b=det.b;det.chiude=1;$('#scheda').classList.remove('su');$('#scheda').inert=true;root.classList.remove('dettaglio');det=null;if(f)setTimeout(()=>b.hidden||b.focus({preventScroll:true}),900)}
 $('#sch-x').onclick=()=>chiudi(1);addEventListener('keydown',e=>{if(e.key==='Escape'){chiudi(1);menu(false)}});
 
 /* ---------- cambio pavimento ---------- */
 let wave=null,pav='avorio';
-$$('#campioni button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(k===pav||!floorM)return;const u=floorM.uniforms;if(wave)fineOnda();const f=FL[k];u.uB.value=tiles[f[0]];u.uCb.value=f[1];u.uRb.value=f[2];const v=V(4.6,3,0);u.uWc.value.set(v.x,v.z);wave={t:0,k};pav=k;$$('#campioni button').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#pav-nome').textContent=b.dataset.n});
+$$('#campioni button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(k===pav||!floorM)return;const u=floorM.uniforms;if(wave)fineOnda();const f=FL[k];u.uB.value=tiles[f[0]];u.uCb.value=f[1];u.uRb.value=f[2];const v=V(4.6,3,0);u.uWc.value.set(v.x,v.z);wave={t:0,k};pav=k;$$('#campioni button').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#pav-nome').textContent=b.dataset.n;$('#pav-neg').dataset.neg='v-'+k});
 function fineOnda(){const u=floorM.uniforms;u.uA.value=u.uB.value;u.uCa.value=u.uCb.value;u.uRa.value=u.uRb.value;u.uW.value=0;wave=null}
 
 /* ---------- testi, capitoli, visita guidata ---------- */
-const beats=$$('.scena').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,on:null}));const cap=$$('#mappa a');let capN=-1;
+const beats=$$('.scena').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,on:null}));const cap=$$('#mappa a[data-v]');let capN=-1;
 function testi(force){for(const s of beats){const on=pt>=s.a&&pt<s.b&&!det;if(on!==s.on||force){s.on=on;s.e.classList.toggle('on',on);s.e.inert=!on;s.e.classList.toggle('via',pt>=s.b)}}
   const n=Math.min(8,Math.floor(pt+.02));if(n!==capN){capN=n;cap.forEach((c,i)=>i===n?c.setAttribute('aria-current','step'):c.removeAttribute('aria-current'));$('#cap').textContent=cap[n].textContent}
   $('#filo').style.transform=`scaleY(${cl(pt/9)})`;root.classList.toggle('partito',pt>.06)}
@@ -217,10 +217,14 @@ for(const e of['wheel','touchmove'])addEventListener(e,()=>{ferma()},{passive:tr
 addEventListener('scroll',()=>{if(det&&Math.abs(scrollY-(det.y??(det.y=scrollY)))>60){det.y=undefined;chiudi()}},{passive:true});
 addEventListener('resize',()=>{if(!ready)return;if(innerWidth===W&&Math.abs(innerHeight-H)<140)return;const q=pt;misura();vai(q,true)});
 
+/* ---------- dal negozio alla villa ---------- */
+addEventListener('ld:negozio',()=>{ferma();chiudi()});
+addEventListener('ld:pavimento',e=>{const b=$(`#campioni [data-p="${e.detail}"]`);if(!ready||!b)return;menu(false);chiudi();tuffo(3.46);setTimeout(()=>b.click(),quiet?50:900)});
+
 /* ---------- un fotogramma ---------- */
 const P=new T.Vector3(),L=new T.Vector3(),F=new T.Vector3(),S=new T.Vector3(),UP=new T.Vector3(0,1,0),t1=new T.Vector3(),t2=new T.Vector3(),O=new T.Object3D(),bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
 let last=0,lento=0,conta=0,pausa=0;
-function giro(t){requestAnimationFrame(giro);if(!ready||document.hidden)return;const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);
+function giro(t){requestAnimationFrame(giro);if(!ready||document.hidden||root.classList.contains('neg'))return;const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);
   // qualità: se il telefono fatica, si alleggerisce da sola
   if(raw<250){lento=mix(lento,raw,.04);if(++conta>90&&lento>25&&dpr>.8&&!window.__ferma){dpr=Math.max(.8,dpr*.82);conta=0;lento=16;misura()}}
   if(guida){const m=document.documentElement.scrollHeight-innerHeight,i=Math.min(8,Math.floor(pt)),h=sez[i][1];gyy+=VEL[i]*h*dt;scrollTo({top:gyy,behavior:'instant'});if(gyy>=m)ferma()}
@@ -256,8 +260,8 @@ function disegna(p,time,dt){
     U.uMirror.value=1;U.uOut.value=0;U.uRefOn.value=0;U.uRef.value=null;ombre.visible=false;R.setRenderTarget(refRT);R.clear();R.render(scene,mcam);R.setRenderTarget(null);U.uRef.value=refRT.texture;ombre.visible=true;U.uMirror.value=0;U.uOut.value=1;U.uRefOn.value=1}
   R.render(scene,cam);segna(p);testi();
 }
-function segna(p){for(const d of DET){const vis=p>d.p[0]&&p<d.p[1]&&!det&&Math.abs(p-pt)<.12;let ok=false;if(vis){t1.copy(d.v).project(cam);ok=t1.z<1&&Math.abs(t1.x)<.92&&t1.y<.72&&t1.y>(cam.aspect<.75?-.30:-.82);if(ok&&cam.aspect>.75&&(t1.x*.5+.5)*W<470&&(-t1.y*.5+.5)*H>H-300)ok=false;if(ok){d.b.style.transform=`translate(${((t1.x*.5+.5)*W).toFixed(1)}px,${((-t1.y*.5+.5)*H).toFixed(1)}px)`;d.b.classList.toggle('sx',t1.x>.35)}}if(d.b.hidden===ok)d.b.hidden=!ok}}
-window.__ld={vai:(q)=>{vai(q,true);pt=leggi();p=q;pt=q},fermo:(q,time=3)=>{window.__ferma=1;ready=false;vai(q,true);pt=p=q;detK=det?1:0;if(det){disegna.c=det.c.clone();disegna.l=det.v.clone()}disegna(q,time,.016);return R.info.render},apri,dpr:x=>{dpr=x;misura()},get p(){return p},info:()=>({...R.info.render,tex:R.info.memory.textures})};
+function segna(p){for(const d of DET){const vis=p>d.p[0]&&p<d.p[1]&&!det&&Math.abs(p-pt)<.12;let ok=false;if(vis){t1.copy(d.v).project(cam);ok=t1.z<1&&Math.abs(t1.x)<.92&&t1.y<.72&&t1.y>(cam.aspect<.75?-.30:-.82);if(ok&&cam.aspect>.75&&(t1.x*.5+.5)*W<470&&(-t1.y*.5+.5)*H>H-300)ok=false;if(ok){d.b.style.transform=`translate(${((t1.x*.5+.5)*W).toFixed(1)}px,${((-t1.y*.5+.5)*H).toFixed(1)}px)`;d.b.classList.toggle('sx',t1.x>(W<600?.1:.35))}}if(d.b.hidden===ok)d.b.hidden=!ok}}
+window.__ld={fineOnda,vai:(q)=>{vai(q,true);pt=leggi();p=q;pt=q},fermo:(q,time=3)=>{window.__ferma=1;ready=false;vai(q,true);pt=p=q;detK=det?1:0;if(det){disegna.c=det.c.clone();disegna.l=det.v.clone()}disegna(q,time,.016);return R.info.render},apri,dpr:x=>{dpr=x;misura()},get p(){return p},info:()=>({...R.info.render,tex:R.info.memory.textures})};
 
 menu(false);
 dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.8:2);if(window.__dpr)dpr=window.__dpr;

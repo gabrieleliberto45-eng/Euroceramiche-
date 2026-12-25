@@ -5,6 +5,8 @@
 - `index.html` testi e struttura · `a/stile.css` grafica
 - `a/percorso.js` percorso della camera, tappe, dettagli toccabili, cambio pavimento, visita guidata
 - `a/materie.js` materiali: piastrelle con fuga, riflessi, corte, mare, cielo, lastre in piedi
+- `a/prodotti.js` **listino del negozio**: nomi, prezzi, confezioni, foto. I prezzi sono di esempio: quando metti quelli veri, imposta `PREZZI_DI_ESEMPIO=false`
+- `a/negozio.js` + `a/negozio.css` negozio online: categorie, ricerca, calcolo m², carrello, ordine via email · `a/n/` foto dei prodotti
 - `a/villa.json` + `a/casa.json` villa 3D · `a/lm_*.webp` luci calcolate in Blender
 - `a/cielo.webp` cielo fotografico usato per sfondo e riflessi
 - `a/foto-*.jpg` immagini della versione senza 3D (si attiva da sola se il dispositivo non ha WebGL)

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LD Ceramiche · Dall’idea alla posa</title>
-<meta name="claude:search" content="Sito in 3D di un negozio di ceramiche: scorrendo si cammina in un viale di grandi lastre, si vede nascere una villa dal disegno e la si visita stanza per stanza, fino alla posa e ai contatti. Tour virtuale interattivo, showroom 3D.">
+<meta name="claude:search" content="Sito in 3D di un negozio di ceramiche: scorrendo si cammina in un viale di grandi lastre, si vede nascere una villa dal disegno e la si visita stanza per stanza, fino alla posa e ai contatti. Tour virtuale interattivo, showroom 3D e negozio online con carrello: pavimenti, rivestimenti, arredo bagno.">
 <meta name="description" content="Una visita in 3D tra gres porcellanato, grandi lastre e rivestimenti. Showroom LD Ceramiche a Niscemi (CL), vendita al dettaglio e all’ingrosso.">
 <meta name="theme-color" content="#faf9f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151d38'/%3E%3Cg transform='rotate(45 16 16)'%3E%3Cpath fill='%23dfb04a' d='M8 8h7.4v7.4H8zM16.6 16.6H24V24h-7.4z'/%3E%3Cpath fill='%23d9dbe2' d='M16.6 8H24v7.4h-7.4zM8 16.6h7.4V24H8z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="a/stile.css">
+<link rel="stylesheet" href="a/stile.css"><link rel="stylesheet" href="a/negozio.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -27,7 +27,8 @@
 <header>
   <a class="marchio" href="#inizio" data-vai="0" aria-label="LD Ceramiche, torna all’inizio"><svg viewBox="0 0 250 80"><use href="#logo"/></svg></a>
   <button type="button" class="guida solo-3d" data-guida aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5Z"/><path class="pa" d="M8 6h3v12H8zM14 6h3v12h-3z"/></svg><span>Visita guidata</span></button>
-  <button type="button" id="apri-menu" aria-expanded="false" aria-controls="mappa"><span id="cap">Inizio</span><i aria-hidden="true"></i></button>
+  <button type="button" class="bottega" data-neg="" aria-label="Negozio online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V6.500a3 3 0 0 1 6 0V10"/></svg><span>Negozio</span><em class="n-num" hidden></em></button>
+  <button type="button" id="apri-menu" aria-label="Tappe del percorso" aria-expanded="false" aria-controls="mappa"><span id="cap">Inizio</span><i aria-hidden="true"></i></button>
 </header>
 <nav id="mappa" aria-label="Tappe del percorso"><div class="filo"><i id="filo"></i></div><ol>
 <li><a href="#inizio" data-v="0">Inizio</a></li><li><a href="#materia" data-v="1.03">La materia</a></li><li><a href="#idea" data-v="2.34">L’idea</a></li><li><a href="#salone" data-v="3.36">Il salone</a></li><li><a href="#cucina" data-v="4.3">La cucina</a></li><li><a href="#bagno" data-v="5.3">Il bagno</a></li><li><a href="#terrazza" data-v="6.3">La terrazza</a></li><li><a href="#posa" data-v="7.1">La posa</a></li><li><a href="#contatti" data-v="8.95">Contatti</a></li></ol></nav>
@@ -37,16 +38,16 @@
 <main>
 <section id="inizio" data-n="0" style="--h:170"><div class="scena apertura" data-a="-1" data-b=".2">
   <h1>Dall’idea alla posa</h1><p>Una visita tra lastre, stanze e dettagli. Scorri per entrare.</p>
-  <button type="button" class="tasto oro solo-3d" data-guida aria-pressed="false"><span>Visita guidata</span></button></div></section>
+  <div class="doppio"><button type="button" class="tasto oro solo-3d" data-guida aria-pressed="false"><span>Visita guidata</span></button><button type="button" class="tasto" data-neg="">Vai al negozio</button></div></div></section>
 
 <section id="materia" data-n="1" style="--h:460">
   <div class="scena stanza" data-a=".62" data-b=".98"><h2>Tutto comincia dalla materia</h2><p>Gres porcellanato, grandi lastre e rivestimenti. Sei superfici, da vicino.</p></div>
-  <div class="scena stanza lastra" data-a="1" data-b="1.13"><h3>Onice Beige</h3><p>Fondo avorio, venature color miele.</p></div>
-  <div class="scena stanza lastra" data-a="1.135" data-b="1.265"><h3>Onice Brown</h3><p>Grigio caldo e nebbie di bronzo.</p></div>
-  <div class="scena stanza lastra" data-a="1.27" data-b="1.4"><h3>Diamond Smeraldo</h3><p>Verde minerale attraversato dal bianco.</p></div>
-  <div class="scena stanza lastra" data-a="1.405" data-b="1.535"><h3>Diamond Dark Blue</h3><p>Blu profondo, onde grigie e azzurre.</p></div>
-  <div class="scena stanza lastra" data-a="1.54" data-b="1.67"><h3>Onix Gold</h3><p>Bianco luminoso, vene d’oro sottili.</p></div>
-  <div class="scena stanza lastra" data-a="1.675" data-b="1.8"><h3>V Miele</h3><p>Effetto legno, a spina francese.</p></div>
+  <div class="scena stanza lastra" data-a="1" data-b="1.13"><h3>Onice Beige</h3><p>Fondo avorio, venature color miele.</p><button type="button" class="tasto mini" data-neg="v-avorio">Vedi nel negozio</button></div>
+  <div class="scena stanza lastra" data-a="1.135" data-b="1.265"><h3>Onice Brown</h3><p>Grigio caldo e nebbie di bronzo.</p><button type="button" class="tasto mini" data-neg="v-brown">Vedi nel negozio</button></div>
+  <div class="scena stanza lastra" data-a="1.27" data-b="1.4"><h3>Diamond Smeraldo</h3><p>Verde minerale attraversato dal bianco.</p><button type="button" class="tasto mini" data-neg="v-smeraldo">Vedi nel negozio</button></div>
+  <div class="scena stanza lastra" data-a="1.405" data-b="1.535"><h3>Diamond Dark Blue</h3><p>Blu profondo, onde grigie e azzurre.</p><button type="button" class="tasto mini" data-neg="v-blu">Vedi nel negozio</button></div>
+  <div class="scena stanza lastra" data-a="1.54" data-b="1.67"><h3>Onix Gold</h3><p>Bianco luminoso, vene d’oro sottili.</p><button type="button" class="tasto mini" data-neg="v-gold">Vedi nel negozio</button></div>
+  <div class="scena stanza lastra" data-a="1.675" data-b="1.8"><h3>V Miele</h3><p>Effetto legno, a spina francese.</p><button type="button" class="tasto mini" data-neg="v-miele">Vedi nel negozio</button></div>
 </section>
 
 <section id="idea" data-n="2" style="--h:250">
@@ -57,7 +58,7 @@
   <div class="scena stanza" data-a="3.02" data-b="3.3"><h2>Il salone</h2><p>Un solo pavimento, da parete a parete, che raccoglie la luce e la restituisce.</p></div>
   <div class="scena stanza" data-a="3.32" data-b="3.82"><h2 class="picc">Prova il pavimento</h2><p id="pav-riga">Ora vedi <strong id="pav-nome">Onice Beige</strong></p>
     <div id="campioni" role="group" aria-label="Scegli il pavimento del salone">
-      <button type="button" data-p="avorio" data-n="Onice Beige" aria-label="Onice Beige" aria-pressed="true"></button><button type="button" data-p="brown" data-n="Onice Brown" aria-label="Onice Brown" aria-pressed="false"></button><button type="button" data-p="smeraldo" data-n="Diamond Smeraldo" aria-label="Diamond Smeraldo" aria-pressed="false"></button><button type="button" data-p="blu" data-n="Diamond Dark Blue" aria-label="Diamond Dark Blue" aria-pressed="false"></button><button type="button" data-p="gold" data-n="Onix Gold" aria-label="Onix Gold" aria-pressed="false"></button><button type="button" data-p="miele" data-n="V Miele" aria-label="V Miele" aria-pressed="false"></button></div></div>
+      <button type="button" data-p="avorio" data-n="Onice Beige" aria-label="Onice Beige" aria-pressed="true"></button><button type="button" data-p="brown" data-n="Onice Brown" aria-label="Onice Brown" aria-pressed="false"></button><button type="button" data-p="smeraldo" data-n="Diamond Smeraldo" aria-label="Diamond Smeraldo" aria-pressed="false"></button><button type="button" data-p="blu" data-n="Diamond Dark Blue" aria-label="Diamond Dark Blue" aria-pressed="false"></button><button type="button" data-p="gold" data-n="Onix Gold" aria-label="Onix Gold" aria-pressed="false"></button><button type="button" data-p="miele" data-n="V Miele" aria-label="V Miele" aria-pressed="false"></button></div><button type="button" class="tasto mini solo-3d" id="pav-neg" data-neg="v-avorio">Vedi nel negozio</button></div>
   <figure class="solo-piatto"><img data-src="a/foto-salone.jpg" alt="Salone con pavimento effetto onice chiaro e parete effetto onice bruno" width="1280" height="800"></figure></section>
 
 <section id="cucina" data-n="4" style="--h:240"><div class="scena stanza" data-a="4.02" data-b="4.76"><h2>La cucina</h2><p>L’isola è un blocco unico. Lo schienale verde fa da quadro, la lastra bruna tiene insieme tutto.</p></div>
@@ -78,11 +79,12 @@
 <section id="contatti" data-n="8" style="--h:260"><div class="scena stanza fine" data-a="8.5" data-b="99">
   <h2>Ora tocca a casa tua</h2>
   <address><div><p><strong>Showroom</strong><br>Via Paolo VI, 9<br><span class="nw">93015 Niscemi (CL)</span></p><p><strong>Orari</strong><br>Lunedì – sabato<br><span class="nw">9:00–13:00</span> e <span class="nw">15:30–19:30</span></p></div>
-  <p class="azioni"><a class="tasto oro" href="tel:+393919113023">Chiama 391 911 3023</a><a class="tasto" href="mailto:info@ldceramiche.it">info@ldceramiche.it</a><a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Paolo+VI+9+93015+Niscemi+CL">Apri la mappa</a></p></address>
+  <p class="azioni"><a class="tasto oro" href="tel:+393919113023">Chiama 391 911 3023</a><a class="tasto" href="mailto:info@ldceramiche.it">info@ldceramiche.it</a><button type="button" class="tasto" data-neg="">Vai al negozio</button><a class="tasto" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Paolo+VI+9+93015+Niscemi+CL">Apri la mappa</a></p></address>
   <p class="righe">Vendita al dettaglio e all’ingrosso. Consegna a domicilio e in cantiere.</p>
   <footer>© 2026 LD Ceramiche S.r.l.s. · P.IVA 02184610851 <button type="button" class="solo-3d" data-vai="0">Ricomincia la visita</button></footer></div></section>
 </main></div>
-<aside id="scheda" aria-live="polite" inert><h2 id="sch-t"></h2><p id="sch-d"></p><button type="button" id="sch-x" class="tasto">Torna al percorso</button></aside>
+<aside id="scheda" aria-live="polite" inert><h2 id="sch-t"></h2><p id="sch-d"></p><button type="button" id="sch-n" class="tasto oro" data-neg="">Vedi nel negozio</button><button type="button" id="sch-x" class="tasto">Torna al percorso</button></aside>
 <noscript><style>#attesa,#scena{display:none}</style></noscript>
 <script type="module" src="a/percorso.js"></script>
+<script type="module" src="a/negozio.js"></script>
 </body></html>
