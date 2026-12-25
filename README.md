@@ -22,6 +22,7 @@ assets/img, assets/fonts      foto (stock Pexels, provvisorie), materiali e cara
 tools/build.py                genera tutte le pagine (header, footer e modulo condivisi)
 tools/3d/                     sorgenti del viaggio in 3D (three.js)
 tools/materiali.py            genera i materiali disegnati e il disegno del bagno (numpy, scipy, Pillow)
+tools/foto.py                 scarica le foto stock e le prepara: quadrate a 1600 px, copie leggere `-p`, bagno a 2560 px
 design-system/euroceramiche/  sistema di design della skill + decisioni applicate
 archivio/                     versioni precedenti (scura cinematografica, chiara)
 ```
@@ -36,6 +37,9 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
 - Orari: tabella in `contatti()` dentro `tools/build.py` (formato `HH:MM-HH:MM`).
 - Foto: sostituire i file in `assets/img/` mantenendo gli stessi nomi.
   Se cambia `bagno.webp`, rilanciare `python3 tools/materiali.py` per rifare il disegno.
+- Definizione: il viaggio parte con le superfici leggere e, a sipario alzato, le sostituisce con quelle piene
+  (`assets/img/materiali/hd/` e le foto a 1600 px). La tela è alla risoluzione dello schermo, fino al 4K; la scena
+  scende di definizione solo se serve davvero alla fluidità (`qualita` in `tools/3d/src/main.js`).
 
 ## Prima di pubblicare
 

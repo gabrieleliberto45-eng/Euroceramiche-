@@ -12,30 +12,34 @@ from scipy.ndimage import gaussian_filter, label, map_coordinates
 IMG = Path(__file__).resolve().parent.parent / 'assets' / 'img'
 OUT = IMG / 'materiali'
 OUT.mkdir(exist_ok=True)
-N = 720
+N = 1536                       # definizione piena; una copia da 720 serve per la prima apparizione
+K = N / 720                    # tutte le misure qui sotto sono pensate su 720 pixel
+(OUT / 'hd').mkdir(exist_ok=True)
 rng = np.random.default_rng(7)
 
 def noise(scale, seed, ax=None):
     r = np.random.default_rng(seed).standard_normal((N, N))
-    g = gaussian_filter(r, ax or scale, mode='wrap')
+    sy, sx = ax or (scale, scale); fy, fx = np.fft.fftfreq(N)[:, None], np.fft.rfftfreq(N)[None]      # sfumatura nel dominio delle frequenze: rapida e senza giunte
+    g = np.fft.irfft2(np.fft.rfft2(r) * np.exp(-2 * np.pi ** 2 * K ** 2 * ((sy * fy) ** 2 + (sx * fx) ** 2)), (N, N))
     return (g - g.mean()) / g.std()
 
-def fbm(scale, seed, octaves=5):
+def fbm(scale, seed, octaves=6):
     return sum(noise(scale / 2 ** k, seed + k) * .55 ** k for k in range(octaves)) / 1.9
 
 def warp(a, dx, dy):
     y, x = np.mgrid[0:N, 0:N].astype(float)
-    return map_coordinates(a, [y + dy, x + dx], order=1, mode='wrap')
+    return map_coordinates(a, [y + dy * K, x + dx * K], order=1, mode='wrap')
 
 def ramp(t, stops):
     t = np.clip(t, 0, 1); xs = [s[0] for s in stops]; cs = np.array([s[1] for s in stops], float)
     return np.stack([np.interp(t, xs, cs[:, c]) for c in range(3)], -1)
 
 def save(name, a, q=80):
-    Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(OUT / f'{name}.webp', quality=q, method=6)
+    a = a + np.random.default_rng(99).standard_normal((N, N, 1)) * 1.6      # grana finissima: toglie l'aspetto di plastica
+    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8')); im.save(OUT / 'hd' / f'{name}.webp', quality=max(q, 84), method=4); im.resize((720, 720), Image.LANCZOS).save(OUT / f'{name}.webp', quality=q, method=6)
 
 def veins(scale, seed, width, amount=60):
-    f = warp(fbm(scale, seed, 4), fbm(70, seed + 20) * amount, fbm(70, seed + 40) * amount)
+    f = warp(fbm(scale, seed, 6), fbm(70, seed + 20) * amount, fbm(70, seed + 40) * amount)
     return np.exp(-(np.abs(f) / width) ** 1.1)
 
 # marmo blu con vene chiare e un filo d'oro
@@ -47,7 +51,7 @@ save('marmo-blu', a + np.clip(v * 1.25, 0, 1)[..., None] * (np.array([222, 176, 
 
 # nero Marquinia
 base = ramp(.5 + fbm(50, 111) * .22, [(0, (14, 14, 16)), (1, (44, 43, 46))])
-v = veins(100, 137, .02, 80) * np.clip(.45 + fbm(60, 171) * .7, 0, 1) + veins(45, 151, .012) * .4 * np.clip(.1 + fbm(40, 172) * .8, 0, 1)
+v = veins(100, 137, .02, 80) * np.clip(.75 + fbm(60, 171) * .6, 0, 1) + veins(45, 151, .012) * .5 * np.clip(.4 + fbm(40, 172) * .8, 0, 1)
 save('marquinia', base + np.clip(v, 0, 1)[..., None] * (np.array([232, 228, 222]) - base) * .92)
 
 # travertino
@@ -61,9 +65,9 @@ save('intonaco', ramp(.5 + fbm(90, 301) * .22 + noise(1.2, 306) * .05, [(0, (206
 save('cemento', ramp(.5 + fbm(90, 311) * .26 + noise(1.0, 316) * .06, [(0, (116, 114, 111)), (1, (172, 169, 164))]))
 
 # rovere a listoni
-a = np.zeros((N, N, 3)); rows = 9; h = N // rows
+a = np.zeros((N, N, 3)); rows = 8; h = N // rows
 for r in range(rows):
-    off = int(rng.integers(0, N)); L = int(rng.integers(300, 460)); s = 400 + r * 9
+    off = int(rng.integers(0, N)); L = int(rng.integers(300, 460) * K); s = 400 + r * 9
     grain = noise(1, s, (1.1, 90)) * .45 + noise(1, s + 1, (4, 150)) * .55
     knots = warp(grain, noise(40, s + 2) * 4, noise(1, s + 3, (14, 90)) * 9)
     for y0 in [r * h]:
@@ -75,8 +79,8 @@ for r in range(rows):
         col = ramp(.5 + seg * .17 + tone, [(0, (128, 92, 58)), (.5, (176, 135, 92)), (1, (208, 171, 125))])
         for k in range(-2, 4):
             x = off + k * L
-            if 0 <= x < N: col[:, max(0, x - 1):x + 1] *= .6
-        col[-2:] *= .62; col[:1] *= .85
+            if 0 <= x < N: col[:, max(0, x - 2):x + 1] *= .55
+        col[-3:] *= .58; col[:2] *= .85
         a[y0:y0 + h] = col
 save('rovere', a, 82)
 
@@ -112,11 +116,14 @@ def tile():
 m = np.array(tile(), float); a = np.tile(m, (6, 6, 1))
 for i in range(6):
     for j in range(6): a[i * t:(i + 1) * t, j * t:(j + 1) * t] *= rng.uniform(.95, 1.02)
-save('maiolica', a + (fbm(20, 601) * 5)[..., None], 58)
+save('maiolica', a + (fbm(20, 601) * 5)[..., None], 70)
 
-# marmo Calacatta: ritaglio dalla foto del marmo già usata sul sito
-im = Image.open(IMG.parent.parent / 'archivio/img/marmo-texture.webp').convert('RGB')
-im.crop((330, 60, 1130, 860)).resize((N, N), Image.LANCZOS).save(OUT / 'calacatta.webp', quality=78, method=6)
+# marmo Calacatta: fondo caldo, vene grigie larghe e sfumate, qualche filo d'oro
+base = ramp(.5 + fbm(110, 701) * .2, [(0, (226, 223, 219)), (.6, (244, 242, 239)), (1, (252, 251, 249))])
+larghe = veins(150, 731, .1, 120) * np.clip(.35 + fbm(90, 771) * .75, 0, 1); fini = veins(120, 751, .014, 110) * np.clip(.45 + fbm(60, 772) * .7, 0, 1) + veins(48, 761, .012, 60) * .4 * np.clip(fbm(50, 773) * .9, 0, 1)
+a = base - larghe[..., None] * np.array([92, 90, 86]) - np.clip(fini, 0, 1)[..., None] * np.array([150, 147, 141])
+v = veins(135, 781, .012, 120) * np.clip(-.05 + fbm(70, 774) * .9, 0, 1)
+save('calacatta', a + np.clip(v, 0, 1)[..., None] * (np.array([190, 146, 82]) - a) * .8, 82)
 
 # ---- disegno a matita chiara su fondo blu dalla foto del bagno
 src = Image.open(IMG / 'bagno.webp').convert('RGB').resize((2560, 1440), Image.LANCZOS)

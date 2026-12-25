@@ -54,7 +54,7 @@ export const faiGalleria = () => {
   const gl = new RoundedBoxGeometry(1.5, 2.9, .05, 2, .012), uv = gl.attributes.uv;
   VOCI.forEach((v, i) => {
     const z = INIZIO - i * PASSO, lato = i % 2 ? -1 : 1;
-    const q = new THREE.Group(), mat = finestra(); mat.uniforms.map.value = texture(`assets/img/${v.foto}.webp`, v.col);
+    const q = new THREE.Group(), mat = finestra(); mat.uniforms.map.value = texture(`assets/img/${v.foto}-p.webp`, v.col, `assets/img/${v.foto}.webp`);
     const im = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 2.7), mat), b = .06, s = 2.7 + b;
     [[s + b, b, 0, s / 2], [s + b, b, 0, -s / 2], [b, s, s / 2, 0], [b, s, -s / 2, 0]].forEach(([w, h, x, y]) => { const c = new THREE.Mesh(new THREE.BoxGeometry(w, h, .16), ottone); c.position.set(x, y, 0); q.add(c); });
     q.add(im); q.position.set(lato * 2, PIANO + 1.95, z); q.userData = { z, lato, i, mat }; g.add(q); quadri.push(q);

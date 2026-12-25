@@ -1,5 +1,5 @@
 /* Euroceramiche — il viaggio in 3D.  Sorgente: tools/3d/src, si compila con `npm run build` in tools/3d */
-import { THREE, clamp, seg, mix, liscio, studio, caricamento, caso, V } from './base.js';
+import { THREE, clamp, seg, mix, liscio, studio, caricamento, affina, caso, V } from './base.js';
 import { faiCubo } from './cubo.js';
 import { faiProgetto } from './progetto.js';
 import { faiGalleria } from './galleria.js';
@@ -20,7 +20,7 @@ function avvia() {
   (viaggio ? document.body : testata).prepend(tela);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 400); scena.environment = studio(renderer); scena.fog = new THREE.Fog('#0a1733', 8, 40);
-  const sole = new THREE.DirectionalLight('#fff', 2), cielo = new THREE.HemisphereLight('#eaecf1', '#55536a', .6), dirSole = V(1.25, 1.35, .95).normalize(), dirSera = V(1.3, .85, .8).normalize(); sole.castShadow = true; sole.shadow.mapSize.setScalar(mobile ? 1024 : 2048); sole.shadow.radius = 3; sole.shadow.normalBias = .02; scena.add(sole, sole.target, cielo);
+  const sole = new THREE.DirectionalLight('#fff', 2), cielo = new THREE.HemisphereLight('#eaecf1', '#55536a', .6), dirSole = V(1.25, 1.35, .95).normalize(), dirSera = V(1.3, .85, .8).normalize(); sole.castShadow = true; sole.shadow.mapSize.setScalar(mobile ? 2048 : 4096); sole.shadow.radius = 2.5; sole.shadow.normalBias = .02; scena.add(sole, sole.target, cielo);
   // cielo: due colori che seguono l'orizzonte
   const volta = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { a: { value: new THREE.Color() }, b: { value: new THREE.Color() }, st: { value: 0 } },
     vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position * 10., 1.); }',
@@ -38,7 +38,7 @@ function avvia() {
   const occhio = faiSguardo(renderer), U = occhio.U, pp = V(0, 0, 0), suSchermo = (x, y, z, dove) => { pp.set(x, y, z).project(cam); dove.set(pp.x * .5 + .5, pp.y * .5 + .5); };
 
   /* ---- i luoghi ---- */
-  const L = {}, fai = { cubo: faiCubo, progetto: faiProgetto, galleria: faiGalleria, paese: () => faiPaese(vista), stanza: faiStanza };
+  const L = {}, fai = { cubo: faiCubo, progetto: faiProgetto, galleria: faiGalleria, paese: () => faiPaese(vista, scena.environment), stanza: faiStanza };
   const modo = testata?.dataset.scena, servono = viaggio ? Object.keys(fai) : ({ cubo: ['cubo'], progetto: ['progetto'], paese: ['paese', 'stanza'] }[modo] || ['stanza']);
   servono.forEach(k => { L[k] = fai[k](); scena.add(L[k].g); });
   if (L.progetto && viaggio) L.progetto.g.position.set(0, -5, -22);
@@ -48,8 +48,10 @@ function avvia() {
 
   /* ---- telecamera ---- */
   let spazi = []; const libero = T => { let i = 0; while (i < spazi.length - 2 && T > spazi[i + 1][0]) i++; const a = spazi[i], b = spazi[i + 1]; return a ? mix(a[1], b[1], liscio(seg(T, a[0], b[0]))) : H * .64; };
-  let lontano = 0, W = 0, H = 0, q = Math.min(devicePixelRatio || 1, mobile ? 1.7 : 1.75), mx = 0, my = 0, px = 0, py = 0; const mira = V(0, 0, 0);
-  const misura = () => { const w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; renderer.setPixelRatio(q); renderer.setSize(w, h, false); occhio.misura(Math.round(w * q), Math.round(h * q), w / h); };
+  let lontano = 0, W = 0, H = 0, q = Math.max(devicePixelRatio || 1, mobile ? 2 : 1.5), mx = 0, my = 0, px = 0, py = 0; const mira = V(0, 0, 0);
+  let limite = mobile ? 3.4e6 : 6e6;
+  const misura = () => { const w = tela.clientWidth, h = tela.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; const area = w * h; // la tela è sempre alla definizione dello schermo (fino al 4K); la scena si calcola a q punti per pixel e si rifinisce con la nitidezza
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Math.sqrt(8.3e6 / area))); renderer.setSize(w, h, false); q = Math.min(q, limite > 7e6 ? 9 : 3, Math.sqrt(limite / area)); occhio.misura(Math.round(w * q), Math.round(h * q), w / h); };
   const punta = ([T, x, y, z, az, el, s, fov, o]) => {
     // sul telefono il soggetto si centra (e si rimpicciolisce) nello spazio libero sopra il testo
     lontano = 0; let su = .17 * o * H; if (viaggio && piccolo()) { const cima = libero(T), alto = Math.max(110, cima - 62); su = H / 2 - (62 + cima) / 2; const r = Math.max(1, .5 * H / alto); s *= r; lontano = s * (1 - 1 / r) / Math.tan(fov * Math.PI / 360); }
@@ -90,8 +92,8 @@ function avvia() {
     suSchermo(mira.x, mira.y, mira.z, U.centro.value); const s = L.cubo.g.visible ? L.cubo.scoppio : 0, porta = liscio(seg(T, 5.3, 5.95));
     if (porta > 0 && primo) suSchermo(0, 0, -111, U.luce.value); else suSchermo(0, L.cubo.g.position.y, 0, U.luce.value);
     U.raggi.value = primo ? Math.max(s * 1.5, porta * .5) : s * 1.4; U.lampo.value = s * .42;
-    U.sfoca.value = T < 1 ? .5 : T < 2 ? .35 : primo ? .42 : T < 7.1 ? .3 : T < 8.95 ? .18 : T < 10.05 ? .85 : mix(.85, .12, liscio(seg(T, 10.05, 10.4))); U.tilt.value = primo ? 0 : .55 * (1 - liscio(seg(T, 6.75, 7.1)));
-    U.bagliore.value = T > 5.6 && primo ? mix(1, .35, seg(T, 5.6, 6)) : 1; U.corsa.value = clamp((Math.abs(vel) - .5) * 1.1);
+    U.nitido.value = T > 9 && T < 10 ? .07 : .13; U.sfoca.value = .6 * liscio(seg(T, 9, 9.2)) * (1 - liscio(seg(T, 9.95, 10.1)));
+    U.bagliore.value = T > 5.6 && primo ? mix(1, .35, seg(T, 5.6, 6)) : !primo && T < 7.2 ? 1.7 : 1;
   };
 
   /* ---- testate delle pagine interne: un luogo solo, che si anima all'ingresso ---- */
@@ -132,9 +134,13 @@ function avvia() {
     const w = 3.1; let r = dt; while (r > 1e-5) { const p = Math.min(r, 1 / 120); vel += (w * w * (m - T) - 2 * w * vel) * p; const lim = .95 + Math.max(0, Math.abs(m - T) - .9) * 1.3; vel = clamp(vel, -lim, lim); T += vel * p; r -= p; }
     if (Math.abs(m - T) < 1e-5 && Math.abs(vel) < 1e-4) { T = m; vel = 0; }
   };
-  const qualita = ms => {                                          // se il telefono fatica si abbassa la definizione, mai la fluidità
-    if (ms > 200) return; medie.push(ms); if (medie.length < 45) return; medie.sort((a, b) => a - b); const med = medie[22]; medie = [];
-    if (med > 21 && prima - ultimoCambio > 1200 && (q > .8 || occhio.attivo)) { if (q < 1.15 && occhio.attivo) occhio.attivo = false; else q = Math.max(.8, q * .84); ultimoCambio = prima; W = 0; misura(); }
+  let prova = 0, qPrima = q, deciso = false;
+  const qualita = ms => {
+    // si scende di definizione solo se serve a qualcosa: con il risparmio energetico i telefoni vanno a 30 quadri comunque, e allora si resta nitidi
+    if (deciso || ms > 200) return; medie.push(ms); if (medie.length < 50) return; medie.sort((a, b) => a - b); const med = medie[25]; medie = [];
+    if (prima - ultimoCambio < 900) return;
+    if (prova) { if (med > prova * .88) { q = qPrima; deciso = true; W = 0; misura(); return; } prova = 0; }
+    const minimo = Math.min(1.5, devicePixelRatio || 1); if (med > 21 && q > minimo) { qPrima = q; prova = med; q = Math.max(minimo, q * .74); ultimoCambio = prima; W = 0; misura(); }
   };
   let ultimaT = -1, giri = 0; sole.shadow.autoUpdate = false;
   const disegna = () => { giri++; if (Math.abs(T - ultimaT) > 2e-5 || giri % 4 === 0 || !viaggio || giroPal > t) { sole.shadow.needsUpdate = true; ultimaT = T; } occhio.disegna(scena, cam); };
@@ -145,7 +151,7 @@ function avvia() {
     if (viaggio) { segui(dt); istante(T, t, dt); mostra(T); } else { if (inizio) kk = Math.min(1, kk + dt / (modo === 'rubinetto' ? 5 : 7.5)); capo(kk, t, dt); }
     disegna();
   };
-  const capo = (k, t, dt) => { const v = VISTE[modo], e = 1 - (1 - k) ** 2.6, s = clamp(scrollY / Math.max(1, H)); const K = v.da.map((x, i) => mix(x, v.a[i], e)); K[4] -= s * 26; K[5] += s * 14; punta(K); v.muovi(modo === 'rubinetto' ? 1 : liscio(k) * .5 + k * .5, t, dt); illumina(v.luce, modo === 'paese' ? 26 : modo === 'cubo' || modo === 'progetto' ? 7 : 4.6); if (modo !== 'paese') { volta.material.uniforms.a.value.set('#081224'); volta.material.uniforms.b.value.set('#14284c'); scena.fog.color.set('#14284c'); scena.fog.near = 60; scena.fog.far = 200; } pulv.material.uniforms.t.value = t; pulv.material.uniforms.c.value.copy(cam.position); pulv.material.uniforms.k.value = modo === 'rubinetto' ? 0 : 1; pulv.material.uniforms.h.value = H * q; suSchermo(mira.x, mira.y, mira.z, U.centro.value); U.luce.value.copy(U.centro.value); const sc = modo === 'cubo' ? L.cubo.scoppio : 0; U.raggi.value = sc * 1.3; U.lampo.value = sc * .5; U.sfoca.value = modo === 'rubinetto' ? .8 : .35; U.tilt.value = modo === 'paese' ? .3 : 0; };
+  const capo = (k, t, dt) => { const v = VISTE[modo], e = 1 - (1 - k) ** 2.6, s = clamp(scrollY / Math.max(1, H)); const K = v.da.map((x, i) => mix(x, v.a[i], e)); K[4] -= s * 26; K[5] += s * 14; punta(K); v.muovi(modo === 'rubinetto' ? 1 : liscio(k) * .5 + k * .5, t, dt); illumina(v.luce, modo === 'paese' ? 26 : modo === 'cubo' || modo === 'progetto' ? 7 : 4.6); if (modo !== 'paese') { volta.material.uniforms.a.value.set('#081224'); volta.material.uniforms.b.value.set('#14284c'); scena.fog.color.set('#14284c'); scena.fog.near = 60; scena.fog.far = 200; } pulv.material.uniforms.t.value = t; pulv.material.uniforms.c.value.copy(cam.position); pulv.material.uniforms.k.value = modo === 'rubinetto' ? 0 : 1; pulv.material.uniforms.h.value = H * q; suSchermo(mira.x, mira.y, mira.z, U.centro.value); U.luce.value.copy(U.centro.value); const sc = modo === 'cubo' ? L.cubo.scoppio : 0; U.raggi.value = sc * 1.3; U.lampo.value = sc * .5; U.sfoca.value = modo === 'rubinetto' ? .5 : 0; };
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   if (testata) new IntersectionObserver(e => { attivo = e[0].isIntersecting; }).observe(testata);
@@ -161,8 +167,8 @@ function avvia() {
     const giro = viaggio ? [.1, .8, 1.5, 2.4, 3.4, 4.4, 5.4, 6.2, 6.6, 7.3, 8.4, 9.3, 9.72, 10.5, 11.6] : [0];
     for (const x of giro) { if (viaggio) istante(x, 0, 0); else capo(1, 0, 0); disegna(); await new Promise(r => setTimeout(r, 0)); }
     if (viaggio) { T = daScroll(); istante(T, 0, 0); mostra(T); } else capo(0, 0, 0); disegna();
-    root.classList.add('tre-pronto'); dispatchEvent(new Event('viaggio-pronto')); setTimeout(() => { inizio = true; }, 250);
-    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q, occhio, conta: () => ({ chiamate: renderer.info.render.calls, triangoli: renderer.info.render.triangles, texture: renderer.info.memory.textures }) };
+    root.classList.add('tre-pronto'); dispatchEvent(new Event('viaggio-pronto')); setTimeout(() => { inizio = true; }, 250); const nitido = new Promise(r => setTimeout(r, 500)).then(() => affina(renderer));
+    window.viaggio3d = { quadro: (x, y = 0, dt = 0) => { attivo = false; misura(); T = x; istante(x, y, dt); mostra(x); disegna(); }, capo: (k, y = 0, dt = 0) => { attivo = false; misura(); capo(k, y, dt); disegna(); }, get T() { return T; }, vaiA, q: () => q, occhio, nitido, pieno: v => { limite = v; q = 9; W = 0; misura(); }, conta: () => ({ ...occhio.peso, texture: renderer.info.memory.textures }) };
     prima = performance.now(); requestAnimationFrame(ciclo);
   };
   let partito = false; const parti = () => { if (!partito) { partito = true; Promise.resolve(document.fonts?.ready).then(scalda); } };

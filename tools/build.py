@@ -280,7 +280,7 @@ def cantiere(link=True):
     piu = f'<a class="more" href="servizi.html">Come lavoriamo {ic("arrow")}</a>' if link else ''
     return f'''  <section class="cantiere" data-tessere aria-label="Dal disegno alla casa">
     <div class="cantiere-scena">
-      <div class="cantiere-foto">{img('disegno-bagno.webp', 'Disegno a linee di un bagno con specchio centrale, doccia e vasca', 1600, 900)}{img('bagno.webp', 'Lo stesso bagno finito, con marmo chiaro e luci calde', 1600, 900)}<canvas aria-hidden="true"></canvas></div>
+      <div class="cantiere-foto">{img('disegno-bagno.webp', 'Disegno a linee di un bagno con vasca al centro, doccia e mobile lavabo', 1600, 900)}{img('bagno.webp', 'Lo stesso bagno finito, con parete blu e luci calde', 1600, 900)}<canvas aria-hidden="true"></canvas></div>
       <div class="cantiere-testi">
         <h2>Dal disegno alla casa.</h2>
         <ol class="passi">
@@ -339,13 +339,13 @@ def home():
         {piu("pavimenti-rivestimenti.html", "Vedi i pavimenti")}''', 'faccia-pavimenti.webp', 'Pavimento in legno posato a spina di pesce', v0=4.2, v1=4.86, titolo='Pavimenti')}
     {tappa(5, 6, 190, f'''<h2>Sanitari e rubinetteria</h2>
         <p class="lead">Vasi, bidet, miscelatori e colonne doccia fatti per durare.</p>
-        {piu("sanitari-rubinetteria.html", "Vedi sanitari e rubinetti")}''', 'faccia-sanitari.webp', 'Lavabo e rubinetto su top in marmo nero', v0=5.2, v1=5.86, titolo='Sanitari e rubinetteria')}
+        {piu("sanitari-rubinetteria.html", "Vedi sanitari e rubinetti")}''', 'faccia-sanitari.webp', 'Lavabo e rubinetto su top in marmo', v0=5.2, v1=5.86, titolo='Sanitari e rubinetteria')}
     {tappa(6, 7, 260, f'''<h2>Portiamo tutto a casa vostra.</h2>
         <p class="lead">La consegna a domicilio è già compresa nel prezzo.</p>''', 'campioni.webp', 'Campioni di marmo e pietra', v0=6.24, v1=6.96, titolo='La consegna')}
     {tappa(7, 8, 260, f'''<h2>Ogni pezzo trova il suo posto.</h2>
         <p class="lead">Pavimento e pareti, proprio come li avete visti nel progetto.</p>''', 'marmo-bianco.webp', 'Lastra di marmo bianco', v0=7.2, v1=7.96, titolo='I materiali')}
     {tappa(8, 9, 230, f'''<h2>Poi la stanza prende vita.</h2>
-        <p class="lead">Vasca, mobili, specchi e luci dei marchi che trattiamo, scelti per stare bene insieme.</p>''', 'bagno.webp', 'Bagno finito con marmo chiaro e luci calde', v0=8.1, v1=8.84, titolo='L’arredo')}
+        <p class="lead">Vasca, mobili, specchi e luci dei marchi che trattiamo, scelti per stare bene insieme.</p>''', 'bagno.webp', 'Bagno finito con parete blu e luci calde', v0=8.1, v1=8.84, titolo='L’arredo')}
     {tappa(9, 10, 400, f'''<h2>Fino all’ultima goccia.</h2>
         <p class="lead">Rubinetteria che dura nel tempo e consuma meno acqua.</p>''', 'bagno-marmo.webp', 'Lavabo con rubinetto', v0=9.1, v1=9.96, titolo='L’acqua')}
     {tappa(10, 11, 300, f'''<h2>Questa potrebbe essere la vostra.</h2>
@@ -396,7 +396,7 @@ def chi_siamo():
                 split('Un punto di riferimento per la casa.',
                       testo('Siamo specializzati in pavimenti e rivestimenti, arredo bagno, sanitari, rubinetteria e accessori. Nel tempo ci siamo guadagnati la fiducia di tante famiglie di Niscemi, Gela e dintorni, con materiali di prima scelta e un servizio attento.')
                       + testo('Lavoriamo con produttori affermati e seguiamo le novità del settore, per proporre soluzioni belle da vedere e fatte per durare.'),
-                      esa('faccia-arredo.webp', 'Bagno con vasca freestanding e rivestimenti chiari', 760, 760)),
+                      esa('faccia-arredo.webp', 'Bagno con vasca freestanding e parete blu', 1600, 1600)),
                 split('Ascoltare, proporre, mostrare.',
                       elenco(['Partiamo dal vostro spazio e dalle vostre abitudini, non dal catalogo.', 'Vi proponiamo poche soluzioni, ben ragionate, tra i marchi che trattiamo.', 'Vi mostriamo il risultato con un rendering 3D prima di decidere.', 'Consegniamo a domicilio e restiamo disponibili anche dopo.']),
                       esa('campioni.webp', 'Mani che confrontano campioni di marmo', 1400, 934, '58% 50%'), rev=True))
@@ -412,7 +412,7 @@ def arredo_bagno():
                       testo('Qui trovate l’assortimento completo per il bagno. Teniamo conto di tutto: spazio disponibile, stile della casa, abitudini di chi lo usa, incontro tra vecchio e nuovo.')
                       + elenco(['Mobili lavabo e lavabi', 'Specchiere, anche con illuminazione integrata', 'Box doccia: cabine, piatti doccia e vetri su misura', 'Vasche da bagno e idromassaggio', 'Termoarredo e termoidraulica'])
                       + bottone('Preventivo per il bagno', 'Arredo bagno'),
-                      esa('faccia-arredo.webp', 'Bagno con vasca freestanding e mobile sospeso', 760, 760)),
+                      esa('faccia-arredo.webp', 'Bagno con vasca freestanding e mobile sospeso', 1600, 1600)),
                 split('I dettagli che fanno la differenza.',
                       testo('Portasciugamani, mensole, specchi, luci e complementi coordinati con finiture e rubinetteria, per un bagno curato in ogni parte.')
                       + bottone('Preventivo per gli accessori', 'Accessori'),
@@ -432,7 +432,7 @@ def pavimenti():
                 split('Parquet e laminati.',
                       testo('Il legno dà calore e carattere a ogni stanza. Proponiamo legno massello tradizionale e prefiniti multistrato, con uno strato superiore in legno nobile di spessore variabile.')
                       + bottone('Preventivo parquet', 'Pavimenti'),
-                      esa('faccia-pavimenti.webp', 'Pavimento in legno a spina di pesce', 900, 900), rev=True),
+                      esa('faccia-pavimenti.webp', 'Pavimento in legno a spina di pesce', 1600, 1600), rev=True),
                 split('Pareti con personalità.',
                       testo('Ceramiche decorative, effetti materici, pietre naturali e ricostruite per bagni, cucine e pareti d’arredo, in tanti formati, colori e stili.')
                       + bottone('Preventivo rivestimenti', 'Rivestimenti'),
@@ -443,16 +443,16 @@ def sanitari():
     return (head('Sanitari e rubinetteria a Niscemi e Gela — Euroceramiche', 'Sanitari e rubinetteria a Niscemi: vasi, bidet, lavabi, miscelatori e colonne doccia. Carlo Frattini, Mamoli, Morini, Keller Taps, Gattoni, Paffoni e altri.')
             + header('sanitari-rubinetteria.html')
             + page_head('Sanitari e rubinetteria', 'Belli oggi, affidabili ogni giorno.', 'Sanitari e rubinetteria scelti per durare, funzionare bene ogni giorno e ridurre lo spreco d’acqua.',
-                        'bagno.webp', 'Bagno con lavabo, specchio illuminato e rubinetteria', '', 'rubinetto')
+                        'bagno.webp', 'Bagno con vasca, specchio illuminato e rubinetteria', '', 'rubinetto')
             + sezione(
                 split('Bella da vedere, fatta per durare.',
                       testo('La rubinetteria incide sull’aspetto del bagno, sulla comodità di tutti i giorni e sui consumi. Per questo proponiamo solo prodotti realizzati con materiali e tecnologie affidabili.')
                       + elenco(['Miscelatori per lavabo, bidet e vasca', 'Colonne e soffioni doccia', 'Sistemi che riducono il consumo d’acqua'])
                       + bottone('Chiedete un preventivo', 'Sanitari e rubinetteria'),
-                      esa('faccia-sanitari.webp', 'Lavabo d’appoggio e rubinetto su top in marmo nero', 760, 760)),
+                      esa('faccia-sanitari.webp', 'Lavabo d’appoggio e rubinetto su top in marmo', 1600, 1600)),
                 split('Comfort e pulizia.',
                       testo('Vasi, bidet e lavabi in ceramica di qualità, sospesi o a terra, coordinati con mobili e accessori. Vi aiutiamo a scegliere forme e dimensioni giuste per il vostro bagno.'),
-                      esa('faccia-rivestimenti.webp', 'Bagno con sanitari sospesi e mobile lavabo', 900, 900), rev=True))
+                      esa('faccia-rivestimenti.webp', 'Bagno con sanitari sospesi e mobile lavabo', 1600, 1600), rev=True))
             + marchi('Sanitari e rubinetteria, i marchi.', BRANDS_RUB) + quote_form('Sanitari e rubinetteria') + FOOTER)
 
 def servizi():

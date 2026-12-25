@@ -16,17 +16,21 @@ export const COL = { notte: '#0a1733', blu: '#122a5c', blu2: '#1d428a', nebbia: 
 
 /* ---- texture: se una foto non arriva resta un colore pieno, la scena funziona lo stesso ---- */
 const MEDIA = { calacatta: '#dcdcdc', cemento: '#98958f', cotto: '#b26d4a', intonaco: '#ddd5c6', maiolica: '#8fa0b4', marquinia: '#242326', rovere: '#b18a5f', travertino: '#d6c5a8', 'marmo-blu': '#1e4287' };
-const cache = new Map();
+const cache = new Map(), attesa = [];
 export const caricamento = new THREE.LoadingManager();
 const loader = new THREE.TextureLoader(caricamento);
-export const texture = (url, colore = '#777') => {
+export const texture = (url, colore = '#777', piena) => {
   if (cache.has(url)) return cache.get(url);
   const t = loader.load(url, undefined, undefined, () => { t.image = tinta(colore); t.needsUpdate = true; });
-  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
-  cache.set(url, t); return t;
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16;
+  cache.set(url, t); if (piena) attesa.push([t, piena]); return t;
+};
+/* a sipario alzato arrivano le superfici a definizione piena, una alla volta e senza fermare il movimento */
+export const affina = async renderer => {
+  while (attesa.length) { const [t, url] = attesa.shift(), im = new Image(); im.src = url; try { await im.decode(); } catch { continue; } await new Promise(r => requestAnimationFrame(r)); t.dispose(); t.image = im; t.needsUpdate = true; renderer.initTexture(t); await new Promise(r => setTimeout(r, 60)); }
 };
 const tinta = c => { const k = document.createElement('canvas'); k.width = k.height = 4; const x = k.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 4, 4); return k; };
-export const pietra = nome => texture(`assets/img/materiali/${nome}.webp`, MEDIA[nome]);
+export const pietra = nome => texture(`assets/img/materiali/${nome}.webp`, MEDIA[nome], `assets/img/materiali/hd/${nome}.webp`);
 export const dipinta = (w, h, disegna, srgb = true) => {
   const k = document.createElement('canvas'); k.width = w; k.height = h; disegna(k.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(k); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
