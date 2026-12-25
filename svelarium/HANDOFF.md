@@ -72,6 +72,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   che i post escano e leggere i dati.
   Registro: 23/12 produzione saltata (coda piena), 0 crediti; i post del 22/12 risultano pubblicati (YouTube anni su Marte, TikTok Saturno).
   24/12: saltata (coda piena), 0 crediti; pubblicati i post del 23/12 (YouTube buco nero, TikTok piu' alto).
+  25/12: saltata (coda piena), 0 crediti; pubblicati i post del 24/12 (YouTube salto sulla Luna, TikTok anni su Marte).
 - **2 test animati (cartone 3D), in piu' rispetto allo Short del giorno**: `a02` "E se i pianeti fossero persone" YouTube 29/12 19:30, TikTok 20:30;
   `a01` "E se il Sole sparisse adesso" (alieno mascotte) YouTube 2/1 19:30, TikTok 20:30. DA FARE dal 5/1: confrontare views, durata media
   e commenti con gli Short del mese (tenere conto dell'orario diverso); se vanno meglio, farne una serie. Costo ~35 crediti l'uno.
