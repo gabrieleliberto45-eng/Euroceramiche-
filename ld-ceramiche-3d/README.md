@@ -4,6 +4,7 @@
 
 - `index.html` testi e struttura · `a/stile.css` grafica
 - `a/percorso.js` percorso della camera, tappe, dettagli toccabili, cambio pavimento, visita guidata
+- `a/l/*.webp` dodici superfici esposte nello showroom (`-m` = versione per telefono). Sono riproduzioni illustrative dei prodotti del negozio, disegnate da `sorgenti/superfici.py` e montate da `sorgenti/lastre.py`: vanno sostituite con le scansioni dei fornitori. Rovere e cemento partono da scansioni libere (CC0) di Poly Haven.
 - `a/materie.js` materiali: piastrelle con fuga, riflessi, corte, mare, cielo, lastre in piedi
 - `a/prodotti.js` **listino del negozio**: nomi, prezzi, confezioni, foto. I prezzi sono di esempio: quando metti quelli veri, imposta `PREZZI_DI_ESEMPIO=false`
 - `a/negozio.js` + `a/negozio.css` negozio online: categorie, ricerca, calcolo m², carrello, ordine via email · `a/n/` foto dei prodotti
