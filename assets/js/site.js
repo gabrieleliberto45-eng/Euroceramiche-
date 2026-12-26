@@ -40,6 +40,8 @@ const CONFIG = {
   $$('a', nav).forEach((a, n) => a.style.setProperty('--n', n));
   btn?.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
   nav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  /* Home, dalla home: riporta all'inizio del viaggio senza ricaricare la pagina */
+  if ($('.viaggio')) $$('a[href$="index.html"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce || root.classList.contains('tre') ? 'instant' : 'smooth' }); }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav?.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
   matchMedia('(min-width: 1181px)').addEventListener('change', () => setMenu(false));
 

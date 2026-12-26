@@ -111,7 +111,7 @@ def head(title, desc, extra=''):
 '''
 
 def header(active):
-    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV if h != 'index.html')
+    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f'''<header class="header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Euroceramiche, home">{LOGO}</a>
@@ -142,7 +142,7 @@ FOOTER = f'''</main>
       </div>
       <div>
         <h2>Azienda</h2>
-        <ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li><li><a href="contatti.html#recensioni">Lasciate una recensione</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li><li><a href="contatti.html#recensioni">Lasciate una recensione</a></li></ul>
       </div>
       <div>
         <h2>Contatti</h2>
