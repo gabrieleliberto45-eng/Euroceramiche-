@@ -8,6 +8,7 @@ const CONFIG = {
   mobile: '+39 320 351 3244',
   email: 'infoeuroceramiche@gmail.com',
   mapsQuery: 'Euroceramiche, Via Paolo VI 23, 93015 Niscemi CL',
+  googleRecensioni: '',                  // link "Chiedi recensioni" del Profilo Google (tipo https://g.page/r/…/review): apre subito le stelle
   formEndpoint: ''                       // opzionale: URL Formspree/Netlify per ricevere anche i dati via POST
 };
 
@@ -23,6 +24,7 @@ const CONFIG = {
   $$('[data-tel="mobile"]').forEach(a => a.href = 'tel:' + CONFIG.mobile.replace(/\s/g, ''));
   $$('[data-mail]').forEach(a => a.href = 'mailto:' + CONFIG.email);
   $$('[data-maps]').forEach(a => a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(CONFIG.mapsQuery));
+  if (CONFIG.googleRecensioni) $$('[data-google]').forEach(a => a.href = CONFIG.googleRecensioni);
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
   /* Header e menu */
@@ -457,6 +459,23 @@ const CONFIG = {
       if (e.submitter?.value === 'email') location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Richiesta preventivo dal sito')}&body=${encodeURIComponent(msg)}`;
       else window.open(wa(msg), '_blank', 'noopener');
       say('Perfetto: inviate il messaggio e vi ricontattiamo al più presto.');
+    });
+  });
+
+  /* Recensione: arriva al negozio come messaggio, si pubblica a mano in tools/build.py (RECENSIONI) */
+  $$('form[data-review-form]').forEach(form => {
+    const campi = [[form.querySelector('[name=voto]'), () => !!new FormData(form).get('voto')], [form.elements.testo, el => el.value.trim().length > 2], [form.elements.nome, el => el.value.trim().length > 1], [form.elements.privacy, el => el.checked]];
+    const prova = ([el, vale]) => { const ok = vale(el); el.setAttribute('aria-invalid', !ok); return ok; };
+    form.addEventListener('input', () => campi.forEach(c => { if (c[0].getAttribute('aria-invalid') === 'true') prova(c); }));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const bad = campi.filter(c => !prova(c));
+      if (bad.length) { bad[0][0].focus(); say('Controllate i campi segnati in rosso.'); return; }
+      const d = new FormData(form), v = +d.get('voto'), t = k => String(d.get(k) || '').trim();
+      const msg = `Buongiorno, vi lascio una recensione per il sito.\n\nVoto: ${'★'.repeat(v)}${'☆'.repeat(5 - v)} (${v} su 5)\nNome: ${t('nome')}${t('comune') ? '\nComune: ' + t('comune') : ''}\n\n${t('testo')}\n\nPotete pubblicarla sul sito con nome e comune.`;
+      if (e.submitter?.value === 'email') location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Recensione dal sito')}&body=${encodeURIComponent(msg)}`;
+      else window.open(wa(msg), '_blank', 'noopener');
+      say('Grazie: inviate il messaggio e la vostra recensione ci arriva.');
     });
   });
 })();

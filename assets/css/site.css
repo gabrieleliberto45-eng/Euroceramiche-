@@ -172,6 +172,7 @@ body:has(.viaggio) .header:not(.is-scrolled):not(.is-menu) { background: linear-
 .tre .epilogo, .tre .epilogo .section { background: none; }
 .tre .epilogo .cubi, .tre .epilogo .tessere { display: none; }
 @media (max-width: 860px) { .tre .epilogo #preventivo { background: linear-gradient(transparent, rgb(7 17 35 / .9) 90px); } }
+.tre .epilogo #recensioni { background: linear-gradient(transparent, rgb(7 17 35 / .9) 100px calc(100% - 100px), transparent); }
 .tre .epilogo + .footer, .tre .epilogo ~ .footer, .tre main:has(.epilogo) + .footer { background: linear-gradient(transparent, var(--notte) 220px); }
 @media (max-width: 860px) {
   .guida { display: none; }
@@ -321,6 +322,32 @@ html:not(.js) .abbina-nota p { grid-area: auto; opacity: 1; }
 .quote-aside li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; }
 .quote-aside li svg { width: 24px; height: 24px; color: var(--ottone); margin-top: 1px; }
 @media (max-width: 900px) { .quote { grid-template-columns: 1fr; } .quote-aside { position: static; } }
+/* recensioni */
+.recensioni .quote-aside .btn { justify-self: start; }
+.recensioni .quote-aside .btn svg { width: 20px; height: 20px; }
+.recensioni .nota, .recensioni-nota { max-width: 46ch; font-size: .98rem; color: var(--nebbia); }
+.recensioni.su-chiaro .nota, .recensioni.su-chiaro .recensioni-nota { color: var(--inchiostro-2); }
+.recensioni.su-chiaro { background: var(--travertino-2); }
+.recensioni fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.stelle { display: flex; gap: clamp(4px, 1.4vw, 10px); margin-top: 10px; }
+.stelle label { position: relative; cursor: pointer; }
+.stelle input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.stelle span { display: grid; place-items: center; width: 52px; height: 60px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--travertino); color: #a3967f; transition: background-color .3s, color .3s, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.stelle svg { width: 24px; height: 24px; }
+.stelle label:has(input:checked) span, .stelle label:has(~ label input:checked) span { background: var(--blu); color: var(--ottone); }
+.stelle label:active span { transform: scale(.94); }
+.stelle input:focus-visible + span { background: var(--ottone); color: var(--notte); }
+.stelle label:has(input:checked) input:focus-visible + span { background: var(--blu-2); color: var(--calacatta); }
+@media (hover: hover) { .stelle:hover label:not(:has(input:checked)):hover span { background: var(--travertino-2); color: var(--ottone-2); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.recensioni-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(32px, 4vw, 64px); }
+.recensioni-lista li { display: grid; gap: 16px; align-content: start; padding-top: 24px; border-top: 1px solid currentColor; }
+.recensioni-lista blockquote { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+.voto { display: flex; gap: 4px; color: var(--ottone); }
+.su-chiaro .voto { color: var(--ottone-2); }
+.voto svg { width: 20px; height: 20px; }
+.voto .spenta { opacity: .28; }
+.recensioni-nota { margin: 28px 0 clamp(56px, 8vw, 110px); }
 .form { display: grid; gap: 24px; padding: clamp(24px, 4vw, 52px); background: var(--calacatta); color: var(--inchiostro); border-radius: var(--radius); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }

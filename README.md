@@ -37,6 +37,9 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
 - Orari: tabella in `contatti()` dentro `tools/build.py` (formato `HH:MM-HH:MM`).
 - Foto: sostituire i file in `assets/img/` mantenendo gli stessi nomi.
   Se cambia `bagno.webp`, rilanciare `python3 tools/materiali.py` per rifare il disegno.
+- Recensioni: il pulsante porta a Google (incollare in `CONFIG.googleRecensioni` di `assets/js/site.js` il link "Chiedi recensioni"
+  del Profilo Google), il modulo arriva via WhatsApp o email. Quelle da mostrare si aggiungono a `RECENSIONI` in `tools/build.py`:
+  solo vere, tutte, non solo le migliori.
 - Definizione: il viaggio parte con le superfici leggere e, a sipario alzato, le sostituisce con quelle piene
   (`assets/img/materiali/hd/` e le foto a 1600 px). La tela è alla risoluzione dello schermo, fino al 4K; la scena
   scende di definizione solo se serve davvero alla fluidità (`qualita` in `tools/3d/src/main.js`).

@@ -18,6 +18,7 @@ ICONS = {
     'pin': '<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g>',
     'ig': '<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor"/></g>',
     'wa': '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.7 2.5.8 3.4.7.6-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/>',
+    'star': '<path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/>',
     'check': '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 }
 def ic(name, cls=''):
@@ -141,7 +142,7 @@ FOOTER = f'''</main>
       </div>
       <div>
         <h2>Azienda</h2>
-        <ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li></ul>
+        <ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li><li><a href="contatti.html#recensioni">Lasciate una recensione</a></li></ul>
       </div>
       <div>
         <h2>Contatti</h2>
@@ -209,6 +210,45 @@ def quote_form(prefill=''):
           <button class="btn" type="submit" value="whatsapp">{ic('wa')} Invia su WhatsApp</button>
           <button class="btn btn--linea" type="submit" value="email">{ic('mail')} Invia via email</button>
           <small>Si apre WhatsApp o l'email con il messaggio già scritto: basta premere invia.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+'''
+
+# ---- recensioni del sito: solo quelle vere, arrivate da clienti veri (il messaggio WhatsApp o l'email va conservato).
+# Si pubblicano tutte, anche le meno belle: scegliere solo le migliori è vietato (Codice del consumo). Finché la lista è vuota non si vede nulla.
+# Esempio: ('Maria R.', 'Niscemi', 'gennaio 2027', 5, 'Testo scritto dal cliente.'),
+RECENSIONI = []
+
+def stelle(n):
+    return f'<span class="voto" role="img" aria-label="{n} su 5">' + ''.join(ic('star', '' if k < n else 'spenta') for k in range(5)) + '</span>'
+
+def recensioni(chiaro=False):
+    voti = ''.join(f'<label><input type="radio" name="voto" value="{n}" required><span>{ic("star")}<b class="sr">{n} su 5</b></span></label>' for n in range(1, 6))
+    schede = ''.join(f'<li>{stelle(v)}<blockquote>{t}</blockquote><p><b>{n}</b>, {c}<br>{q}</p></li>' for n, c, q, v, t in RECENSIONI)
+    lista = f'''<div class="wrap"><ul class="recensioni-lista" data-reveal>{schede}</ul>
+      <p class="recensioni-nota">Recensioni inviate da clienti dello showroom. Le controlliamo una per una e pubblichiamo anche quelle critiche.</p></div>''' if RECENSIONI else ''
+    return f'''  <section class="section recensioni{" su-chiaro" if chiaro else " con-cubi"}" id="recensioni" data-tessere>
+    {lista}<div class="wrap quote">
+      <div class="quote-aside" data-reveal>
+        <h2>Com’è andata con noi?</h2>
+        <p class="lead">Se avete scelto da noi il bagno o i pavimenti, raccontatelo: aiuta chi sta scegliendo adesso.</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Euroceramiche+Niscemi" data-google target="_blank" rel="noopener">{ic('star')} Recensiteci su Google</a>
+        <p class="nota">Serve un account Google. Se non l’avete, scrivetela qui: ci arriva come messaggio.</p>
+      </div>
+      <form class="form" data-review-form novalidate data-reveal style="--i:1">
+        <fieldset class="field"><legend class="legend">Il vostro voto</legend><div class="stelle">{voti}</div><span class="error">Scegliete da una a cinque stelle.</span></fieldset>
+        <div class="field"><label for="r-testo">La vostra recensione</label><textarea id="r-testo" name="testo" required aria-describedby="e-r-testo"></textarea><span class="error" id="e-r-testo">Scrivete qualche parola.</span></div>
+        <div class="form-row">
+          <div class="field"><label for="r-nome">Nome</label><input id="r-nome" name="nome" autocomplete="given-name" required aria-describedby="e-r-nome"><span class="error" id="e-r-nome">Scrivete il vostro nome.</span></div>
+          <div class="field"><label for="r-comune">Comune</label><input id="r-comune" name="comune" autocomplete="address-level2" placeholder="Es. Gela"></div>
+        </div>
+        <div class="consent-wrap"><label class="consent"><input type="checkbox" name="privacy" required aria-describedby="e-r-priv"> <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e potete pubblicare la recensione sul sito con nome e comune.</span></label><span class="error" id="e-r-priv">Senza il vostro consenso non possiamo pubblicarla.</span></div>
+        <div class="submit">
+          <button class="btn" type="submit" value="whatsapp">{ic('wa')} Invia su WhatsApp</button>
+          <button class="btn btn--linea" type="submit" value="email">{ic('mail')} Invia via email</button>
+          <small>Si apre WhatsApp o l'email con il testo già scritto: basta premere invia.</small>
         </div>
       </form>
     </div>
@@ -364,7 +404,7 @@ def home():
     <div class="giostra">{anello(tutti[:12], 0)}{anello(tutti[12:], 1)}</div>
   </section>
 
-''' + quote_form() + '</div>\n' + FOOTER)
+''' + recensioni() + quote_form() + '</div>\n' + FOOTER)
 
 def split(titolo, corpo, foto, rev=False, id_=''):
     return f'''<div class="split{" split--rev" if rev else ""}"{f' id="{id_}"' if id_ else ""}>
@@ -508,7 +548,7 @@ def contatti():
       </div>
     </div>
   </section>
-''' + quote_form() + FOOTER)
+''' + recensioni(chiaro=True) + quote_form() + FOOTER)
 
 def privacy():
     return (head('Privacy e cookie — Euroceramiche', 'Informativa privacy e cookie di Euroceramiche, Niscemi.')
@@ -520,8 +560,10 @@ def privacy():
       <p>Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 23 — 93015 Niscemi (CL), P.IVA 01619090853. Email: infoeuroceramiche@gmail.com · Tel. +39 0933 953210.</p>
       <h2>Quali dati e perché</h2>
       <p>Solo i dati che ci inviate voi tramite il modulo, WhatsApp, telefono o email (nome, telefono, comune, informazioni sul progetto), usati esclusivamente per rispondere alla richiesta e preparare il preventivo (art. 6.1.b GDPR).</p>
+      <h2>Recensioni</h2>
+      <p>Se ci inviate una recensione e date il consenso, pubblichiamo sul sito testo, voto, nome e comune (art. 6.1.a GDPR). Potete chiederci di toglierla in qualsiasi momento. Il pulsante per Google porta fuori dal sito: lì vale l'informativa di Google.</p>
       <h2>Come vengono trasmessi</h2>
-      <p>Il modulo non salva dati sul sito: apre WhatsApp o il vostro programma di posta con il messaggio già scritto, che decidete voi se inviare. WhatsApp è un servizio di WhatsApp Ireland Ltd., con una propria informativa.</p>
+      <p>I moduli non salvano dati sul sito: aprono WhatsApp o il vostro programma di posta con il messaggio già scritto, che decidete voi se inviare. WhatsApp è un servizio di WhatsApp Ireland Ltd., con una propria informativa.</p>
       <h2>Cookie</h2>
       <p>Il sito non usa cookie di profilazione né servizi di terze parti: caratteri e immagini sono ospitati sul sito stesso. Per questo non serve un banner cookie.</p>
       <h2>I vostri diritti</h2>
