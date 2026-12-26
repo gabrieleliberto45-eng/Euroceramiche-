@@ -234,7 +234,7 @@ def recensioni(chiaro=False):
       <div class="quote-aside" data-reveal>
         <h2>Com’è andata con noi?</h2>
         <p class="lead">Se avete scelto da noi il bagno o i pavimenti, raccontatelo: aiuta chi sta scegliendo adesso.</p>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Euroceramiche+Niscemi" data-google target="_blank" rel="noopener">{ic('star')} Recensiteci su Google</a>
+        <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJN63tCegGERMRN8OJNcPewUs" data-google target="_blank" rel="noopener">{ic('star')} Recensiteci su Google</a>
         <p class="nota">Serve un account Google. Se non l’avete, scrivetela qui: ci arriva come messaggio.</p>
       </div>
       <form class="form" data-review-form novalidate data-reveal style="--i:1">
@@ -544,7 +544,7 @@ def contatti():
         <h2>Orari di apertura</h2>
         <!-- Orari: unica fonte di verità per lo stato "aperto ora". Formato: HH:MM-HH:MM separati da virgola. -->
         <table class="hours" aria-label="Orari di apertura">{rows}</table>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Euroceramiche%2C+Via+Paolo+VI+23%2C+93015+Niscemi+CL" data-maps target="_blank" rel="noopener">{ic('pin')} Indicazioni stradali</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Euroceramiche%2C+Via+Paolo+VI+23%2C+93015+Niscemi+CL&destination_place_id=ChIJN63tCegGERMRN8OJNcPewUs" data-maps target="_blank" rel="noopener">{ic('pin')} Indicazioni stradali</a>
       </div>
     </div>
   </section>

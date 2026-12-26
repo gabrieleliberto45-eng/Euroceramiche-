@@ -8,7 +8,8 @@ const CONFIG = {
   mobile: '+39 320 351 3244',
   email: 'infoeuroceramiche@gmail.com',
   mapsQuery: 'Euroceramiche, Via Paolo VI 23, 93015 Niscemi CL',
-  googleRecensioni: '',                  // link "Chiedi recensioni" del Profilo Google (tipo https://g.page/r/…/review): apre subito le stelle
+  googleScheda: 'ChIJN63tCegGERMRN8OJNcPewUs',      // codice (Place ID) della scheda Google "Euro Ceramiche - Di Giovanni Donatella"
+  googleRecensioni: 'https://search.google.com/local/writereview?placeid=ChIJN63tCegGERMRN8OJNcPewUs',  // apre subito le stelle
   formEndpoint: ''                       // opzionale: URL Formspree/Netlify per ricevere anche i dati via POST
 };
 
@@ -23,7 +24,7 @@ const CONFIG = {
   $$('[data-tel="phone"]').forEach(a => a.href = 'tel:' + CONFIG.phone.replace(/\s/g, ''));
   $$('[data-tel="mobile"]').forEach(a => a.href = 'tel:' + CONFIG.mobile.replace(/\s/g, ''));
   $$('[data-mail]').forEach(a => a.href = 'mailto:' + CONFIG.email);
-  $$('[data-maps]').forEach(a => a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(CONFIG.mapsQuery));
+  $$('[data-maps]').forEach(a => a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(CONFIG.mapsQuery) + (CONFIG.googleScheda ? '&destination_place_id=' + CONFIG.googleScheda : ''));
   if (CONFIG.googleRecensioni) $$('[data-google]').forEach(a => a.href = CONFIG.googleRecensioni);
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 

@@ -37,8 +37,7 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
 - Orari: tabella in `contatti()` dentro `tools/build.py` (formato `HH:MM-HH:MM`).
 - Foto: sostituire i file in `assets/img/` mantenendo gli stessi nomi.
   Se cambia `bagno.webp`, rilanciare `python3 tools/materiali.py` per rifare il disegno.
-- Recensioni: il pulsante porta a Google (incollare in `CONFIG.googleRecensioni` di `assets/js/site.js` il link "Chiedi recensioni"
-  del Profilo Google), il modulo arriva via WhatsApp o email. Quelle da mostrare si aggiungono a `RECENSIONI` in `tools/build.py`:
+- Recensioni: il pulsante apre le stelle della scheda Google (`CONFIG.googleRecensioni` in `assets/js/site.js`), il modulo arriva via WhatsApp o email. Quelle da mostrare si aggiungono a `RECENSIONI` in `tools/build.py`:
   solo vere, tutte, non solo le migliori.
 - Cartellino con codice QR per lo showroom: `python3 tools/cartellino.py` (PDF A5 e PNG in `cartellino/`), da rifare quando si
   imposta `CONFIG.googleRecensioni`.
