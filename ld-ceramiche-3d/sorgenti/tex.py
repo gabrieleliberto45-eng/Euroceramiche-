@@ -19,4 +19,4 @@ if 'lm' in sys.argv:
         if not os.path.exists(B+f'ld/out/lm_{g}.npy'):continue
         a=(np.clip(np.load(B+f'ld/out/lm_{g}.npy')[:,:,:3],0,5)/5)**(1/2.2);a=a.astype('f').copy(order='C');N=a.shape[0];r=np.zeros_like(a)
         d=oidn.NewDevice();oidn.CommitDevice(d);f=oidn.NewFilter(d,'RT');oidn.SetSharedFilterImage(f,'color',a,oidn.FORMAT_FLOAT3,N,N);oidn.SetSharedFilterImage(f,'output',r,oidn.FORMAT_FLOAT3,N,N);oidn.CommitFilter(f);oidn.ExecuteFilter(f);print(g,a.mean(),r.mean(),np.abs(a-r).mean())
-        v=np.clip(r,0,1)*255;v=np.clip(v+np.random.rand(*v.shape)*.6+.2,0,255).astype('u1');sv(Image.fromarray(v),'lm_'+g,88)
+        v=np.clip(r,0,1)*255;v=np.clip(v+np.random.rand(*v.shape)*.6+.2,0,255).astype('u1');sv(Image.fromarray(v),'lm_'+g,97)

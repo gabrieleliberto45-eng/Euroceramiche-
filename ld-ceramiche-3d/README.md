@@ -21,3 +21,6 @@ Crediti: three.js (MIT, `a/three-LICENZA.txt`), piante, vasi e cielo ("Autumn Fi
 - `site/aperto.html`: la versione all'aperto, con cortile sul mare e terrazza, tenuta da parte.
 
 Usano gli stessi file di `site/a/`. `sala.webp` è la luce dello showroom, calcolata con `sorgenti/bakesala.py` e composta con `sorgenti/atlante.py`. Prove: `node provatappe.js`, `node prova.js 390x844 tocchi`; con `PAG=aperto.html` davanti si prova l'altra versione.
+
+## Risoluzione
+A schermo fermo si disegna sempre a piena risoluzione (tutti i punti del display, fino a 3840×2160; sui monitor a densità 1 al doppio). Solo se il dispositivo scende sotto i 25 fotogrammi al secondo si alleggerisce durante il movimento, e da fermi torna piena. Vedi `piena()` e `regola()` in `a/percorso.js`; prova: `node provaqualita.js telefono`.

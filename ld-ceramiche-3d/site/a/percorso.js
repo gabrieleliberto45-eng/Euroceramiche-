@@ -85,7 +85,7 @@ function piatto(e){root.classList.add('piatto');root.classList.remove('carica','
 const bar=$('#barra');let got=0,tot=1;const prog=()=>{const k=cl(got/tot);bar.style.transform=`scaleX(${k})`;$('#perc').textContent=Math.round(k*100)+'%'};
 const pesi={'villa.json':3e6,'brown.webp':545e3,'avorio.webp':284e3,'blu.webp':283e3,'smeraldo.webp':17e4,'massetto.webp':19e4};
 async function file(n){const r=await fetch(B+n);if(!r.ok)throw Error(n+' '+r.status);const x=await r.json();got+=pesi[n]||1e5;prog();return x}
-async function tex(n,srgb=true,aniso=8){const im=new Image();im.crossOrigin='anonymous';im.src=B+n+'.webp';await im.decode();got+=pesi[n+'.webp']||1e5;prog();const t=new T.Texture(im);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=Math.min(aniso,R.capabilities.getMaxAnisotropy());
+async function tex(n,srgb=true,aniso=16){const im=new Image();im.crossOrigin='anonymous';im.src=B+n+'.webp';await im.decode();got+=pesi[n+'.webp']||1e5;prog();const t=new T.Texture(im);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=Math.min(aniso,R.capabilities.getMaxAnisotropy());
   if(!srgb){t.generateMipmaps=false;t.minFilter=T.LinearFilter}t.needsUpdate=true;R.initTexture(t);return t}
 
 async function avvia(){
@@ -201,7 +201,13 @@ function costruisciLogo(){
 
 /* ---------- scorrimento, misure ---------- */
 let sez=[],p=0,pt=0,W=1,H=1,dpr=1,fovK=1,giuA=0;
-function misura(){W=innerWidth;H=canvas.clientHeight||innerHeight;R.setPixelRatio(dpr);R.setSize(W,H,false);cam.aspect=W/H;const pr=R.getDrawingBufferSize(new T.Vector2());refRT.setSize(Math.max(8,pr.x>>1),Math.max(8,pr.y>>1));U.uPx.value.set(dpr,1);wire.material.uniforms.uRis.value.copy(pr).multiplyScalar(.5);wire.material.uniforms.uSp.value=Math.max(.8,.75*dpr);fovK=cam.aspect<.75?62:cam.aspect<1.2?54:46;const s=scrollY;sez=$$('main>section').map(e=>[e.offsetTop,e.offsetHeight,+e.dataset.n])}
+/* Risoluzione: a schermo fermo sempre piena (tutti i punti del display, fino a 3840×2160; sui monitor a densità 1 si disegna al doppio).
+   Solo se il dispositivo non regge il movimento si alleggerisce MENTRE si scorre, e appena ci si ferma torna piena. */
+const tocco=matchMedia('(pointer:coarse)').matches;
+function piena(){if(window.__dpr)return window.__dpr;const d=devicePixelRatio||1,w=W>1?W:innerWidth,h=H>1?H:innerHeight;return Math.min(tocco?Math.min(d,3):Math.max(2,Math.min(d,3)),Math.max(1,Math.sqrt(3840*2160/(w*h))))}
+let moto=1,bloccata=false,prova=null,fermoDa=0,disegnato=false,respiro=1,ora=0; // moto = quota di risoluzione durante lo scorrimento
+function risoluzione(q){dpr=q;R.setPixelRatio(q);R.setSize(W,H,false);const pr=R.getDrawingBufferSize(new T.Vector2());refRT.setSize(Math.max(8,pr.x>>1),Math.max(8,pr.y>>1));U.uPx.value.set(q,1);wire.material.uniforms.uRis.value.copy(pr).multiplyScalar(.5);wire.material.uniforms.uSp.value=Math.max(.8,.75*q)}
+function misura(){W=innerWidth;H=canvas.clientHeight||innerHeight;cam.aspect=W/H;disegnato=false;risoluzione(piena()*(fermoDa>.18?1:moto));fovK=cam.aspect<.75?62:cam.aspect<1.2?54:46;const s=scrollY;sez=$$('main>section').map(e=>[e.offsetTop,e.offsetHeight,+e.dataset.n])}
 const ult=(k)=>CHIUSO&&k===5;                          // tappa 5 al chiuso: bagno (80%) e passaggio (20%)
 const avanti=(k,t)=>ult(k)?(t<.8?5+t/.8*.9:5.9+(t-.8)/.2*1.1):k+t,dietro=(k,q)=>ult(k)?(q<5.9?(q-5)/.9*.8:.8+(q-5.9)/1.1*.2):q-k;
 const quale=q=>{let i=sez.length-1;while(i>0&&sez[i][2]>q)i--;return i};
@@ -247,12 +253,19 @@ addEventListener('ld:pavimento',e=>{const b=$(`#campioni [data-p="${e.detail}"]`
 
 /* ---------- un fotogramma ---------- */
 const P=new T.Vector3(),L=new T.Vector3(),F=new T.Vector3(),S=new T.Vector3(),UP=new T.Vector3(0,1,0),t1=new T.Vector3(),t2=new T.Vector3(),O=new T.Object3D(),bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
-let last=0,lento=0,conta=0,pausa=0;
+let last=0,lento=16,conta=0,tempo=0,px=0,py=0;
+function regola(raw){ // misura i fotogrammi solo in movimento; sotto i 25 al secondo prova ad alleggerire, e se non serve torna indietro
+  if(window.__ferma||bloccata||raw>1500)return;lento=mix(lento,raw,raw>90?.2:.06);tempo+=raw;if(++conta<45&&(tempo<1600||conta<5))return;tempo=0;
+  if(prova!==null){if(lento>prova*.88){moto=Math.min(1,moto/.8);bloccata=true}prova=null;conta=0;risoluzione(piena()*moto);return}
+  const minimo=Math.min(1,Math.max(.6,(tocco?2:1.25)/piena()));if(lento>40&&moto>minimo+.01){prova=lento;moto=Math.max(minimo,moto*.8);conta=0;risoluzione(piena()*moto)}}
+document.addEventListener('visibilitychange',()=>{disegnato=false});
 function giro(t){requestAnimationFrame(giro);if(!ready||document.hidden||root.classList.contains('neg'))return;const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);
-  // qualità: se il telefono fatica, si alleggerisce da sola
-  if(raw<250){lento=mix(lento,raw,.04);if(++conta>90&&lento>25&&dpr>.8&&!window.__ferma){dpr=Math.max(.8,dpr*.82);conta=0;lento=16;misura()}}
   if(guida){const m=document.documentElement.scrollHeight-innerHeight,i=quale(pt),h=sez[i][1];gyy+=VEL[sez[i][2]]*h*dt;scrollTo({top:gyy,behavior:'instant'});if(gyy>=m)ferma()}
-  pt=leggi();p=quiet?pt:mix(p,pt,1-Math.exp(-dt*5.2));if(Math.abs(p-pt)<1e-5)p=pt;disegna(p,t/1000,dt)}
+  pt=leggi();p=quiet?pt:mix(p,pt,1-Math.exp(-Math.min(.2,raw/1000)*5.2));if(Math.abs(p-pt)<1e-5)p=pt;
+  const mosso=guida||drag||wave||Math.abs(p-pt)>2e-4||Math.abs(gx)+Math.abs(gy)>.004||Math.abs(detK-(det?1:0))>.004||Math.abs(mx-px)+Math.abs(my-py)>.002;px=mx;py=my;
+  if(mosso){fermoDa=0;disegnato=false;const q=piena()*moto;if(Math.abs(q-dpr)>.01)risoluzione(q);regola(raw)}else fermoDa+=raw/1000;
+  if(moto<1&&!mosso){respiro=Math.max(0,respiro-dt*6);if(fermoDa>.18&&respiro===0){if(disegnato)return;const q=piena();if(Math.abs(q-dpr)>.01)risoluzione(q);disegnato=true}}else respiro=Math.min(1,respiro+dt*2);
+  ora+=dt*respiro;disegna(p,ora,dt)}
 function disegna(p,time,dt){
   U.uTime.value=quiet?0:time%1000;
   if(!drag){gx*=Math.exp(-dt*.7);gy*=Math.exp(-dt*.7)}
@@ -287,9 +300,9 @@ function disegna(p,time,dt){
   if(inSala)ombre.visible=false;R.render(scene,cam);ombre.visible=true;segna(p);testi();
 }
 function segna(p){for(const d of DET){const vis=p>d.p[0]&&p<d.p[1]&&!det&&Math.abs(p-pt)<.12;let ok=false;if(vis){t1.copy(d.v).project(cam);ok=t1.z<1&&Math.abs(t1.x)<.92&&t1.y<.72&&t1.y>(cam.aspect<.75?-.30:-.82);if(ok&&cam.aspect>.75&&(t1.x*.5+.5)*W<470&&(-t1.y*.5+.5)*H>H-300)ok=false;if(ok){d.b.style.transform=`translate(${((t1.x*.5+.5)*W).toFixed(1)}px,${((-t1.y*.5+.5)*H).toFixed(1)}px)`;d.b.classList.toggle('sx',t1.x>(W<600?.1:.35))}}if(d.b.hidden===ok)d.b.hidden=!ok}}
-window.__ld={fineOnda,vai:(q)=>{vai(q,true);pt=leggi();p=q;pt=q},fermo:(q,time=3)=>{window.__ferma=1;ready=false;vai(q,true);pt=p=q;detK=det?1:0;if(det){disegna.c=det.c.clone();disegna.l=det.v.clone()}disegna(q,time,.016);return R.info.render},apri,dpr:x=>{dpr=x;misura()},get p(){return p},info:()=>({...R.info.render,tex:R.info.memory.textures})};
+window.__ld={fineOnda,vai:(q)=>{vai(q,true);pt=leggi();p=q;pt=q},fermo:(q,time=3)=>{window.__ferma=1;ready=false;vai(q,true);pt=p=q;detK=det?1:0;if(det){disegna.c=det.c.clone();disegna.l=det.v.clone()}disegna(q,time,.016);return R.info.render},apri,dpr:x=>{window.__dpr=x;misura()},qualita:()=>({dpr,moto,bloccata,fermoDa,lento,piena:piena(),px:[canvas.width,canvas.height]}),get p(){return p},info:()=>({...R.info.render,tex:R.info.memory.textures})};
 
 menu(false);
-dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.8:2);if(window.__dpr)dpr=window.__dpr;
+dpr=piena();
 history.scrollRestoration='manual';
 (document.fonts?Promise.race([document.fonts.load('500 84px Montserrat'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).catch(()=>{}).then(avvia).catch(piatto);
