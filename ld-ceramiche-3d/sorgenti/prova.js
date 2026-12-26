@@ -6,7 +6,7 @@ const [sz,caso]=process.argv.slice(2),[w,h]=sz.split('x').map(Number);const noGL
 const b=await chromium.launch({args:noGL?['--disable-gpu','--disable-3d-apis']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600,ignoreHTTPSErrors:true,reducedMotion:caso==='calmo'?'reduce':'no-preference'});const g=await c.newPage();const err=[];
 g.on('console',m=>{if(['error','warning'].includes(m.type())&&!/ReadPixels/.test(m.text()))err.push(m.text().slice(0,160))});g.on('pageerror',e=>err.push('ERR '+e.message));
-await g.addInitScript(()=>{window.__dpr=.35;window.__ferma=1});await g.goto(`http://127.0.0.1:${srv.address().port}/`);await g.waitForFunction(()=>/tre|piatto/.test(document.documentElement.className),null,{timeout:60000});
+await g.addInitScript(()=>{window.__dpr=.35;window.__ferma=1});await g.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAG||""}`);await g.waitForFunction(()=>/tre|piatto/.test(document.documentElement.className),null,{timeout:60000});
 const o=(k,v)=>console.log(caso,sz,k,JSON.stringify(v));const over=()=>g.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
 if(noGL){o('classe',await g.evaluate(()=>document.documentElement.className));o('immagini',await g.evaluate(()=>[...document.images].map(i=>i.naturalWidth)));o('overflow',await over());o('visibili',await g.evaluate(()=>[...document.querySelectorAll('.scena')].filter(e=>e.getBoundingClientRect().height>10).length));await g.waitForTimeout(2000);await g.screenshot({path:__dirname+'/s/piatto.png',fullPage:true})}
 if(caso==='tocchi'){o('overflow',await over());

@@ -7,7 +7,7 @@ const b=await chromium.launch({args:pi?['--disable-gpu','--disable-3d-apis']:['-
 const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600,ignoreHTTPSErrors:true});const g=await c.newPage(),err=[];
 g.on('console',m=>{if(['error','warning'].includes(m.type())&&!/ReadPixels|WebGL|senza 3D/.test(m.text()))err.push(m.text().slice(0,160))});g.on('pageerror',e=>err.push('ERR '+e.message));
 const o=(k,v)=>console.log(sz,caso||'',k,JSON.stringify(v)),foto=n=>g.screenshot({path:`${__dirname}/s/neg_${t}_${n}.png`}),att=n=>g.waitForTimeout(n);
-await g.addInitScript(()=>{window.__dpr=.35;window.__ferma=1});await g.goto(`http://127.0.0.1:${srv.address().port}/`);await g.waitForFunction(()=>/tre|piatto/.test(document.documentElement.className),null,{timeout:60000});
+await g.addInitScript(()=>{window.__dpr=.35;window.__ferma=1});await g.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAG||""}`);await g.waitForFunction(()=>/tre|piatto/.test(document.documentElement.className),null,{timeout:60000});
 await att(2600);await foto('casa');
 await g.click('header .bottega');await att(1100);await foto('elenco');
 o('overflow',await g.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,(n=>n.scrollWidth-n.clientWidth)(document.querySelector('#negozio'))]));
