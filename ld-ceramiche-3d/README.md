@@ -16,5 +16,8 @@ Gli script usano percorsi della macchina di lavoro: vanno adattati prima di rila
 
 Crediti: three.js (MIT, `a/three-LICENZA.txt`), piante, vasi e cielo ("Autumn Field (Pure Sky)") Poly Haven (CC0).
 
-## Versione al chiuso
-`site/chiuso.html` è la stessa visita con lastre, posa e contatti dentro uno showroom coperto (`data-luogo="chiuso"` su `<html>`). Usa gli stessi file di `site/a/`, più `sala.webp` (luce di pavimento, soffitto e pareti, calcolata con `sorgenti/bakesala.py` e composta con `sorgenti/atlante.py`). `index.html` resta la versione all'aperto. Prove: `PAG=chiuso.html node prova.js 390x844 tocchi`.
+## Le due ambientazioni
+- `site/index.html` **versione scelta**: tutto al chiuso (`data-luogo="chiuso"` su `<html>`), senza terrazza. Lastre, posa e contatti stanno in uno showroom coperto; la porta che dava sulla terrazza è una parete di lastre.
+- `site/aperto.html`: la versione all'aperto, con cortile sul mare e terrazza, tenuta da parte.
+
+Usano gli stessi file di `site/a/`. `sala.webp` è la luce dello showroom, calcolata con `sorgenti/bakesala.py` e composta con `sorgenti/atlante.py`. Prove: `node provatappe.js`, `node prova.js 390x844 tocchi`; con `PAG=aperto.html` davanti si prova l'altra versione.

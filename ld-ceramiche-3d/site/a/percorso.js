@@ -9,7 +9,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));r
 
 /* ---------- percorso della camera: [momento, posizione, punto guardato] ---------- */
 // Al chiuso: stessa visita, ma il viale di lastre, la posa e i contatti stanno in uno showroom coperto (html data-luogo="chiuso")
-const CHIUSO=root.dataset.luogo==='chiuso';const TAGLIO=6.75,DX=-40,DY=5.5;  // la posa si sposta dentro lo showroom
+const CHIUSO=root.dataset.luogo==='chiuso';const TAGLIO=5.96,DX=-40,DY=5.5;  // la posa si sposta dentro lo showroom
 const G=-1.05;                                       // quota della corte (la casa sta a 0)
 const PX=i=>-50+6.5*i;                                // posizione delle sei lastre lungo il viale
 const K=[
@@ -50,8 +50,9 @@ const K=[
  [8.6, [-24,-37,9.5],[5,-2,1]],
  [9,   [-31,-34,8],[1,-3.5,1.1]]
 ];
-if(CHIUSO){const i=K.findIndex(k=>k[0]===6.86),dentro=K.slice(i).filter(k=>k[0]<7.9).map(([q,a,b])=>[q,[a[0]+DX,a[1]+DY,a[2]],[b[0]+DX,b[1]+DY,b[2]]]);
- K.splice(i,99,[6.74,[24.9,.3,1.75],[49,18.5,.6]],[6.752,[-13.5,2.6,1.9],[-2,3.5,-.1]],...dentro,[8.0,[-7,-1.0,2.6],[-1,3.6,-.1]],[8.25,[-28,-2.2,3.4],[-14,2.4,1.0]],[8.6,[-55,-2.4,3.5],[-41,2.6,1.1]],[8.8,[-68.5,-1.6,2.6],[-57,3.0,1.2]],[9,[-73,1.4,1.5],[-62,3.7,1.25]])}
+if(CHIUSO){const i=K.findIndex(k=>k[0]===5.86),dentro=K.filter(k=>k[0]>6.8&&k[0]<7.9).map(([q,a,b])=>[q,[a[0]+DX,a[1]+DY,a[2]],[b[0]+DX,b[1]+DY,b[2]]]);
+ // niente terrazza: dal bagno si passa allo showroom con una dissolvenza bianca
+ K.splice(i,99,[5.955,[18.0,2.5,1.55],[17.7,6.9,1.0]],[5.963,[-14.5,2.9,1.95],[-2,3.5,-.1]],[6.4,[-13,2.4,1.9],[-2,3.5,-.15]],...dentro,[8.0,[-7,-1.0,2.6],[-1,3.6,-.1]],[8.25,[-28,-2.2,3.4],[-14,2.4,1.0]],[8.6,[-55,-2.4,3.5],[-41,2.6,1.1]],[8.8,[-68.5,-1.6,2.6],[-57,3.0,1.2]],[9,[-73,1.4,1.5],[-62,3.7,1.25]])}
 const KT=K.map(k=>k[0]),KP=K.map(k=>V(...k[1])),KL=K.map(k=>V(...k[2]));
 function tang(A){return A.map((a,i)=>{const p=Math.max(0,i-1),n=Math.min(A.length-1,i+1);if(p===i||n===i)return new T.Vector3();
   const d0=(KT[i]-KT[p]),d1=(KT[n]-KT[i]);const m0=a.clone().sub(A[p]).divideScalar(d0),m1=A[n].clone().sub(a).divideScalar(d1);const o=new T.Vector3();
@@ -70,9 +71,10 @@ const DET=[
  {p:[5.02,5.76],at:[17.6,5.35,.5],cam:[16.7,3.2,1.25],t:'Vasca freestanding ovale',n:'vasca-ovale',d:'170×80 cm, bianco opaco. In abbinamento il miscelatore a pavimento, finitura bronzo spazzolato.'},
  {p:[5.02,5.76],at:[16.35,7.6,.72],cam:[16.4,5.0,1.45],t:'Mobile sospeso',n:'mobili',d:'Mobili bagno, lavabi d’appoggio e rubinetteria: dallo showroom esci con il bagno completo, non solo con le piastrelle.'},
  {p:[5.02,5.76],at:[19.7,7.2,2.5],cam:[18.7,4.5,1.75],t:'Zona doccia',n:'docce',d:'Set doccia con soffione a soffitto, finitura bronzo. Il rivestimento continua anche dentro la doccia.'},
- {p:[6.05,6.55],at:[23.6,1.4,.02],cam:[22.4,.0,1.2],t:'Effetto legno a spina',n:'v-miele',d:'Il disegno della spina francese su gres porcellanato: il calore del legno, la resistenza della ceramica.'},
- {p:[6.05,6.55],at:[23.6,3.3,.0],cam:[22.2,1.9,1.35],t:'Bordo vasca',n:'v-miele',d:'Il pavimento arriva fino all’acqua: una sola linea tra dentro e fuori.'}
 ];
+if(!CHIUSO)DET.push(
+ {p:[6.05,6.55],at:[23.6,1.4,.02],cam:[22.4,.0,1.2],t:'Effetto legno a spina',n:'v-miele',d:'Il disegno della spina francese su gres porcellanato: il calore del legno, la resistenza della ceramica.'},
+ {p:[6.05,6.55],at:[23.6,3.3,.0],cam:[22.2,1.9,1.35],t:'Bordo vasca',n:'v-miele',d:'Il pavimento arriva fino all’acqua: una sola linea tra dentro e fuori.'});
 const FL={avorio:['avorio',4,1],brown:['brown',4,1],gold:['gold',1,1],smeraldo:['smeraldo',1,1],blu:['blu',1,1],miele:['miele',1,0]};
 const GAL=[['avorio',4],['brown',4],['smeraldo',1],['blu',1],['gold',1],['miele',1]];
 
@@ -123,6 +125,8 @@ function casa(H,bin,LM){
   vt(0,3,'L');vt(3,6,'L');vt(6,9,'L');vt(9.2,12.1,'K');vt(12.1,15,'K');
   {const m=M.vetro({box:BOX.B});setE.push([m,'B']);const w=new T.Mesh(new T.PlaneGeometry(1.5,2.3),m);w.position.copy(V(18.75,7.25,1.16));w.rotation.y=Math.PI/2;w.renderOrder=6;w.userData.vetro=1;house.add(w)}
   const ac=new T.Mesh(new T.PlaneGeometry(7.1,6.3),M.acqua());ac.rotation.x=-Math.PI/2;ac.position.copy(V(26.45,6.35,-.002));house.add(ac);
+  // al chiuso la porta verso la terrazza diventa una parete di lastre
+  if(CHIUSO){ac.visible=false;ac.userData.no=1;const pm=M.lastraPiena(tiles.blu,1);pm.uniforms.uK.value=.12;for(const y of[2.285,3.515]){const w=new T.Mesh(new T.BoxGeometry(1.226,2.86,.04),pm);w.position.copy(V(20.6,y,1.42));w.rotation.y=-Math.PI/2;w.frustumCulled=false;house.add(w)}}
   house.userData.env=setE;
   // il disegno: ogni spigolo diventa una linea di spessore costante
   const n=H.e[1]/2,e=new Float32Array(bin,H.e[0],H.e[1]*3),a=new Float32Array(n*12),b=new Float32Array(n*12),t=new Float32Array(n*16),ix=new Uint32Array(n*6);
@@ -198,8 +202,12 @@ function costruisciLogo(){
 /* ---------- scorrimento, misure ---------- */
 let sez=[],p=0,pt=0,W=1,H=1,dpr=1,fovK=1,giuA=0;
 function misura(){W=innerWidth;H=canvas.clientHeight||innerHeight;R.setPixelRatio(dpr);R.setSize(W,H,false);cam.aspect=W/H;const pr=R.getDrawingBufferSize(new T.Vector2());refRT.setSize(Math.max(8,pr.x>>1),Math.max(8,pr.y>>1));U.uPx.value.set(dpr,1);wire.material.uniforms.uRis.value.copy(pr).multiplyScalar(.5);wire.material.uniforms.uSp.value=Math.max(.8,.75*dpr);fovK=cam.aspect<.75?62:cam.aspect<1.2?54:46;const s=scrollY;sez=$$('main>section').map(e=>[e.offsetTop,e.offsetHeight,+e.dataset.n])}
-function leggi(){const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;const n=sez.length;for(let i=0;i<n;i++){const[a,h,k]=sez[i];const last=i===n-1,e=last?Math.max(1,h-innerHeight):h;if(y<a+h||last)return k+cl((y-a)/e)}return 0}
-export function vai(q,istant){const i=Math.min(sez.length-1,Math.floor(q)),[a,h]=sez[i],e=i===sez.length-1?Math.max(1,h-innerHeight):h;scrollTo({top:a+(q-i)*e+1,behavior:istant||quiet?'auto':'smooth'})}
+const ult=(k)=>CHIUSO&&k===5;                          // tappa 5 al chiuso: bagno (80%) e passaggio (20%)
+const avanti=(k,t)=>ult(k)?(t<.8?5+t/.8*.9:5.9+(t-.8)/.2*1.1):k+t,dietro=(k,q)=>ult(k)?(q<5.9?(q-5)/.9*.8:.8+(q-5.9)/1.1*.2):q-k;
+const quale=q=>{let i=sez.length-1;while(i>0&&sez[i][2]>q)i--;return i};
+const linea=q=>!CHIUSO?q/9:(q<5.9?q:q<7?5.9+(q-5.9)/11:q-1)/8;   // avanzamento sul filo di destra
+function leggi(){const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;const n=sez.length;for(let i=0;i<n;i++){const[a,h,k]=sez[i];const last=i===n-1,e=last?Math.max(1,h-innerHeight):h;if(y<a+h||last)return avanti(k,cl((y-a)/e))}return 0}
+export function vai(q,istant){const i=quale(q),[a,h,k]=sez[i],e=i===sez.length-1?Math.max(1,h-innerHeight):h;scrollTo({top:a+dietro(k,q)*e+1,behavior:istant||quiet?'auto':'smooth'})}
 
 /* ---------- sguardo libero e dettagli ---------- */
 let mx=0,my=0,gx=0,gy=0,drag=null,det=null,detK=0;
@@ -219,8 +227,8 @@ function fineOnda(){const u=floorM.uniforms;u.uA.value=u.uB.value;u.uCa.value=u.
 /* ---------- testi, capitoli, visita guidata ---------- */
 const beats=$$('.scena').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,on:null}));const cap=$$('#mappa a[data-v]');let capN=-1;
 function testi(force){for(const s of beats){const on=pt>=s.a&&pt<s.b&&!det;if(on!==s.on||force){s.on=on;s.e.classList.toggle('on',on);s.e.inert=!on;s.e.classList.toggle('via',pt>=s.b)}}
-  const n=Math.min(8,Math.floor(pt+.02));if(n!==capN){capN=n;cap.forEach((c,i)=>i===n?c.setAttribute('aria-current','step'):c.removeAttribute('aria-current'));$('#cap').textContent=cap[n].textContent}
-  $('#filo').style.transform=`scaleY(${cl(pt/9)})`;root.classList.toggle('partito',pt>.06)}
+  const n=quale(CHIUSO&&pt>TAGLIO&&pt<7?7:pt+.02);if(n!==capN){capN=n;cap.forEach((c,i)=>i===n?c.setAttribute('aria-current','step'):c.removeAttribute('aria-current'));$('#cap').textContent=cap[n].textContent}
+  $('#filo').style.transform=`scaleY(${cl(linea(pt))})`;root.classList.toggle('partito',pt>.06)}
 cap.forEach((c,i)=>c.onclick=e=>{e.preventDefault();menu(false);chiudi();ferma();const q=+c.dataset.v;Math.abs(q-pt)>1.2?tuffo(q):vai(q)});
 $$('[data-vai]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();ferma();const q=+b.dataset.vai;Math.abs(q-pt)>1.2?tuffo(q):vai(q)}));
 function tuffo(q){root.classList.add('buio');setTimeout(()=>{vai(q,true);pt=leggi();p=pt;testi();setTimeout(()=>root.classList.remove('buio'),120)},quiet?0:420)}
@@ -243,7 +251,7 @@ let last=0,lento=0,conta=0,pausa=0;
 function giro(t){requestAnimationFrame(giro);if(!ready||document.hidden||root.classList.contains('neg'))return;const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);
   // qualità: se il telefono fatica, si alleggerisce da sola
   if(raw<250){lento=mix(lento,raw,.04);if(++conta>90&&lento>25&&dpr>.8&&!window.__ferma){dpr=Math.max(.8,dpr*.82);conta=0;lento=16;misura()}}
-  if(guida){const m=document.documentElement.scrollHeight-innerHeight,i=Math.min(8,Math.floor(pt)),h=sez[i][1];gyy+=VEL[i]*h*dt;scrollTo({top:gyy,behavior:'instant'});if(gyy>=m)ferma()}
+  if(guida){const m=document.documentElement.scrollHeight-innerHeight,i=quale(pt),h=sez[i][1];gyy+=VEL[sez[i][2]]*h*dt;scrollTo({top:gyy,behavior:'instant'});if(gyy>=m)ferma()}
   pt=leggi();p=quiet?pt:mix(p,pt,1-Math.exp(-dt*5.2));if(Math.abs(p-pt)<1e-5)p=pt;disegna(p,t/1000,dt)}
 function disegna(p,time,dt){
   U.uTime.value=quiet?0:time%1000;
@@ -262,11 +270,11 @@ function disegna(p,time,dt){
   cam.fov=mix(fovK,fovK+(cam.aspect<.75?12:14),inn);cam.position.copy(P);cam.up.set(0,1,0);cam.lookAt(t1.copy(P).add(F));const lift=cam.aspect<.75?mix(.11,.24,ss(8.1,8.5,p)):.17*(1-ss(.08,.4,p)),side=cam.aspect>1.2?-(.10*ss(.08,.4,p)+.11*ss(8.1,8.5,p)+.06*ss(6.9,7.05,p)*(1-ss(7.9,8.1,p))):0;cam.setViewOffset(W,H,side*W*(det?.4:1),lift*H,W,H);cam.updateMatrixWorld();
   // attori
   const bu=ss(2.38,2.86,p);U.uBuild.value=p>2.86?1:bu;const inSala=CHIUSO&&(p<1.96||p>TAGLIO);house.visible=p>2.4&&!inSala;
-  if(CHIUSO){salaG.visible=inSala;mareM.visible=!inSala;U.uInt.value=inSala?1:0;U.uSkyC.value=inSala?salaC:skyM;U.uVelo.value=ss(6.60,6.73,p)*(1-ss(6.77,6.89,p));U.uPosa.value.set(posa.position.x,posa.position.z,p>6.3&&p<8.4?1:0)}const wu=wire.material.uniforms;wu.uD.value=ss(1.74,2.36,p);wu.uA.value=1-ss(2.86,2.98,p);wire.visible=p>1.7&&p<2.99;
+  if(CHIUSO){salaG.visible=inSala;mareM.visible=!inSala;U.uInt.value=inSala?1:0;U.uSkyC.value=inSala?salaC:skyM;U.uVelo.value=ss(5.86,5.945,p)*(1-ss(5.975,6.2,p));U.uPosa.value.set(posa.position.x,posa.position.z,p>TAGLIO&&p<8.4?1:0)}const wu=wire.material.uniforms;wu.uD.value=ss(1.74,2.36,p);wu.uA.value=1-ss(2.86,2.98,p);wire.visible=p>1.7&&p<2.99;
   U.uPaper.value=CHIUSO?ss(1.80,1.95,p)*(1-ss(3.09,3.22,p)):ss(1.93,2.12,p)*(1-ss(2.46,2.84,p));fuori.visible=true;for(const a of alberi)a.visible=!(p>3.2&&p<5.7);
   logo.userData.w.opacity=1-U.uPaper.value;{const l2=logo.userData.fine,v=!CHIUSO&&(p<1.8||p>7);l2.visible=v;l2.userData.om.forEach(m=>m.visible=v)}
   // posa
-  const on=p>6.3&&p<8.4;posa.visible=on;if(on){const u=posa.userData,q=p-7;const k0=ss(-.12,.14,q),k1=ss(.16,.34,q),k3=ss(.70,.86,q);u.a.material.uniforms.uV.value=k0;u.b.material.uniforms.uV.value=k1;u.gr.material.uniforms.uV.value=k3;u.a.position.y=-.11;u.b.position.y=.025;u.b.visible=k1>0;u.gr.visible=k3>0;u.gr.position.y=.071;
+  const on=p>(CHIUSO?TAGLIO:6.3)&&p<8.4;posa.visible=on;if(on){const u=posa.userData,q=p-7;const k0=ss(-.12,.14,q),k1=ss(.16,.34,q),k3=ss(.70,.86,q);u.a.material.uniforms.uV.value=mix(-.08,1,k0);u.b.material.uniforms.uV.value=k1;u.gr.material.uniforms.uV.value=k3;u.a.position.y=-.11;u.b.position.y=.025;u.b.visible=k1>0;u.gr.visible=k3>0;u.gr.position.y=.071;
     u.L.forEach((l,i)=>{const e=cl((q-.36-l.o*.20)/.12),f=1-Math.pow(1-e,3);const h=(1-f)*(3.2+(i%4)*.5);O.position.set(l.x+(1-f)*(i%2?.9:-.9),.073+h,l.z+(1-f)*-.6);O.rotation.set((1-f)*1.1*(i%3-1),(l.r?Math.PI:0)+(1-f)*.9,(1-f)*.7*(i%2?1:-1));O.rotateX(-Math.PI/2);O.scale.setScalar(e>0?1:1e-4);O.updateMatrix();u.im.setMatrixAt(i,O.matrix)});u.im.instanceMatrix.needsUpdate=true}
   if(wave){wave.t+=dt;floorM.uniforms.uW.value=wave.t*(3+wave.t*4.5);if(floorM.uniforms.uW.value>14)fineOnda()}
   U.uExp.value=.92+.30*ss(3.8,4.1,p)*(1-ss(5.72,5.96,p));if(inSala)U.uExp.value=1.12;

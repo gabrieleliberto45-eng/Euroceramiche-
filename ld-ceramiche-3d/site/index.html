@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it" class="carica">
+<html lang="it" class="carica" data-luogo="chiuso">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LD Ceramiche · Dall’idea alla posa</title>
-<meta name="claude:search" content="Sito in 3D di un negozio di ceramiche: scorrendo si cammina in un viale di grandi lastre, si vede nascere una villa dal disegno e la si visita stanza per stanza, fino alla posa e ai contatti. Tour virtuale interattivo, showroom 3D e negozio online con carrello: pavimenti, rivestimenti, arredo bagno.">
+<meta name="claude:search" content="Sito in 3D di un negozio di ceramiche: scorrendo si cammina in uno showroom al chiuso tra grandi lastre, si vede nascere una villa dal disegno e la si visita stanza per stanza, fino alla posa e ai contatti. Tour virtuale interattivo, showroom 3D e negozio online con carrello: pavimenti, rivestimenti, arredo bagno.">
 <meta name="description" content="Una visita in 3D tra gres porcellanato, grandi lastre e rivestimenti. Showroom LD Ceramiche a Niscemi (CL), vendita al dettaglio e all’ingrosso.">
 <meta name="theme-color" content="#faf9f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151d38'/%3E%3Cg transform='rotate(45 16 16)'%3E%3Cpath fill='%23dfb04a' d='M8 8h7.4v7.4H8zM16.6 16.6H24V24h-7.4z'/%3E%3Cpath fill='%23d9dbe2' d='M16.6 8H24v7.4h-7.4zM8 16.6h7.4V24H8z'/%3E%3C/g%3E%3C/svg%3E">
@@ -31,7 +31,7 @@
   <button type="button" id="apri-menu" aria-label="Tappe del percorso" aria-expanded="false" aria-controls="mappa"><span id="cap">Inizio</span><i aria-hidden="true"></i></button>
 </header>
 <nav id="mappa" aria-label="Tappe del percorso"><div class="filo"><i id="filo"></i></div><ol>
-<li><a href="#inizio" data-v="0">Inizio</a></li><li><a href="#materia" data-v="1.03">La materia</a></li><li><a href="#idea" data-v="2.34">L’idea</a></li><li><a href="#salone" data-v="3.36">Il salone</a></li><li><a href="#cucina" data-v="4.3">La cucina</a></li><li><a href="#bagno" data-v="5.3">Il bagno</a></li><li><a href="#terrazza" data-v="6.3">La terrazza</a></li><li><a href="#posa" data-v="7.1">La posa</a></li><li><a href="#contatti" data-v="8.95">Contatti</a></li></ol></nav>
+<li><a href="#inizio" data-v="0">Inizio</a></li><li><a href="#materia" data-v="1.03">La materia</a></li><li><a href="#idea" data-v="2.34">L’idea</a></li><li><a href="#salone" data-v="3.36">Il salone</a></li><li><a href="#cucina" data-v="4.3">La cucina</a></li><li><a href="#bagno" data-v="5.3">Il bagno</a></li><li><a href="#posa" data-v="7.1">La posa</a></li><li><a href="#contatti" data-v="8.95">Contatti</a></li></ol></nav>
 
 <div id="percorso">
 <div id="punti"></div>
@@ -64,14 +64,11 @@
 <section id="cucina" data-n="4" style="--h:240"><div class="scena stanza" data-a="4.02" data-b="4.76"><h2>La cucina</h2><p>L’isola è un blocco unico. Lo schienale verde fa da quadro, la lastra bruna tiene insieme tutto.</p></div>
   <figure class="solo-piatto"><img data-src="a/foto-cucina.jpg" alt="Cucina con isola chiara rivestita e schienale verde" width="1280" height="800"></figure></section>
 
-<section id="bagno" data-n="5" style="--h:250"><div class="scena stanza" data-a="5.02" data-b="5.78"><h2>Il bagno</h2><p>Rivestimenti, vasca, mobile, rubinetteria e doccia: un progetto solo, scelto in un posto solo.</p></div>
+<section id="bagno" data-n="5" style="--h:310"><div class="scena stanza" data-a="5.02" data-b="5.78"><h2>Il bagno</h2><p>Rivestimenti, vasca, mobile, rubinetteria e doccia: un progetto solo, scelto in un posto solo.</p></div>
   <figure class="solo-piatto"><img data-src="a/foto-bagno.jpg" alt="Bagno con parete blu, vasca ovale e mobile sospeso" width="1280" height="800"></figure></section>
 
-<section id="terrazza" data-n="6" style="--h:220"><div class="scena stanza" data-a="6.02" data-b="6.72"><h2>La terrazza</h2><p>Il pavimento esce di casa e arriva all’acqua. Il resto è panorama.</p></div>
-  <figure class="solo-piatto"><img data-src="a/foto-terrazza.jpg" alt="Terrazza con pavimento effetto legno e vasca d’acqua" width="1280" height="800"></figure></section>
-
 <section id="posa" data-n="7" style="--h:400">
-  <div class="scena stanza" data-a="6.88" data-b="7.15"><h2>La posa</h2><p>La bellezza sta in quello che non si vede. Si parte da un massetto piano e asciutto.</p></div>
+  <div class="scena stanza" data-a="6.2" data-b="7.15"><h2>La posa</h2><p>La bellezza sta in quello che non si vede. Si parte da un massetto piano e asciutto.</p></div>
   <div class="scena stanza" data-a="7.17" data-b="7.35"><h2 class="picc">L’adesivo</h2><p>Steso e pettinato, sempre nella stessa direzione, perché la lastra appoggi tutta.</p></div>
   <div class="scena stanza" data-a="7.37" data-b="7.68"><h2 class="picc">Le lastre</h2><p>Una alla volta, girate e accostate finché il disegno scorre da solo.</p></div>
   <div class="scena stanza" data-a="7.70" data-b="7.93"><h2 class="picc">La fuga</h2><p>Sottile, nel tono della lastra. È l’ultimo dettaglio: poi si cammina.</p></div></section>
