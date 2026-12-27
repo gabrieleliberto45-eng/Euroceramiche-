@@ -1,9 +1,11 @@
 # Canale nuovo: storie horror a scelta A/B, in INGLESE (deciso con l'utente il 27/12)
-- Nome proposto: **The Rules at 3:33**, @therulesat333 (27/12: libero su YouTube, nessun profilo TikTok trovato; Instagram non controllato). Il canale lo crea l'utente.
+- Nome scelto (27/12): **You Chose Wrong**, @youchosewrong_ (libero su YouTube, nessun profilo TikTok trovato; Instagram non controllato). Lo crea l'utente, poi lo collega a Metricool.
+  Immagini profilo: job eaab1b19-53fb-46c0-90b6-2dcedb9cad3b (volto) e d6ba8a80-2aa4-4332-9638-99455122d4cc (porte A/B).
+  Piano: 4-5 parti in inglese, poi valutare; se non parte, versione italiana "Hai Scelto Male" (~10 crediti per la Parte 1). Parte 2 oltre 60 s (TikTok).
 - Separato da Svelarium (che resta in italiano, solo spazio). NON pubblicare queste storie su Svelarium.
 - Ispirazione: @paralisisaldormir (spagnolo). Si riusa solo la formula, mai personaggi, storie o grafica loro.
 - Formula: "tu" protagonista, un'idea inquietante chiara, colpo di scena, finale con scelta A/B. La parte dopo apre con "A won:" e parte dalla scelta piu' votata
-  nei commenti, quindi si scrive SOLO dopo i voti. Ritmo proposto: 2 parti a settimana (~60 crediti l'una). L'ora 3:33 torna in ogni storia.
+  nei commenti, quindi si scrive SOLO dopo i voti. Ritmo proposto: 2 parti a settimana (~60 crediti l'una). 
 - Stile: stop-motion artigianale (feltro, argilla), ombre verde petrolio + luce ambra, sottotitoli in alto, voce ElevenLabs "Onyx" (8911390e-4b59-459b-ba84-19010917e1df).
 - Dichiarare sempre i contenuti IA. L'utente vuole vedere il risultato: pubblicare solo dopo il suo ok e quando il canale e' collegato a Metricool.
 
