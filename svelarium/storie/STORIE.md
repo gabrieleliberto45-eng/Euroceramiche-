@@ -22,3 +22,13 @@ Regole: 1 niente biglietti dopo mezzanotte; 2 orologio all'indietro = chiudi gli
 Finale: scende un passeggero con le stesse scarpe, sussurra con la tua voce "Don't turn around. He's right behind you." Dietro c'e' una figura nera altissima col cappello.
 Scelta: A guardi il passeggero / B ti giri.
 Clip: c07 ecc. minimax-2.3-fast da 6 s; nella clip del viso (c12) buoni solo i primi 2,5 s.
+
+## "The Elevator", Parte 1 (nuovo stile, richiesto dall'utente il 27/12)
+L'utente ha mandato un altro reel di @paralisisaldormir (stanza col soffitto che scende a ogni bugia) e ha detto "Devi creare video del genere con questo stile".
+**Stile da usare d'ora in poi:** 3D da videogioco narrativo (non piu' pupazzi), luce ciano per la calma e ROSSA per il pericolo, un contatore che scende, 3-4 personaggi con volti
+riconoscibili, prima persona all'inizio, un'inquadratura ogni 1,5-3 s, oggetti della storia in primo piano, colpo di scena finale "sei stato tu". Storia, personaggi e testi sempre nostri.
+- Montaggio: `.venv/bin/python story.py el1 [--frames]`; la storia sta in `storie/el1.py` (quella vecchia in `storie/st1.py`), tempi delle parole in `storie/el1_words.json`.
+- Immagine di riferimento dei personaggi: job 6efa6065-99a3-43cc-916a-21a67f9148f4. Voce Onyx, job 1acef48a-59c3-4f16-a892-df1173870394.
+- Immagini i02-i15: 72b7eddc, c580ea5b, d3675eb1, 82362d82, 42954c76, f5dd49f3, 8e33024e, 9a9f1cb6, e04ba1d7, e5de39c6, 8f8f744f, d845ed5a, 959419c3, 3413091c.
+- Clip: c01 31951d88, c02 6dbcf80c, c05 d82efea4, c06 87fdae5d, c07 f09308f6, c08 485daadf, c09 c4d653dd, c12 2e1fd21a, c14 9c7e78a8 (c16 = c14 al contrario), c15 baf722e3.
+- Durata 61,4 s, -13,7 LUFS. Scelta: A = le mostri l'ultima foto, B = premi il pulsante rosso. Consegnata all'utente, che la pubblica a mano. Saldo Higgsfield dopo: 518,35.
