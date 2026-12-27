@@ -80,6 +80,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
   TikTok, 10 video dal 17 al 26/12: media ~290 views (127-558), molto sotto i due picchi "a PIEDI fino alla Luna" 3.711 e
   "Quanto PESERESTI su Giove" 3.447. Indizio (pochi dati): vanno meglio le domande personali con un numero.
+- **Canale nuovo in inglese (storie horror A/B)**: vedi `storie/STORIE.md`. La routine giornaliera di Svelarium NON se ne occupa. Saldo Higgsfield 578,35 al 27/12.
 - **2 test animati (cartone 3D), in piu' rispetto allo Short del giorno**: `a02` "E se i pianeti fossero persone" YouTube 29/12 19:30, TikTok 20:30;
   `a01` "E se il Sole sparisse adesso" (alieno mascotte) YouTube 2/1 19:30, TikTok 20:30. DA FARE dal 5/1: confrontare views, durata media
   e commenti con gli Short del mese (tenere conto dell'orario diverso); se vanno meglio, farne una serie. Costo ~35 crediti l'uno.
