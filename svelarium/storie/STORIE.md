@@ -11,7 +11,7 @@
 
 - **Pubblica l'utente a mano** (27/12): Metricool non accetta un terzo marchio (limite del piano; il marchio vuoto "Yoy" 9333154 non e' collegabile). TikTok @youchosewrong_ attivo,
   canale YouTube da confermare. Io preparo video + testi pronti da copiare (titolo, descrizione, primo commento "A or B?", etichetta IA); l'utente manda link e screenshot di voti e statistiche.
-  Parte 1 prevista il 28/12 alle 22:00 italiane.
+  Parte 1 PUBBLICATA dall'utente la sera del 27/12 su YouTube e TikTok (link non ancora ricevuti). Dal 30/12: contare i voti A/B e scrivere la Parte 2 (oltre 60 s).
 
 ## "The Station", Parte 1 (fatta il 27/12, 49 s, 59,4 crediti, NON pubblicata)
 Montaggio: `story.py` (tempi e inquadrature della Parte 1 scritti dentro; per la Parte 2 copiarlo). Tempi delle parole: `storie/st1_words.json` -> work/st1/words0.json.
