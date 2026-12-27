@@ -9,6 +9,10 @@
 - Stile: stop-motion artigianale (feltro, argilla), ombre verde petrolio + luce ambra, sottotitoli in alto, voce ElevenLabs "Onyx" (8911390e-4b59-459b-ba84-19010917e1df).
 - Dichiarare sempre i contenuti IA. L'utente vuole vedere il risultato: pubblicare solo dopo il suo ok e quando il canale e' collegato a Metricool.
 
+- **Pubblica l'utente a mano** (27/12): Metricool non accetta un terzo marchio (limite del piano; il marchio vuoto "Yoy" 9333154 non e' collegabile). TikTok @youchosewrong_ attivo,
+  canale YouTube da confermare. Io preparo video + testi pronti da copiare (titolo, descrizione, primo commento "A or B?", etichetta IA); l'utente manda link e screenshot di voti e statistiche.
+  Parte 1 prevista il 28/12 alle 22:00 italiane.
+
 ## "The Station", Parte 1 (fatta il 27/12, 49 s, 59,4 crediti, NON pubblicata)
 Montaggio: `story.py` (tempi e inquadrature della Parte 1 scritti dentro; per la Parte 2 copiarlo). Tempi delle parole: `storie/st1_words.json` -> work/st1/words0.json.
 Video finito su Higgsfield: media_id 6a99d600-6ed7-4bcb-b11f-3d7f74b9c937. Voce: job 7126d8af-e200-48ac-ad4a-1ce97366b267.
