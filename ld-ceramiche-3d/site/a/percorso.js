@@ -11,13 +11,13 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));r
 // Al chiuso: stessa visita, ma il viale di lastre, la posa e i contatti stanno in uno showroom coperto (html data-luogo="chiuso")
 const CHIUSO=root.dataset.luogo==='chiuso';const TAGLIO=5.96,DX=-40,DY=5.5;  // la posa si sposta dentro lo showroom
 const G=-1.05;                                       // quota della corte (la casa sta a 0)
-const NL=CHIUSO?12:6,PX=i=>-50+(CHIUSO?3:6.5)*i;    // lastre protagoniste lungo il viale: quante e dove
+const NL=6,PX=i=>-50+6.5*i;                         // versione all'aperto: lastre protagoniste lungo il viale
 const K=[
  [0,   [-73.5,2.6,.75],[-62,3.5,1.0]],
  [.34, [-70.5,.6,.7],[-60,3.4,.85]],
  [.62, [-64,-1.6,.65],[-51,4.2,.6]],
  [.86, [-59.4,1.9,.62],[-50,5.4,.55]],
- ...[...Array(NL).keys()].map(i=>[CHIUSO?1.035+i*.07:1.07+i*.135,[PX(i)-5.3,3.6+(i%2?.5:-.5),.62],[PX(i),3.6+(i%2?-1.7:1.7),.55]]),
+ ...[...Array(NL).keys()].map(i=>[1.07+i*.135,[PX(i)-5.3,3.6+(i%2?.5:-.5),.62],[PX(i),3.6+(i%2?-1.7:1.7),.55]]),
  [1.88,[-14.5,1.2,1.3],[2,3.4,1.0]],
  [2.08,[-17,-12,7],[9,3,0]],
  [2.35,[-12,-26,12],[11.5,3,0]],
@@ -50,9 +50,20 @@ const K=[
  [8.6, [-24,-37,9.5],[5,-2,1]],
  [9,   [-31,-34,8],[1,-3.5,1.1]]
 ];
+/* Al chiuso si segue una strada: andata lungo un lato, curva, ritorno lungo l'altro, poi si sale sopra l'isola centrale verso la casa.
+   Le esposizioni stanno sempre a destra, lo sguardo resta fermo rispetto al passo: niente sbandate. Misure uguali a giro.py. */
+const GIRO={yc:3.6,ra:4.2,xe:-17,xo:-66,via:-64,off:42*Math.PI/180};
+function strada(s){const{yc,ra,xe,via}=GIRO,xf=-55,r=2.1;let l=xe-via;if(s<l)return[via+s,yc-ra,0];s-=l;l=Math.PI*ra;if(s<l){const a=s/ra;return[xe+ra*Math.sin(a),yc-ra*Math.cos(a),a]}s-=l;l=xe-xf;if(s<l)return[xe-s,yc+ra,Math.PI];
+ s-=l;l=Math.PI*r;if(s<l){const a=s/r;return[xf-r*Math.sin(a),yc+ra-r+r*Math.cos(a),Math.PI+a]}s-=l;return[xf+s,yc+ra-2*r,2*Math.PI]}
+function passeggiata(){const{ra,xe,via}=GIRO,A=xe-via,C=A+Math.PI*ra,D=C+(xe+55),E=D+Math.PI*2.1,N=[[.80,0,26]];
+ for(let i=0;i<6;i++)N.push([1.03+i*.042,-57.5+6.6*i-via,62]);for(let i=0;i<6;i++)N.push([1.39+i*.042,C+xe+21+6.6*i,62]);N.push([1.625,D,75],[1.72,E,110],[1.875,E+39,40]);
+ const o=[];for(let q=.80,i=0;q<1.8751;q+=.0075){while(i<N.length-2&&q>N[i+1][0])i++;const[a,u,m]=N[i],[b,v,n]=N[i+1],h=b-a,t=(q-a)/h,t2=t*t,t3=t2*t,s=u*(2*t3-3*t2+1)+m*h*(t3-2*t2+t)+v*(3*t2-2*t3)+n*h*(t3-t2);const[x,y,c]=strada(s);
+  const giro1=ss(1.24,1.31,q)*(1-ss(1.315,1.362,q)),su=ss(1.625,1.74,q),fine=q>1.75?ss(-20.6,-15.5,x):0,z=.62+2.95*su-1.95*fine,g=c-GIRO.off*ss(.78,1.0,q)*(1-.8*giro1)*(1-ss(1.615,1.71,q)),d=6+9*su;
+  o.push([q,[x,y,z],[x+d*Math.cos(g),y+d*Math.sin(g),.55-.25*su+.75*fine]])}return o}
+if(CHIUSO){const a=K.findIndex(k=>k[0]===.62),b=K.findIndex(k=>k[0]===2.08);K.splice(a,b-a,[.62,[-66.2,-1.1,.62],[-55,-.9,.6]],...passeggiata(),[1.93,[-14.3,3.1,1.5],[2,3.4,1.0]]);}
 if(CHIUSO){const i=K.findIndex(k=>k[0]===5.86),dentro=K.filter(k=>k[0]>6.8&&k[0]<7.9).map(([q,a,b])=>[q,[a[0]+DX,a[1]+DY,a[2]],[b[0]+DX,b[1]+DY,b[2]]]);
  // niente terrazza: dal bagno si passa allo showroom con una dissolvenza bianca
- K.splice(i,99,[5.955,[18.0,2.5,1.55],[17.7,6.9,1.0]],[5.963,[-14.5,2.9,1.95],[-2,3.5,-.1]],[6.4,[-13,2.4,1.9],[-2,3.5,-.15]],...dentro,[8.0,[-7,-1.0,2.6],[-1,3.6,-.1]],[8.25,[-28,-2.2,3.4],[-14,2.4,1.0]],[8.6,[-55,-2.4,3.5],[-41,2.6,1.1]],[8.8,[-68.5,-1.6,2.6],[-57,3.0,1.2]],[9,[-73,1.4,1.5],[-62,3.7,1.25]])}
+ K.splice(i,99,[5.955,[18.0,2.5,1.55],[17.7,6.9,1.0]],[5.963,[-14.5,2.9,1.95],[-2,3.5,-.1]],[6.4,[-13,2.4,1.9],[-2,3.5,-.15]],...dentro,[8.0,[-7,-1.0,2.6],[-1,3.6,-.1]],[8.25,[-28,-.7,3.4],[-14,3.0,1.0]],[8.6,[-55,-.7,3.5],[-41,3.0,1.1]],[8.8,[-68.5,-.7,2.6],[-57,3.0,1.2]],[9,[-73,1.4,1.5],[-62,3.7,1.25]])}
 const KT=K.map(k=>k[0]),KP=K.map(k=>V(...k[1])),KL=K.map(k=>V(...k[2]));
 function tang(A){return A.map((a,i)=>{const p=Math.max(0,i-1),n=Math.min(A.length-1,i+1);if(p===i||n===i)return new T.Vector3();
   const d0=(KT[i]-KT[p]),d1=(KT[n]-KT[i]);const m0=a.clone().sub(A[p]).divideScalar(d0),m1=A[n].clone().sub(a).divideScalar(d1);const o=new T.Vector3();
@@ -76,20 +87,20 @@ if(!CHIUSO)DET.push(
  {p:[6.05,6.55],at:[23.6,1.4,.02],cam:[22.4,.0,1.2],t:'Effetto legno a spina',n:'v-miele',d:'Il disegno della spina francese su gres porcellanato: il calore del legno, la resistenza della ceramica.'},
  {p:[6.05,6.55],at:[23.6,3.3,.0],cam:[22.2,1.9,1.35],t:'Bordo vasca',n:'v-miele',d:'Il pavimento arriva fino all’acqua: una sola linea tra dentro e fuori.'});
 const FL={avorio:['avorio',4,1],brown:['brown',4,1],gold:['gold',1,1],smeraldo:['smeraldo',1,1],blu:['blu',1,1],miele:['miele',1,0]};
-const GAL=CHIUSO?   // [immagine, lastre affiancate, lucentezza]: le prime NL sono le protagoniste, nell'ordine dei testi
+const GAL=CHIUSO?   // [immagine, lastre affiancate, lucentezza]: i posti stanno in arredi.json
  [['avorio',4],['marquinia',1],['miele',1,.1],['smeraldo',1],['lume',1],['brown',4],['cotto',1,.06],['blu',1],['gold',1],['rovere',1,.08],['verde',1],['terrazzo',1,.12],['grigio',1],['rosa',1],['statuario',1],['quarzite',1],['travertino',1,.08],['cemento',1,.06]]
  :[['avorio',4],['brown',4],['smeraldo',1],['blu',1],['gold',1],['miele',1]];
 const NUOVE=['lume','marquinia','verde','rovere','cotto','terrazzo','grigio','rosa','statuario','quarzite','travertino','cemento'],gal=n=>GAL.findIndex(g=>g[0]===n);
-const DIETRO=['travertino','verde','grigio','cotto','rosa','gold','cemento','terrazzo','statuario','avorio','quarzite','miele','brown','smeraldo'];   // seconda fila: a sinistra, a destra, ...
+const RETRI=['brown','rosa','verde','travertino','blu','statuario'];   // il dietro delle quinte: altre lastre
 const PARETI=['smeraldo','grigio','statuario','marquinia','rovere','quarzite','blu','rosa','lume','travertino','terrazzo','cemento','brown','avorio'];
 const lastra=([t,c,k])=>{const m=M.lastraPiena(tiles[t],c,true);if(k)m.uniforms.uK.value=k;return m};
 
 /* ---------- avvio ---------- */
-let salaG,salaC,mareM,R,cam,scene,house,wire,fuori,ombre,alberi=[],posa,logo,skyM,refRT,mcam,envs={},tiles={},floorM,ready=false;
+let AR,salaG,salaC,mareM,R,cam,scene,house,wire,fuori,ombre,alberi=[],posa,logo,skyM,refRT,mcam,envs={},tiles={},floorM,ready=false;
 const canvas=$('#scena');
 function piatto(e){root.classList.add('piatto');root.classList.remove('carica','tre');console.warn('Versione senza 3D:',e&&e.message||e);$$('img[data-src]').forEach(i=>i.src=i.dataset.src)}
 const bar=$('#barra');let got=0,tot=1;const prog=()=>{const k=cl(got/tot);bar.style.transform=`scaleX(${k})`;$('#perc').textContent=Math.round(k*100)+'%'};
-const pesi={'villa.json':3e6,'brown.webp':545e3,'avorio.webp':284e3,'blu.webp':283e3,'smeraldo.webp':17e4,'massetto.webp':19e4};
+const pesi={'villa.json':3e6,'arredi.json':17e5,'brown.webp':545e3,'avorio.webp':284e3,'blu.webp':283e3,'smeraldo.webp':17e4,'massetto.webp':19e4};
 async function file(n){const r=await fetch(B+n);if(!r.ok)throw Error(n+' '+r.status);const x=await r.json();got+=pesi[n]||1e5;prog();return x}
 async function tex(n,srgb=true,aniso=16){const im=new Image();im.crossOrigin='anonymous';im.src=B+n+'.webp';await im.decode();got+=pesi[n+'.webp']||1e5;prog();const t=new T.Texture(im);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=Math.min(aniso,R.capabilities.getMaxAnisotropy());
   if(!srgb){t.generateMipmaps=false;t.minFilter=T.LinearFilter}t.needsUpdate=true;R.initTexture(t);return t}
@@ -99,14 +110,14 @@ async function avvia(){
   R.outputColorSpace=T.LinearSRGBColorSpace;R.toneMapping=T.NoToneMapping;R.autoClear=true;R.info.autoReset=false;
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;piatto('contesto perso')});
   cam=new T.PerspectiveCamera(50,1,.08,2600);mcam=new T.PerspectiveCamera();scene=new T.Scene();
-  tot=3e6+545e3+284e3+283e3+17e4+19e4+1e5*(CHIUSO?28:15);
+  tot=3e6+545e3+284e3+283e3+17e4+19e4+1e5*(CHIUSO?46:15);
   const names=['avorio','brown','gold','smeraldo','blu','miele','massetto','bark','leaves','ceramic_vase_01','ceramic_vase_02','wooden_bowl_01','cielo'];
   const nuove=CHIUSO&&Promise.all(NUOVE.map(async n=>{tiles[n]=await tex('l/'+n+(tocco?'-m':''))}));
   const[H,bin,lL,lK,lB,lE,...tx]=await Promise.all([file('casa.json'),file('villa.json').then(j=>{const t=atob(j.b64),u=new Uint8Array(t.length);for(let i=0;i<u.length;i++)u[i]=t.charCodeAt(i);return u.buffer}),...['L','K','B','E'].map(g=>tex('lm_'+g,false)),...names.map(n=>tex(n))]);if(CHIUSO)await nuove;
   names.forEach((n,i)=>tiles[n]=tx[i]);for(const n of['massetto','bark','leaves']){tiles[n].wrapS=tiles[n].wrapT=T.RepeatWrapping;tiles[n].needsUpdate=true}const LM={L:lL,K:lK,B:lB,E:lE};
-  tiles.cielo.wrapS=T.RepeatWrapping;tiles.cielo.needsUpdate=true;U.uSkyT.value=tiles.cielo;cielo();casa(H,bin,LM);if(CHIUSO){const t=U.uSala.value=await tex('sala',false);t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.needsUpdate=true}corte();if(CHIUSO)sala();costruisciPosa();costruisciLogo();
+  tiles.cielo.wrapS=T.RepeatWrapping;tiles.cielo.needsUpdate=true;U.uSkyT.value=tiles.cielo;cielo();casa(H,bin,LM);if(CHIUSO){const t=U.uSala.value=await tex('sala',false);AR=await file('arredi.json');AR.luce=await tex('arredi',false);t.generateMipmaps=false;t.minFilter=T.LinearFilter;t.needsUpdate=true}corte();if(CHIUSO)sala();costruisciPosa();costruisciLogo();
   refRT=new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});U.uRef.value=refRT.texture;
-  misura();ambienti();
+  misura();ambienti();if(CHIUSO)arredi();
   got=tot;prog();ready=true;root.classList.remove('carica');root.classList.add('tre');testi(true);requestAnimationFrame(giro);
 }
 
@@ -143,7 +154,7 @@ function casa(H,bin,LM){
   wire=new T.Mesh(lg,M.linee());wire.frustumCulled=false;wire.renderOrder=8;scene.add(wire);
 }
 function ambienti(){ // riflessi delle stanze, fotografati una volta all'avvio
-  if(CHIUSO){salaG.visible=true;house.visible=ombre.visible=mareM.visible=posa.visible=logo.visible=false;U.uInt.value=1;U.uMh.value=G;const q=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),c=new T.CubeCamera(.05,400,q);c.position.copy(V(-40,3.6,1.2));scene.add(c);c.update(R,scene);scene.remove(c);salaC=q.texture;U.uInt.value=0;U.uMh.value=0;salaG.visible=false;house.visible=ombre.visible=mareM.visible=logo.visible=true}   // senza logo: sulle lastre scure lasciava macchie
+  if(CHIUSO){salaG.visible=true;house.visible=ombre.visible=mareM.visible=posa.visible=logo.visible=false;U.uInt.value=1;U.uMh.value=G;const q=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),c=new T.CubeCamera(.05,400,q);c.position.copy(V(-38,3.6,1.2));scene.add(c);c.update(R,scene);scene.remove(c);salaC=q.texture;U.uInt.value=0;U.uMh.value=0;salaG.visible=false;house.visible=ombre.visible=mareM.visible=logo.visible=true}   // senza logo: sulle lastre scure lasciava macchie
   const b=U.uBuild.value;U.uBuild.value=1;U.uOut.value=0;U.uRefOn.value=0;house.visible=true;wire.visible=false;for(const[m,g]of house.userData.env)m.uniforms.uEnv.value=skyM;
   for(const g in BOX){const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const c=new T.CubeCamera(.05,2600,rt);c.position.copy(BOX[g][2]);scene.add(c);house.traverse(o=>{if(o.userData.vetro)o.visible=false});c.update(R,scene);scene.remove(c);house.traverse(o=>o.visible=true);envs[g]=rt.texture}
   for(const[m,g]of house.userData.env)m.uniforms.uEnv.value=envs[g];U.uBuild.value=b;U.uOut.value=1;
@@ -152,23 +163,24 @@ function ambienti(){ // riflessi delle stanze, fotografati una volta all'avvio
 const SUN=[.84,1.56];                                 // di quanto si sposta l'ombra per ogni metro di altezza
 function corte(){
   fuori=new T.Group();ombre=new T.Group();fuori.add(ombre);scene.add(fuori);const add=o=>{o.frustumCulled=false;fuori.add(o);return o};
-  const mt=M.corte(tiles.avorio),pietra=M.smalto([.60,.56,.50],0);
+  const mt=M.corte(tiles.avorio,CHIUSO&&{map:tiles.marquinia,...GIRO}),pietra=M.smalto([.60,.56,.50],0);
   for(const[x0,x1,y0,y1]of[[-92,31,-22,24],[31,46,-22,2.4]]){const g=new T.PlaneGeometry(x1-x0,y1-y0);g.rotateX(-Math.PI/2);const m=add(new T.Mesh(g,mt));m.position.copy(V((x0+x1)/2,(y0+y1)/2,G));const b=add(new T.Mesh(new T.BoxGeometry(x1-x0,4,y1-y0),pietra));b.position.copy(V((x0+x1)/2,(y0+y1)/2,G-2.01))}
   const sea=add(new T.Mesh(new T.CircleGeometry(2400,64).rotateX(-Math.PI/2),M.mare()));sea.position.y=-4.2;sea.renderOrder=-5;mareM=sea;
   // gradini verso la casa
   const gm=M.smalto([.62,.58,.52],0,{casa:1});for(let i=0;i<5;i++){const h=.175*(i+1),b=new T.Mesh(new T.BoxGeometry(.42,h,11),gm);b.position.copy(V(-7.89+i*.42,4,G+h/2));b.frustumCulled=false;house.add(b)}
   // lastre: le protagoniste e, dietro, un campo di altre lastre
   const pos=GAL.map(()=>[]),w=1.6,h=3.2;const met=(j,x,y,s)=>{const nx=s>0?-.86:-.97,ny=s>0?-.5:.24;pos[j].push([x,y,Math.atan2(nx,-ny)])};
-  for(let i=0;i<NL;i++)met(i,PX(i),3.6+(i%2?-2.35:2.35),i%2?-1:1);
-  for(let i=0;i<7;i++)for(const[y,o]of CHIUSO?[[11.6,1.6],[-5.2,3.4]]:[[12.4,1.6],[-5.4,3.4],[19.2,4.2],[-12.2,.4]])met(CHIUSO?gal(DIETRO[i*2+(y>0?0:1)]):(i*2+Math.round(o*3)+(y>0?1:4))%6,-57+i*6.5+o,y,y>0?1:-1);
+  if(CHIUSO)for(const[n,x,y,a]of AR.lastre)pos[gal(n)].push([x,y,a]);
+  else{for(let i=0;i<NL;i++)met(i,PX(i),3.6+(i%2?-2.35:2.35),i%2?-1:1);
+  for(let i=0;i<7;i++)for(const[y,o]of[[12.4,1.6],[-5.4,3.4],[19.2,4.2],[-12.2,.4]])met((i*2+Math.round(o*3)+(y>0?1:4))%6,-57+i*6.5+o,y,y>0?1:-1)}
   const O=new T.Object3D(),tot=pos.flat().length,piedi=new T.InstancedMesh(new T.BoxGeometry(1.7,.06,.46),M.smalto([.62,.40,.16],1,{inst:1}),tot),sv=[],su=[],si=[];let n=0;
   GAL.forEach((g,j)=>{const m=new T.InstancedMesh(new T.BoxGeometry(w,h,.03),lastra(g),pos[j].length);pos[j].forEach(([x,y,a],i)=>{O.position.copy(V(x,y,G+.05+h/2));O.rotation.set(0,a,0);O.updateMatrix();m.setMatrixAt(i,O.matrix);O.position.y=G+.03;O.updateMatrix();piedi.setMatrixAt(n++,O.matrix);
     const ux=Math.cos(a)*w/2,uz=-Math.sin(a)*w/2,P0=V(x,y,G+.006),D=V(SUN[0]*h,SUN[1]*h,0),b=sv.length/3;sv.push(P0.x-ux,P0.y,P0.z-uz,P0.x+ux,P0.y,P0.z+uz,P0.x-ux+D.x,P0.y,P0.z-uz+D.z,P0.x+ux+D.x,P0.y,P0.z+uz+D.z);su.push(0,0,1,0,0,1,1,1);si.push(b,b+1,b+2,b+2,b+1,b+3)});add(m)});add(piedi);
   const og=new T.BufferGeometry();og.setAttribute('position',new T.Float32BufferAttribute(sv,3));og.setAttribute('uv',new T.Float32BufferAttribute(su,2));og.setIndex(si);const om=new T.Mesh(og,M.ombra());om.frustumCulled=false;om.renderOrder=1;ombre.add(om);
   // vasi con piante: la stessa pianta della casa, ripetuta
   const pi=house.children.filter(o=>o.userData.g==='E'&&o.userData.x);if(pi.length){const bb=new T.Box3();pi.forEach(o=>{o.geometry.computeBoundingBox();bb.union(o.geometry.boundingBox)});const c=bb.getCenter(new T.Vector3());
-    (CHIUSO?[[-66.5,9.4,1.5],[-57.5,-6.6,1.5],[-43.5,9.4,1.5],[-23.5,-6.4,1.5],[-10,12.6,1.6]]:[[-66.5,9.4,1.5],[-54,-9.6,1.7],[-41,8.6,1.6],[-27,-3.6,1.6],[-14.5,10.5,1.7]]).forEach(([x,y,k],i)=>{const g=new T.Group();pi.forEach(o=>{const m=new T.Mesh(o.geometry,o.userData.m2||(o.userData.m2=M.trama({map:o.material.uniforms.uMap.value,fuori:1})));m.position.set(-c.x,-bb.min.y,-c.z);m.frustumCulled=false;g.add(m)});g.scale.setScalar(k);g.rotation.y=i*1.9;g.position.copy(V(x,y,G+.62));scene.add(g);alberi.push(g);
-      const v=add(new T.Mesh(new T.CylinderGeometry(.62,.46,.86,40),M.smalto([.035,.05,.10],0)));v.position.copy(V(x,y,G+.43))})}
+    (CHIUSO?[[-57.6,-6.9,1.5],[-68,9.6,1.5],[-43.6,-7.3,1.4],[-11,13.2,1.6],[-11.4,-7.6,1.5]]:[[-66.5,9.4,1.5],[-54,-9.6,1.7],[-41,8.6,1.6],[-27,-3.6,1.6],[-14.5,10.5,1.7]]).forEach(([x,y,k],i)=>{const g=new T.Group();pi.forEach(o=>{const m=new T.Mesh(o.geometry,o.userData.m2||(o.userData.m2=M.trama({map:o.material.uniforms.uMap.value,fuori:1})));m.position.set(-c.x,-bb.min.y,-c.z);m.frustumCulled=false;g.add(m)});g.scale.setScalar(k);g.rotation.y=i*1.9;g.position.copy(V(x,y,G+.62));scene.add(g);alberi.push(g);
+      const v=add(new T.Mesh(new T.CylinderGeometry(.62,.46,.86,72),M.smalto([.035,.05,.10],0)));v.position.copy(V(x,y,G+.43))})}
 }
 // Lo showroom al chiuso: pareti, soffitto, portali di luce e lastre esposte a parete
 function sala(){salaG=new T.Group();scene.add(salaG);const X0=-86,X1=12,Y0=-9.5,Y1=16.5,Z1=5.6,xm=(X0+X1)/2,ym=(Y0+Y1)/2,H=Z1-G,zm=(Z1+G)/2,add=o=>{o.frustumCulled=false;salaG.add(o);return o};
@@ -181,6 +193,27 @@ function sala(){salaG=new T.Group();scene.add(salaG);const X0=-86,X1=12,Y0=-9.5,
   const by=l=>l>0?Y1-.07:Y0+.07,cm=new T.InstancedMesh(new T.BoxGeometry(5.02,3.38,.06),M.smalto([.62,.40,.16],1,{inst:1}),cor.length);cor.forEach(([x,l],i)=>{O.position.copy(V(x,l>0?Y1-.03:Y0+.03,G+2.45));O.rotation.set(0,l>0?0:Math.PI,0);O.updateMatrix();cm.setMatrixAt(i,O.matrix)});add(cm);
   GAL.forEach((g,j)=>{if(!pos[j].length)return;const m=new T.InstancedMesh(new T.BoxGeometry(1.6,3.2,.03),lastra(g),pos[j].length);pos[j].forEach(([x,l,giro],i)=>{O.position.copy(V(x,by(l),G+2.45));O.rotation.set(0,l>0?0:Math.PI,giro?Math.PI:0);O.updateMatrix();m.setMatrixAt(i,O.matrix)});add(m)});
 }
+// Ambienti arredati: vasca, mobili, doccia, lavabi, rubinetteria (geometria e luce da arredi.py)
+const SALA=[V(-86,-9.5,G),V(12,16.5,5.6),V(-38,3.6,1.2)];{const[a,b]=SALA;SALA[0]=a.clone().min(b);SALA[1]=a.clone().max(b)}
+function arredi(){const t=atob(AR.b64),u=new Uint8Array(t.length);for(let i=0;i<u.length;i++)u[i]=t.charCodeAt(i);const bin=u.buffer;delete AR.b64;const env={},vm=n=>{if(!env[n]){env[n]=[M.finitura({box:SALA,sala:1})]}return env[n][0]};const TY={f:Float32Array,B:Uint8Array};
+  AR.gruppi={};const gr=n=>AR.gruppi[n]||(AR.gruppi[n]=salaG.add(new T.Group())&&salaG.children.at(-1));
+  for(const m of AR.m){const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(bin,m.p,m.n*3),3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bin,m.N,m.n*4),4,true));for(const k in m.a){const[o,s,y]=m.a[k];g.setAttribute(k,new T.BufferAttribute(new TY[y](bin,o,m.n*s),s,y!=='f'))}
+    g.setIndex(new T.BufferAttribute(m.i[2]===2?new Uint16Array(bin,m.i[0],m.i[1]):new Uint32Array(bin,m.i[0],m.i[1]),1));gr(m.g).add(new T.Mesh(g,m.k==='x'?M.trama({map:tiles[m.tex],fuori:1}):vm(m.g)))}
+  const rg=new T.BoxGeometry(1.6,3.2,.02);
+  AR.ambienti.forEach(([n,muro,pav,x,y,a],i)=>{const g=gr(n),q=new T.Group();q.position.copy(V(x,y,G));q.rotation.y=a;g.add(q);
+    const lastre=(w,h,nome,py)=>{const[,c,k]=GAL[gal(nome)],m=M.quinta({map:tiles[nome],luce:AR.luce,lm:[i/6,py/448,1/6,(py?192:256)/448],m:[w,h],k:k||.2,box:SALA});env[n].push(m);const o=new T.Mesh(new T.PlaneGeometry(w,h),m);q.add(o);return o};
+    lastre(3.2,3.2,muro,0).position.copy(V(0,1.2,1.66));const p=lastre(3.2,2.4,pav,256);p.rotation.x=-Math.PI/2;p.position.set(0,.06,0);
+    const rm=lastra(GAL[gal(RETRI[i])]),im=new T.InstancedMesh(rg,rm,2),O=new T.Object3D();for(const k of[0,1]){O.position.copy(V(k?.8:-.8,1.312,1.66));O.rotation.set(0,Math.PI,k?Math.PI:0);O.updateMatrix();im.setMatrixAt(k,O.matrix)}q.add(im);
+    if(n==='doccia'){const m=M.vetro({box:SALA});env[n].push(m);const w=new T.Mesh(new T.PlaneGeometry(1.08,2.86),m);w.position.copy(V(-1.347,.66,1.51));w.rotation.y=Math.PI/2;w.renderOrder=6;w.userData.vetro=1;q.add(w)}
+  });
+  salaG.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
+  // si disegnano solo gli ambienti vicini o inquadrati
+  AR.sfere=AR.ambienti.map(([n,,,x,y])=>[AR.gruppi[n],new T.Sphere(V(x,y,.6),2.9)]);
+  // ogni ambiente ha i suoi riflessi, fotografati davanti alla quinta una volta all'avvio
+  salaG.visible=true;house.visible=ombre.visible=mareM.visible=posa.visible=wire.visible=false;U.uInt.value=1;U.uMh.value=G;U.uSkyC.value=salaC;U.uExp.value=1.12;U.uOut.value=0;U.uRefOn.value=0;for(const n in env)for(const m of env[n])m.uniforms.uEnv.value=salaC;
+  const fatti=[];for(const[n,,,x,y,a]of AR.ambienti){const q=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),c=new T.CubeCamera(.05,400,q),d=.3,px=x+d*Math.sin(a),py=y-d*Math.cos(a);c.position.copy(V(px,py,.35));scene.add(c);AR.gruppi[n].visible=false;c.update(R,scene);AR.gruppi[n].visible=true;scene.remove(c);fatti.push([n,q.texture,c.position.clone()])}
+  for(const[n,t,c]of fatti)for(const m of env[n]){m.uniforms.uEnv.value=t;m.uniforms.uBc.value=c}
+  U.uInt.value=0;U.uMh.value=0;U.uSkyC.value=skyM;U.uOut.value=1;salaG.visible=false;house.visible=ombre.visible=mareM.visible=true}
 function costruisciPosa(){
   posa=new T.Group();posa.position.copy(CHIUSO?V(38+DX,-2+DY,-.45):V(38,-2,-.45));scene.add(posa);{const b=new T.Mesh(new T.BoxGeometry(3.3,.4,3.3),M.smalto([.04,.055,.11],0));b.position.y=-.41;posa.add(b)}
   const a=new T.Mesh(new T.BoxGeometry(3.7,.22,3.7),M.strato(0,tiles.massetto)),b=new T.Mesh(new T.BoxGeometry(3.62,.05,3.62),M.strato(1,tiles.massetto));posa.add(a,b);
@@ -247,7 +280,7 @@ $$('[data-vai]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();fe
 function tuffo(q){root.classList.add('buio');setTimeout(()=>{vai(q,true);pt=leggi();p=pt;testi();setTimeout(()=>root.classList.remove('buio'),120)},quiet?0:420)}
 function menu(o){root.classList.toggle('menu',o);$('#apri-menu').setAttribute('aria-expanded',o);$('#mappa').inert=!o&&matchMedia('(max-width:899px)').matches}
 $('#apri-menu').onclick=()=>menu(!root.classList.contains('menu'));
-let guida=false,gyy=0;const VEL=[.085,.045,.11,.075,.085,.08,.10,.055,.10];
+let guida=false,gyy=0;const VEL=[.085,CHIUSO?.022:.045,.11,.075,.085,.08,.10,.055,.10];
 function ferma(){if(!guida)return;guida=false;root.classList.remove('guidata');$$('[data-guida]').forEach(b=>{b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Visita guidata'})}
 $$('[data-guida]').forEach(b=>b.onclick=()=>{if(guida)return ferma();if(pt>8.9){tuffo(0)}guida=true;gyy=scrollY;root.classList.add('guidata');chiudi();$$('[data-guida]').forEach(q=>{q.setAttribute('aria-pressed','true');q.querySelector('span').textContent='Pausa'})});
 for(const e of['wheel','touchmove'])addEventListener(e,()=>{ferma()},{passive:true});addEventListener('keydown',e=>{if(/Arrow|Page|Home|End/.test(e.key))ferma()});
@@ -260,6 +293,7 @@ addEventListener('ld:pavimento',e=>{const b=$(`#campioni [data-p="${e.detail}"]`
 
 /* ---------- un fotogramma ---------- */
 const P=new T.Vector3(),L=new T.Vector3(),F=new T.Vector3(),S=new T.Vector3(),UP=new T.Vector3(0,1,0),t1=new T.Vector3(),t2=new T.Vector3(),O=new T.Object3D(),bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
+const fr=new T.Frustum(),t3m=new T.Matrix4();
 let last=0,lento=16,conta=0,tempo=0,px=0,py=0;
 function regola(raw){ // misura i fotogrammi solo in movimento; sotto i 25 al secondo prova ad alleggerire, e se non serve torna indietro
   if(window.__ferma||bloccata||raw>1500)return;if(++conta<=0)return;tempo+=raw;if(conta<45&&(tempo<1600||conta<5))return;lento=tempo/conta;tempo=conta=0;   // media vera della finestra
@@ -280,6 +314,7 @@ function disegna(p,time,dt){
   herm(KP,TP,p,P);herm(KL,TL,p,L);
   // sui telefoni si sta un passo più indietro dal logo e dalla casa vista da fuori
   {const st=cl((1.15-cam.aspect)/.6),k=st*(.62*ss(1.9,2.1,p)*(1-ss(2.62,2.86,p))+(CHIUSO?.42:.75)*ss(7.95,8.3,p));if(k>0)P.sub(L).multiplyScalar(1+k).add(L);
+   if(CHIUSO&&st>0&&p>.9&&p<1.7)P.sub(L).multiplyScalar(1+.14*st*ss(.92,1.02,p)*(1-ss(1.605,1.66,p))).add(L);
    if(st>0&&p<.5)P.sub(L).multiplyScalar(1+.13*st*(1-ss(.1,.5,p))).add(L);
    if(st>0&&p>6.8&&p<8)P.sub(L).multiplyScalar(1+.55*st*ss(6.86,7,p)*(1-ss(7.85,7.98,p))).add(L)}
   detK=mix(detK,det?1:0,1-Math.exp(-dt*3.2));if(det){t1.copy(det.c);t2.copy(det.v);disegna.c=(disegna.c||P.clone()).lerp(t1,detK<.05?1:.12);disegna.l=(disegna.l||L.clone()).lerp(t2,detK<.05?1:.12)}
@@ -290,7 +325,8 @@ function disegna(p,time,dt){
   // sul telefono la scena si alza per lasciare posto ai testi
   cam.fov=mix(fovK,fovK+(cam.aspect<.75?12:14),inn);cam.position.copy(P);cam.up.set(0,1,0);cam.lookAt(t1.copy(P).add(F));const lift=cam.aspect<.75?mix(.11,.24,ss(8.1,8.5,p)):.17*(1-ss(.08,.4,p)),side=cam.aspect>1.2?-(.10*ss(.08,.4,p)+.11*ss(8.1,8.5,p)+.06*ss(6.9,7.05,p)*(1-ss(7.9,8.1,p))):0;cam.setViewOffset(W,H,side*W*(det?.4:1),lift*H,W,H);cam.updateMatrixWorld();
   // attori
-  const bu=ss(2.38,2.86,p);U.uBuild.value=p>2.86?1:bu;const inSala=CHIUSO&&(p<1.96||p>TAGLIO);house.visible=p>2.4&&!inSala;
+  const bu=ss(2.38,2.86,p);U.uBuild.value=p>2.86?1:bu;const inSala=CHIUSO&&(p<1.96||p>TAGLIO);house.visible=p>2.4&&!inSala;if(CHIUSO)logo.rotation.y=p>1&&p<2?Math.PI/2:-Math.PI/2;   // l'insegna si legge anche tornando
+  if(CHIUSO&&inSala){fr.setFromProjectionMatrix(t3m.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));for(const[g,f]of AR.sfere)g.visible=fr.intersectsSphere(f)}
   if(CHIUSO){salaG.visible=inSala;mareM.visible=!inSala;U.uInt.value=inSala?1:0;U.uSkyC.value=inSala?salaC:skyM;U.uVelo.value=ss(5.86,5.945,p)*(1-ss(5.975,6.2,p));U.uPosa.value.set(posa.position.x,posa.position.z,p>TAGLIO&&p<8.4?1:0)}const wu=wire.material.uniforms;wu.uD.value=ss(CHIUSO?1.835:1.74,2.36,p);wu.uA.value=1-ss(2.86,2.98,p);wire.visible=p>(CHIUSO?1.835:1.7)&&p<2.99;
   U.uPaper.value=CHIUSO?ss(1.835,1.97,p)*(1-ss(3.09,3.22,p)):ss(1.93,2.12,p)*(1-ss(2.46,2.84,p));fuori.visible=true;for(const a of alberi)a.visible=!(p>3.2&&p<5.7);
   logo.userData.w.opacity=1-U.uPaper.value;{const l2=logo.userData.fine,v=!CHIUSO&&(p<1.8||p>7);l2.visible=v;l2.userData.om.forEach(m=>m.visible=v)}

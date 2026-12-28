@@ -56,3 +56,4 @@ html:not(.tre) .nel-salone{display:none}
 @media(min-width:900px){.n-cat{flex-wrap:wrap;overflow:visible}}
 @media(max-height:560px) and (orientation:landscape){.mini{margin-top:10px}#n-p{max-height:calc(100dvh - 12px)}.n-top{padding-block:6px}}
 .piatto .apertura .doppio{justify-content:flex-start}
+.lastra .doppio{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.lastra .doppio .mini{margin-top:0;padding:0 15px}

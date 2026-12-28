@@ -52,7 +52,7 @@ else R=amb(vP,reflect(V,N),pav?2.4:1.6);
 vec3 c=a*L+R*F*uGl*(1.-gr)+gw+vec3(1.,.72,.32)*ring*.9;gl_FragColor=fin(c,1.);}`})}
 
 // Finiture senza trama (muri, metalli, tessuti) e oggetti con trama
-export function finitura(p){const d={COL:1};if(!p.lm)d.VLI=1;return mat({defines:d,side:T.DoubleSide,uniforms:{uLm:{value:p.lm||null},uEnv:{value:null},uBa:{value:p.box[0]},uBb:{value:p.box[1]},uBc:{value:p.box[2]}},
+export function finitura(p){const d={COL:1};if(p.sala)d.SALA=1;if(!p.lm)d.VLI=1;return mat({defines:d,side:T.DoubleSide,uniforms:{uLm:{value:p.lm||null},uEnv:{value:null},uBa:{value:p.box[0]},uBb:{value:p.box[1]},uBc:{value:p.box[2]}},
 fragmentShader:COMMON+REFL+`
 varying vec3 vP,vN;varying vec2 vL;varying vec4 vC,vM,vLi;uniform sampler2D uLm;
 void main(){vec3 gw=vec3(0.);costruisci(vP,gw);if(uMirror>.5&&vP.y<uMh+.002)discard;
@@ -64,7 +64,19 @@ vec3 L=dec(texture2D(uLm,vL).rgb)*uLg;
 #endif
 vec3 V=normalize(vP-cameraPosition),N=normalize(vN);if(dot(N,V)>0.)N=-N;float nv=clamp(-dot(N,V),0.,1.);float r=vM.g;
 float g=(1.-r)*(1.-r);vec3 E=amb(vP,reflect(V,N),r*7.);vec3 c=mix(a*L+E*(.04+.7*pow(1.-nv,5.))*g,a*E*1.25,step(.5,vM.r));
-c+=a*L*pow(1.-nv,3.)*.25*step(.88,r);c=mix(c,a*vM.b*4.,step(.05,vM.b));gl_FragColor=fin(c+gw,1.);}`})}
+c+=a*L*pow(1.-nv,3.)*.25*step(.88,r);c=mix(c,a*vM.b*4.,step(.05,vM.b));
+#ifdef SALA
+c=carta(c);
+#endif
+gl_FragColor=fin(c+gw,1.);}`})}
+// Quinte e pedane degli ambienti in esposizione: due lastre 160×320 affiancate, luce calcolata, riflesso della sala
+export function quinta(p){return mat({uniforms:{uMap:{value:p.map},uLm:{value:p.luce},uR:{value:new T.Vector4(...p.lm)},uM:{value:new T.Vector2(...p.m)},uK:{value:p.k},uEnv:{value:null},uBa:{value:p.box[0]},uBb:{value:p.box[1]},uBc:{value:p.box[2]}},fragmentShader:COMMON+REFL+`
+varying vec3 vP,vN;varying vec2 vU;uniform sampler2D uMap,uLm;uniform vec4 uR;uniform vec2 uM;uniform float uK;
+void main(){if(uMirror>.5&&vP.y<uMh+.002)discard;vec2 q=vU*uM/vec2(1.6,3.2);vec2 dx=dFdx(q)*.7,dy=dFdy(q)*.7;float c=floor(q.x);vec2 f=vec2(q.x-c,q.y);float e=min(f.x,1.-f.x)*1.6;if(c>.5)f=vec2(1.-f.x,1.-f.y);
+vec3 a=pow(textureGrad(uMap,vec2(clamp(f.x,.002,.998),1.-f.y),dx,dy).rgb,vec3(1.12));a*=mix(.55,1.,smoothstep(.0007,.0022,e));
+vec2 z=(clamp(vU*uR.zw*vec2(1536.,448.),vec2(1.),uR.zw*vec2(1536.,448.)-1.))/vec2(1536.,448.);vec3 L=pow(textureLod(uLm,uR.xy+z,0.).rgb,vec3(2.2))*4.;L/=1.+.22*max(L.r,L.b);
+vec3 V=normalize(vP-cameraPosition),N=normalize(vN);float nv=clamp(-dot(N,V),0.,1.);float F=.04+.7*pow(1.-nv,5.);vec3 R=amb(vP,reflect(V,N),2.);gl_FragColor=fin(carta(a*L+R*F*min(1.,uK*5.)),1.);}`})}
+
 export function trama(p){return mat({defines:p.fuori?{VLI:1,FUORI:1}:{VLI:1},side:T.DoubleSide,uniforms:{uMap:{value:p.map}},fragmentShader:COMMON+`
 varying vec3 vP,vN;varying vec2 vU;varying vec4 vLi;uniform sampler2D uMap;
 void main(){vec3 gw=vec3(0.);
@@ -99,14 +111,22 @@ vH=.1;
 #endif
 vL=normal;vU=uv;vec4 w=m*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(m)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
 // Pavimentazione della corte: lastre 120×240, lucide, con le ombre e il riflesso di quello che ci sta sopra
-export function corte(map){return new T.ShaderMaterial({uniforms:Object.assign({uMap:{value:map}},U),vertexShader:PV(0),fragmentShader:COMMON+`varying vec3 vP,vN;uniform sampler2D uMap,uRef;uniform mat4 uRefM;uniform float uRefOn;uniform sampler2D uSala;uniform vec3 uPosa;
+// con g={map,xo,xe,yc,ra}: la strada della visita, una fascia di lastre scure bordata d'ottone che gira intorno allo showroom
+export function corte(map,g){return new T.ShaderMaterial({defines:g?{VIA:1}:{},uniforms:Object.assign({uMap:{value:map},uVia:{value:g?g.map:null},uG:{value:g?new T.Vector4(g.xo,g.xe,-g.yc,g.ra):new T.Vector4()}},U),vertexShader:PV(0),fragmentShader:COMMON+`varying vec3 vP,vN;uniform sampler2D uMap,uRef;uniform mat4 uRefM;uniform float uRefOn;uniform sampler2D uSala,uVia;uniform vec4 uG;uniform vec3 uPosa;
 void main(){if(uMirror>.5)discard;vec2 u=vP.zx/vec2(1.2,2.4),dx=dFdx(u),dy=dFdy(u);vec2 c=floor(u),f=u-c,q=min(f,1.-f)*vec2(1.2,2.4);if(h1(c+3.7)>.5)f=1.-f;float k=floor(h1(c+1.3)*3.99);f=clamp(f,.002,.998);
 vec3 a=pow(textureGrad(uMap,vec2((k+f.x)/4.,1.-f.y),dx*vec2(.175,.7),dy*vec2(.175,.7)).rgb,vec3(mix(1.25,1.12,uInt)))*(.94+.08*h1(c+9.))*mix(vec3(1.),vec3(.97,.945,.955),uInt);
 vec2 w=vec2(length(vec2(dx.x,dy.x))*1.2,length(vec2(dx.y,dy.y))*2.4);vec2 g=smoothstep(vec2(.0016)+w*.75,vec2(.0016)-w*.25,q)*clamp(.0032/max(w,1e-5),0.,1.);float gr=max(g.x,g.y);
+float ot=0.;
+#ifdef VIA
+if(uInt>.5){vec2 k=vP.xz-vec2(clamp(vP.x,uG.x,uG.y),uG.z);float l=length(k),e=l-uG.w,b=abs(e),lu=vP.x>uG.y||vP.x<uG.x?atan(vP.x>uG.y?vP.x-uG.y:uG.x-vP.x,k.y)*uG.w*.955:vP.x-uG.x+floor(step(0.,k.y))*1.3;
+vec2 r=vec2((e+.6)/1.2,lu/2.4),rx=dFdx(vP.xz)/2.4,ry=dFdy(vP.xz)/2.4;float w1=max(length(rx),length(ry))*2.4;vec2 h=fract(r);float c1=floor(r.y);if(h1(vec2(c1,3.))>.5)h=1.-h;
+vec3 d=pow(textureGrad(uVia,clamp(h,.002,.998),vec2(length(rx)*1.4,0.),vec2(0.,length(ry)*.8)).rgb,vec3(1.1));float fu=min(fract(r.y),1.-fract(r.y))*2.4;d*=mix(1.,.6,smoothstep(.0016+w1,.0016,fu)*clamp(.004/max(w1,1e-5),0.,1.));
+float in1=smoothstep(.6+w1*.5,.6-w1*.5,b);a=mix(a,d,in1);gr*=1.-in1;ot=smoothstep(.024+w1*.5,.024-w1*.5,abs(b-.612))*min(1.,.048/max(w1,.001));}
+#endif
 vec3 V=normalize(vP-cameraPosition);float nv=clamp(-V.y,0.,1.),F=min(.05+.75*pow(1.-nv,5.),.62);
 vec3 L=SOLE*.50+OMBRA*.72;if(uInt>.5){vec2 t=clamp(vec2((vP.x+86.)/98.,(-vP.z+9.5)/26.),.001,.999);L=pow(textureLod(uSala,vec2(t.x,t.y*544./1104.),0.).rgb,vec3(2.2))*4.;vec2 z=max(abs(vP.xz-uPosa.xy)-1.75,0.);L*=1.-.55*uPosa.z*exp(-length(z)*1.7);}else{vec2 e=max(vec2(-8.1,-9.5)-vP.xz,vP.xz-vec2(30.,1.5));float d=length(max(e,0.))+min(max(e.x,e.y),0.);L*=1.-.5*exp(-max(d,0.)*1.1)*smoothstep(0.,1.,mix(-9.,33.,uBuild)-vP.x);}
 vec3 R=textureLod(uSkyC,reflect(V,vec3(0.,1.,0.)),2.5).rgb;if(uRefOn>.5&&uMh<-.5){vec4 s=uRefM*vec4(vP,1.);vec2 t=s.xy/s.w;R=textureLod(uRef,t,.7).rgb*.6+textureLod(uRef,t,2.6).rgb*.4;}
-vec3 col=a*(1.-gr*.55)*L*(1.-F*.6)+R*F*(1.-gr*.6);col=carta(col);col=mix(col,vec3(.50,.40,.24),gr*uPaper*.55);gl_FragColor=fin(col,1.);}`})}
+vec3 col=a*(1.-gr*.55)*L*(1.-F*.6)+R*F*(1.-gr*.6);col=mix(col,vec3(.62,.42,.17)*(L*.55+R*.7),ot);col=carta(col);col=mix(col,vec3(.50,.40,.24),gr*uPaper*.55);gl_FragColor=fin(col,1.);}`})}
 // Pareti e soffitto dello showroom al chiuso, con la luce calcolata in Blender (sala.webp)
 export function parete(k,map){return new T.ShaderMaterial({side:T.DoubleSide,defines:map?{LASTRE:1}:{},uniforms:Object.assign({uK:{value:k},uMap:{value:map||null}},U),vertexShader:PV(0),fragmentShader:COMMON+`varying vec3 vP,vN;uniform sampler2D uSala,uMap;uniform float uK;
 void main(){float x=(vP.x+86.)/98.,y=(-vP.z+9.5)/26.,z=(vP.y+1.05)/6.65;vec4 r;vec2 t;

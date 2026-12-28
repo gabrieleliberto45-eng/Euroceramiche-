@@ -25,3 +25,8 @@ Usano gli stessi file di `site/a/`. `sala.webp` è la luce dello showroom, calco
 
 ## Risoluzione
 A schermo fermo si disegna sempre a piena risoluzione (tutti i punti del display, fino a 3840×2160; sui monitor a densità 1 al doppio). Solo se il dispositivo scende sotto i 25 fotogrammi al secondo si alleggerisce durante il movimento, e da fermi torna piena. Vedi `piena()` e `regola()` in `a/percorso.js`; prova: `node provaqualita.js telefono`.
+
+## Il giro dello showroom (versione al chiuso)
+La camera segue una strada ad anello: andata, curva, ritorno e volo sopra l'isola centrale verso la casa. Le esposizioni stanno sempre a destra e lo sguardo resta fermo rispetto al passo. Le misure sono in `sorgenti/giro.py` e in `GIRO`/`strada()`/`passeggiata()` di `percorso.js`: vanno cambiate insieme. `node verifica_giro.js` controlla velocità, rotazione e distanze.
+
+Sei coppie di lastre si alternano a sei ambienti arredati (vasca, mobile cannettato, doccia, mobile in noce, lavabi a colonna, rubinetteria), modellati sulle foto del negozio: sono rappresentazioni, non scansioni dei prodotti. Ordine dei comandi: `giro.py` → `arredi.py` → `bakesala.py F C N S E W` e `bakesala.py vasca cannettato doccia noce lavabi rubinetti` → `atlante.py` (crea `sala.webp`) → `esporta_arredi.py` (crea `arredi.json` e `arredi.webp`).

@@ -1,7 +1,7 @@
-# Showroom al chiuso: luce calcolata su pavimento, soffitto e pareti. Uso: python3 bakesala.py F C N S E W  -> out/sala_*.npy
+# Showroom al chiuso: luce calcolata su pavimento, soffitto, pareti (F C N S E W) e sugli arredi (A). Uso: python3 bakesala.py F C N S E W A  -> out/sala_*.npy, out/ar_*.npy
 import bpy,sys,os,math,time,numpy as np
 O='/tmp/claude-0/s/937815556084/scratchpad/ld/out/'
-bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=int(os.environ.get('SPP','96'));S.cycles.use_denoising=False;S.cycles.max_bounces=6;S.cycles.diffuse_bounces=5
+bpy.ops.wm.open_mainfile(filepath=O+'arredi.blend');S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=int(os.environ.get('SPP','96'));S.cycles.use_denoising=False;S.cycles.max_bounces=6;S.cycles.diffuse_bounces=5
 X0,X1,Y0,Y1,Z0,Z1=-86,12,-9.5,16.5,-1.05,5.6
 def mat(n,c,e=0):
     m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial')
@@ -27,13 +27,29 @@ for k in range(-4,10):
     for y in(Y0+.02,Y1-.02):box((x,y,(Z0+Z1)/2),(.16,.04,Z1-Z0),lu)
 g=mat('g',(.6,.56,.5));w,h=1.6,3.2
 import json
-for x,y,a in json.load(open(O+'sala_lastre.json')):box((x,y,Z0+.05+h/2),(w,.03,h),g,a)
+for _,x,y,a in json.load(open(O+'giro.json'))['lastre']:box((x,y,Z0+.05+h/2),(w,.03,h),g,a)
 n=mat('n',(.04,.055,.11));box((-62,3.6,Z0+.408),(.68,5.7,.816),n);k=.034
 for u,v,a,b in[(-70,0,14,64),(-52,-26,30,12),(-22,0,16,64),(-6,28,26,10),(-6,-28,26,10),(10,0,12,50)]:box((-62,3.6-u*k,Z0+57.5*k+v*k+.1),(.3,a*k,b*k),n)
 for v in(-1,1):
     for q in(-1,1):box((-62,3.6-(47+v*15+q*0)*k,Z0+57.5*k+q*13*k),(.3,17*k,17*k),n)
 S.world=bpy.data.worlds.new('w');bk=S.render.bake;bk.margin=2;bk.use_pass_direct=True;bk.use_pass_indirect=True;bk.use_pass_color=False
+def sel(o):bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
+def arredi(quali):
+    for o in [o for o in bpy.data.objects if o.name.startswith('ar_') and o.name.split('_')[1] in quali]:
+        t=time.time();sel(o);me=o.data
+        for n in [a.name for a in me.color_attributes]:me.color_attributes.remove(me.color_attributes[n])
+        me.color_attributes.active_color=me.color_attributes.new('luce','FLOAT_COLOR','CORNER');bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},target='VERTEX_COLORS')
+        a=np.zeros(len(me.loops)*4,'f');me.color_attributes['luce'].data.foreach_get('color',a);np.save(O+o.name+'.npy',a.reshape(-1,4)[:,:3]);print(o.name,a.mean(),round(time.time()-t),flush=True)
+    for q in quali:
+        for k,W,H in(('W',256,256),('P',256,192)):
+            o=bpy.data.objects[k+'_'+q];sel(o);im=bpy.data.images.new(k+q,W,H,float_buffer=True);im.colorspace_settings.name='Non-Color';nt=o.data.materials[0].node_tree
+            u=nt.nodes.new('ShaderNodeUVMap');u.uv_map='UVMap'
+            for x in list(nt.nodes):
+                if x.type=='TEX_IMAGE':nt.links.new(u.outputs[0],x.inputs[0])
+            n=nt.nodes.new('ShaderNodeTexImage');n.image=im;nt.nodes.active=n;o.data.uv_layers.active=o.data.uv_layers['LM'];bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},uv_layer='LM')
+            a=np.zeros(W*H*4,'f');im.pixels.foreach_get(a);np.save(O+f'am_{k}_{q}.npy',a.reshape(H,W,4)[:,:,:3]);print(k,q,a.mean(),flush=True)
 for z in sys.argv[1:]:
+    if len(z)>1:arredi([z]);continue
     t=time.time();_,_,W,H=Q[z];o=ob[z];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     im=bpy.data.images.new(z,W,H,float_buffer=True);im.colorspace_settings.name='Non-Color';nt=o.data.materials[0].node_tree;q=nt.nodes.new('ShaderNodeTexImage');q.image=im;nt.nodes.active=q
     bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});a=np.zeros(W*H*4,'f');im.pixels.foreach_get(a);a=a.reshape(H,W,4)[:,:,:3];np.save(O+'sala_'+z+'.npy',a);print(z,a.mean((0,1)),round(time.time()-t),flush=True)
