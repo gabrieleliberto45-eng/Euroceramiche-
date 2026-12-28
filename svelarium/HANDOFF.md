@@ -75,12 +75,13 @@ e va comunicato all'utente in una riga nel riepilogo.
   25/12: saltata (coda piena), 0 crediti; pubblicati i post del 24/12 (YouTube salto sulla Luna, TikTok anni su Marte).
   26/12: saltata (coda piena), 0 crediti; pubblicati i post del 25/12 (Webb su YouTube e TikTok).
   27/12: saltata (coda piena), 0 crediti; pubblicati i post del 26/12 (YouTube Giove, TikTok salto sulla Luna).
+  28/12: saltata (coda piena), 0 crediti; pubblicati i post del 27/12 (YouTube spazio senza tuta, TikTok buco nero). Saldo 518,35 (letto il 27/12 sera, dopo The Elevator).
   Analisi settimanale 27/12 (Metricool; Webb 25/12 e Giove 26/12 non ancora nei dati YouTube): iscritti 261 (250 il 21/12).
   YouTube, 8 Short dal 16 al 24/12: media ~1.390 views (1.004-1.832), 7-15 s visti; e' la base "vecchia grafica" per il confronto.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
   TikTok, 10 video dal 17 al 26/12: media ~290 views (127-558), molto sotto i due picchi "a PIEDI fino alla Luna" 3.711 e
   "Quanto PESERESTI su Giove" 3.447. Indizio (pochi dati): vanno meglio le domande personali con un numero.
-- **Canale nuovo in inglese (storie horror A/B)**: vedi `storie/STORIE.md`. La routine giornaliera di Svelarium NON se ne occupa. Saldo Higgsfield 578,35 al 27/12.
+- **Canale nuovo in inglese (storie horror A/B)**: vedi `storie/STORIE.md`. La routine giornaliera di Svelarium NON se ne occupa. Saldo Higgsfield 518,35 al 27/12 sera.
 - **2 test animati (cartone 3D), in piu' rispetto allo Short del giorno**: `a02` "E se i pianeti fossero persone" YouTube 29/12 19:30, TikTok 20:30;
   `a01` "E se il Sole sparisse adesso" (alieno mascotte) YouTube 2/1 19:30, TikTok 20:30. DA FARE dal 5/1: confrontare views, durata media
   e commenti con gli Short del mese (tenere conto dell'orario diverso); se vanno meglio, farne una serie. Costo ~35 crediti l'uno.
