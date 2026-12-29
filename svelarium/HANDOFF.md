@@ -76,6 +76,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   26/12: saltata (coda piena), 0 crediti; pubblicati i post del 25/12 (Webb su YouTube e TikTok).
   27/12: saltata (coda piena), 0 crediti; pubblicati i post del 26/12 (YouTube Giove, TikTok salto sulla Luna).
   28/12: saltata (coda piena), 0 crediti; pubblicati i post del 27/12 (YouTube spazio senza tuta, TikTok buco nero). Saldo 518,35 (letto il 27/12 sera, dopo The Elevator).
+  29/12: saltata (coda piena), 0 crediti; pubblicati i post del 28/12 (Terre dentro Giove su YouTube e TikTok). Stasera primo test animato a02.
   Analisi settimanale 27/12 (Metricool; Webb 25/12 e Giove 26/12 non ancora nei dati YouTube): iscritti 261 (250 il 21/12).
   YouTube, 8 Short dal 16 al 24/12: media ~1.390 views (1.004-1.832), 7-15 s visti; e' la base "vecchia grafica" per il confronto.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
