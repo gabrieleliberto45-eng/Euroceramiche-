@@ -33,6 +33,14 @@ riconoscibili, prima persona all'inizio, un'inquadratura ogni 1,5-3 s, oggetti d
 - Clip: c01 31951d88, c02 6dbcf80c, c05 d82efea4, c06 87fdae5d, c07 f09308f6, c08 485daadf, c09 c4d653dd, c12 2e1fd21a, c14 9c7e78a8 (c16 = c14 al contrario), c15 baf722e3.
 - Durata 61,4 s, -13,7 LUFS. Scelta: A = le mostri l'ultima foto, B = premi il pulsante rosso. Consegnata all'utente, che la pubblica a mano. Saldo Higgsfield dopo: 518,35.
 
+## "The Elevator", Parte 2 (29/12, chiesta dall'utente)
+Segue la scelta A (le mostri l'ultima foto): i voti non erano noti, nel video NON si dice che ha vinto A. `storie/el2.py`, tempi in `storie/el2_words.json`.
+Trama: chi teneva la macchina? L'ultima foto e' scattata dall'alto, ORA. Botola aperta. Il vecchio non e' medico: ha costruito l'ascensore per tenerci chiuso qualcosa. Schermo: 5, ma sono in 3:
+conta chi e' DENTRO. L'uomo in grigio e' vivo e chiede la macchina. Dietro di lui un lampo. A = gli dai la macchina, B = chiudi la botola. (Parte 3: spiegare chi e' il quinto e perche' "tu" sorridi nelle foto.)
+- Voce ce8b0185. Immagini i01-i13: 1fd006fc, eadecb6b, 3f4f777b, b64c152f, 0ee9b223, d2e31575, 04452460, 33c43cd5, 9a3c045c, 1a51a3e7, bed0ba8e, 13cfdc30, 6b5e2625.
+- Clip: c02 ba93e651, c03 a6bbb25c, c05 4396fdbf, c06 7979b843, c07 2f3d23ab, c08 edad45a8, c09 1daf0b24, c11 11eec824, c12 48eb44da, c13 db3190c9.
+- 71,3 s, circa -13,4 LUFS, circa 58 crediti. Saldo Higgsfield dopo: 454,45. Consegnata all'utente, che la pubblica a mano.
+
 ## Regole per i primi 3 secondi (29/12, dalla skill gia' installata `social-media-skills:hook-writer`)
 - Scrivere 5-10 aperture con meccanismi diversi (posta in gioco, regola strana, numero preciso, errore, identita'), poi tenere la migliore.
 - La prima frase deve gia' contenere la cosa impossibile, non l'ambientazione. Esempio per The Elevator: meglio

@@ -109,6 +109,8 @@ def render(n):
         for s, z, y, c in ((TITLE[0], 150, 1330, (255, 74, 60)), (TITLE[1], 96, 1500, (255, 255, 255))): q = txt(s, BLK, z, c); paste(f, q, (W - q.shape[1]) / 2, y, al)
     for a, b in DARK:
         if a <= t * SP < b: f[:] = (f * .03).astype(np.uint8)
+    for a in globals().get('FLASH', ()):  # lampo della macchina fotografica
+        if 0 <= t * SP - a < .45: k = (1 - (t * SP - a) / .45) ** 2; f = (f * (1 - k) + 255 * k).astype(np.uint8)
     panel(f, t); subs(f, t); return f
 if "--frames" in sys.argv:
     ts = [SH[i][0] + .55 * ((SH[i + 1][0] if i + 1 < len(SH) else END) - SH[i][0]) for i in range(len(SH))] + [.3, END - .5]
