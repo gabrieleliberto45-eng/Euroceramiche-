@@ -32,3 +32,11 @@ riconoscibili, prima persona all'inizio, un'inquadratura ogni 1,5-3 s, oggetti d
 - Immagini i02-i15: 72b7eddc, c580ea5b, d3675eb1, 82362d82, 42954c76, f5dd49f3, 8e33024e, 9a9f1cb6, e04ba1d7, e5de39c6, 8f8f744f, d845ed5a, 959419c3, 3413091c.
 - Clip: c01 31951d88, c02 6dbcf80c, c05 d82efea4, c06 87fdae5d, c07 f09308f6, c08 485daadf, c09 c4d653dd, c12 2e1fd21a, c14 9c7e78a8 (c16 = c14 al contrario), c15 baf722e3.
 - Durata 61,4 s, -13,7 LUFS. Scelta: A = le mostri l'ultima foto, B = premi il pulsante rosso. Consegnata all'utente, che la pubblica a mano. Saldo Higgsfield dopo: 518,35.
+
+## Regole per i primi 3 secondi (29/12, dalla skill gia' installata `social-media-skills:hook-writer`)
+- Scrivere 5-10 aperture con meccanismi diversi (posta in gioco, regola strana, numero preciso, errore, identita'), poi tenere la migliore.
+- La prima frase deve gia' contenere la cosa impossibile, non l'ambientazione. Esempio per The Elevator: meglio
+  "This elevator doesn't count floors. It counts survivors." che "You wake up in an elevator, with three strangers".
+- Deve funzionare anche senza audio: prima immagine = l'oggetto strano (es. il numero rosso), con testo a schermo.
+- La storia deve mantenere quello che l'apertura promette. Gli stessi criteri valgono per Svelarium.
+- Skill `atharvamhaske/viral-hook-launch` valutata e scartata: fa video di lancio di 7 s in orizzontale da un sito web, non storie.
