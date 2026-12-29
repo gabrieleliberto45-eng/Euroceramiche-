@@ -41,8 +41,8 @@ VIDEOS = [
   S("Te lo aspettavi? Sì o no?", "c:d1229", ("SÌ o NO?", "nei commenti"))]),
  # F: Artemis II, aprile 2026, 4 astronauti, 406.771 km, record precedente Apollo 13 (1970), rientro 10/4, quasi 10 giorni (NASA/PBS)
  dict(id="d1230", song="output012.mp3", shots=[
-  S("Nel {duemilaventisei|2026} quattro persone sono andate più lontano di chiunque altro.", "art002e021007", ("4 PERSONE", "più lontane di tutti"), fx=.5, z=(1.0, 1.2)),
-  S("Più di {quattrocentoseimila|406.000} chilometri dalla Terra.", "art002e015231", ("406000", "km dalla Terra"), count=(0, 406000, "#"), fx=.5, z=(1.35, 1.1)),
+  S("Nessun essere umano è mai andato così lontano.", "art002e021007", ("NESSUNO", "mai così LONTANO"), fx=.5, z=(1.0, 1.2)),
+  S("Nel {duemilaventisei|2026}, in quattro, sono arrivati a più di {quattrocentoseimila|406.000} chilometri dalla Terra.", "art002e015231", ("406000", "km dalla Terra"), count=(0, 406000, "#"), fx=.5, z=(1.35, 1.1)),
   S("Hanno battuto il record dell'Apollo {tredici|13}, che resisteva dal {millenovecentosettanta|1970}.", "c:d1230", ("RECORD", "dopo 56 anni")),
   S("Dietro la Luna sono rimasti soli: nessun contatto con la Terra.", "art002e021169", ("SILENZIO", "dietro la Luna"), fx=.75, z=(1.0, 1.25)),
   S("E questa foto è vera: laggiù ci siamo tutti noi.", "art002e021007", ("FOTO VERA", "quella è la Terra"), fx=.47, fy=.25, z=(1.9, 1.5)),
@@ -58,8 +58,8 @@ VIDEOS = [
   S("Tu da dove brindi stasera? Scrivi la tua città.", "iss040e090718", ("E TU?", "scrivi la tua città"), fx=.3)]),
  # F: Piazzi, padre teatino, Osservatorio di Palermo 1/1/1801; pianeta nano 2006; sali di Occator (Dawn)
  dict(id="d0101", song="output012.mp3", shots=[
-  S("Il primo gennaio {milleottocentouno|1801}, a Palermo, un prete scopre un pianeta.", "c:d0101", ("PALERMO", "1 gennaio 1801")),
-  S("Si chiamava Giuseppe Piazzi, e lo battezzò Cerere.", "PIA21906", ("CERERE", "scoperto in Italia"), **GL),
+  S("Un prete, a Palermo, ha scoperto un pianeta.", "c:d0101", ("UN PRETE", "scopre un PIANETA")),
+  S("Era il primo gennaio {milleottocentouno|1801}. Giuseppe Piazzi lo battezzò Cerere.", "PIA21906", ("CERERE", "1 gennaio 1801"), **GL),
   S("Per decenni finì nei libri, accanto a Marte e Giove.", ["PIA00407", "PIA04866"], ("PIANETA", "per decenni"), **GL),
   S("Poi lo declassarono: asteroide, e dal {duemilasei|2006} pianeta nano, come Plutone.", "PIA19952", ("DECLASSATO", "come Plutone"), col=(255, 80, 70), **GL),
   S("Ma guarda queste luci, in fondo al cratere.", "PIA19889", ("COSA SONO?", "queste luci"), z=(1.0, 1.7), fx=.47),
@@ -110,7 +110,8 @@ VIDEOS = [
   S("La cometa tornerà nel {duemilasessantuno|2061}. Tu quanti anni avrai?", "c:d0106", ("2061", "quanti anni avrai?"), count=(2027, 2061, "#x"))]),
  # F: Galileo, Padova, 7/1/1610: tre "stelle", il 13/1 la quarta; satelliti visibili col binocolo (NASA)
  dict(id="d0107", song="output008.mp3", shots=[
-  S("Il {sette gennaio|7 gennaio} {milleseicentodieci|1610}, a Padova, un uomo punta il cannocchiale su Giove.", "c:d0107", ("PADOVA", "7 gennaio 1610")),
+  S("Quattro puntini hanno tolto la Terra dal centro dell'Universo.", "a:d0107b", ("4 PUNTINI", "che cambiano TUTTO"), z=(1.0, 1.25), fx=.6, fy=.49),
+  S("È il {sette gennaio|7 gennaio} {milleseicentodieci|1610}. A Padova, un uomo punta il cannocchiale su Giove.", "c:d0107", ("PADOVA", "7 gennaio 1610")),
   S("Accanto vede tre stelline. Qualche notte dopo, sono quattro.", "a:d0107b", ("3… 4", "strane stelline"), z=(2.6, 3.4), fx=.44, fy=.49),
   S("Ma si spostano insieme a Giove. Non sono stelle.", "PIA04866", ("NON SONO", "stelle"), **GL),
   S("Sono le sue lune: Io, Europa, Ganimede, Callisto.", ["PIA00600"] + ["PIA01299"] * 4, ("4 LUNE", "di GIOVE"), per={1: dict(crop=(.018, .15, .222, .83), fit=.9), 2: dict(crop=(.233, .2, .42, .78), fit=.8), 3: dict(crop=(.437, .06, .705, .94), fit=1.0), 4: dict(crop=(.711, .1, .98, .9), fit=.95)}),

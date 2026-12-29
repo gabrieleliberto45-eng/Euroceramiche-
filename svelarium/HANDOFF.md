@@ -25,6 +25,8 @@ I dettagli tecnici (comandi, build.py, fonti immagini, formati Enigma/Top 5) son
 - **25-30 secondi** (dal 21/12, ~65-80 parole, 8-10 frasi brevi; prima erano 30-40 s ma la visione media era 9-21 s),
   voce ElevenLabs "Julian" su Higgsfield, **loop** senza saluto finale (l'ultima frase si ricollega alla prima,
   l'ultima scena riusa la prima immagine e il primo titolo).
+- **REGOLA GANCI (29/12):** scrivere 5-10 aperture con meccanismi diversi (skill `social-media-skills:hook-writer`) e tenere la migliore. La prima frase contiene
+  la cosa impossibile o personale, MAI una data, un luogo o l'ambientazione (vanno nella seconda). La prima immagine mostra quello che si dice.
 - **Gancio fortissimo** nella prima frase, **titolo grande già nel primo fotogramma**.
 - Funzionano: numeri enormi paragonati a cose italiane familiari ("600 km, da Milano a Napoli"), spazio, Top 5,
   miti smentiti, Roma/Colosseo, misteri. Titoli veri, una o due parole in MAIUSCOLO, un'emoji, con " #shorts" su YouTube.
@@ -77,12 +79,15 @@ e va comunicato all'utente in una riga nel riepilogo.
   27/12: saltata (coda piena), 0 crediti; pubblicati i post del 26/12 (YouTube Giove, TikTok salto sulla Luna).
   28/12: saltata (coda piena), 0 crediti; pubblicati i post del 27/12 (YouTube spazio senza tuta, TikTok buco nero). Saldo 518,35 (letto il 27/12 sera, dopo The Elevator).
   29/12: saltata (coda piena), 0 crediti; pubblicati i post del 28/12 (Terre dentro Giove su YouTube e TikTok). Stasera primo test animato a02.
+  29/12 sera (utente: "usalo anche per i video svelarium se li migliora"): controllati gli inizi dei video in coda dal 30/12 al 24/1. Rifatti i 3 che partivano
+  da una data o da un luogo: 30/12 Artemis ("Nessun essere umano è mai andato così lontano"), 1/1 Cerere ("Un prete, a Palermo, ha scoperto un pianeta"),
+  7/1 Galileo ("Quattro puntini hanno tolto la Terra dal centro dell'Universo"). Sostituiti su YouTube e TikTok, stessi orari e uuid. Gli altri erano già forti.
   Analisi settimanale 27/12 (Metricool; Webb 25/12 e Giove 26/12 non ancora nei dati YouTube): iscritti 261 (250 il 21/12).
   YouTube, 8 Short dal 16 al 24/12: media ~1.390 views (1.004-1.832), 7-15 s visti; e' la base "vecchia grafica" per il confronto.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
   TikTok, 10 video dal 17 al 26/12: media ~290 views (127-558), molto sotto i due picchi "a PIEDI fino alla Luna" 3.711 e
   "Quanto PESERESTI su Giove" 3.447. Indizio (pochi dati): vanno meglio le domande personali con un numero.
-- **Canale nuovo in inglese (storie horror A/B)**: vedi `storie/STORIE.md`. La routine giornaliera di Svelarium NON se ne occupa. Saldo Higgsfield 518,35 al 27/12 sera.
+- **Canale nuovo in inglese (storie horror A/B)**: vedi `storie/STORIE.md`. La routine giornaliera di Svelarium NON se ne occupa. Saldo Higgsfield 512,30 al 29/12 sera.
 - **2 test animati (cartone 3D), in piu' rispetto allo Short del giorno**: `a02` "E se i pianeti fossero persone" YouTube 29/12 19:30, TikTok 20:30;
   `a01` "E se il Sole sparisse adesso" (alieno mascotte) YouTube 2/1 19:30, TikTok 20:30. DA FARE dal 5/1: confrontare views, durata media
   e commenti con gli Short del mese (tenere conto dell'orario diverso); se vanno meglio, farne una serie. Costo ~35 crediti l'uno.
