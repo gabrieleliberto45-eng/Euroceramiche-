@@ -808,7 +808,7 @@ sistemaListino(LBASE);
 let P = nuovoProgetto(), sel = null, aperto = false;
 
 function loadLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }
-function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(LBASE)); localStorage.setItem("serralab.listinoAgg", Date.now()); }
+function saveListino(){ localStorage.setItem(LS_LIST, JSON.stringify(LBASE)); localStorage.setItem("serralab.listinoAgg", Date.now()); window.SLX?.toccato("listino"); }
 function uid(){ return Math.random().toString(36).slice(2,9); }
 
 function nuovoProgetto(numero){
@@ -1370,7 +1370,15 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function isDark(hex){ const n=parseInt(hex.slice(1),16); return ((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114) < 120; }
 function shade(hex,p){ const n=parseInt(hex.slice(1),16); const f=v=>Math.max(0,Math.min(255,Math.round(v+(p>0?255-v:v)*p))); return "#"+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join(""); }
 const $=s=>document.querySelector(s);
-function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+// Tutto ciò che dipende da dove gira il programma passa da qui. window.SLX esiste solo nella versione pubblicata su Claude (claude/cloud.js).
+function salvaFile(name, dati, type){ if(window.SLX) return SLX.salva(name, dati, type);
+  const a = document.createElement("a"), url = typeof dati==="string" && dati.startsWith("data:") ? dati : URL.createObjectURL(dati instanceof Blob ? dati : new Blob([dati], { type }));
+  a.href = url; a.download = name; a.click(); if(url!==dati) setTimeout(() => URL.revokeObjectURL(url), 2000); }
+const download = salvaFile;
+function stampaVista(v){ v.classList.add("printing"); window.SLX ? SLX.stampa(v) : window.print(); v.classList.remove("printing"); }
+const conferma = async t => window.SLX ? SLX.conferma(t) : confirm(t);
+const domanda = async (t, v="") => window.SLX ? SLX.domanda(t, v) : prompt(t, v);
+const avviso = t => { window.SLX ? SLX.avviso(t) : alert(t); };
 
 /* =========================================================================
    RENDER — EDITOR
@@ -1462,7 +1470,7 @@ $("#props").addEventListener("click", e=>{
 });
 $("#btn-add").onclick=()=>{ const it=nuovaPosizione(); sel=it.id; renderAll(); };
 $("#btn-dup").onclick=()=>{ const c=cur(); if(!c) return; const it=Object.assign(clone(c),{id:uid(),pos:"P"+String(prossimaPos()).padStart(2,"0")}); P.items.push(it); sel=it.id; renderAll(); };
-$("#btn-del").onclick=()=>{ const c=cur(); if(!c||!confirm(`Eliminare la posizione ${c.pos}?`)) return; P.items=P.items.filter(i=>i!==c); sel=P.items[0]?.id; renderAll(); };
+$("#btn-del").onclick=async ()=>{ const c=cur(); if(!c||!await conferma(`Eliminare la posizione ${c.pos}?`)) return; P.items=P.items.filter(i=>i!==c); sel=P.items[0]?.id; renderAll(); };
 
 /* =========================================================================
    COMMESSA
@@ -1667,7 +1675,7 @@ $("#listino-para").addEventListener("input", e => { const path = e.target.datase
 $("#listino-latt").addEventListener("input", e => { const path = e.target.dataset.lt; if(!path) return; const ks = path.split("."); let o = LT(); ks.slice(0,-1).forEach(k => o = o[k]); o[ks.at(-1)] = path==="fornitore" ? e.target.value : +e.target.value; saveListino(); });
 $("#listino-latt").addEventListener("click", e => { const b = e.target.closest("[data-ltdel]"); if(!b) return; LT().modelli.splice(+b.dataset.ltdel, 1); saveListino(); renderListino(); });
 $("#sistemi").addEventListener("input", e=>{ const [i,k]=e.target.dataset.s.split("."); listino.sistemi[i][k] = k==="nome" ? e.target.value : +e.target.value; saveListino(); });
-$("#btn-reset-listino").onclick=()=>{ if(!confirm("Riportare prezzi e sistemi ai valori predefiniti?\n\nI prezzi che avete inserito vanno persi. Restano i sistemi, i vetri e i colori aggiunti da voi e il magazzino avanzi.")) return; impostaListino({ prezzi:clone(DEFAULT_LISTINO), sistemi:clone(DEFAULT_SISTEMI).concat(LBASE.sistemi.filter(s=>s.pers)), costi:clone(DEFAULT_COSTI), vetriPers:LBASE.vetriPers, coloriPers:LBASE.coloriPers, avanzi:LBASE.avanzi }); saveListino(); renderListino(); };
+$("#btn-reset-listino").onclick=async ()=>{ if(!await conferma("Riportare prezzi e sistemi ai valori predefiniti?\n\nI prezzi che avete inserito vanno persi. Restano i sistemi, i vetri e i colori aggiunti da voi e il magazzino avanzi.")) return; impostaListino({ prezzi:clone(DEFAULT_LISTINO), sistemi:clone(DEFAULT_SISTEMI).concat(LBASE.sistemi.filter(s=>s.pers)), costi:clone(DEFAULT_COSTI), vetriPers:LBASE.vetriPers, coloriPers:LBASE.coloriPers, avanzi:LBASE.avanzi }); saveListino(); renderListino(); };
 
 /* =========================================================================
    RENDER REALISTICO
@@ -1873,7 +1881,7 @@ function exportPNG(svgStr, name){
   img.onload = () => {
     const c = document.createElement("canvas"); c.width=W; c.height=Hp;
     const x = c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,Hp); x.drawImage(img,0,0,W,Hp);
-    c.toBlob(b=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }, "image/png");
+    c.toBlob(b => salvaFile(name, b), "image/png");
   };
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr.replace("<svg ", `<svg width="${W}" height="${Hp}" `));
 }
@@ -1884,7 +1892,8 @@ function exportPNG(svgStr, name){
 let T3 = null, v3 = null, rMode = "2d", rApre = 0, rApreModo = "anta";
 async function carica3D(){
   if(T3) return T3;
-  if(!window.__T3) new Function(document.getElementById("lib-three").textContent)();   // three.js incorporato nel file, nessuna connessione
+  if(!window.__T3 && window.SLX) await SLX.libreria3D();
+  else if(!window.__T3) new Function(document.getElementById("lib-three").textContent)();   // three.js incorporato nel file, nessuna connessione
   const { THREE, OrbitControls, RoomEnvironment } = window.__T3;
   T3 = { THREE, OrbitControls, RoomEnvironment, PT:window.__T3.PT, tex:{} };
   return T3;
@@ -2691,7 +2700,7 @@ function apriRenderQualita(it){
     if(a==="chiudi" || e.target===m){ m.hidden = true; if(!it.para) refreshWiz(); }
     if(a==="via") creaRender(it);
     if(a==="stop") m._stop = true;
-    if(a==="scarica"){ const l = document.createElement("a"); l.href = m._png; l.download = `${it.pos}-${it.nome}-render.png`.replace(/\s+/g,"_"); l.click(); }
+    if(a==="scarica"){ salvaFile(`${it.pos}-${it.nome}-render.png`.replace(/\s+/g,"_"), m._png); }
     if(a==="usa"){ it.renderQ = m._jpg; it.renderK = chiaveRender(it); save(); $("#rq-foot").innerHTML = `<span class="muted">✓ Salvato: il preventivo userà questo render.</span>`; }
   };
 }
@@ -2846,15 +2855,15 @@ async function passaggiFoto({ it, R, cam, W, H, N, cx, stage, m }){
 function scaricaRender(){ const it=cur();
   if(rMode==="3d" && v3 && v3.renderer.domElement.isConnected){
     v3.renderer.render(v3.scene, v3.camera);
-    const a=document.createElement("a"); a.href=v3.renderer.domElement.toDataURL("image/png"); a.download=`${it.pos}-${it.nome}-3D.png`.replace(/\s+/g,"_"); a.click(); return;
+    salvaFile(`${it.pos}-${it.nome}-3D.png`.replace(/\s+/g,"_"), v3.renderer.domElement.toDataURL("image/png")); return;
   } exportPNG(renderReale(it,{lato:rLato,ambiente:rAmb}), `${it.pos}-${it.nome}-${rLato==="est"?"esterno":"interno"}.png`.replace(/\s+/g,"_")); }
 function nuovoDaWiz(){ const it = nuovaPosizione(); sel = it.id; step = 0; renderWiz(); }
-$("#wiz-rail").addEventListener("click", e => {
+$("#wiz-rail").addEventListener("click", async e => {
   const c = e.target.closest("[data-rsel]"); if(c){ sel = c.dataset.rsel; renderWiz(); return; }
   if(e.target.id==="rail-new") nuovoDaWiz();
   if(e.target.id==="rail-dup") $("#wiz-dup").click();
   if(e.target.id==="rail-sposta" && cur()) spostaInCantiere(cur());
-  if(e.target.id==="rail-del"){ const it = cur(); if(!it || !confirm(`Eliminare ${it.pos} ${it.nome} da questo cantiere?`)) return;
+  if(e.target.id==="rail-del"){ const it = cur(); if(!it || !await conferma(`Eliminare ${it.pos} ${it.nome} da questo cantiere?`)) return;
     P.items = P.items.filter(x => x!==it); P.piani.forEach(pi => pi.mk = pi.mk.filter(m => m.it!==it.id)); sel = P.items[0]?.id || null; step = 0; save(); renderWiz(); }
 });
 $("#steps").addEventListener("click", e=>{ const b=e.target.closest("[data-step]"); if(b){ step=+b.dataset.step; renderWiz(); } });
@@ -2916,7 +2925,7 @@ async function caricaFoto(file){
     const vecchi = P.foto?.items || [];
     P.foto = { src:cv.toDataURL("image/jpeg", .85), w:cv.width, h:cv.height, luce:P.foto?.luce ?? 100, lato:P.foto?.lato || "est", items:[] };
     if(vecchi.length) P.foto.items = vecchi; else nuovoPosizionamento(cur());
-  }catch{ alert("Non riesco a leggere questa immagine. Provate con una foto JPG o PNG."); }
+  }catch{ avviso("Non riesco a leggere questa immagine. Provate con una foto JPG o PNG."); }
   URL.revokeObjectURL(url);
   renderWiz();
 }
@@ -3044,14 +3053,14 @@ $("#wiz-form").addEventListener("input", e => {
 });
 $("#wiz-form").addEventListener("click", async e => {
   const F = P.foto, t = e.target;
-  if(t.id==="foto-del"){ if(confirm("Eliminare la foto e i serramenti posizionati?")){ P.foto = null; renderWiz(); } }
+  if(t.id==="foto-del"){ if(await conferma("Eliminare la foto e i serramenti posizionati?")){ P.foto = null; renderWiz(); } }
   else if(t.id==="foto-add"){ nuovoPosizionamento(cur()); renderFotoStage(); aggiornaListaFoto(); save(); }
   else if(t.closest("[data-fsel]")){ fotoSel = t.closest("[data-fsel]").dataset.fsel; posizionaFoto(); aggiornaListaFoto(); }
   else if(t.closest("[data-fdel]")){ const u = t.closest("[data-fdel]").dataset.fdel; F.items = F.items.filter(p => p.u!==u); if(fotoSel===u) fotoSel=null; renderFotoStage(); aggiornaListaFoto(); save(); }
   else if(t.closest("[data-flato]")){ F.lato = t.closest("[data-flato]").dataset.flato; renderWiz(); }
   else if(t.id==="foto-png"){
     t.disabled = true; t.textContent = "Preparazione…";
-    try{ const cv = await componiFoto(); cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `foto-${P.commessa.numero||"cantiere"}.jpg`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }, "image/jpeg", .9); }
+    try{ const cv = await componiFoto(); cv.toBlob(b => salvaFile(`foto-${P.commessa.numero||"cantiere"}.jpg`, b), "image/jpeg", .9); }
     finally{ t.disabled = false; t.textContent = "Scarica immagine"; }
   }
 });
@@ -3269,9 +3278,14 @@ const DB = {
     r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error); }); },
   st(nome){ const D = this; return { all:() => D.tx("readonly", s => s.getAll(), nome), put:o => D.tx("readwrite", s => s.put(o), nome), del:id => D.tx("readwrite", s => s.delete(id), nome),
     putMany:l => D.tx("readwrite", s => { l.forEach(o => s.put(o)); }, nome) }; },
-  async tx(mode, fn, nome="cantieri"){ const db = await this.open(); return new Promise((res, rej) => {
+  mem:{},   // solo su Claude: se il browser non dà un archivio si lavora in memoria e i dati stanno nell'archivio della pagina
+  async tx(mode, fn, nome="cantieri"){ let db; try{ db = await this.open(); }catch(e){ if(!window.SLX) throw e;
+      const M = this.mem[nome] ||= new Map(), c = x => x===undefined ? x : structuredClone(x);
+      const r = fn({ getAll:() => ({ result:[...M.values()].map(c) }), get:k => ({ result:c(M.get(k)) }), put:o => { M.set(o.id, c(o)); }, delete:k => { M.delete(k); } })?.result;
+      if(mode==="readwrite") SLX.toccato(nome); return r; }
+    return new Promise((res, rej) => {
     const t = db.transaction(nome, mode), q = fn(t.objectStore(nome));
-    t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); },
+    t.oncomplete = () => { res(q?.result); if(mode==="readwrite") window.SLX?.toccato(nome); }; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); },
   all(){ return this.tx("readonly", s => s.getAll()); },
   get(id){ return this.tx("readonly", s => s.get(id)); },
   put(o){ return this.tx("readwrite", s => s.put(o)); },
@@ -3376,7 +3390,7 @@ function save(){
 async function salvaOra(){
   clearTimeout(saveT); if(!aperto) return;
   registraUndo(); P.sommario = sommario(P);
-  try{ await DB.put(P); statoSalv("Salvato sul computer"); }
+  try{ await DB.put(P); window.SLX ? SLX.mostraStato() : statoSalv("Salvato sul computer"); }
   catch(e){ statoSalv("Errore di salvataggio", "err"); console.error(e); }
 }
 addEventListener("visibilitychange", () => { if(document.hidden) salvaOra(); });
@@ -3437,7 +3451,7 @@ $("#cant-lista").addEventListener("click", async e => {
     await DB.put(c); renderCantieri();
   }
   if(act==="elimina"){
-    if(!confirm(`Eliminare definitivamente il cantiere ${p.commessa.numero}${p.commessa.cliente?" – "+p.commessa.cliente:""}?\n\nPlanimetria, serramenti e documenti verranno cancellati da questo computer.`)) return;
+    if(!await conferma(`Eliminare definitivamente il cantiere ${p.commessa.numero}${p.commessa.cliente?" – "+p.commessa.cliente:""}?\n\nPlanimetria, serramenti e documenti verranno cancellati da questo computer.`)) return;
     await DB.del(id); segnaEliminato(id);
     if(aperto && P.id===id){ aperto = false; P = nuovoProgetto(); sel = null; localStorage.removeItem(LS_ULT); statoSalv(""); }
     renderCantieri(); aggiornaTesta();
@@ -3456,11 +3470,11 @@ $("#file").onchange = async e => {
     const d = JSON.parse(await f.text());
     if(!d.progetto?.items) throw new Error("formato");
     const p = normalizza(d.progetto);
-    if(await DB.get(p.id)){ if(!confirm(`Il cantiere ${p.commessa.numero} è già nell'archivio. Importarlo come copia?`)) return; p.id = "c"+Date.now().toString(36)+uid(); }
-    if(d.listino && confirm("Il file contiene anche un listino prezzi. Usarlo al posto di quello attuale?")){ impostaListino(d.listino); saveListino(); }
+    if(await DB.get(p.id)){ if(!await conferma(`Il cantiere ${p.commessa.numero} è già nell'archivio. Importarlo come copia?`)) return; p.id = "c"+Date.now().toString(36)+uid(); }
+    if(d.listino && await conferma("Il file contiene anche un listino prezzi. Usarlo al posto di quello attuale?")){ impostaListino(d.listino); saveListino(); }
     p.sommario = undefined; await DB.put(p);
     apriCantiere(p.id, "commessa");
-  }catch{ alert("File non valido: non è un cantiere salvato da questo programma."); }
+  }catch{ avviso("File non valido: non è un cantiere salvato da questo programma."); }
 };
 $("#btn-save").onclick = async () => { await salvaOra(); esportaCantiere(P); };
 
@@ -4251,7 +4265,7 @@ $("#pl-side").addEventListener("change", async e => {
 });
 $("#pl-file").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
-  const img = await loadImg(URL.createObjectURL(f)).catch(() => null); if(!img) return alert("Questa immagine non si apre: usate un file JPG o PNG."); const sc = Math.min(1, 2400/Math.max(img.naturalWidth, img.naturalHeight));
+  const img = await loadImg(URL.createObjectURL(f)).catch(() => null); if(!img) return avviso("Questa immagine non si apre: usate un file JPG o PNG."); const sc = Math.min(1, 2400/Math.max(img.naturalWidth, img.naturalHeight));
   const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth*sc); cv.height = Math.round(img.naturalHeight*sc);
   const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
   const pi = piano(), prima = pi.sfondo;
@@ -4283,15 +4297,15 @@ function usaTool(k){
 function piazzaOgg(w, e){ const k = TOOL_OGG[PV.tool], G = PV.ghost?.tipo ? PV.ghost : null, o = posaOgg({ ...clone(optPl()), tipo:k, id:uid(), ang:G?.ang||0 }, w, e);
   if(o.tipo==="nota" && !o.t?.trim()){ $("#pl-side textarea")?.focus(); return toast("Scrivete prima il testo della nota"); }
   nuovoInPianta(o, o.tipo==="balcone" ? Object.values(o.lati).includes("par") : o.tipo==="scala" ? o.ring!=="no" : false); if(k==="nota") optPl("nota").t = ""; }
-function azionePl(a){
+async function azionePl(a){
   const pi = piano(), S = PV.selez, m = S?.tipo==="mk" && pi.mk.find(x => x.id===S.id), o = S?.tipo==="ogg" && pi.ogg.find(x => x.id===S.id), ok = () => { save(); disegnaDati(); renderPlSide(); disegnaUI(); }, vai = v => { PV.torna = true; show(v); };
   if(a==="indietro"){ PV.tab = "disegna"; PV.selez = null; return setTool("sel"); }
   if(a==="sfondo") return $("#pl-file").click();
-  if(a==="sfondo-" && confirm("Rimuovere la piantina di sfondo? Muri e serramenti restano.")){ pi.sfondo = null; save(); return renderPianta(); }
+  if(a==="sfondo-" && await conferma("Rimuovere la piantina di sfondo? Muri e serramenti restano.")){ pi.sfondo = null; save(); return renderPianta(); }
   if(a==="calibra") return setTool("calibra");
   if(a==="calibra-ok"){ const C = PV.cal, d = Math.hypot(C.b[0]-C.a[0], C.b[1]-C.a[1]), v = +PV.calV; if(!(v > 0) || !(d > 0)) return toast("Scrivete la distanza vera in cm"); pi.sfondo.scala *= v/d; PV.fitted[pi.id] = 0; PV.calV = ""; save(); PV.tool = "sel"; PV.cal = null; return renderPianta(); }
   if(a==="piano+") return dialogoPiano(); if(a==="copiaSotto") return dialogoPiano(piano());
-  if(a==="piano-" && confirm(`Eliminare il piano «${pi.nome}» con muri, balconi e scale? I serramenti restano nel cantiere.`)){ [...pi.ogg].forEach(x => eliminaOgg(pi, x)); P.piani = P.piani.filter(p => p!==pi); P.pianoId = P.piani[0].id; PV.selez = null; save(); return renderPianta(); }
+  if(a==="piano-" && await conferma(`Eliminare il piano «${pi.nome}» con muri, balconi e scale? I serramenti restano nel cantiere.`)){ [...pi.ogg].forEach(x => eliminaOgg(pi, x)); P.piani = P.piani.filter(p => p!==pi); P.pianoId = P.piani[0].id; PV.selez = null; save(); return renderPianta(); }
   if(a==="config" && m){ sel = m.it; step = 0; return vai("wiz"); }
   if(a.startsWith("vai:")){ if(m) sel = m.it; return vai(a.slice(4)); }
   if(a.startsWith("para:")){ selPara = a.slice(5); return vai("parapetti"); }
@@ -4398,7 +4412,7 @@ $("#pl-bar").addEventListener("click", e => {
   if(b.dataset.modo){ b.dataset.modo==="dentro" ? entra(null) : vistaAlto(); return; }
   if(b.dataset.tpiani){ PV.tuttiPiani = b.dataset.tpiani==="1"; costruisciCasa(); H3.modo==="dentro" ? entra(H3.fp.dove) : vistaAlto(); renderPlBar(); return; }
   if(b.dataset.act==="pennello"){ PV.pennello ||= { hex:"#efe6d2", stanza:true, gomma:false }; PV.pennello.on = !PV.pennello.on; if(PV.pennello.on && H3?.modo!=="dentro") entra(null); renderPlBar(); pannelloPittura(); $("#pl-3d")?.classList.toggle("pennello", PV.pennello.on); return; }
-  if(b.dataset.act==="png3d" && H3){ const a = document.createElement("a"); a.href = H3.renderer.domElement.toDataURL("image/jpeg", .92); a.download = `vista-3d-${P.commessa.numero}.jpg`; a.click(); return; }
+  if(b.dataset.act==="png3d" && H3){ salvaFile(`vista-3d-${P.commessa.numero}.jpg`, H3.renderer.domElement.toDataURL("image/jpeg", .92)); return; }
   if(b.dataset.piano){ P.pianoId = b.dataset.piano; PV.selez = null; PV.draw = null; PV.tool = "sel"; save(); renderPianta(); return; }
   const a = b.dataset.act;
   if(a==="piano+") dialogoPiano();
@@ -5082,14 +5096,14 @@ $("#catalogo").addEventListener("click", async e => {
   const t = e.target;
   if(t.id==="cat-ok") return confermaImport();
   if(t.id==="cat-annulla"){ catImp = null; return renderCatalogo(); }
-  if(t.closest("[data-adel]")){ const id = t.closest("[data-art]").dataset.art; await DB.st("articoli").del(id); CAT = CAT.filter(a => a.id!==id); renderCatalogo(); }
-  const ap = t.closest("[data-dapri]"); if(ap){ const d = CATDOC.find(x => x.id===ap.dataset.dapri); if(d?.blob) window.open(URL.createObjectURL(d.blob), "_blank"); }
-  const dd = t.closest("[data-ddel]"); if(dd){ const d = CATDOC.find(x => x.id===dd.dataset.ddel); if(!d || !confirm(`Eliminare «${d.nome}»${d.nArt ? ` e i suoi ${d.nArt} articoli` : ""}?`)) return;
-    await DB.st("documenti").del(d.id); for(const a of CAT.filter(a => a.doc===d.id)) await DB.st("articoli").del(a.id); await caricaCatalogo(); renderCatalogo(); }
+  if(t.closest("[data-adel]")){ const id = t.closest("[data-art]").dataset.art; segnaEliminato(id); await DB.st("articoli").del(id); CAT = CAT.filter(a => a.id!==id); renderCatalogo(); }
+  const ap = t.closest("[data-dapri]"); if(ap){ const d = CATDOC.find(x => x.id===ap.dataset.dapri); if(window.SLX) SLX.apriDoc(d); else if(d?.blob) window.open(URL.createObjectURL(d.blob), "_blank"); }
+  const dd = t.closest("[data-ddel]"); if(dd){ const d = CATDOC.find(x => x.id===dd.dataset.ddel); if(!d || !await conferma(`Eliminare «${d.nome}»${d.nArt ? ` e i suoi ${d.nArt} articoli` : ""}?`)) return;
+    segnaEliminato(d.id); await DB.st("documenti").del(d.id); for(const a of CAT.filter(a => a.doc===d.id)){ segnaEliminato(a.id); await DB.st("articoli").del(a.id); } await caricaCatalogo(); renderCatalogo(); }
 });
 $("#btn-art-nuovo").onclick = async () => {
-  const codice = prompt("Codice articolo"); if(!codice) return;
-  const descr = prompt("Descrizione") || "", prezzo = numIt(prompt("Prezzo di listino €", "0")) || 0, fornitore = prompt("Fornitore", CF.forn || "") || "Senza fornitore";
+  const codice = await domanda("Codice articolo"); if(!codice) return;
+  const descr = await domanda("Descrizione") || "", prezzo = numIt(await domanda("Prezzo di listino €", "0")) || 0, fornitore = await domanda("Fornitore", CF.forn || "") || "Senza fornitore";
   const a = { id:(fornitore+"|"+codice).toLowerCase(), codice, descr, um:"pz", prezzo, sconto:0, fornitore, categoria:CF.cat, doc:"", agg:Date.now() };
   await DB.st("articoli").put(a); await caricaCatalogo(); renderCatalogo();
 };
@@ -5359,9 +5373,9 @@ function trasformaLatt(p, op){
   if(op==="ruota") p.d0 = ((+p.d0||0) + 90) % 360;
   if(op==="specchia"){ p.a = p.a.map(x => -x); p.d0 = 180 - (+p.d0||0); }
 }
-$("#lattoneria").addEventListener("click", e => {
+$("#lattoneria").addEventListener("click", async e => {
   const t = e.target, p = P.latt?.find(x => x.id===selLatt);
-  const xd = t.closest("[data-lxdel]"); if(xd){ const q = P.latt.find(x => x.id===xd.dataset.lxdel); if(q && confirm(`Eliminare «${q.nome}»?`)){ P.latt = P.latt.filter(x => x!==q); save(); } return renderLattoneria(); }
+  const xd = t.closest("[data-lxdel]"); if(xd){ const q = P.latt.find(x => x.id===xd.dataset.lxdel); if(q && await conferma(`Eliminare «${q.nome}»?`)){ P.latt = P.latt.filter(x => x!==q); save(); } return renderLattoneria(); }
   const md = t.closest("[data-lmdel]"); if(md){ const L = LT(), id = md.dataset.lmdel;
     if(MOD_LATT.some(m => m.id===id)) L.nascosti.push(id); else L.modelli = L.modelli.filter(m => m.id!==id);
     saveListino(); return renderLattoneria(); }
@@ -5378,8 +5392,8 @@ $("#lattoneria").addEventListener("click", e => {
   if(a==="annulla"){ const u = LATT_UNDO.pop(); if(u){ Object.assign(p, u); } }
   if(a==="ruota" || a==="specchia") trasformaLatt(p, a);
   if(a==="dup"){ const x = Object.assign(clone(p), { id:uid(), nome:p.nome+" (copia)" }); P.latt.push(x); selLatt = x.id; }
-  if(a==="del"){ if(!confirm(`Eliminare «${p.nome}»?`)) return; P.latt = P.latt.filter(x => x!==p); }
-  if(a==="salva-mod"){ const nome = prompt("Nome del modello", p.nome); if(!nome) return; LT().modelli.push({ id:uid(), nome, l:[...p.l], a:[...p.a], d0:p.d0 }); saveListino(); toast("Modello salvato: lo trovate in tutti i cantieri"); }
+  if(a==="del"){ if(!await conferma(`Eliminare «${p.nome}»?`)) return; P.latt = P.latt.filter(x => x!==p); }
+  if(a==="salva-mod"){ const nome = await domanda("Nome del modello", p.nome); if(!nome) return; LT().modelli.push({ id:uid(), nome, l:[...p.l], a:[...p.a], d0:p.d0 }); saveListino(); toast("Modello salvato: lo trovate in tutti i cantieri"); }
   save(); renderLattoneria();
 });
 $("#lattoneria").addEventListener("change", e => {
@@ -5436,7 +5450,7 @@ $("#officina").addEventListener("change", e => {
   ((P.prod ||= {})[id] ||= {})[k] = e.target.checked; save(); renderOfficina();
 });
 $("#officina").addEventListener("toggle", e => { const d = e.target.closest?.("[data-scheda]"); if(d) d.open ? aperteOff.add(d.dataset.scheda) : aperteOff.delete(d.dataset.scheda); }, true);
-$("#btn-off-stampa").onclick = () => { document.querySelectorAll("#officina details").forEach(d => d.open = true); const v = $("#view-officina"); v.classList.add("printing"); window.print(); v.classList.remove("printing"); };
+$("#btn-off-stampa").onclick = () => { document.querySelectorAll("#officina details").forEach(d => d.open = true); stampaVista($("#view-officina")); };
 
 /* =========================================================================
    PARAPETTI, RINGHIERE E CORRIMANO — balconi, scale, terrazze
@@ -5815,7 +5829,7 @@ $("#parapetti").addEventListener("change", e => {
   aggPara();
 });
 $("#parapetti").addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.matches(".type,.latt-item")){ e.preventDefault(); e.target.click(); } });
-$("#parapetti").addEventListener("click", e => {
+$("#parapetti").addEventListener("click", async e => {
   const t = e.target, p = paraCur(), n = t.closest("[data-pnuovo]"), s = t.closest("[data-psel]"), ty = t.closest("[data-ptipo]"), ps = t.closest(".ps");
   if(n){ const x = nuovoPara(PAR_FORME[+n.dataset.pnuovo]); if(p){ ["tipo","mat","colore","sez","corr","elem","vetro","aspetto","gap","H"].forEach(k => x[k] = p[k]); if(p.tipo==="corrimano") x.tipo = "bacchette", x.H = 1000; } P.para.push(x); selPara = x.id; PE.sel = -1; return aggPara(); }
   if(s){ selPara = s.dataset.psel; PE.sel = -1; return aggPara(); }
@@ -5829,7 +5843,7 @@ $("#parapetti").addEventListener("click", e => {
   if(op==="spec"){ p.d0 = ang180(180-(+p.d0||0)); p.seg.forEach(s => s.a = -(+s.a||0)); p.lato = -(+p.lato||1); }
   if(op==="lato") p.lato = -(+p.lato||1);
   if(op==="dup"){ const n = nuovoPara(); const c = Object.assign(clone(p), { id:n.id, pos:n.pos }); delete c.renderQ; delete c.renderK; P.para.push(c); selPara = c.id; }
-  if(op==="del"){ if(!confirm(`Eliminare ${p.pos} ${p.nome}?`)) return; P.para = P.para.filter(y => y!==p); }
+  if(op==="del"){ if(!await conferma(`Eliminare ${p.pos} ${p.nome}?`)) return; P.para = P.para.filter(y => y!==p); }
   if(op==="dxf") return download(`${P.commessa.numero}-${p.pos}.dxf`, dxfPara(p), "application/dxf");
   if(op==="render"){ RQ.motore = "foto"; apriRenderQualita(p); return creaRender(p); }
   aggPara();
@@ -5992,19 +6006,20 @@ $("#prev-opz").addEventListener("change", e => {
   P.cond[k] = e.target.type==="checkbox" ? e.target.checked : k==="prima" ? e.target.value==="1" : k==="anno" ? +e.target.value : e.target.value;
   save(); if(k==="iva") renderPrevOpz(); else aggOpz(); renderPrevDoc();
 });
-$("#view-preventivo").addEventListener("click", e => {
+$("#view-preventivo").addEventListener("click", async e => {
   const a = e.target.closest("[data-prev]")?.dataset.prev; if(!a) return; const [op, x] = a.split("|");
   if(op==="voce+") P.voci.push({ nome:x==="Altra voce" ? "" : x, importo:0 });
   if(op==="voce-") P.voci.splice(+x, 1);
-  if(op==="blocca"){ if(P.listinoFisso){ if(!confirm("Tornare al listino attuale? Il totale del preventivo può cambiare.")) return; delete P.listinoFisso; usaListino(); } else bloccaPrezzi(); }
+  if(op==="blocca"){ if(P.listinoFisso){ if(!await conferma("Tornare al listino attuale? Il totale del preventivo può cambiare.")) return; delete P.listinoFisso; usaListino(); } else bloccaPrezzi(); }
   if(op==="rev+"){ P.rev.push({ n:P.rev.length, data:oggiISO(), tot:totali().tot, snap:istantanea() }); toast(`Archiviata la rev. ${P.rev.length-1}: ora lavorate sulla rev. ${P.rev.length}`); }
-  if(op==="rev"){ const r = P.rev[+x]; if(!confirm(`Riaprire la rev. ${r.n}?\n\nLa versione attuale viene archiviata, quindi non si perde.`)) return;
+  if(op==="rev"){ const r = P.rev[+x]; if(!await conferma(`Riaprire la rev. ${r.n}?\n\nLa versione attuale viene archiviata, quindi non si perde.`)) return;
     P.rev.push({ n:P.rev.length, data:oggiISO(), tot:totali().tot, snap:istantanea() }); const s = clone(r.snap); Object.assign(P, { items:s.items, latt:s.latt, para:s.para || [], voci:s.voci, cond:s.cond }); if(s.listinoFisso) P.listinoFisso = s.listinoFisso; else delete P.listinoFisso; sel = P.items[0]?.id; usaListino(); }
   if(op==="cf+") (P.cond.confronto ||= []).push({ s:$("#cf-s").value, v:$("#cf-v").value });
   if(op==="cf-") P.cond.confronto.splice(+x, 1);
-  if(op==="cfok"){ const s = P.cond.confronto[+x]; if(!confirm(`Passare tutti i serramenti esterni a ${sistema(s.s).nome}? Potete tornare indietro con Annulla.`)) return; P.items.filter(esterno).forEach(it => { it.sistema = s.s; if(s.v) it.vetro = s.v; }); P.cond.confronto.splice(+x, 1); }
+  if(op==="cfok"){ const s = P.cond.confronto[+x]; if(!await conferma(`Passare tutti i serramenti esterni a ${sistema(s.s).nome}? Potete tornare indietro con Annulla.`)) return; P.items.filter(esterno).forEach(it => { it.sistema = s.s; if(s.v) it.vetro = s.v; }); P.cond.confronto.splice(+x, 1); }
   if(op==="mail" || op==="wa"){
     const c = P.commessa, t = totali(), A = AZ(), testo = `Buongiorno${c.cliente ? " "+c.cliente : ""},\n\nle inviamo il preventivo n. ${c.numero}${P.rev.length ? " rev. "+P.rev.length : ""} per ${P.items.reduce((s,i) => s+(+i.qta||1), 0)} serramenti, totale ${eur(t.tot)} IVA inclusa.\n\nRestiamo a disposizione.\n${A.nome}${A.telefono ? "\n"+A.telefono : ""}`;
+    if(window.SLX) return SLX.invia(op, c, "Preventivo "+c.numero+" — "+A.nome, testo);
     if(op==="mail") location.href = `mailto:${encodeURIComponent(c.email||"")}?subject=${encodeURIComponent("Preventivo "+c.numero+" — "+A.nome)}&body=${encodeURIComponent(testo)}`;
     else { let n = (c.telefono||"").replace(/\D/g,""); if(n.length>=9 && n.length<=10) n = "39"+n; window.open(`https://wa.me/${n.length>=11 ? n : ""}?text=${encodeURIComponent(testo)}`, "_blank", "noopener"); }
     return toast("Allegate il PDF: si salva con «Stampa / salva PDF»");
@@ -6035,13 +6050,13 @@ $("#comm-extra").addEventListener("change", e => {
   else if(d.pag){ const [i,k] = d.pag.split("|"), x = P.pag[+i]; x[k] = k==="ok" ? e.target.checked : k==="importo" ? +e.target.value : e.target.value; if(k==="ok") x.il = x.ok ? oggiISO() : ""; }
   else return; save(); renderGestione();
 });
-$("#comm-extra").addEventListener("click", e => {
+$("#comm-extra").addEventListener("click", async e => {
   const a = e.target.closest("[data-gest]")?.dataset.gest; if(!a) return; const [op,x] = a.split("|");
   if(op==="ics") return scaricaICS();
   if(op==="pag+") P.pag.push({ id:uid(), nome:"Rata", data:"", importo:0, ok:false });
-  if(op==="pag-"){ if(P.pag[+x].ok && !confirm("Questa rata risulta incassata. Toglierla?")) return; P.pag.splice(+x,1); }
+  if(op==="pag-"){ if(P.pag[+x].ok && !await conferma("Questa rata risulta incassata. Toglierla?")) return; P.pag.splice(+x,1); }
   if(op==="piano"){
-    if(P.pag.some(r => r.ok)) return alert("Ci sono rate già incassate: modificate le altre a mano.");
+    if(P.pag.some(r => r.ok)) return avviso("Ci sono rate già incassate: modificate le altre a mano.");
     const tot = totali().tot, R = PIANI_PAG[+x][1]; let resto = Math.round(tot*100);
     P.pag = R.map(([nome,pc],i) => { const c = i===R.length-1 ? resto : Math.round(tot*pc); resto -= c; return { id:uid(), nome, data:i===0 ? oggiISO() : i===R.length-1 ? (P.date.fine || P.date.posa || "") : (P.date.produzione || ""), importo:c/100, ok:false }; });
   }
@@ -6054,7 +6069,7 @@ function eventiDi(p){
   return r;
 }
 function scaricaICS(){
-  const ev = eventiDi(P); if(!ev.length) return alert("Inserite prima almeno una data.");
+  const ev = eventiDi(P); if(!ev.length) return avviso("Inserite prima almeno una data.");
   const e2 = s => s.replace(/([,;\\])/g,"\\$1"), dt = (d, n=0) => { const x = new Date(d+"T12:00:00Z"); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10).replace(/-/g,""); }, ora = new Date().toISOString().replace(/[-:]|\.\d+/g,"");
   download(`agenda-${P.commessa.numero}.ics`, ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SerraLab//IT",...ev.flatMap((x,i) => ["BEGIN:VEVENT",`UID:${P.id}-${i}@serralab`,`DTSTAMP:${ora}`,`DTSTART;VALUE=DATE:${dt(x.data)}`,`DTEND;VALUE=DATE:${dt(x.data,1)}`,`SUMMARY:${e2(x.t+" — "+x.n)}`,`LOCATION:${e2(P.commessa.cantiere||P.commessa.indirizzo||"")}`,"END:VEVENT"]),"END:VCALENDAR"].join("\r\n"), "text/calendar");
 }
@@ -6125,7 +6140,7 @@ function cardAvanzi(){
     ${distinta().length ? `<div class="riga" style="justify-content:flex-start"><select id="av-k" aria-label="Profilo" style="width:auto;max-width:360px">${distinta().map(g => `<option value="${esc(chiaveGr(g))}">${esc(g.profilo)} — ${esc(g.sistema)}, ${esc(g.colore)}</option>`).join("")}</select><input id="av-l" type="number" step="10" min="100" placeholder="Lunghezza mm" aria-label="Lunghezza mm" style="width:140px"><button class="btn btn--sm" data-tag="aggiungi">Aggiungi avanzo</button></div>` : ""}</details>`;
 }
 $("#taglio").addEventListener("change", e => { if(e.target.id==="usa-av"){ P.cond.avanzi = e.target.checked; save(); renderTaglio(); } });
-$("#taglio").addEventListener("click", e => {
+$("#taglio").addEventListener("click", async e => {
   const a = e.target.closest("[data-tag]")?.dataset.tag; if(!a) return; const [op,x] = a.split("|"), minA = +listino.prezzi.avanzoMin || 600;
   if(op==="via") LBASE.avanzi = LBASE.avanzi.filter(v => v.id!==x);
   if(op==="aggiungi"){ const l = +$("#av-l").value; if(!(l>=100)) return $("#av-l").focus(); LBASE.avanzi.push({ id:uid(), k:$("#av-k").value, len:l, da:"a mano" }); }
@@ -6136,7 +6151,7 @@ $("#taglio").addEventListener("click", e => {
     P.taglioReg = { data:oggiISO(), firma:firmaTaglio(G), piano:clone(piano), usati:usati.filter(Boolean), nuovi:nuovi.map(n => n.id) }; save();
     toast(`Magazzino aggiornato: ${usati.length} avanzi usati, ${nuovi.length} nuovi`);
   }
-  if(op==="annulla"){ if(!confirm("Annullare la registrazione? Gli avanzi tornano com'erano prima del taglio.")) return; const r = P.taglioReg; LBASE.avanzi = LBASE.avanzi.filter(v => !r.nuovi.includes(v.id)).concat(r.usati); delete P.taglioReg; save(); }
+  if(op==="annulla"){ if(!await conferma("Annullare la registrazione? Gli avanzi tornano com'erano prima del taglio.")) return; const r = P.taglioReg; LBASE.avanzi = LBASE.avanzi.filter(v => !r.nuovi.includes(v.id)).concat(r.usati); delete P.taglioReg; save(); }
   saveListino(); renderTaglio();
 });
 /* =========================================================================
@@ -6242,7 +6257,7 @@ function renderPers(){
 $("#pers").addEventListener("click", e => {
   const a = e.target.closest("[data-pers]")?.dataset.pers; if(!a) return; const [op, k, id] = a.split("|"), v = q => $("#"+q).value.trim();
   if(op==="via"){ const l = k==="sis" ? LBASE.sistemi : k==="vet" ? LBASE.vetriPers : LBASE.coloriPers; l.find(x => x.id===id).off = true; }   // nascosto: i cantieri che lo usano restano giusti
-  if(op==="sis"){ const nome = v("ps-nome"), da = LBASE.sistemi.find(s => s.id===v("ps-da")); if(!nome) return $("#ps-nome").focus(); if(LBASE.sistemi.some(s => s.nome===nome)) return alert("C'è già un sistema con questo nome.");
+  if(op==="sis"){ const nome = v("ps-nome"), da = LBASE.sistemi.find(s => s.id===v("ps-da")); if(!nome) return $("#ps-nome").focus(); if(LBASE.sistemi.some(s => s.nome===nome)) return avviso("C'è già un sistema con questo nome.");
     const n = { ...clone(da), id:"s"+uid(), nome, pers:true }; delete n.ce; LBASE.sistemi.push(n); const K = LBASE.costi; K.profili[n.id] = [...(K.profili[da.id]||[10,12,3])]; if(K.profUnita[da.id]) K.profUnita[n.id] = K.profUnita[da.id]; if(K.profKgm[da.id]) K.profKgm[n.id] = [...K.profKgm[da.id]]; }
   if(op==="vet"){ const nome = v("pv-nome"); if(!nome) return $("#pv-nome").focus(); const id = "v"+uid(); (LBASE.vetriPers ||= []).push({ id, nome, pacco:+v("pv-pacco"), spess:+v("pv-spess"), ug:+v("pv-ug"), camere:+v("pv-cam"), stratif:$("#pv-str").checked }); LBASE.costi.vetri[id] = +v("pv-costo"); LBASE.prezzi.vetroMq[id] = 0; }
   if(op==="col"){ const nome = v("pc-nome"); if(!nome) return $("#pc-nome").focus(); (LBASE.coloriPers ||= []).push({ id:"k"+uid(), nome, hex:v("pc-hex"), sup:+v("pc-sup")||0, legno:$("#pc-leg").checked }); }
@@ -6334,7 +6349,7 @@ const DEFAULT_AZ = { nome:"Euroceramiche", indirizzo:"", piva:"", telefono:"", e
   garanzia:"10 anni sui profili, 5 anni su vetrocamera e ferramenta, secondo le condizioni del produttore", condizioni:"I prezzi delle singole voci sono IVA esclusa, il totale è IVA inclusa. Opere murarie, smaltimento dei vecchi serramenti e ponteggi esclusi se non indicati.", firma:true };
 let _az = null;
 function AZ(){ return _az ||= Object.assign({}, DEFAULT_AZ, loadLS(LS_AZ) || {}); }
-function salvaAZ(){ localStorage.setItem(LS_AZ, JSON.stringify(AZ())); localStorage.setItem("serralab.aziendaAgg", Date.now()); aggiornaMarchio(); }
+function salvaAZ(){ localStorage.setItem(LS_AZ, JSON.stringify(AZ())); localStorage.setItem("serralab.aziendaAgg", Date.now()); aggiornaMarchio(); window.SLX?.toccato("azienda"); }
 function aggiornaMarchio(){ const b = $("#brand-az"); if(b) b.textContent = "Serramenti · " + (AZ().nome || "la vostra azienda"); }
 function intestazioneAZ(){
   const a = AZ(), r = [a.indirizzo, a.piva ? "P.IVA "+a.piva : "", [a.telefono, a.email].filter(Boolean).join(" · "), a.sito].filter(Boolean);
@@ -6384,10 +6399,10 @@ async function scaricaBackup(){
   localStorage.setItem(LS_BK, Date.now()); toast(`Backup scaricato: ${dati.cantieri.length} cantieri`); if(vista==="azienda") renderAzienda();
 }
 async function ripristinaBackup(f){
-  let d; try{ d = JSON.parse(await f.text()); }catch{ return alert("Il file non si legge: non è un backup di SerraLab."); }
-  if(d.tipo!=="serralab-backup") return alert("Questo file non è un backup completo di SerraLab. Per un singolo cantiere usate «Importa da file…» nella pagina Cantieri.");
-  if(!confirm(`Ripristinare il backup del ${new Date(d.creato).toLocaleString("it-IT")}${d.dispositivo ? " ("+d.dispositivo+")" : ""}?\n\n${d.cantieri?.length||0} cantieri, ${d.articoli?.length||0} articoli di catalogo, listino e dati azienda.\nDi ogni cantiere si tiene la versione più recente.`)) return;
-  const r = await unisciDati(d, true);
+  let d; try{ d = JSON.parse(await f.text()); }catch{ return avviso("Il file non si legge: non è un backup di SerraLab."); }
+  if(d.tipo!=="serralab-backup") return avviso("Questo file non è un backup completo di SerraLab. Per un singolo cantiere usate «Importa da file…» nella pagina Cantieri.");
+  if(!await conferma(`Ripristinare il backup del ${new Date(d.creato).toLocaleString("it-IT")}${d.dispositivo ? " ("+d.dispositivo+")" : ""}?\n\n${d.cantieri?.length||0} cantieri, ${d.articoli?.length||0} articoli di catalogo, listino e dati azienda.\nDi ogni cantiere si tiene la versione più recente.`)) return;
+  const r = await unisciDati(d, true); window.SLX?.toccato("backup");
   toast(`Backup ripristinato: ${r.nuovi} cantieri nuovi, ${r.agg} aggiornati`); show("home");
 }
 /* ===== SINCRONIZZAZIONE TRA DISPOSITIVI (in locale, tramite una cartella condivisa) =====
@@ -6401,7 +6416,7 @@ async function pacchettoDati(){
   if(aperto) await salvaOra();
   return { tipo:"serralab-backup", versione:2, creato:new Date().toISOString(), dispositivo:nomeDispositivo(),
     azienda:AZ(), aziendaAgg:+localStorage.getItem("serralab.aziendaAgg")||0, listino:LBASE, listinoAgg:+localStorage.getItem("serralab.listinoAgg")||0,
-    eliminati:eliminati(), cantieri:await DB.all(), articoli:await DB.st("articoli").all(), documenti:await DB.st("documenti").all() };
+    eliminati:eliminati(), cantieri:await DB.all(), articoli:await DB.st("articoli").all(), documenti:(await DB.st("documenti").all()).map(({ blob, ...x }) => x) };
 }
 async function unisciDati(d, forzaImpostazioni=false){
   const r = { nuovi:0, agg:0, tolti:0 }, elLoc = eliminati(), elRem = d.eliminati || {};
@@ -6413,8 +6428,9 @@ async function unisciDati(d, forzaImpostazioni=false){
     if(!loc){ await DB.put(p); r.nuovi++; }
     else if((p.agg||0) > (loc.agg||0)){ await DB.put(p); r.agg++; if(aperto && P.id===p.id){ P = normalizza(p); } }
   }
-  if(d.articoli?.length){ const loc = new Map((await DB.st("articoli").all()).map(a => [a.id, a])); const su = d.articoli.filter(a => !loc.has(a.id) || (a.agg||0) > (loc.get(a.id).agg||0)); if(su.length) await DB.st("articoli").putMany(su); }
-  if(d.documenti?.length){ const loc = new Set((await DB.st("documenti").all()).map(x => x.id)); const su = d.documenti.filter(x => !loc.has(x.id)); if(su.length) await DB.st("documenti").putMany(su); }
+  for(const n of ["articoli","documenti"]) for(const x of await DB.st(n).all()) if(elRem[x.id] && (x.agg||0) <= elRem[x.id] && !(x.data > elRem[x.id])) await DB.st(n).del(x.id);
+  if(d.articoli?.length){ const loc = new Map((await DB.st("articoli").all()).map(a => [a.id, a])); const su = d.articoli.filter(a => !(elLoc[a.id] >= (a.agg||0))).filter(a => !loc.has(a.id) || (a.agg||0) > (loc.get(a.id).agg||0)); if(su.length) await DB.st("articoli").putMany(su); }
+  if(d.documenti?.length){ const loc = new Set((await DB.st("documenti").all()).map(x => x.id)); const su = d.documenti.filter(x => !loc.has(x.id) && !elLoc[x.id]).map(x => x.blob instanceof Blob ? x : { ...x, blob:null }); if(su.length) await DB.st("documenti").putMany(su); }
   if(d.listino && (forzaImpostazioni && !d.listinoAgg || (d.listinoAgg||0) > (+localStorage.getItem("serralab.listinoAgg")||0))){ impostaListino(d.listino); localStorage.setItem("serralab.listinoAgg", d.listinoAgg || Date.now()); }
   if(d.azienda && (forzaImpostazioni && !d.aziendaAgg || (d.aziendaAgg||0) > (+localStorage.getItem("serralab.aziendaAgg")||0))){ _az = Object.assign({}, DEFAULT_AZ, d.azienda); localStorage.setItem(LS_AZ, JSON.stringify(_az)); localStorage.setItem("serralab.aziendaAgg", d.aziendaAgg || Date.now()); aggiornaMarchio(); }
   await caricaCatalogo();
@@ -6427,7 +6443,7 @@ async function initSync(){ if(!puoCartella()) return; try{ SYNC.dir = await cfg(
   if(SYNC.perm==="granted") sincronizza(true); }
 async function scegliCartella(){
   try{ const d = await showDirectoryPicker({ id:"serralab", mode:"readwrite" }); SYNC.dir = d; SYNC.perm = "granted"; await cfg("cartellaSync", d); await sincronizza(); }
-  catch(e){ if(e.name!=="AbortError") alert("Non riesco a usare questa cartella: " + e.message); }
+  catch(e){ if(e.name!=="AbortError") avviso("Non riesco a usare questa cartella: " + e.message); }
 }
 async function sincronizza(silenzioso=false){
   if(!SYNC.dir || SYNC.busy) return; SYNC.busy = true;
@@ -6444,7 +6460,7 @@ async function sincronizza(silenzioso=false){
     const cambi = tot.nuovi + tot.agg + tot.tolti;
     if(!silenzioso || cambi) toast(cambi ? `Sincronizzato: ${tot.nuovi} nuovi, ${tot.agg} aggiornati${tot.tolti ? `, ${tot.tolti} eliminati` : ""}` : altri ? "Sincronizzato: tutto già allineato" : "Salvato nella cartella. Gli altri dispositivi lo prenderanno da lì.");
     if(cambi && ["home","cantieri"].includes(vista)) RENDER[vista]();
-  }catch(e){ if(!silenzioso) alert("Sincronizzazione non riuscita: " + e.message); }
+  }catch(e){ if(!silenzioso) avviso("Sincronizzazione non riuscita: " + e.message); }
   SYNC.busy = false; if(vista==="azienda") renderAzienda();
 }
 // sul computer: ogni 2 minuti e quando si lascia la finestra
@@ -6456,6 +6472,7 @@ async function leggiPerSync(files){ const tot = { nuovi:0, agg:0, tolti:0 };
   for(const f of files){ try{ const d = JSON.parse(await f.text()); if(d.tipo!=="serralab-backup") continue; if(d.dispositivo===nomeDispositivo()) continue; const r = await unisciDati(d); tot.nuovi += r.nuovi; tot.agg += r.agg; tot.tolti += r.tolti; }catch{} }
   toast(`Presi dagli altri dispositivi: ${tot.nuovi} nuovi, ${tot.agg} aggiornati${tot.tolti ? `, ${tot.tolti} eliminati` : ""}`); if(vista==="azienda") renderAzienda(); }
 function boxSync(){
+  if(window.SLX) return SLX.box();
   const ult = +localStorage.getItem(LS_SYNC) || 0;
   return `<div class="card"><h2>Collegamento tra dispositivi</h2>
     <p class="muted" style="margin:4px 0 12px">Computer e iPad lavorano sugli stessi cantieri passando da una <b>cartella condivisa</b> che già usate: iCloud Drive, OneDrive, Google Drive, Dropbox, una cartella di rete o anche una chiavetta. Nessun server: i dati restano vostri. Di ogni cantiere vince la versione modificata più di recente.</p>
@@ -6614,7 +6631,7 @@ $("#btn-libero").onclick = () => apriLibero();
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-libero]"); if(!b || !P.libero) return;
   if(b.dataset.libero==="svuota"){
-    if(!confirm("Svuotare il progetto libero? Serramenti, parapetti e lattoneria verranno cancellati.")) return;
+    if(!await conferma("Svuotare il progetto libero? Serramenti, parapetti e lattoneria verranno cancellati.")) return;
     const n = nuovoProgetto("Progetto libero"); Object.assign(P, { items:[], latt:[], para:[], piani:n.piani, pianoId:n.pianoId, prod:{}, foto:null });
     const it = nuovaPosizione(); sel = it.id; step = 0; await salvaOra(); show("wiz");
   }
@@ -6631,7 +6648,7 @@ document.addEventListener("click", async e => {
 /* sposta (o copia) un serramento in un altro cantiere */
 async function spostaInCantiere(it){
   const lista = (await DB.all()).filter(x => x.id!==P.id && !x.libero).sort((a,b) => (b.agg||0)-(a.agg||0));
-  if(!lista.length) return alert("Non ci sono altri cantieri. Createne uno dall'elenco Cantieri.");
+  if(!lista.length) return avviso("Non ci sono altri cantieri. Createne uno dall'elenco Cantieri.");
   let m = $("#sposta-dlg"); if(!m){ m = document.createElement("div"); m.id = "sposta-dlg"; m.className = "rq-wrap"; document.body.append(m); }
   m.innerHTML = `<div class="rq-box" style="max-width:480px;grid-template-rows:auto auto auto"><div class="rq-h"><b>Sposta ${esc(it.pos)} ${esc(it.nome)}</b><button class="btn btn--sm btn--ghost" data-sp="no">✕</button></div>
     <div style="padding:14px 16px"><label>Nel cantiere</label><select id="sp-dest">${lista.map(x => `<option value="${x.id}">${esc(x.commessa.numero)} · ${esc(x.commessa.cliente || "Cliente da inserire")}</option>`).join("")}</select>
@@ -6654,15 +6671,15 @@ document.addEventListener("click", async e=>{ if(!e.target.closest("[data-chiudi
 document.addEventListener("click", e=>{
   const b=e.target.closest("[data-print]"); if(!b) return;
   if(b.dataset.print==="pianta") $("#pl-legend").innerHTML = legendaPianta();
-  const v=$("#view-"+b.dataset.print); v.classList.add("printing"); window.print(); v.classList.remove("printing");
+  stampaVista($("#view-"+b.dataset.print));
 });
 
 // su iPad (e ovunque venga aperto da un indirizzo web) il programma si installa e poi funziona senza rete
-if(location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!window.SLX && location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 async function avvio(){
   let lista = [];
   try{
-    await DB.open(); navigator.storage?.persist?.().catch(()=>{});
+    if(!window.SLX) await DB.open(); navigator.storage?.persist?.().catch(()=>{});
     lista = await DB.all(); await caricaCatalogo();
     const vecchio = loadLS(LS_KEY);   // commessa della versione precedente (salvata nel browser)
     if(vecchio?.items?.length && !lista.length){ const p = normalizza(vecchio); p.sommario = undefined; await DB.put(p); lista = [p]; localStorage.setItem(LS_ULT, p.id); }
@@ -6670,7 +6687,7 @@ async function avvio(){
   }catch(e){ console.error(e); }
   const ult = lista.find(p => p.id===localStorage.getItem(LS_ULT));
   if(ult){ P = normalizza(ult); sel = P.items[0]?.id; aperto = true; }
-  aggiornaMarchio(); initSync();
+  aggiornaMarchio(); window.SLX ? SLX.avvio() : initSync();
   show("home");
 }
 avvio();
