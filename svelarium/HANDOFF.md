@@ -82,6 +82,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   29/12 sera (utente: "usalo anche per i video svelarium se li migliora"): controllati gli inizi dei video in coda dal 30/12 al 24/1. Rifatti i 3 che partivano
   da una data o da un luogo: 30/12 Artemis ("Nessun essere umano è mai andato così lontano"), 1/1 Cerere ("Un prete, a Palermo, ha scoperto un pianeta"),
   7/1 Galileo ("Quattro puntini hanno tolto la Terra dal centro dell'Universo"). Sostituiti su YouTube e TikTok, stessi orari e uuid. Gli altri erano già forti.
+  30/12: saltata (coda piena), 0 crediti; pubblicati i 4 post del 29/12 (FERMO e test animato a02, su YouTube e TikTok). Oggi esce Artemis con il nuovo inizio.
   Analisi settimanale 27/12 (Metricool; Webb 25/12 e Giove 26/12 non ancora nei dati YouTube): iscritti 261 (250 il 21/12).
   YouTube, 8 Short dal 16 al 24/12: media ~1.390 views (1.004-1.832), 7-15 s visti; e' la base "vecchia grafica" per il confronto.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
