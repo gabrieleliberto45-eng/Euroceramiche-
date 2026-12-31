@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SerraLab — Euroceramiche</title>
+<title>SerraLab</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SerraLab">
@@ -498,7 +498,7 @@ body.solo-misure .pz{display:none!important}
 <aside class="side">
   <div class="brand">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="2.5" width="17" height="19" rx="1"/><rect x="6" y="5" width="12" height="14"/><path d="M12 5v14M6 12h12"/></svg>
-    <div><b>SerraLab</b><small id="brand-az">Serramenti · Euroceramiche</small></div>
+    <div><b>SerraLab</b><small id="brand-az">Progettazione serramenti</small></div>
   </div>
   <nav class="tabs" role="tablist">
     <div class="nav-sec nav-gen"><button class="tab" role="tab" data-view="cantieri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg><span>Cantieri</span></button><button class="tab" id="btn-libero" title="Disegnate senza creare un cantiere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Progetta subito</span></button><button class="tab" role="tab" data-view="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></button><button class="tab" role="tab" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg><span>Situazione</span></button></div>
@@ -6539,13 +6539,15 @@ const RENDER = { misure:renderMisure, parapetti:renderParapetti, agenda:renderAg
 let vista = "cantieri"; const GLOBALI = ["home","agenda","cantieri","listino","catalogo","azienda","guida"];
 /* ===== AZIENDA: dati per preventivi e documenti, backup completo ===== */
 const LS_AZ = "serralab.azienda", LS_BK = "serralab.ultimoBackup";
-const DEFAULT_AZ = { nome:"Euroceramiche", indirizzo:"", piva:"", telefono:"", email:"", sito:"", iban:"", logo:"",
+const DEFAULT_AZ = { nome:"SerraLab", indirizzo:"", piva:"", telefono:"", email:"", sito:"", iban:"", logo:"",
   validita:30, pagamento:"40% alla conferma d'ordine, saldo a fine lavori", consegna:"6–8 settimane dalla conferma e dal rilievo definitivo",
   garanzia:"10 anni sui profili, 5 anni su vetrocamera e ferramenta, secondo le condizioni del produttore", condizioni:"I prezzi delle singole voci sono IVA esclusa, il totale è IVA inclusa. Opere murarie, smaltimento dei vecchi serramenti e ponteggi esclusi se non indicati.", firma:true };
 let _az = null;
-function AZ(){ return _az ||= Object.assign({}, DEFAULT_AZ, loadLS(LS_AZ) || {}); }
+function AZ(){ return _az ||= conDefaultAZ(loadLS(LS_AZ)); }
+// i dati salvati prima del cambio di nome avevano «Euroceramiche» già scritto: diventa SerraLab
+function conDefaultAZ(d){ const a = Object.assign({}, DEFAULT_AZ, d || {}); if((a.nome||"").trim().toLowerCase()==="euroceramiche") a.nome = DEFAULT_AZ.nome; return a; }
 function salvaAZ(){ localStorage.setItem(LS_AZ, JSON.stringify(AZ())); localStorage.setItem("serralab.aziendaAgg", Date.now()); aggiornaMarchio(); window.SLX?.toccato("azienda"); }
-function aggiornaMarchio(){ const b = $("#brand-az"); if(b) b.textContent = "Serramenti · " + (AZ().nome || "la vostra azienda"); }
+function aggiornaMarchio(){ const b = $("#brand-az"); if(b) b.textContent = AZ().nome && AZ().nome!=="SerraLab" ? AZ().nome : "Progettazione serramenti"; }
 function intestazioneAZ(){
   const a = AZ(), r = [a.indirizzo, a.piva ? "P.IVA "+a.piva : "", [a.telefono, a.email].filter(Boolean).join(" · "), a.sito].filter(Boolean);
   return `<div class="az-head">${a.logo ? `<img src="${a.logo}" alt="Logo ${esc(a.nome)}">` : `<div class="az-logo0">${esc((a.nome||"S").slice(0,1))}</div>`}<div><b>${esc(a.nome || "La vostra azienda")}</b>${r.map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`;
@@ -6561,7 +6563,7 @@ async function renderAzienda(){
       <div style="display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:start">
         <div class="logo-box">${a.logo ? `<img src="${a.logo}" alt="Logo">` : `<span>Nessun logo</span>`}
           <button class="btn btn--sm" data-azlogo="carica">${a.logo ? "Cambia logo" : "Carica logo"}</button>${a.logo ? `<button class="btn btn--sm btn--ghost" data-azlogo="togli">Togli</button>` : ""}<input type="file" id="az-logo" accept="image/*" hidden></div>
-        <div class="fields">${f("nome","Ragione sociale","Euroceramiche s.r.l.")}${f("piva","Partita IVA","01234567890")}${f("indirizzo","Indirizzo","Via …, CAP Città (PR)")}${f("telefono","Telefono")}${f("email","Email","", "email")}${f("sito","Sito web")}${f("iban","IBAN per i pagamenti")}</div>
+        <div class="fields">${f("nome","Ragione sociale","es. Rossi Serramenti s.r.l.")}${f("piva","Partita IVA","01234567890")}${f("indirizzo","Indirizzo","Via …, CAP Città (PR)")}${f("telefono","Telefono")}${f("email","Email","", "email")}${f("sito","Sito web")}${f("iban","IBAN per i pagamenti")}</div>
       </div></div>
     <div class="card"><h2>Condizioni sul preventivo</h2><div class="fields" style="margin-top:10px">
       ${f("validita","Validità dell'offerta (giorni)","30","number")}${f("consegna","Tempi di consegna")}${t("pagamento","Pagamento")}${t("garanzia","Garanzia")}${t("condizioni","Altre condizioni")}
@@ -6627,7 +6629,7 @@ async function unisciDati(d, forzaImpostazioni=false){
   if(d.articoli?.length){ const loc = new Map((await DB.st("articoli").all()).map(a => [a.id, a])); const su = d.articoli.filter(a => !(elLoc[a.id] >= (a.agg||0))).filter(a => !loc.has(a.id) || (a.agg||0) > (loc.get(a.id).agg||0)); if(su.length) await DB.st("articoli").putMany(su); }
   if(d.documenti?.length){ const loc = new Set((await DB.st("documenti").all()).map(x => x.id)); const su = d.documenti.filter(x => !loc.has(x.id) && !elLoc[x.id]).map(x => x.blob instanceof Blob ? x : { ...x, blob:null }); if(su.length) await DB.st("documenti").putMany(su); }
   if(d.listino && (forzaImpostazioni && !d.listinoAgg || (d.listinoAgg||0) > (+localStorage.getItem("serralab.listinoAgg")||0))){ impostaListino(d.listino); localStorage.setItem("serralab.listinoAgg", d.listinoAgg || Date.now()); }
-  if(d.azienda && (forzaImpostazioni && !d.aziendaAgg || (d.aziendaAgg||0) > (+localStorage.getItem("serralab.aziendaAgg")||0))){ _az = Object.assign({}, DEFAULT_AZ, d.azienda); localStorage.setItem(LS_AZ, JSON.stringify(_az)); localStorage.setItem("serralab.aziendaAgg", d.aziendaAgg || Date.now()); aggiornaMarchio(); }
+  if(d.azienda && (forzaImpostazioni && !d.aziendaAgg || (d.aziendaAgg||0) > (+localStorage.getItem("serralab.aziendaAgg")||0))){ _az = conDefaultAZ(d.azienda); localStorage.setItem(LS_AZ, JSON.stringify(_az)); localStorage.setItem("serralab.aziendaAgg", d.aziendaAgg || Date.now()); aggiornaMarchio(); }
   await caricaCatalogo();
   return r;
 }
@@ -6874,7 +6876,7 @@ function aggiornaTesta(){
   $("#btn-libero").setAttribute("aria-selected", !!(aperto && P.libero && !GLOBALI.includes(vista)));
   $("#crumbs").innerHTML = glob ? `<b>${VISTE[vista]}</b>` : P.libero ? `<b>Progetto libero</b><i>/</i><b>${VISTE[vista]}</b>` : `<a data-goto-view="cantieri">Cantieri</a><i>/</i><a data-goto-view="commessa">${esc(c.numero)}${c.cliente?" · "+esc(c.cliente):""}</a><i>/</i><b>${VISTE[vista]}</b>`;
   $("#btn-save").hidden = glob;
-  document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "SerraLab — " + (AZ().nome || "Serramenti");
+  document.title = (aperto && !glob ? `${c.numero}${c.cliente?" "+c.cliente:""} — ` : "") + "SerraLab" + (AZ().nome && AZ().nome!=="SerraLab" ? " — "+AZ().nome : "");
 }
 $("#btn-pianta").onclick = () => show("pianta"); $("#cant-entra").onclick = () => show(P.soloMisure ? "misure" : "pianta");
 document.querySelector(".tabs").addEventListener("click", e=>{ const na = e.target.closest("#nav-altro"); if(na){ const v = na.getAttribute("aria-expanded")!=="true"; na.setAttribute("aria-expanded", v); document.body.classList.toggle("nav-tutto", v); aggiornaTesta(); return; } const t=e.target.closest(".tab"); if(t && !t.disabled && t.dataset.view) show(t.dataset.view); });
