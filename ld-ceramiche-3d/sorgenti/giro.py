@@ -19,4 +19,6 @@ for i,(x,y,a) in enumerate(P):
 for i,n in enumerate(['travertino','rosa','grigio','cotto','quarzite','blu','statuario','miele']):L.append([n,-54.5+4.7*i,3.6+(.95 if i%2 else -.95),round(-math.pi/2+(.22 if i%2 else -.22),4)])
 # in fondo alla curva
 for n,x,y in(('verde',-8.3,-6.5),('cemento',-6.6,-6.0),('statuario',-6.4,11.2),('travertino',-8.1,11.9)):L.append([n,x,y,round(math.atan2(-(14-3*(y>0))-x,-(-(3.6+(2 if y>0 else -2))+y)) if 0 else math.atan2(-14.5-x,y-3.6),4)])
+# vasche davanti alla parete di fondo: [nome, quinta, pedana, x, y, angolo]; quella al centro lascia il posto alla posa (p>2)
+A+=[['nera',None,'statuario',6.6,10.6,round(-math.pi/2+.32,4)],['tonda',None,'rovere',-2.0,3.5,round(-math.pi/2,4)],['retta',None,'marquinia',6.6,-3.6,round(-math.pi/2-.32,4)]]
 json.dump({'lastre':L,'ambienti':A},open('/tmp/claude-0/s/937815556084/scratchpad/ld/out/giro.json','w'));print(*A,sep='\n');print(*L,sep='\n')

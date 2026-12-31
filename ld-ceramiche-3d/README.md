@@ -29,4 +29,6 @@ A schermo fermo si disegna sempre a piena risoluzione (tutti i punti del display
 ## Il giro dello showroom (versione al chiuso)
 La camera segue una strada ad anello: andata, curva, ritorno e volo sopra l'isola centrale verso la casa. Le esposizioni stanno sempre a destra e lo sguardo resta fermo rispetto al passo. Le misure sono in `sorgenti/giro.py` e in `GIRO`/`strada()`/`passeggiata()` di `percorso.js`: vanno cambiate insieme. `node verifica_giro.js` controlla velocità, rotazione e distanze.
 
+Parete di fondo: sei lastre a tutta altezza, una diversa dall'altra (`FONDO` in `percorso.js`), con tre vasche freestanding davanti (`nera`, `tonda`, `retta` in `giro.py`/`arredi.py`). La vasca centrale sparisce durante la dissolvenza a p=2 e lascia il posto alla posa. Nota: ogni campo misura circa 4,3 × 6,6 m, più di una lastra vera.
+
 Sei coppie di lastre si alternano a sei ambienti arredati (vasca, mobile cannettato, doccia, mobile in noce, lavabi a colonna, rubinetteria), modellati sulle foto del negozio: sono rappresentazioni, non scansioni dei prodotti. Ordine dei comandi: `giro.py` → `arredi.py` → `bakesala.py F C N S E W` e `bakesala.py vasca cannettato doccia noce lavabi rubinetti` → `atlante.py` (crea `sala.webp`) → `esporta_arredi.py` (crea `arredi.json` e `arredi.webp`).

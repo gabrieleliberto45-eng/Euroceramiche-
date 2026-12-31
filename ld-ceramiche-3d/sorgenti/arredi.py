@@ -6,7 +6,7 @@ FM={'gold':((.80,.55,.22),.28,1,0),'bronze':((.42,.27,.15),.36,1,0),'chrome':((.
  'white':((.86,.85,.82),.25,0,0),'noce':((.56,.27,.135),.45,0,0),'nocet':((.030,.017,.011),.7,0,0),'canna':((.52,.42,.32),.55,0,0),'pietrac':((.72,.66,.58),.25,0,0),'tortora':((.36,.325,.285),.6,0,0),
  'mirror':((.9,.9,.92),.03,1,0),'led':((1,.86,.66),1,0,3.2),'lamp':((1,.84,.62),1,0,1.0),'plaster':((.80,.77,.72),.85,0,0),'ink':((.018,.023,.045),.5,0,0),'linen':((.72,.67,.59),.95,0,0),'sabbia':((.46,.34,.24),.9,0,0),'walnut':((.36,.24,.16),.45,0,0),'ambra':((.30,.13,.03),.15,0,0),'crema':((.80,.72,.60),.4,0,0)}
 b={k:flat('F_'+k,c,r,m,em=c if e else None,es=e*1.6 if e else 0) for k,(c,r,m,e) in FM.items()}
-for n in sorted({t for a in GJ['ambienti'] for t in a[1:3]}):
+for n in sorted({t for a in GJ['ambienti'] for t in a[1:3] if t}):
     src={'smeraldo':R+'/tiles/smeraldo.png'}.get(n,R+'/ld/nuove/%s.png'%n);m,nn,bs=nt('T_'+n);x=nn.nodes.new('ShaderNodeTexImage');x.image=img(src);nn.links.new(x.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.2;b['T_'+n]=m
 F=[]
 def T(o,n=None,tex=None):F.append([o,n,tex,None]);return o
@@ -22,8 +22,9 @@ def colonna(x,y,z,k,m,d=(0,-1)):    # colonna a pavimento con doccetta
     T(cyl(x,y,z,z+.012*k,.065*k,b[m],.003*k,40));T(cyl(x,y,z,z+.86*k,.021*k,b[m],0,28));T(cyl(x,y,z+.74*k,z+.79*k,.029*k,b[m],.003*k,28));T(tb([(x,y,z+.85*k)]+arco(x,y,z+.96*k,.085*k,0,165,d)+[],.0145*k,m),900)
     sx=.055*k;T(tb([(x,y,z+.765*k),(x+sx,y,z+.765*k)],.008*k,m),200);T(tb([(x,y,z+.55*k),(x+sx,y,z+.55*k)],.007*k,m),200);T(cyl(x+sx,y,z+.44*k,z+.70*k,.0095*k,b[m],0,20));T(lath([(0,0),(.010*k,0),(.021*k,.045*k),(.021*k,.05*k),(0,.05*k)],x+sx,y,z+.69*k,m,28))
 def bott(x,y,z,h,r,m,t='gold'):T(lath([(0,0),(r,0),(r,h*.72),(r*.45,h*.80),(r*.45,h*.84),(0,h*.84)],x,y,z,m,28));T(cyl(x,y,z+h*.84,z+h,r*.5,b[t],0,20))
-def base(led=True):   # pedana, quinta e profili di bronzo
+def base(led=True,muro=True):   # pedana, quinta e profili di bronzo
     T(box(-1.6,1.6,-1.2,1.2,.0,.058,b['plaster']));T(box(-1.625,1.625,-1.225,-1.2,0,.062,b['bronze']));T(box(-1.625,-1.6,-1.2,1.3,0,.062,b['bronze']));T(box(1.6,1.625,-1.2,1.3,0,.062,b['bronze']))
+    if not muro:T(box(-1.625,1.625,1.2,1.225,0,.062,b['bronze']));return
     T(box(-1.6,1.6,1.205,1.30,.06,3.26,b['plaster']));T(box(-1.625,-1.6,1.19,1.31,.06,3.26,b['bronze']));T(box(1.6,1.625,1.19,1.31,.06,3.26,b['bronze']));T(box(-1.625,1.625,1.19,1.31,3.26,3.285,b['bronze']))
 def specchio(x,z,w,h,led=1):T(box(x-w/2,x+w/2,1.165,1.18,z,z+h,b['mirror'],.004));T(box(x-w/2+.03,x+w/2-.03,1.183,1.198,z+.03,z+h-.03,b['led']))if led else 0
 Z=.06
@@ -46,6 +47,20 @@ def vasca():
     T(o);T(cyl(-.1,.10,Z+.118,Z+.124,.032,b['bronze'],0,28));colonna(-.1,.80,Z,1.0,'bronze')
     T(lath([(0,0),(.17,0),(.165,.02),(.125,.15),(.118,.22),(.135,.32),(.17,.43),(.17,.45),(0,.45)],1.17,-.35,Z,'sabbia',48));telo(1.17,-.35,Z+.45,.2);bott(-1.25,.85,Z,.24,.045,'ambra');bott(-1.12,.95,Z,.17,.036,'white')
     T(cyl(-1.28,.93-.35,Z,Z+.10,.045,b['crema'],.004,28))
+def tino(L,W,H,n,fuori,rialzo=0,a0=0,N=112):   # vasca: contorno a superellisse, dentro sempre bianca
+    pr=[(0,.02),(.62,0),(.80,.012),(.86,.06),(.905,.25),(.955,.60),(.992,.90),(1,.975),(.988,1),(.962,1),(.945,.975),(.90,.78),(.82,.42),(.72,.27),(.55,.215),(0,.205)];m=len(pr);v=[];f=[]
+    for i in range(N):
+        t=2*math.pi*i/N;c,s=math.cos(t),math.sin(t);x=math.copysign(abs(c)**(2/n),c);y=math.copysign(abs(s)**(2/n),s)
+        for r,h in pr:v.append((r*x*L/2,r*y*W/2,h*H+rialzo*abs(c)**3*h*h))
+    for i in range(N):
+        for j in range(m-1):k=i*m+j;l=((i+1)%N)*m+j;f.append((k,l,l+1,k+1))
+    o=mesh('tino',v,f,b[fuori]);o.data.materials.append(b['white']);o.location=(0,-.05,Z);o.rotation_euler=(0,0,a0)
+    for i,p in enumerate(o.data.polygons):p.use_smooth=True;p.material_index=int(i%(m-1)>=8)
+    T(o);T(cyl(0,-.05,Z+.207*H,Z+.215*H,.032,b['bronze'],0,28))
+def sgabello(x,y,m):T(cyl(x,y,Z,Z+.42,.17,b[m],.02,40));telo(x,y,Z+.42,.21)
+def nera():base(muro=False);tino(1.70,.80,.60,2.3,'nero',.05);colonna(0,.72,Z,1.0,'gold');sgabello(1.22,-.45,'sabbia')
+def tonda():base(muro=False);tino(1.50,1.50,.58,2,'white');colonna(0,.96,Z,1.0,'bronze');sgabello(1.22,-.55,'canna');bott(-1.2,.75,Z,.24,.045,'ambra');bott(-1.05,.85,Z,.17,.036,'white')
+def retta():base(muro=False);tino(1.70,.80,.58,5.5,'white');colonna(0,.72,Z,1.0,'nero');sgabello(-1.22,-.45,'walnut')
 def stadio(w,d,k,n=14):   # contorno con i capi tondi: fronte e fianchi
     r=k;P=[(-w/2,d/2)];
     for i in range(n+1):a=math.pi+math.pi/2*i/n;P.append((-w/2+r+r*math.cos(a),-d/2+r+r*math.sin(a)))
@@ -131,8 +146,8 @@ for nome,muro,pav,x,y,a in GJ['ambienti']:
     TR=Matrix.Translation((x,y,G))@Matrix.Rotation(a,4,'Z')
     bpy.context.view_layer.update()
     for q in F[i0:]:q[3]=TR;q.append(nome)
-    S1=mesh('W_'+nome,[(-1.6,1.2,.06),(1.6,1.2,.06),(1.6,1.2,3.26),(-1.6,1.2,3.26)],[(0,1,2,3)],b['T_'+muro],[(0,0),(2,0),(2,1),(0,1)]);S2=mesh('P_'+nome,[(-1.6,-1.2,.06),(1.6,-1.2,.06),(1.6,1.2,.06),(-1.6,1.2,.06)],[(0,1,2,3)],b['T_'+pav],[(0,0),(2,0),(2,.75),(0,.75)])
-    for o in(S1,S2):
+    S1=muro and mesh('W_'+nome,[(-1.6,1.2,.06),(1.6,1.2,.06),(1.6,1.2,3.26),(-1.6,1.2,3.26)],[(0,1,2,3)],b['T_'+(muro or pav)],[(0,0),(2,0),(2,1),(0,1)]);S2=mesh('P_'+nome,[(-1.6,-1.2,.06),(1.6,-1.2,.06),(1.6,1.2,.06),(-1.6,1.2,.06)],[(0,1,2,3)],b['T_'+pav],[(0,0),(2,0),(2,.75),(0,.75)])
+    for o in filter(None,(S1,S2)):
         l=o.data.uv_layers.new(name='LM');l.data.foreach_set('uv',[0,0,1,0,1,1,0,1]);o.matrix_world=TR
     for o in luci(0,0) if 0 else list(luci(55)):o.matrix_world=TR@o.matrix_basis
 bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();JO={}

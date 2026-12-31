@@ -58,7 +58,7 @@ function strada(s){const{yc,ra,xe,via}=GIRO,xf=-55,r=2.1;let l=xe-via;if(s<l)ret
 function passeggiata(){const{ra,xe,via}=GIRO,A=xe-via,C=A+Math.PI*ra,D=C+(xe+55),E=D+Math.PI*2.1,N=[[.80,0,26]];
  for(let i=0;i<6;i++)N.push([1.03+i*.042,-57.5+6.6*i-via,62]);for(let i=0;i<6;i++)N.push([1.39+i*.042,C+xe+21+6.6*i,62]);N.push([1.625,D,75],[1.72,E,110],[1.875,E+39,40]);
  const o=[];for(let q=.80,i=0;q<1.8751;q+=.0075){while(i<N.length-2&&q>N[i+1][0])i++;const[a,u,m]=N[i],[b,v,n]=N[i+1],h=b-a,t=(q-a)/h,t2=t*t,t3=t2*t,s=u*(2*t3-3*t2+1)+m*h*(t3-2*t2+t)+v*(3*t2-2*t3)+n*h*(t3-t2);const[x,y,c]=strada(s);
-  const giro1=ss(1.24,1.31,q)*(1-ss(1.315,1.362,q)),su=ss(1.625,1.74,q),fine=q>1.75?ss(-20.6,-15.5,x):0,z=.62+2.95*su-1.95*fine,g=c-GIRO.off*ss(.78,1.0,q)*(1-.8*giro1)*(1-ss(1.615,1.71,q)),d=6+9*su;
+  const su=ss(1.625,1.74,q),fine=q>1.75?ss(-20.6,-15.5,x):0,z=.62+2.95*su-1.95*fine,rad=Math.PI/180,g=q>1.24&&q<1.39?(-42+46*ss(1.24,1.29,q)+134*ss(1.302,1.39,q))*rad:c-GIRO.off*ss(.78,1.0,q)*(1-ss(1.615,1.71,q)),d=6+9*su;
   o.push([q,[x,y,z],[x+d*Math.cos(g),y+d*Math.sin(g),.55-.25*su+.75*fine]])}return o}
 if(CHIUSO){const a=K.findIndex(k=>k[0]===.62),b=K.findIndex(k=>k[0]===2.08);K.splice(a,b-a,[.62,[-66.2,-1.1,.62],[-55,-.9,.6]],...passeggiata(),[1.93,[-14.3,3.1,1.5],[2,3.4,1.0]]);}
 if(CHIUSO){const i=K.findIndex(k=>k[0]===5.86),dentro=K.filter(k=>k[0]>6.8&&k[0]<7.9).map(([q,a,b])=>[q,[a[0]+DX,a[1]+DY,a[2]],[b[0]+DX,b[1]+DY,b[2]]]);
@@ -91,6 +91,7 @@ const GAL=CHIUSO?   // [immagine, lastre affiancate, lucentezza]: i posti stanno
  [['avorio',4],['marquinia',1],['miele',1,.1],['smeraldo',1],['lume',1],['brown',4],['cotto',1,.06],['blu',1],['gold',1],['rovere',1,.08],['verde',1],['terrazzo',1,.12],['grigio',1],['rosa',1],['statuario',1],['quarzite',1],['travertino',1,.08],['cemento',1,.06]]
  :[['avorio',4],['brown',4],['smeraldo',1],['blu',1],['gold',1],['miele',1]];
 const NUOVE=['lume','marquinia','verde','rovere','cotto','terrazzo','grigio','rosa','statuario','quarzite','travertino','cemento'],gal=n=>GAL.findIndex(g=>g[0]===n);
+const FONDO=['lume','marquinia','verde','statuario','blu','quarzite'];   // parete di fondo: sei lastre giganti, da sinistra a destra
 const RETRI=['brown','rosa','verde','travertino','blu','statuario'];   // il dietro delle quinte: altre lastre
 const PARETI=['smeraldo','grigio','statuario','marquinia','rovere','quarzite','blu','rosa','lume','travertino','terrazzo','cemento','brown','avorio'];
 const lastra=([t,c,k])=>{const m=M.lastraPiena(tiles[t],c,true);if(k)m.uniforms.uK.value=k;return m};
@@ -185,7 +186,7 @@ function corte(){
 // Lo showroom al chiuso: pareti, soffitto, portali di luce e lastre esposte a parete
 function sala(){salaG=new T.Group();scene.add(salaG);const X0=-86,X1=12,Y0=-9.5,Y1=16.5,Z1=5.6,xm=(X0+X1)/2,ym=(Y0+Y1)/2,H=Z1-G,zm=(Z1+G)/2,add=o=>{o.frustumCulled=false;salaG.add(o);return o};
   const piano=(w,h,k,p,rx,ry,map)=>{const m=add(new T.Mesh(new T.PlaneGeometry(w,h),M.parete(k,map)));m.position.copy(p);m.rotation.set(rx,ry,0)};
-  piano(X1-X0,Y1-Y0,0,V(xm,ym,Z1),Math.PI/2,0);piano(X1-X0,H,1,V(xm,Y1,zm),0,0);piano(X1-X0,H,2,V(xm,Y0,zm),0,Math.PI);piano(Y1-Y0,H,3,V(X1,ym,zm),0,-Math.PI/2,tiles.blu);piano(Y1-Y0,H,4,V(X0,ym,zm),0,Math.PI/2);
+  piano(X1-X0,Y1-Y0,0,V(xm,ym,Z1),Math.PI/2,0);piano(X1-X0,H,1,V(xm,Y1,zm),0,0);piano(X1-X0,H,2,V(xm,Y0,zm),0,Math.PI);FONDO.forEach((n,i)=>{const w=(Y1-Y0)/FONDO.length;piano(w,H,3,V(X1,Y1-w*(i+.5),zm),0,-Math.PI/2,tiles[n])});piano(Y1-Y0,H,4,V(X0,ym,zm),0,Math.PI/2);
   const lu=M.luce(),tr=[];for(let k=-4;k<10;k++){const x=-53.25+6.5*k;if(x<X0||x>X1)continue;tr.push([x,ym,Z1-.02,.16,.04,Y1-Y0],[x,Y0+.02,zm,.16,H,.04],[x,Y1-.02,zm,.16,H,.04])}
   tr.forEach(([x,y,z,a,b,c])=>{const m=add(new T.Mesh(new T.BoxGeometry(a,b,c),lu));m.position.copy(V(x,y,z))});
   // tre lastre per campata, su cornice di bronzo
@@ -201,14 +202,14 @@ function arredi(){const t=atob(AR.b64),u=new Uint8Array(t.length);for(let i=0;i<
     g.setIndex(new T.BufferAttribute(m.i[2]===2?new Uint16Array(bin,m.i[0],m.i[1]):new Uint32Array(bin,m.i[0],m.i[1]),1));gr(m.g).add(new T.Mesh(g,m.k==='x'?M.trama({map:tiles[m.tex],fuori:1}):vm(m.g)))}
   const rg=new T.BoxGeometry(1.6,3.2,.02);
   AR.ambienti.forEach(([n,muro,pav,x,y,a],i)=>{const g=gr(n),q=new T.Group();q.position.copy(V(x,y,G));q.rotation.y=a;g.add(q);
-    const lastre=(w,h,nome,py)=>{const[,c,k]=GAL[gal(nome)],m=M.quinta({map:tiles[nome],luce:AR.luce,lm:[i/6,py/448,1/6,(py?192:256)/448],m:[w,h],k:k||.2,box:SALA});env[n].push(m);const o=new T.Mesh(new T.PlaneGeometry(w,h),m);q.add(o);return o};
-    lastre(3.2,3.2,muro,0).position.copy(V(0,1.2,1.66));const p=lastre(3.2,2.4,pav,256);p.rotation.x=-Math.PI/2;p.position.set(0,.06,0);
-    const rm=lastra(GAL[gal(RETRI[i])]),im=new T.InstancedMesh(rg,rm,2),O=new T.Object3D();for(const k of[0,1]){O.position.copy(V(k?.8:-.8,1.312,1.66));O.rotation.set(0,Math.PI,k?Math.PI:0);O.updateMatrix();im.setMatrixAt(k,O.matrix)}q.add(im);
+    const lastre=(w,h,nome,py)=>{const[,c,k]=GAL[gal(nome)],m=M.quinta({map:tiles[nome],luce:AR.luce,largo:256*AR.ambienti.length,lm:[i/AR.ambienti.length,py/448,1/AR.ambienti.length,(py?192:256)/448],m:[w,h],k:k||.2,box:SALA});env[n].push(m);const o=new T.Mesh(new T.PlaneGeometry(w,h),m);q.add(o);return o};
+    if(muro)lastre(3.2,3.2,muro,0).position.copy(V(0,1.2,1.66));const p=lastre(3.2,2.4,pav,256);p.rotation.x=-Math.PI/2;p.position.set(0,.06,0);
+    if(!muro)return;const rm=lastra(GAL[gal(RETRI[i])]),im=new T.InstancedMesh(rg,rm,2),O=new T.Object3D();for(const k of[0,1]){O.position.copy(V(k?.8:-.8,1.312,1.66));O.rotation.set(0,Math.PI,k?Math.PI:0);O.updateMatrix();im.setMatrixAt(k,O.matrix)}q.add(im);
     if(n==='doccia'){const m=M.vetro({box:SALA});env[n].push(m);const w=new T.Mesh(new T.PlaneGeometry(1.08,2.86),m);w.position.copy(V(-1.347,.66,1.51));w.rotation.y=Math.PI/2;w.renderOrder=6;w.userData.vetro=1;q.add(w)}
   });
   salaG.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
   // si disegnano solo gli ambienti vicini o inquadrati
-  AR.sfere=AR.ambienti.map(([n,,,x,y])=>[AR.gruppi[n],new T.Sphere(V(x,y,.6),2.9)]);
+  AR.sfere=AR.ambienti.map(([n,,,x,y])=>[AR.gruppi[n],new T.Sphere(V(x,y,.6),2.9),n]);
   // ogni ambiente ha i suoi riflessi, fotografati davanti alla quinta una volta all'avvio
   salaG.visible=true;house.visible=ombre.visible=mareM.visible=posa.visible=wire.visible=false;U.uInt.value=1;U.uMh.value=G;U.uSkyC.value=salaC;U.uExp.value=1.12;U.uOut.value=0;U.uRefOn.value=0;for(const n in env)for(const m of env[n])m.uniforms.uEnv.value=salaC;
   const fatti=[];for(const[n,,,x,y,a]of AR.ambienti){const q=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),c=new T.CubeCamera(.05,400,q),d=.3,px=x+d*Math.sin(a),py=y-d*Math.cos(a);c.position.copy(V(px,py,.35));scene.add(c);AR.gruppi[n].visible=false;c.update(R,scene);AR.gruppi[n].visible=true;scene.remove(c);fatti.push([n,q.texture,c.position.clone()])}
@@ -326,12 +327,12 @@ function disegna(p,time,dt){
   cam.fov=mix(fovK,fovK+(cam.aspect<.75?12:14),inn);cam.position.copy(P);cam.up.set(0,1,0);cam.lookAt(t1.copy(P).add(F));const lift=cam.aspect<.75?mix(.11,.24,ss(8.1,8.5,p)):.17*(1-ss(.08,.4,p)),side=cam.aspect>1.2?-(.10*ss(.08,.4,p)+.11*ss(8.1,8.5,p)+.06*ss(6.9,7.05,p)*(1-ss(7.9,8.1,p))):0;cam.setViewOffset(W,H,side*W*(det?.4:1),lift*H,W,H);cam.updateMatrixWorld();
   // attori
   const bu=ss(2.38,2.86,p);U.uBuild.value=p>2.86?1:bu;const inSala=CHIUSO&&(p<1.96||p>TAGLIO);house.visible=p>2.4&&!inSala;if(CHIUSO)logo.rotation.y=p>1&&p<2?Math.PI/2:-Math.PI/2;   // l'insegna si legge anche tornando
-  if(CHIUSO&&inSala){fr.setFromProjectionMatrix(t3m.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));for(const[g,f]of AR.sfere)g.visible=fr.intersectsSphere(f)}
-  if(CHIUSO){salaG.visible=inSala;mareM.visible=!inSala;U.uInt.value=inSala?1:0;U.uSkyC.value=inSala?salaC:skyM;U.uVelo.value=ss(5.86,5.945,p)*(1-ss(5.975,6.2,p));U.uPosa.value.set(posa.position.x,posa.position.z,p>TAGLIO&&p<8.4?1:0)}const wu=wire.material.uniforms;wu.uD.value=ss(CHIUSO?1.835:1.74,2.36,p);wu.uA.value=1-ss(2.86,2.98,p);wire.visible=p>(CHIUSO?1.835:1.7)&&p<2.99;
+  if(CHIUSO&&inSala){fr.setFromProjectionMatrix(t3m.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));for(const[g,f,n]of AR.sfere)g.visible=fr.intersectsSphere(f)&&(n!=='tonda'||p<2)}
+  if(CHIUSO){salaG.visible=inSala;mareM.visible=!inSala;U.uInt.value=inSala?1:0;U.uSkyC.value=inSala?salaC:skyM;U.uVelo.value=ss(5.86,5.945,p)*(1-ss(5.975,6.2,p));U.uPosa.value.set(posa.position.x,posa.position.z,1)}const wu=wire.material.uniforms;wu.uD.value=ss(CHIUSO?1.835:1.74,2.36,p);wu.uA.value=1-ss(2.86,2.98,p);wire.visible=p>(CHIUSO?1.835:1.7)&&p<2.99;
   U.uPaper.value=CHIUSO?ss(1.835,1.97,p)*(1-ss(3.09,3.22,p)):ss(1.93,2.12,p)*(1-ss(2.46,2.84,p));fuori.visible=true;for(const a of alberi)a.visible=!(p>3.2&&p<5.7);
   logo.userData.w.opacity=1-U.uPaper.value;{const l2=logo.userData.fine,v=!CHIUSO&&(p<1.8||p>7);l2.visible=v;l2.userData.om.forEach(m=>m.visible=v)}
   // posa
-  const on=p>(CHIUSO?TAGLIO:6.3)&&p<8.4;posa.visible=on;if(on){const u=posa.userData,q=p-7;const k0=ss(-.12,.14,q),k1=ss(.16,.34,q),k3=ss(.70,.86,q);u.a.material.uniforms.uV.value=mix(-.08,1,k0);u.b.material.uniforms.uV.value=k1;u.gr.material.uniforms.uV.value=k3;u.a.position.y=-.11;u.b.position.y=.025;u.b.visible=k1>0;u.gr.visible=k3>0;u.gr.position.y=.071;
+  const on=p>(CHIUSO?TAGLIO:6.3)&&p<(CHIUSO?9.1:8.4);posa.visible=on;if(on){const u=posa.userData,q=p-7;const k0=ss(-.12,.14,q),k1=ss(.16,.34,q),k3=ss(.70,.86,q);u.a.material.uniforms.uV.value=mix(-.08,1,k0);u.b.material.uniforms.uV.value=k1;u.gr.material.uniforms.uV.value=k3;u.a.position.y=-.11;u.b.position.y=.025;u.b.visible=k1>0;u.gr.visible=k3>0;u.gr.position.y=.071;
     u.L.forEach((l,i)=>{const e=cl((q-.36-l.o*.20)/.12),f=1-Math.pow(1-e,3);const h=(1-f)*(3.2+(i%4)*.5);O.position.set(l.x+(1-f)*(i%2?.9:-.9),.073+h,l.z+(1-f)*-.6);O.rotation.set((1-f)*1.1*(i%3-1),(l.r?Math.PI:0)+(1-f)*.9,(1-f)*.7*(i%2?1:-1));O.rotateX(-Math.PI/2);O.scale.setScalar(e>0?1:1e-4);O.updateMatrix();u.im.setMatrixAt(i,O.matrix)});u.im.instanceMatrix.needsUpdate=true}
   if(wave){wave.t+=dt;floorM.uniforms.uW.value=wave.t*(3+wave.t*4.5);if(floorM.uniforms.uW.value>14)fineOnda()}
   U.uExp.value=.92+.30*ss(3.8,4.1,p)*(1-ss(5.72,5.96,p));if(inSala)U.uExp.value=1.12;

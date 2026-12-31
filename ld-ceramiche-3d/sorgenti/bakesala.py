@@ -42,13 +42,17 @@ def arredi(quali):
         a=np.zeros(len(me.loops)*4,'f');me.color_attributes['luce'].data.foreach_get('color',a);np.save(O+o.name+'.npy',a.reshape(-1,4)[:,:3]);print(o.name,a.mean(),round(time.time()-t),flush=True)
     for q in quali:
         for k,W,H in(('W',256,256),('P',256,192)):
-            o=bpy.data.objects[k+'_'+q];sel(o);im=bpy.data.images.new(k+q,W,H,float_buffer=True);im.colorspace_settings.name='Non-Color';nt=o.data.materials[0].node_tree
+            o=bpy.data.objects.get(k+'_'+q)
+            if not o:continue
+            sel(o);im=bpy.data.images.new(k+q,W,H,float_buffer=True);im.colorspace_settings.name='Non-Color';nt=o.data.materials[0].node_tree
             u=nt.nodes.new('ShaderNodeUVMap');u.uv_map='UVMap'
             for x in list(nt.nodes):
                 if x.type=='TEX_IMAGE':nt.links.new(u.outputs[0],x.inputs[0])
             n=nt.nodes.new('ShaderNodeTexImage');n.image=im;nt.nodes.active=n;o.data.uv_layers.active=o.data.uv_layers['LM'];bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},uv_layer='LM')
             a=np.zeros(W*H*4,'f');im.pixels.foreach_get(a);np.save(O+f'am_{k}_{q}.npy',a.reshape(H,W,4)[:,:,:3]);print(k,q,a.mean(),flush=True)
 for z in sys.argv[1:]:
+    for o in bpy.data.objects:
+        if 'tonda' in o.name:o.hide_render=len(z)==1   # al suo posto, dopo, c'è la posa: niente ombra fissa a terra
     if len(z)>1:arredi([z]);continue
     t=time.time();_,_,W,H=Q[z];o=ob[z];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     im=bpy.data.images.new(z,W,H,float_buffer=True);im.colorspace_settings.name='Non-Color';nt=o.data.materials[0].node_tree;q=nt.nodes.new('ShaderNodeTexImage');q.image=im;nt.nodes.active=q
