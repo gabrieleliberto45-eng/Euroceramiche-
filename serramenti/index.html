@@ -382,35 +382,66 @@ table.edit td,table.edit th{padding:4px 6px 4px 0}.leg i{display:inline-block}
 .par-lay{grid-template-columns:220px minmax(0,1fr)}@media (max-width:900px){.par-lay{grid-template-columns:minmax(0,1fr)}}
 @media print{.solo-print{display:block}.par-lay,.par-due{display:block}.par-pia{height:220px;background:none}.par-pia .ph{display:none}.par-seg input,.par-seg select{border:0;padding:0;appearance:none}.par-pro{max-height:260px}.par-prev svg.par-mini{height:92px!important}}
 /* cruscotto */
-.dash{max-width:1320px}
-.dash-top{display:grid;grid-template-columns:180px repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.dash .kpi{border-radius:12px;padding:12px 14px;color:#fff;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);position:relative;overflow:hidden}
-.dash .kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.1)}
-.dash .kpi span{font-size:13px;font-weight:600;color:#fff;opacity:1;text-transform:none;letter-spacing:0;display:flex;gap:6px;align-items:center;white-space:nowrap}
-.dash .kpi b{font-size:22px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.dash .kpi small{font-size:11.5px;opacity:.9}
-.kpi.k1{background:linear-gradient(135deg,#f7a046,#ec7414)}.kpi.k2{background:linear-gradient(135deg,#4cc3c9,#2c97a6)}
-.kpi.k3{background:linear-gradient(135deg,#f0644c,#d0362c)}.kpi.k4{background:linear-gradient(135deg,#5cc46b,#2f9a45)}.kpi.k5{background:linear-gradient(135deg,#f6b24a,#e68a1d)}
-.anno{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.anno label{font-weight:600;color:#15191e;font-size:13px}
-.dash-mid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
-.dash-bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
-.pan h4{margin:0 0 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
-.barre div{display:grid;grid-template-columns:minmax(0,1fr) 1.3fr auto;gap:10px;align-items:center;font-size:12.5px;padding:4px 0}
-.barre i{display:block;height:12px;border-radius:3px;background:linear-gradient(90deg,#f7b77a,#ef7d1a)}
-.barre em{font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dash{max-width:1320px}.dash h2{font-size:17px}
+.dh{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#bfe0ef,#e6f1ee 62%,#fbeedd);color:#1b2b36;margin-bottom:16px;min-height:310px;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+.dh-t{padding:28px 0 44px 30px;display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1}
+.dh-t time{font-size:14px;color:#35505f}.dh-t h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:2px 0 14px;font-weight:700}
+.dh ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:2px}.dh li button{display:flex;align-items:baseline;gap:9px;border:0;background:none;padding:5px 0;font-size:15px;text-align:left;cursor:pointer;color:inherit}.dh li button b{font-weight:700}.dh li button:hover span{text-decoration:underline;text-underline-offset:3px}
+.dh li i{width:9px;height:9px;border-radius:50%;flex:none;background:#2c7f8d}.dh li.urg i{background:#c73a22}.dh li.ok{display:flex;gap:9px;align-items:baseline;font-size:15px;padding:5px 0}
+.dh-a{display:flex;gap:8px;flex-wrap:wrap}.dh-a .btn{padding:9px 14px;font-size:14px;border-radius:9px;border-color:transparent}.dh-a .btn--accent{background:#b94f08;border-color:#b94f08}.dh-a .btn--accent:hover{background:#983f04;border-color:#983f04}
+.dh-n{font-size:13px;line-height:1.45;color:#35505f;margin:auto 0 0;padding-top:16px;max-width:44ch}
+.dh svg{position:absolute;right:0;bottom:0;height:100%;width:60%;display:block;overflow:visible}.dh svg [data-dapri]{cursor:pointer}.dh svg [data-dapri]:hover .fo{stroke:#b94f08;stroke-width:3}.dh svg [data-dapri]:focus-visible{outline:3px solid #b94f08}
+.dn-h{display:flex;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}.dn-h select{width:auto;font-weight:600;padding:5px 8px;border-radius:8px}.dn-h p{margin:0 0 0 auto;font-size:13px;color:var(--ink-3)}
+.dash-top{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dash .kpi{border:0;border-radius:14px;padding:15px 16px 14px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px;min-width:0}
+.dash .kpi span{font-size:13.5px;font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0;display:flex;gap:9px;align-items:center}
+.dash .kpi span svg{width:30px;height:30px;padding:7px;border-radius:9px;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.dash .kpi b{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-top:7px;white-space:nowrap}.dash .kpi small{font-size:13px;color:var(--ink-3);line-height:1.35}
+.dash .kpi u{display:block;height:5px;border-radius:3px;background:#edf0f3;margin-top:auto;overflow:hidden;text-decoration:none}.dash .kpi u i{display:block;height:100%;border-radius:3px;background:var(--c)}.dash .kpi small{margin-bottom:9px}
+.dash .kpi.k1{background:linear-gradient(150deg,#c9590c,#a94305);color:#fff}.dash .kpi.k1 span,.dash .kpi.k1 small{color:#fff}.dash .kpi.k1 span svg{color:#fff;background:rgba(255,255,255,.18)}.dash .kpi.k1 b{font-size:32px}
+.k2{--c:#1f7f8c}.k3{--c:#b57a00}.k4{--c:#6b3fb0}.k5{--c:#1d7544}
+.dash-mid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.dash-bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.pan{background:#fff;border-radius:14px;padding:18px 18px 14px;box-shadow:var(--shadow);min-width:0;scroll-margin-top:14px}
+.pan h4{margin:0 0 12px;font-size:15.5px;font-weight:650;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.pan h4 .num{font-size:17px}
+.pan-v{font-size:13.5px;line-height:1.5;color:var(--ink-3);margin:0 0 8px}
+.mesi{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,1vw,12px);height:230px;border-bottom:1px solid var(--line)}
+.mesi>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.mesi em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mesi i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:46px;border-radius:7px 7px 0 0;background:#f6d3b0;overflow:hidden}.mesi i s{display:block;background:#dc670f}
+.mesi-l{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,1vw,12px);font-size:12.5px;color:var(--ink-3);text-align:center;padding-top:6px}.mesi-l b{color:#b94f08}
+.chi{display:flex;gap:14px;font-size:13px;font-weight:400;color:var(--ink-2)}.chi span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.sta-b{display:flex;gap:3px;height:20px;margin:4px 0 12px}.sta-b i{border-radius:4px;min-width:6px}
+.sta button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #eef0f3;background:none;padding:7px 4px;font-size:14px;cursor:pointer;text-align:left}.sta button:hover{background:#fff7ef}.sta i{width:10px;height:10px;border-radius:3px;flex:none}.sta b{margin-left:auto;font-variant-numeric:tabular-nums}
+.barre div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:14px;padding:6px 0}.barre span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre i{grid-column:1/-1;display:block;height:7px;border-radius:4px;background:#e98a3c}.barre em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
 .leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px}
 .leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:2px;flex:none}
-.ult{width:100%;border-collapse:collapse;font-size:12.5px}.ult td{padding:6px 4px;border-top:1px solid var(--line)}.ult tr{cursor:pointer}.ult tr:hover td{background:#fff7ef}
-@media (max-width:1200px){.dash-top{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-bot{grid-template-columns:1fr 1fr}}
-@media (max-width:800px){.dash-top,.dash-mid,.dash-bot{grid-template-columns:1fr}}
+.ult{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}.ult td{padding:9px 4px;border-top:1px solid #eef0f3}.ult tr:first-child td{border-top:0}.ult tr:last-child td{border-bottom:0}.ult tr{cursor:pointer}.ult tr:hover td{background:#fff7ef}.ult .muted,.ult .scad{font-size:13px}
+.ult .gg{width:52px;padding-right:10px}.gg div{width:42px;text-align:center;border-radius:9px;background:#eaf4f6;color:#1d5f69;font-size:11.5px;line-height:1.2;padding:4px 0 5px}.gg div b{display:block;font-size:17px;line-height:1.1}
+@media (max-width:1240px){.dash-top{grid-template-columns:repeat(4,minmax(0,1fr))}.dash .kpi.k1{grid-column:1/-1;flex-flow:row wrap;align-items:center;gap:4px 18px}.dash .kpi.k1 b{margin:0}.dash .kpi.k1 small{margin:0}.dash .kpi b{font-size:22px}}
+@media (max-width:1100px){.dash-bot{grid-template-columns:1fr 1fr}.dash-bot .pan:last-child:nth-child(3){grid-column:1/-1}}
+@media (max-width:900px){.dash-mid{grid-template-columns:1fr}.dash-top{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.dh{display:block}.dh-t{padding:22px 20px 0}.dh-n{max-width:none}.dh-t h1{font-size:29px}.dh svg{position:static;width:100%;height:auto;margin-top:6px}.dash-bot{grid-template-columns:1fr}.mesi{height:180px}.mesi em{display:none}.mesi em.max{display:block;overflow:visible}.dn-h p{margin:0;width:100%}.mesi-l{font-size:11px}}
+@media print{.dh svg{display:none}}
+/* barra laterale: icone in riquadro e punto interrogativo */
+.side .brand svg{width:36px;height:36px;padding:7px;border-radius:10px;color:#fff;background:linear-gradient(150deg,#f0862a,#c9590c)}.side .brand b{color:#15191e;font-size:17px;letter-spacing:-.01em}
+.nav-sec>span{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink-3)}
+.voce{position:relative;margin-bottom:1px}.voce .tab{padding:4px 34px 4px 6px;border-radius:9px;font-size:14px;gap:9px}.voce .tab em{background:#eef0f3;color:var(--ink-2)}
+.voce .tab svg{width:27px;height:27px;padding:5.5px;border-radius:8px;opacity:1;color:var(--vc,#5d6874);background:color-mix(in srgb,var(--vc,#5d6874) 11%,#fff)}
+.vg1{--vc:#c05a0c}.vg2{--vc:#1f7f8c}.vg3{--vc:#6b3fb0}
+.voce .tab[aria-selected=true]{background:#fdeedd;color:#8f3d05;box-shadow:none}.voce .tab[aria-selected=true] svg{color:#fff;background:#d9660f}
+.aiuto{position:absolute;right:5px;top:50%;width:24px;height:24px;margin-top:-12px;border:0;border-radius:50%;padding:0;background:none;color:#7a8591;font-size:12px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}.aiuto::before{content:"?";width:17px;height:17px;border-radius:50%;border:1.4px solid currentColor;display:grid;place-items:center}.aiuto::after{content:"";position:absolute;inset:-6px -5px -6px -4px}
+.aiuto:hover,.aiuto[aria-expanded=true]{color:#b94f08}.aiuto[aria-expanded=true]::before{background:#b94f08;border-color:#b94f08;color:#fff}.aiuto:focus-visible{outline:2px solid #b94f08}
+#aiuto{position:fixed;z-index:90;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 18px 50px -12px rgba(20,30,45,.38),0 0 0 1px rgba(20,30,45,.08);padding:17px 18px 16px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+#aiuto h3{text-transform:none;letter-spacing:0;font-size:17px;color:var(--ink);font-weight:650;margin:0 28px 6px 0}#aiuto p{margin:0 0 10px}#aiuto ul{margin:0 0 14px;padding-left:18px}#aiuto li{margin:3px 0}#aiuto .chiudi{position:absolute;right:9px;top:9px;width:34px;height:34px;border:0;border-radius:8px;background:none;font-size:16px;color:var(--ink-3);cursor:pointer}#aiuto .chiudi:hover{background:var(--surface-2)}
+@media (max-width:1000px){.tabs{align-items:center}.cant-entra{width:auto!important;margin:0 8px!important;white-space:nowrap}.nav-sec{align-items:center}.voce{margin:0 2px 0 0}.voce .tab span{line-height:27px}.voce .tab{padding:5px 36px 5px 6px}.voce .tab[aria-selected=true]{box-shadow:none}.side .brand svg{width:32px;height:32px;padding:6px}}
+@media print{#aiuto{display:none}}
 
 /* ===== barra del cantiere e planimetria ===== */
 .tab{padding:6px 10px}.tab span{flex:1}.tab em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border-radius:9px;padding:1px 7px}.tab em:empty{display:none}
 .nav-altro{display:none;margin:10px 18px 4px;padding:4px 0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--ink-3);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}.nav-altro:hover{color:var(--ink)}
 .cant-nav{border:0;background:none;margin:4px 0 0}.cant-nav .nav-sec{padding:9px 8px 0}.cant-nav .cant-box{margin:4px 10px 0;border-radius:8px;border:1px solid #f7dcc0;background:#fff7ef}
-body.in-cant .nav-altro{display:block}body.in-cant:not(.nav-tutto) .nav-imp,body.in-cant:not(.nav-tutto) .nav-gen .tab:not([data-view=cantieri]){display:none}
+body.in-cant .nav-altro{display:block}body.in-cant:not(.nav-tutto) .nav-imp,body.in-cant:not(.nav-tutto) .nav-gen .voce:not([data-voce=cantieri]){display:none}
 body.in-cant .nav-gen{padding-top:8px}body:not(.in-cant) .cant-nav{margin-top:10px}body:not(.in-cant) .cant-nav .nav-sec{display:none}.cant-entra{display:none;width:calc(100% - 20px);margin:6px 10px 0}body:not(.in-cant) .cant-entra{display:block}
 .pl{grid-template-columns:286px minmax(0,1fr)}
 .um{font-style:normal;color:var(--ink-3)}.pl-nota{font-size:12.5px;line-height:1.45;color:var(--ink-2);margin:9px 0 10px}
@@ -6248,16 +6279,19 @@ async function renderAgenda(){
 }
 $("#agenda-pg").addEventListener("click", e => { const a = e.target.closest("[data-ag]")?.dataset.ag; if(a===undefined) return; const d = new Date(); AG.m = a==="0" ? new Date(d.getFullYear(), d.getMonth(), 1) : new Date(AG.m.getFullYear(), AG.m.getMonth()+ +a, 1); renderAgenda(); });
 /* riquadri per la pagina Situazione */
-function dashAgenda(tutti){
-  const oggi = oggiISO(), lim = new Date(Date.now()+21*864e5).toISOString().slice(0,10), vivi = tutti.filter(p => p.stato!=="chiuso");
-  const ev = vivi.flatMap(eventiDi), pros = ev.filter(x => !x.pag && x.data>=oggi && x.data<=lim).sort((a,b) => a.data.localeCompare(b.data)).slice(0,6);
-  const rate = tutti.flatMap(p => (p.soloMisure ? [] : p.pag||[]).filter(x => !x.ok && +x.importo).map(x => ({ id:p.id, n:p.commessa.cliente||p.commessa.numero, x }))).sort((a,b) => (a.x.data||"9").localeCompare(b.x.data||"9"));
-  const fermi = vivi.filter(p => p.stato==="preventivo" && p.commessa.data && Date.now()-new Date(p.commessa.data) > 10*864e5).sort((a,b) => a.commessa.data.localeCompare(b.commessa.data)).slice(0,6);
-  const tab = (r, vuoto) => r.length ? `<table class="ult"><tbody>${r.join("")}</tbody></table>` : `<p class="muted" style="font-size:12.5px">${vuoto}</p>`;
-  return `<div class="dash-bot" style="margin-bottom:14px">
-    <div class="pan"><h4>Prossime tre settimane</h4>${tab(pros.map(x => `<tr data-dapri="${x.id}"><td style="white-space:nowrap">${giorno(x.data).slice(0,5)}</td><td><b style="color:${x.c}">${esc(x.t)}</b><br><span class="muted">${esc(x.n)}</span></td></tr>`), "Nessuna data in programma. Inseritele in «Dati cantiere».")}</div>
-    <div class="pan"><h4>Da incassare<b class="num">${eur0(rate.reduce((s,r) => s + +r.x.importo, 0))}</b></h4>${tab(rate.slice(0,6).map(({id,n,x}) => `<tr data-dapri="${id}"><td><b>${esc(n)}</b><br><span class="${x.data && x.data<oggi ? "scad" : "muted"}">${esc(x.nome)}${x.data ? (x.data<oggi ? " · scaduta il " : " · ")+giorno(x.data) : ""}</span></td><td class="right num">${eur0(+x.importo)}</td></tr>`), "Nessuna rata aperta.")}</div>
-    <div class="pan"><h4>Preventivi da richiamare</h4>${tab(fermi.map(p => `<tr data-dapri="${p.id}"><td><b>${esc(p.commessa.cliente||p.commessa.numero)}</b><br><span class="muted">inviato ${Math.floor((Date.now()-new Date(p.commessa.data))/864e5)} giorni fa${p.commessa.telefono ? " · "+esc(p.commessa.telefono) : ""}</span></td><td class="right num">${eur0(p.sommario?.importo)}</td></tr>`), "Nessun preventivo fermo da più di 10 giorni.")}</div></div>`;
+function dashDati(tutti){
+  const g = n => { const d = new Date(Date.now()+n*864e5); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }, oggi = g(0), vivi = tutti.filter(p => p.stato!=="chiuso"), nome = p => p.commessa.cliente || p.commessa.numero;
+  const pros = vivi.flatMap(eventiDi).filter(x => !x.pag && x.data>=oggi && x.data<=g(21)).sort((a,b) => a.data.localeCompare(b.data));
+  const rate = tutti.flatMap(p => (p.soloMisure ? [] : p.pag||[]).filter(x => !x.ok && +x.importo).map(x => ({ id:p.id, n:nome(p), x, scad:!!x.data && x.data<oggi }))).sort((a,b) => (a.x.data||"9").localeCompare(b.x.data||"9"));
+  const fermi = vivi.filter(p => p.stato==="preventivo" && p.commessa.data && Date.now()-new Date(p.commessa.data) > 10*864e5).sort((a,b) => a.commessa.data.localeCompare(b.commessa.data));
+  return { pros, rate, fermi, nome, scadute:rate.filter(r => r.scad), sett:pros.filter(x => x.data<=g(7)) };
+}
+function dashAgenda({ pros, rate, fermi, nome }){
+  const tab = (r, vuoto) => r.length ? `<table class="ult"><tbody>${r.slice(0,5).join("")}</tbody></table>${r.length>5 ? `<p class="pan-v" style="margin-top:6px">${r.length===6 ? "e un altro" : `e altri ${r.length-5}`}</p>` : ""}` : `<p class="pan-v">${vuoto}</p>`;
+  return `<div class="dash-bot">
+    <div class="pan" id="dp-date"><h4>Prossime tre settimane</h4>${tab(pros.map(x => `<tr data-dapri="${x.id}"><td class="gg"><div><b>${+x.data.slice(8)}</b>${MESI[+x.data.slice(5,7)-1].toLowerCase()}</div></td><td><b>${esc(x.t)}</b><br><span class="muted">${esc(x.n)}</span></td></tr>`), "Nessuna data in programma. Le date di rilievo, consegna e posa si scrivono in «Dati cantiere».")}</div>
+    <div class="pan" id="dp-rate"><h4>Da incassare<b class="num">${eur0(rate.reduce((s,r) => s + +r.x.importo, 0))}</b></h4>${tab(rate.map(({ id, n, x, scad }) => `<tr data-dapri="${id}"><td><b>${esc(n)}</b><br><span class="${scad ? "scad" : "muted"}">${esc(x.nome)}${x.data ? (scad ? ", scaduta il " : ", ")+giorno(x.data) : ""}</span></td><td class="right num"><b>${eur0(+x.importo)}</b></td></tr>`), "Nessuna rata aperta.")}</div>
+    <div class="pan" id="dp-prev"><h4>Preventivi da richiamare</h4>${tab(fermi.map(p => `<tr data-dapri="${p.id}"><td><b>${esc(nome(p))}</b><br><span class="muted">inviato ${Math.floor((Date.now()-new Date(p.commessa.data))/864e5)} giorni fa${p.commessa.telefono ? ", tel. "+esc(p.commessa.telefono) : ""}</span></td><td class="right num"><b>${eur0(p.sommario?.importo)}</b></td></tr>`), "Nessun preventivo fermo da più di 10 giorni.")}</div></div>`;
 }
 
 /* =========================================================================
@@ -6667,7 +6701,7 @@ function renderGuida(){
 }
 
 /* ===== SITUAZIONE: cruscotto di tutti i cantieri ===== */
-let DASH = { anno:new Date().getFullYear(), conf:false };
+let DASH = { anno:new Date().getFullYear() };
 const MESI = ["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
 const eur0 = v => (v||0).toLocaleString("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0,useGrouping:"always"});
 async function renderHome(){
@@ -6681,69 +6715,135 @@ async function renderHome(){
   const acquisiti = conPrezzo(di("confermato","ordinato","produzione","montato","chiuso")), attesa = conPrezzo(di("preventivo","rilievo")), prod = di("ordinato","produzione"), fatti = di("montato","chiuso");
   const anni = [...new Set([new Date().getFullYear(), ...tutti.map(p => dataDi(p).getFullYear())])].sort((a,b) => b-a);
   const ico = d => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const kpi = (c, ic, t, v, sub) => `<div class="kpi ${c}"><span>${ico(ic)}${t}</span><b>${v}</b><small>${sub}</small></div>`;
+  const kpi = (c, ic, t, v, sub, q) => `<div class="kpi ${c}"><span>${ico(ic)}${t}</span><b>${v}</b><small>${sub}</small>${q===undefined ? "" : `<u title="${Math.round(q*100)}% del preventivato"><i style="width:${Math.min(100, q*100)}%"></i></u>`}</div>`, quota = a => tot ? somma(a)/tot : 0;
   const conv = vend.length ? Math.round(acquisiti.length/vend.length*100) : 0;
   // mensile
   const mesi = Array.from({length:12}, (_, m) => ({ prev:somma(lista.filter(p => dataDi(p).getMonth()===m)), conf:somma(acquisiti.filter(p => dataDi(p).getMonth()===m)) }));
   // stati
-  const perStato = STATI.map(([id, nome, col]) => ({ nome, col, n:lista.filter(p => (p.stato||"rilievo")===id).length })).filter(x => x.n);
+  const perStato = STATI.map(([id, nome, col]) => ({ id, nome, col, n:lista.filter(p => (p.stato||"rilievo")===id).length })).filter(x => x.n);
   // clienti
   const cli = {}; vend.forEach(p => { const k = p.commessa?.cliente || "Cliente da inserire"; cli[k] = (cli[k]||0) + imp(p); });
   const topCli = Object.entries(cli).sort((a,b) => b[1]-a[1]).slice(0,6);
   // tipologie
   const tip = {}; lista.forEach(p => (p.items||[]).forEach(it => { const k = GARAGE.includes(it.tipo) ? "Garage" : (TIPI[it.tipo]?.nome || it.tipo); tip[k] = (tip[k]||0) + (+it.qta||1); if(it.tapparella) tip["Tapparelle"] = (tip["Tapparelle"]||0) + (+it.qta||1); if(it.zanzariera) tip["Zanzariere"] = (tip["Zanzariere"]||0) + (+it.qta||1); }));
   const topTip = Object.entries(tip).sort((a,b) => b[1]-a[1]).slice(0,6);
-  const barre = (rows, fmt) => { const mx = Math.max(1, ...rows.map(r => r[1])); return rows.length ? `<div class="barre">${rows.map(([k,v]) => `<div><span title="${esc(k)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span><i style="width:${Math.max(4, v/mx*100)}%"></i><em>${fmt(v)}</em></div>`).join("")}</div>` : `<p class="muted" style="font-size:12.5px">Nessun dato per il ${anno}.</p>`; };
-  const ultimi = [...tutti].sort((a,b) => (b.agg||0)-(a.agg||0)).slice(0,6);
+  const barre = (rows, fmt) => { const mx = Math.max(1, ...rows.map(r => r[1])); return rows.length ? `<div class="barre">${rows.map(([k,v]) => `<div><span title="${esc(k)}">${esc(k)}</span><em>${fmt(v)}</em><i style="width:${Math.max(2, v/mx*100)}%"></i></div>`).join("")}</div>` : `<p class="pan-v">Nessun dato per il ${anno}.</p>`; };
+  const ultimi = [...tutti].sort((a,b) => (b.agg||0)-(a.agg||0)).slice(0,5), D = dashDati(tutti), ora = new Date().getHours(), bk = +localStorage.getItem(LS_BK) || 0;
+  const uno = (n, s, p) => `<b>${n}</b> ${n===1 ? s : p}`, cose = [
+    D.scadute.length && ["dp-rate", `${uno(D.scadute.length, "rata scaduta", "rate scadute")}, ${eur0(D.scadute.reduce((s,r) => s + +r.x.importo, 0))}`, 1],
+    D.sett.length && ["dp-date", `${uno(D.sett.length, "appuntamento", "appuntamenti")} nei prossimi 7 giorni`],
+    D.fermi.length && ["dp-prev", `${uno(D.fermi.length, "preventivo", "preventivi")} da richiamare`]].filter(Boolean);
   box.innerHTML = `
-    <div class="page-head no-print" style="margin-bottom:12px"><div><h1>Situazione</h1><p>Andamento di preventivi e lavori di tutti i cantieri salvati.</p></div>
-      <div class="actions"><button class="btn btn--sm" data-dash="cantieri">Elenco cantieri</button><button class="btn btn--sm" data-dash="misure">+ Solo misure</button><button class="btn btn--sm btn--accent" data-dash="nuovo">+ Nuovo cantiere</button></div></div>
-    ${(() => { const bk = +localStorage.getItem(LS_BK) || 0; return tutti.length && (!bk || Date.now()-bk > 14*864e5) ? `<div class="alert warn no-print" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><span>${bk ? `L'ultimo backup è del ${new Date(bk).toLocaleDateString("it-IT")}.` : "Non avete ancora fatto un backup."} Tutto il lavoro è solo su questo dispositivo: salvatene una copia.</span><button class="btn btn--sm btn--accent" data-bk="scarica">Scarica backup</button></div>` : ""; })()}
+    <section class="dh"><div class="dh-t"><time>${new Date().toLocaleDateString("it-IT",{ weekday:"long", day:"numeric", month:"long", year:"numeric" })}</time><h1>${ora<5 || ora>=18 ? "Buonasera" : ora<13 ? "Buongiorno" : "Buon pomeriggio"}</h1>
+      <ul>${cose.map(([id,x,u]) => `<li class="${u?"urg":""}"><button data-salta="${id}"><i></i><span>${x}</span></button></li>`).join("") || `<li class="ok"><i></i>${tutti.length ? "Niente di urgente oggi." : "Create il primo cantiere per cominciare."}</li>`}</ul>
+      <div class="dh-a no-print"><button class="btn btn--accent" data-dash="nuovo">+ Nuovo cantiere</button><button class="btn" data-dash="misure">+ Solo misure</button><button class="btn" data-dash="cantieri">Elenco cantieri</button></div>
+      <p class="dh-n">${tutti.length ? "Ogni finestra è un cantiere: tratteggiata se aspetta conferma, solo telaio se è in lavorazione, completa quando è montata. Toccatela per aprirlo." : "Ogni cantiere diventerà una finestra di questo palazzo."}</p></div>${palazzo([...tutti].sort((a,b) => (a.stato==="chiuso")-(b.stato==="chiuso") || (b.agg||0)-(a.agg||0)))}</section>
+    ${tutti.length && (!bk || Date.now()-bk > 14*864e5) ? `<div class="alert warn no-print" style="margin-bottom:16px;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;justify-content:space-between"><span>${bk ? `L'ultimo backup è del ${new Date(bk).toLocaleDateString("it-IT")}.` : "Non avete ancora fatto un backup."} ${window.SLX ? "Tenete una copia dei cantieri anche fuori da qui." : "Tutto il lavoro è solo su questo dispositivo: salvatene una copia."}</span><button class="btn btn--sm" data-bk="scarica">Scarica backup</button></div>` : ""}
+    <div class="dn-h"><h2><label for="dash-anno" style="display:inline;font:inherit;color:inherit">I numeri del</label></h2><select id="dash-anno">${anni.map(a => `<option ${a===anno?"selected":""}>${a}</option>`).join("")}</select><p>${lista.length} cantieri · ${somma(lista,pz)} pezzi${solo ? ` · ${solo} solo misure` : ""}</p></div>
     <div class="dash-top">
-      <div class="anno"><label>Anno</label><select id="dash-anno">${anni.map(a => `<option ${a===anno?"selected":""}>${a}</option>`).join("")}</select>
-        <p class="muted" style="font-size:11.5px;margin:8px 0 0">${lista.length} cantieri · ${somma(lista,pz)} pezzi${solo ? ` · ${solo} solo misure` : ""}</p></div>
-      ${kpi("k1", '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/>', "Preventivato", eur0(tot), cresc===null ? "nessun confronto con l'anno prima" : `${cresc>=0?"▲ in crescita":"▼ in calo"}: ${Math.abs(cresc).toFixed(1).replace(".",",")} %`)}
-      ${kpi("k2", '<path d="M20 6 9 17l-5-5"/>', "Lavori acquisiti", eur0(somma(acquisiti)), `${acquisiti.length} cantieri · ${conv}% dei preventivi`)}
-      ${kpi("k3", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "Da confermare", eur0(somma(attesa)), `${attesa.length} preventivi o rilievi aperti`)}
-      ${kpi("k4", '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', "In produzione", `${somma(prod,pz)} pezzi`, `${prod.length} cantieri · ${eur0(somma(prod))}`)}
-      ${kpi("k5", '<path d="M3 21h18M5 21V8l7-5 7 5v13"/>', "Montati e chiusi", eur0(somma(fatti)), `${fatti.length} cantieri completati`)}
+      ${kpi("k1", '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/>', "Preventivato", eur0(tot), cresc===null ? `${vend.length} ${vend.length===1 ? "cantiere" : "cantieri"} con preventivo` : `${cresc>=0 ? "+" : "−"}${Math.abs(cresc).toFixed(1).replace(".",",")}% sul ${anno-1}`)}
+      ${kpi("k3", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', "Da confermare", eur0(somma(attesa)), `${attesa.length} ${attesa.length===1 ? "aperto" : "aperti"}`, quota(attesa))}
+      ${kpi("k2", '<path d="M20 6 9 17l-5-5"/>', "Acquisiti", eur0(somma(acquisiti)), `${acquisiti.length} su ${vend.length} cantieri (${conv}%)`, quota(acquisiti))}
+      ${kpi("k4", '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', "In produzione", `${somma(prod,pz)} pezzi`, `${prod.length} cantieri, ${eur0(somma(prod))}`, quota(prod))}
+      ${kpi("k5", '<path d="M3 21h18M5 21V8l7-5 7 5v13"/>', "Montati", eur0(somma(fatti)), `${fatti.length} ${fatti.length===1 ? "cantiere finito" : "cantieri finiti"}`, quota(fatti))}
     </div>
     <div class="dash-mid">
-      <div class="pan"><h4>Preventivato mese per mese — ${anno}<label class="check" style="font-weight:400;font-size:12px"><input type="checkbox" id="dash-conf" ${DASH.conf?"checked":""}> Mostra acquisiti</label></h4>${graficoMesi(mesi, DASH.conf)}</div>
-      <div class="pan"><h4>Cantieri per stato</h4>${perStato.length ? `<div style="display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center">${ciambella(perStato)}<div class="leg" style="grid-template-columns:1fr">${perStato.map(x => `<span><i style="background:${x.col}"></i>${esc(x.nome)} <b style="margin-left:auto">${x.n}</b></span>`).join("")}</div></div>` : `<p class="muted" style="font-size:12.5px">Nessun cantiere nel ${anno}.</p>`}</div>
+      <div class="pan"><h4>Preventivato mese per mese<span class="chi"><span style="--c:#dc670f">acquisito</span><span style="--c:#f6d3b0">da confermare</span></span></h4>${graficoMesi(mesi, anno)}</div>
+      <div class="pan"><h4>A che punto sono i cantieri</h4>${perStato.length ? `<div class="sta-b">${perStato.map(x => `<i style="flex:${x.n};background:${x.col}" title="${esc(x.nome)}: ${x.n}"></i>`).join("")}</div><div class="sta">${perStato.map(x => `<button data-dstato="${x.id}"><i style="background:${x.col}"></i>${esc(x.nome)}<b>${x.n}</b></button>`).join("")}</div>` : `<p class="pan-v">Nessun cantiere nel ${anno}.</p>`}</div>
     </div>
-    ${dashAgenda(tutti)}
+    ${dashAgenda(D)}
     <div class="dash-bot">
+      <div class="pan"><h4>Ultimi cantieri</h4>${ultimi.length ? `<table class="ult"><tbody>${ultimi.map(p => `<tr data-dapri="${p.id}"><td><b>${esc(p.commessa?.cliente||"Cliente da inserire")}</b><br><span class="muted">${esc(p.commessa?.numero||"")}${p.soloMisure ? ", solo misure" : imp(p) ? ", "+eur0(imp(p)) : ""}</span></td><td class="right">${badgeStato(p.stato, p.soloMisure)}</td></tr>`).join("")}</tbody></table>` : `<p class="pan-v">Ancora nessun cantiere: createne uno con «+ Nuovo cantiere».</p>`}</div>
       <div class="pan"><h4>Clienti principali</h4>${barre(topCli, eur0)}</div>
-      <div class="pan"><h4>Prodotti più venduti</h4>${barre(topTip, v => v+" pz")}</div>
-      <div class="pan"><h4>Ultimi cantieri</h4>${ultimi.length ? `<table class="ult"><tbody>${ultimi.map(p => `<tr data-dapri="${p.id}"><td><b>${esc(p.commessa?.numero||"")}</b><br><span class="muted">${esc(p.commessa?.cliente||"Cliente da inserire")}</span></td><td>${badgeStato(p.stato, p.soloMisure)}</td><td class="right num">${p.soloMisure ? `<span class="muted">solo misure</span>` : eur0(imp(p))}</td></tr>`).join("")}</tbody></table>` : `<p class="muted" style="font-size:12.5px">Ancora nessun cantiere: createne uno con «+ Nuovo cantiere».</p>`}</div>
+      <div class="pan"><h4>Prodotti più richiesti</h4>${barre(topTip, v => v+" pz")}</div>
     </div>`;
 }
-function graficoMesi(mesi, conf){
-  const W = 760, H = 250, l = 56, r = 12, t = 14, b = 28, mx = Math.max(1000, ...mesi.map(m => m.prev)), step = 10**Math.floor(Math.log10(mx/4)), top = Math.ceil(mx/(step*4))*step*4;
-  const X = i => l + i*(W-l-r)/11, Y = v => t + (H-t-b)*(1 - v/top);
-  const liscia = pts => pts.map((p,i) => { if(!i) return `M${p[0]} ${p[1]}`; const q = pts[i-1], cx = (q[0]+p[0])/2; return `C${cx} ${q[1]} ${cx} ${p[1]} ${p[0]} ${p[1]}`; }).join("");
-  const pp = mesi.map((m,i) => [X(i), Y(m.prev)]), pc = mesi.map((m,i) => [X(i), Y(m.conf)]);
-  let o = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" font-size="11" font-family="inherit"><defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef7d1a" stop-opacity=".35"/><stop offset="1" stop-color="#ef7d1a" stop-opacity=".03"/></linearGradient></defs>`;
-  for(let k=0;k<=4;k++){ const v = top*k/4, y = Y(v); o += `<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#e9ecf0"/><text x="${l-8}" y="${y+4}" text-anchor="end" fill="#8c959f">${v>=1000 ? (v/1000).toLocaleString("it-IT")+"k" : v}</text>`; }
-  MESI.forEach((m,i) => o += `<line x1="${X(i)}" x2="${X(i)}" y1="${t}" y2="${H-b}" stroke="#f1f3f5"/><text x="${X(i)}" y="${H-8}" text-anchor="middle" fill="#8c959f">${m}</text>`);
-  o += `<path d="${liscia(pp)}L${X(11)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#dg1)"/><path d="${liscia(pp)}" fill="none" stroke="#ef7d1a" stroke-width="2.2"/>`;
-  pp.forEach((p,i) => o += `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#ef7d1a" stroke-width="2"><title>${MESI[i]}: ${eur0(mesi[i].prev)}</title></circle>`);
-  if(conf){ o += `<path d="${liscia(pc)}" fill="none" stroke="#2c97a6" stroke-width="2.2" stroke-dasharray="6 4"/>`; pc.forEach((p,i) => o += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#2c97a6"><title>${MESI[i]} acquisiti: ${eur0(mesi[i].conf)}</title></circle>`); }
-  return o + "</svg>";
+/* la facciata: una finestra per cantiere, disegnata secondo lo stato. I posti liberi hanno le persiane chiuse */
+function palazzo(lista){
+  const posti = []; [44,122].forEach(y => [0,1,2,3,4].forEach(i => posti.push([192+i*76, y]))); [192,268,420,496].forEach(x => posti.push([x, 206]));
+  const ant = (x, y, w, c) => `<rect x="${x}" y="${y}" width="${w}" height="54" fill="${c}"/>${[8,16,24,32,40].map(k => `<path d="M${x+2} ${y+k+3}h${w-4}" stroke="#7d2f0a" stroke-opacity=".45" stroke-width="1.5"/>`).join("")}`;
+  const vetro = (x, y) => `<rect x="${x}" y="${y}" width="36" height="54" fill="url(#pv)"/><path d="M${x+3} ${y+36}l22-33h7L${x+3} ${y+48}z" fill="#fff" opacity=".45"/>`;
+  const telaio = (x, y, c) => `<path class="fo" d="M${x} ${y}h36v54h-36zM${x+18} ${y}v54" fill="none" stroke="${c}" stroke-width="3.500"/>`;
+  const fin = ([x,y], p) => { if(!p) return ant(x, y, 17.5, "#b5541c")+ant(x+18.5, y, 17.5, "#a94a15")+`<rect x="${x-4}" y="${y+54}" width="44" height="5" fill="#e3cfb0"/>`;
+    const s = p.stato || "rilievo", fatto = ["montato","chiuso"].includes(s), corso = ["confermato","ordinato","produzione"].includes(s), n = p.commessa?.cliente || p.commessa?.numero || "Cantiere";
+    return `<g data-dapri="${p.id}" tabindex="0" role="button" aria-label="${esc(n)}, ${esc(statoInfo(s, p.soloMisure)[1])}"><title>${esc(n)}: ${esc(statoInfo(s, p.soloMisure)[1])}</title>` + (fatto ? vetro(x,y)+telaio(x,y,"#fff")+ant(x-15, y, 13, "#c9651f")+ant(x+38, y, 13, "#b5541c") : corso ? `<rect x="${x}" y="${y}" width="36" height="54" fill="#4d5b63"/><path d="M${x} ${y}h36v7h-29v47h-7z" fill="#2f3a41"/>`+telaio(x,y,"#f3efe7") : `<rect class="fo" x="${x}" y="${y}" width="36" height="54" fill="#f9ecd6" stroke="#8a6a3f" stroke-width="2" stroke-dasharray="5 4"/>`) + `<rect x="${x-4}" y="${y+54}" width="44" height="5" fill="#e3cfb0"/></g>`; };
+  const albero = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0V-46h6V0z" fill="#7a5a3c"/><circle cx="0" cy="-66" r="30" fill="#6e9b5e"/><circle cx="-17" cy="-52" r="19" fill="#628e54"/><circle cx="-9" cy="-75" r="15" fill="#86b274"/></g>`;
+  return `<svg viewBox="0 0 640 310" preserveAspectRatio="xMaxYMax meet" role="group" aria-label="Facciata con una finestra per cantiere"><defs><linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc7dd"/><stop offset="1" stop-color="#4f95b3"/></linearGradient><linearGradient id="pm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fdf3e1"/><stop offset="1" stop-color="#f5dfbd"/></linearGradient></defs>
+    <path d="M-1600 290v-22Q-700 262-330 272-120 262 10 226q90-30 180-14t450 0v90z" fill="#cfe2d2"/><path d="M-1600 292v-10Q-500 280-160 278 0 262 90 246t180-2h370v48z" fill="#b4d1b4"/>
+    <path d="M590 28h50v262h-50z" fill="#dcb98c"/><path d="M168 28h426v262H168z" fill="url(#pm)"/>
+    <path d="M158 18h482v12H158z" fill="#e9d3b0"/><path d="M158 28h482v5H158z" fill="#c7a77c"/><path d="M178 0h462v18H164z" fill="#b4562a"/><path d="M176 6h464M170 12h470" stroke="#97421b" stroke-width="1.500"/>
+    <path d="M168 190h426v5H168z" fill="#e3cfb0"/><path d="M168 276h426v14H168z" fill="#d3b68d"/>
+    <path d="M346 290v-66a21 21 0 0 1 42 0v66z" fill="#8c3c12"/><path d="M340 290v-66a27 27 0 0 1 54 0v66h-6v-66a21 21 0 0 0-42 0v66z" fill="#e3cfb0"/><path d="M367 204v86M352 232h10v22h-10zM372 232h10v22h-10zM352 262h10v18h-10zM372 262h10v18h-10z" fill="none" stroke="#6b2b0a" stroke-width="1.500"/><circle cx="363" cy="258" r="1.800" fill="#f0c36a"/>
+    ${posti.map((q,i) => fin(q, lista[i])).join("")}
+    <path d="M-1600 290h2240v20h-2240z" fill="#d8cdbb"/><path d="M-1600 290h2240v4h-2240z" fill="#c2b49d"/><path d="M168 294h426l46 9v7H214z" fill="#b8a98f" opacity=".55"/>${albero(112, 292, 1.15)}${albero(52, 292, .8)}</svg>`;
 }
-function ciambella(parti){
-  const tot = parti.reduce((t,x) => t + x.n, 0), R = 70, r = 42, c = 80; let a0 = -Math.PI/2, o = `<svg viewBox="0 0 160 160" style="width:100%;max-width:170px">`;
-  parti.forEach(x => { const a1 = a0 + x.n/tot*Math.PI*2 - (parti.length > 1 ? .0001 : 0), big = a1-a0 > Math.PI ? 1 : 0, P = (rr, a) => `${c+rr*Math.cos(a)} ${c+rr*Math.sin(a)}`;
-    o += parti.length===1 ? `<circle cx="${c}" cy="${c}" r="${(R+r)/2}" fill="none" stroke="${x.col}" stroke-width="${R-r}"/>` : `<path d="M${P(R,a0)}A${R} ${R} 0 ${big} 1 ${P(R,a1)}L${P(r,a1)}A${r} ${r} 0 ${big} 0 ${P(r,a0)}Z" fill="${x.col}" stroke="#fff" stroke-width="2"><title>${esc(x.nome)}: ${x.n}</title></path>`;
-    a0 = a1; });
-  return o + `<text x="${c}" y="${c-2}" text-anchor="middle" font-size="22" font-weight="700" fill="#15191e">${tot}</text><text x="${c}" y="${c+16}" text-anchor="middle" font-size="10.5" fill="#8c959f">cantieri</text></svg>`;
+function graficoMesi(mesi, anno){
+  const mx = Math.max(...mesi.map(m => m.prev)), k = v => v>=1000 ? (v/1000).toLocaleString("it-IT",{ maximumFractionDigits:1 })+"k" : Math.round(v)+"", ora = new Date();
+  if(!mx) return `<p class="pan-v">Nessun preventivo nel ${anno}.</p>`;
+  return `<div class="mesi">${mesi.map((m,i) => `<div title="${MESI[i]}: ${eur0(m.prev)} preventivati, ${eur0(m.conf)} acquisiti">${m.prev ? `<em class="${m.prev===mx ? "max" : ""}">${k(m.prev)}</em><i style="height:${Math.max(2, m.prev/mx*88)}%"><s style="height:${m.conf/m.prev*100}%"></s></i>` : ""}</div>`).join("")}</div><div class="mesi-l">${MESI.map((m,i) => anno===ora.getFullYear() && i===ora.getMonth() ? `<b>${m}</b>` : `<span>${m}</span>`).join("")}</div>`;
 }
-document.addEventListener("change", e => { if(e.target.id==="dash-anno"){ DASH.anno = +e.target.value; renderHome(); } if(e.target.id==="dash-conf"){ DASH.conf = e.target.checked; renderHome(); } });
+document.addEventListener("change", e => { if(e.target.id==="dash-anno"){ DASH.anno = +e.target.value; renderHome(); } });
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-dash]")?.dataset.dash; if(a==="cantieri") show("cantieri"); if(a==="nuovo") $("#btn-nuovo-cant")?.click(); if(a==="misure") $("#btn-nuovo-mis")?.click();
+  const s = e.target.closest("[data-salta]")?.dataset.salta; if(s) document.getElementById(s)?.scrollIntoView({ behavior:matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start" });
+  const st = e.target.closest("[data-dstato]")?.dataset.dstato; if(st){ cantFiltro = { q:"", stato:st }; show("cantieri"); }
   const r = e.target.closest("[data-dapri]"); if(r) DB.get(r.dataset.dapri).then(p => p && apriCantiere(p.id, p.soloMisure ? "misure" : "commessa"));
 });
+document.addEventListener("keydown", e => { if((e.key==="Enter" || e.key===" ") && e.target.matches?.("g[data-dapri]")){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles:true })); } });
+
+/* =========================================================================
+   AIUTO nella barra laterale: un «?» per ogni voce
+   ========================================================================= */
+const AIUTI = {
+  cantieri:["L'elenco di tutti i vostri lavori. Da qui se ne apre uno esistente o se ne comincia uno nuovo.", ["Cercate per cliente, indirizzo o numero","«Nuovo cantiere» se serve il preventivo","«Solo misure» per appalti e computi già fatti"]],
+  libero:["Un foglio di prova, senza creare un cantiere. Serve a farsi un'idea o a rispondere al volo a un cliente.", ["Disegnate una finestra e vedete vetri e prezzo","Se il lavoro parte, lo salvate come cantiere"]],
+  agenda:["Il calendario di tutti i cantieri insieme: rilievi, consegne, pose e pagamenti.", ["Le date si scrivono in «Dati cantiere»","Toccate un appuntamento per aprire il suo cantiere"]],
+  home:["Il quadro generale dell'azienda: quanto avete preventivato, cosa è confermato, chi deve ancora pagare.", ["Cambiate anno per confrontare","Toccate un cliente o una finestra per aprire il cantiere"]],
+  misure:["Quello che misurate sul posto e che poi si fa in officina: finestre, scossaline, parapetti e altri pezzi.", ["Scrivete cosa prevede il computo e vedete cosa manca da misurare","Stampate il foglio misure"]],
+  pianta:["La pianta della casa. Disegnate i muri e mettete porte, finestre, scale e balconi al loro posto.", ["Si può partire dalla foto della piantina del geometra","Aggiungete i piani e guardate la casa in 3D, anche da dentro"]],
+  wiz:["Qui si costruisce ogni finestra o porta, un passo alla volta: misure, vetri, accessori, colore e immagine finale.", ["Calcola vetri interi e fermavetri","Se ne servono 30 uguali, scrivete la quantità"]],
+  editor:["Il disegno tecnico quotato dei serramenti, per modificare le singole parti e avere misure precise sul foglio.", ["Utile per controllare con il cliente o con l'officina"]],
+  parapetti:["Ringhiere e parapetti per scale e balconi: vetro, bacchette, cavi, lamiera o corrimano.", ["Scegliete la forma e scrivete le misure","Avvisa se i vuoti o l'altezza non vanno bene"]],
+  lattoneria:["Scossaline, copertine, gronde e ogni pezzo in lamiera piegata.", ["Trascinate i punti per cambiare lati e angoli","Lo stesso profilo può avere più lunghezze","Calcola la larghezza di lamiera da tagliare"]],
+  officina:["Le schede di lavoro per chi produce: cosa tagliare, piegare e montare, pezzo per pezzo.", ["Spuntate le fasi man mano che le finite","Si stampa e si porta al banco"]],
+  taglio:["Le misure di tutti i profili da tagliare, già sistemate sulle barre per sprecare meno.", ["Vedete quante barre servono","Gli avanzi si salvano e si riusano nei lavori dopo"]],
+  materiali:["Le misure dei vetri da ordinare, i fermavetri e quanti accessori servono: guarnizioni, squadrette, cerniere, maniglie.", ["Il vetro è quello intero, non la luce visibile"]],
+  commessa:["Cliente, indirizzo, stato del lavoro, date e pagamenti.", ["Cambiate lo stato quando il lavoro va avanti","Le date finiscono da sole nell'Agenda","Qui si sceglie se il lavoro ha il preventivo o solo le misure"]],
+  ordini:["Quanto vi costa il lavoro e cosa ordinare a ogni rivenditore. È per voi, il cliente non lo vede.", ["Materiali, ore di lavoro e margine","Un ordine separato per ogni fornitore"]],
+  preventivo:["Il preventivo da dare al cliente, già impaginato con il vostro logo.", ["IVA, sconti e voci aggiuntive","Si stampa o si salva in PDF"]],
+  documenti:["Le altre carte del cantiere: conferma d'ordine, scheda di rilievo, foglio di posa, etichette, dichiarazioni e dati ENEA.", ["Si compilano da soli con i dati del cantiere"]],
+  listino:["I vostri prezzi d'acquisto, il ricarico e i sistemi di profili. Tutti i prezzi del programma partono da qui.", ["Mettete i prezzi dei vostri rivenditori: quelli iniziali sono esempi","Aggiungete profili, vetri e colori vostri"]],
+  catalogo:["I listini dei rivenditori caricati da file, con codici e prezzi degli articoli.", ["Accetta file Excel e CSV","Poi cercate un articolo per nome o codice"]],
+  azienda:["I dati della vostra ditta che compaiono sui documenti, e la copia di sicurezza di tutti i lavori.", ["Logo, partita IVA, condizioni di pagamento","Scaricate un backup ogni settimana"]],
+  guida:["Le istruzioni complete, argomento per argomento.", ["Leggetela la prima volta o quando un passaggio non è chiaro"]]
+};
+(() => {
+  document.querySelectorAll(".tabs .tab").forEach(t => {
+    const k = t.dataset.view || "libero", v = document.createElement("div"), sez = t.closest(".cant-nav") ? [...t.closest(".cant-nav").querySelectorAll(".nav-sec")].indexOf(t.closest(".nav-sec"))+1 : 0;
+    v.className = "voce vg"+sez; v.dataset.voce = k; t.before(v); v.append(t);
+    v.insertAdjacentHTML("beforeend", `<button class="aiuto" type="button" data-aiuto="${k}" aria-expanded="false" aria-label="A cosa serve ${esc(t.querySelector("span").textContent)}" title="A cosa serve"></button>`);
+  });
+  const box = document.createElement("div"); box.id = "aiuto"; box.hidden = true; box.setAttribute("role", "dialog"); document.body.append(box);
+  let da = null;
+  const chiudi = fuoco => { if(!da) return; da.setAttribute("aria-expanded", "false"); if(fuoco) da.focus(); da = null; box.hidden = true; };
+  const apri = b => {
+    chiudi(); da = b; b.setAttribute("aria-expanded", "true"); const k = b.dataset.aiuto, tab = b.previousElementSibling, nome = tab.querySelector("span").textContent; let [d, l] = AIUTI[k];
+    if(k==="ordini" && aperto && P.soloMisure){ d = "Quanto vi costano materiali e lavoro di questo cantiere, e cosa ordinare. Solo per voi."; l = ["Usa i prezzi del vostro listino","Un ordine separato per ogni fornitore"]; }
+    if(k==="commessa" && aperto && P.soloMisure){ d = "Cliente o impresa, indirizzo, appalto, stato del lavoro e date."; l = l.slice(0,3); }
+    box.setAttribute("aria-label", nome); box.innerHTML = `<button class="chiudi" aria-label="Chiudi">✕</button><h3>${esc(nome)}</h3><p>${d}</p><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul><button class="btn btn--accent" data-apri>${tab.getAttribute("aria-selected")==="true" ? "Siete già qui" : "Apri"}</button>`;
+    box.hidden = false; metti(); box.querySelector(".chiudi").focus({ preventScroll:true });
+  };
+  const metti = () => { const r = da.getBoundingClientRect(), h = box.offsetHeight, w = box.offsetWidth, lato = innerWidth > 1000;
+    box.style.left = Math.max(12, Math.min(innerWidth-w-12, lato ? r.right+12 : r.left-w/2))+"px"; box.style.top = Math.max(12, Math.min(innerHeight-h-12, lato ? r.top-14 : r.bottom+10))+"px";
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".aiuto"); if(b) return b===da ? chiudi() : apri(b);
+    if(!da) return; if(e.target.closest("#aiuto [data-apri]")){ const t = da.previousElementSibling; chiudi(); return t.click(); }
+    if(!e.target.closest("#aiuto") || e.target.closest("#aiuto .chiudi")) chiudi(true);
+  });
+  document.addEventListener("keydown", e => { if(e.key==="Escape" && da){ e.stopPropagation(); chiudi(true); } }, true);
+  addEventListener("resize", () => chiudi()); document.querySelector(".side").addEventListener("scroll", () => da && metti(), { passive:true });
+})();
 function show(view){
   if(view==="preventivo" && aperto && P.soloMisure) view = "misure";
   if(!aperto && document.querySelector(`.tab[data-view="${view}"]`)?.dataset.c) view = "cantieri";
@@ -6761,7 +6861,7 @@ function aggiornaTesta(){
   const c = P.commessa, [, sl, sc] = statoInfo(P.stato, P.soloMisure);
   document.querySelectorAll(".tab[data-c]").forEach(t => t.disabled = !aperto);
   const fuori = GLOBALI.includes(vista) || !aperto; $("#cant-nav").hidden = !aperto; document.body.classList.toggle("in-cant", !fuori); document.body.classList.toggle("solo-misure", !!(aperto && P.soloMisure && !GLOBALI.includes(vista)));
-  document.querySelectorAll(".tab[data-prezzi]").forEach(t => t.hidden = !!P.soloMisure); document.querySelector('.tab[data-view="ordini"] span').textContent = P.soloMisure ? "Quanto ci costa" : "Costi e ordini"; $("#view-ordini h1").textContent = P.soloMisure ? "Quanto ci costa" : "Costi e ordini ai fornitori"; $("#view-ordini .page-head p").textContent = P.soloMisure ? "Materiali e lavoro di questo cantiere e ordini divisi per rivenditore. Uso interno." : "Costo di ogni posizione, margine e ordini divisi per rivenditore."; $("#nav-altro").textContent = $("#nav-altro").getAttribute("aria-expanded")==="true" ? "Meno" : "Agenda, listino, impostazioni…";
+  document.querySelectorAll(".tab[data-prezzi]").forEach(t => (t.closest(".voce") || t).hidden = !!P.soloMisure); document.querySelector('.tab[data-view="ordini"] span').textContent = P.soloMisure ? "Quanto ci costa" : "Costi e ordini"; $("#view-ordini h1").textContent = P.soloMisure ? "Quanto ci costa" : "Costi e ordini ai fornitori"; $("#view-ordini .page-head p").textContent = P.soloMisure ? "Materiali e lavoro di questo cantiere e ordini divisi per rivenditore. Uso interno." : "Costo di ogni posizione, margine e ordini divisi per rivenditore."; $("#nav-altro").textContent = $("#nav-altro").getAttribute("aria-expanded")==="true" ? "Meno" : "Agenda, listino, impostazioni…";
   document.querySelector('.tab[data-view="cantieri"] span').textContent = fuori ? "Cantieri" : "Tutti i cantieri";
   const conta = { wiz:P.items.length, parapetti:(P.para||[]).length, lattoneria:(P.latt||[]).length }; document.querySelectorAll("[data-conta]").forEach(e => e.textContent = aperto && conta[e.dataset.conta] || "");
   $("#btn-pianta").hidden = !(PV.torna && !fuori && vista!=="pianta"); if(vista==="pianta") PV.torna = false;
