@@ -84,7 +84,7 @@ _al=None
 _logo=None
 def logo():
     global _logo
-    if _logo is None:_logo=cv2.imread(f'{H}/firma_{N}.png',cv2.IMREAD_UNCHANGED).astype('f')/255
+    if _logo is None:_logo=cv2.imread(f'{H}/{os.environ.get('FIRMA','firma')}_{N}.png',cv2.IMREAD_UNCHANGED).astype('f')/255
     return _logo
 def frame(t):
     fr,sc=stato(t);fr=fuoco(fr,t);z=CV['zoom'](t);R=W/OW
@@ -92,15 +92,15 @@ def frame(t):
     o=cv2.warpAffine(fr,M,(OW,OH),flags=(cv2.INTER_AREA if s>1.3 else cv2.INTER_CUBIC)|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
     gl=cv2.GaussianBlur(np.clip(cv2.resize(o,(OW//4,OH//4),interpolation=cv2.INTER_AREA)-.72,0,1),(0,0),OW/54);o=o+cv2.resize(gl,(OW,OH))*.55   # alone delle luci
     ko=np.clip((t-CV['firma'])/.6,0,1);ko=ko*ko*(3-2*ko)
-    if ko>0 and os.path.exists(f'{H}/firma_{N}.png'):
+    if ko>0 and os.path.exists(f'{H}/{os.environ.get('FIRMA','firma')}_{N}.png'):
         L=cv2.resize(logo(),(OW,OH),interpolation=cv2.INTER_AREA);a=L[...,3:]*ko;dy=int((1-ko)*18*OW/1080);L=np.roll(L,dy,0);a=np.roll(a,dy,0);o=o*(1-a)+L[...,:3]*a
     o=o*min(1,(t+.001)/.12) if 0 else o
     g=np.random.default_rng(int(t*FPS)).normal(0,.0045,(OH,OW,1)).astype('f');return (np.clip(o+g,0,1)*255+.5).astype('u1')
 if TS:
-    for t in TS:cv2.imwrite(f'{H}/p_{N}_{t:05.2f}.png',frame(t))
+    for t in TS:cv2.imwrite(f'{H}/p{os.environ.get('MARCA','')}_{N}_{t:05.2f}.png',frame(t))
 else:
-    n,i=map(int,os.environ.get('PART','1/0').split('/'));os.makedirs(f'{H}/fr_{N}_{OW}',exist_ok=True)
+    n,i=map(int,os.environ.get('PART','1/0').split('/'));os.makedirs(f'{H}/fr{os.environ.get('MARCA','')}_{N}_{OW}',exist_ok=True)
     F=int(CV['fine']*FPS);a,b=F*i//n,F*(i+1)//n
     for f in range(a,b):
-        p=f'{H}/fr_{N}_{OW}/{f:04d}.'+('jpg' if OW<1000 else 'png')
+        p=f'{H}/fr{os.environ.get('MARCA','')}_{N}_{OW}/{f:04d}.'+('jpg' if OW<1000 else 'png')
         if not os.path.exists(p) or 'RIFAI' in os.environ:cv2.imwrite(p,frame(f/FPS),[cv2.IMWRITE_PNG_COMPRESSION,1])
