@@ -85,6 +85,7 @@ e va comunicato all'utente in una riga nel riepilogo.
   30/12: saltata (coda piena), 0 crediti; pubblicati i 4 post del 29/12 (FERMO e test animato a02, su YouTube e TikTok). Oggi esce Artemis con il nuovo inizio.
   31/12: saltata (coda piena), 0 crediti; pubblicati i post del 30/12 (Artemis con il nuovo inizio, su YouTube e TikTok). Oggi esce Capodanno nello spazio.
   1/1: saltata (coda piena), 0 crediti; pubblicati i post del 31/12 (Capodanno nello spazio, YouTube e TikTok) e Cerere/Palermo di oggi su YouTube. Domani esce anche il test animato a01.
+  2/1: saltata (coda piena), 0 crediti; pubblicato anche il post TikTok del 1/1 (Cerere/Palermo). Oggi escono Perielio e il test animato a01. Domani analisi settimanale.
   Analisi settimanale 27/12 (Metricool; Webb 25/12 e Giove 26/12 non ancora nei dati YouTube): iscritti 261 (250 il 21/12).
   YouTube, 8 Short dal 16 al 24/12: media ~1.390 views (1.004-1.832), 7-15 s visti; e' la base "vecchia grafica" per il confronto.
   Migliore dal 12/12: "a PIEDI fino alla Luna" 5.016. Piu' deboli: buco nero 1.004 (8 s), razzo 1.042 (7 s).
