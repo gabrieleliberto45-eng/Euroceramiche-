@@ -88,9 +88,9 @@ dei prodotti, stanza degli abbinamenti, sfondo del modulo. Le versioni precedent
 - **Ragione sociale**: Euroceramiche di Di Giovanni Donatella · P.IVA 01619090853
 - **Indirizzo**: Via Paolo VI, 27 — 93015 Niscemi (CL)
   (la pagina "Servizi" del vecchio sito indica lo showroom al n. 27: da verificare)
-- **Telefono**: +39 0933 953210 · **Cellulare/WhatsApp**: +39 320 351 3244
+- **Telefono**: +39 0933 953210 · **WhatsApp**: +39 391 911 3023 · **Cellulare**: +39 320 351 3244 (da confermare)
 - **Email**: infoeuroceramiche@gmail.com · **Instagram**: @euroceramicheniscemi
-- **Orari** (da directory online, da verificare): lun–ven 8–13 / 15–20, sab 8–13 / 15–19
+- **Orari** (da directory online, da verificare): lun–ven 8–13 / 15–20 (da verificare), sab 8:30–13 / 15–20 (scheda Google)
 - **Servizi**: progettazione e rendering 3D gratuiti per chi acquista, preventivi
   gratuiti, consegna a domicilio inclusa nel prezzo, assistenza pre e post vendita,
   collaborazione con un team di architetti, appuntamenti dedicati
@@ -106,4 +106,4 @@ I testi del sito sono riscritti da zero: dal vecchio sito sono presi solo i dati
 ## Ancora da fare prima della pubblicazione
 
 - Foto reali dello showroom e dei lavori (le attuali sono stock Pexels)
-- Verificare orari e numero civico, e che il 320 351 3244 sia su WhatsApp Business
+- Verificare gli orari dal lunedì al venerdì e se il 320 351 3244 è ancora attivo

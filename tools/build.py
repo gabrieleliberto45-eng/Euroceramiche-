@@ -150,7 +150,7 @@ FOOTER = f'''</main>
       </div>
       <div>
         <h2>Azienda</h2>
-        <ul><li><a href="index.html">Home</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li><li><a href="contatti.html#recensioni">Lasciate una recensione</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="servizi.html">Servizi</a></li><li><a href="contatti.html">Contatti e orari</a></li><li><a href="contatti.html#preventivo">Preventivo gratuito</a></li><li><a href="contatti.html#appuntamento">Prenotate un appuntamento</a></li><li><a href="contatti.html#recensioni">Lasciate una recensione</a></li></ul>
       </div>
       <div>
         <h2>Contatti</h2>
@@ -172,10 +172,10 @@ FOOTER = f'''</main>
     </div>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/393203513244" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{ic('wa')}</a>
+<a class="wa-float" href="https://wa.me/393919113023" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{ic('wa')}</a>
 <nav class="mbar" aria-label="Azioni rapide">
   <a href="tel:+390933953210" data-tel="phone">{ic('phone')} Chiama</a>
-  <a class="wa" href="https://wa.me/393203513244" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener">{ic('wa')} WhatsApp</a>
+  <a class="wa" href="https://wa.me/393919113023" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener">{ic('wa')} WhatsApp</a>
   <a class="main" href="contatti.html#preventivo">Preventivo</a>
 </nav>
 <div class="toast" role="status" aria-live="polite"></div>
@@ -256,6 +256,50 @@ def recensioni(chiaro=False):
           <button class="btn" type="submit" value="whatsapp">{ic('wa')} Invia su WhatsApp</button>
           <button class="btn btn--linea" type="submit" value="email">{ic('mail')} Invia via email</button>
           <small>Si apre WhatsApp o l'email con il testo già scritto: basta premere invia.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+'''
+
+# ---- appuntamenti: giorni e ore li calcola site.js da CONFIG.appuntamenti
+def appuntamento():
+    temi = ''.join(f'<option>{t}</option>' for t in ['Arredo bagno', 'Pavimenti', 'Rivestimenti', 'Sanitari e rubinetteria', 'Progetto in 3D', 'Altro'])
+    return f'''  <section class="section con-cubi" id="appuntamento" data-tessere>
+    <div class="wrap quote">
+      <div class="quote-aside" data-reveal>
+        <h2>Prenotate una visita in showroom.</h2>
+        <p class="lead">Scegliete giorno e ora: un consulente vi dedica il tempo che serve, con i materiali davanti.</p>
+        <ul>
+          <li>{ic('check')}<span>Portate misure, foto o la piantina, se le avete</span></li>
+          <li>{ic('check')}<span>Gratis e senza impegno</span></li>
+        </ul>
+      </div>
+      <form class="form agenda" data-agenda novalidate data-reveal style="--i:1">
+        <noscript><p>Per prenotare chiamate lo +39 0933 953210.</p></noscript>
+        <div class="agenda-scelta">
+          <fieldset class="field" data-giorni><legend class="legend">Giorno</legend>
+            <div class="mese"><button type="button" data-mese="-1" aria-label="Mese precedente">{ic('arrow')}</button><b aria-live="polite"></b><button type="button" data-mese="1" aria-label="Mese successivo">{ic('arrow')}</button></div>
+            <div class="settimana" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="giorni"></div><span class="error">Scegliete un giorno.</span></fieldset>
+          <fieldset class="field" data-ore><legend class="legend">Ora</legend><div class="ore" aria-live="polite"></div><span class="error">Scegliete un orario.</span></fieldset>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="a-nome">Nome e cognome</label><input id="a-nome" name="nome" autocomplete="name" maxlength="80" required aria-describedby="e-a-nome"><span class="error" id="e-a-nome">Scrivete il vostro nome.</span></div>
+          <div class="field"><label for="a-tel">Telefono</label><input id="a-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-a-tel"><span class="error" id="e-a-tel">Scrivete un numero di telefono valido.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="a-tema">Di cosa parliamo</label><select id="a-tema" name="argomento">{temi}</select></div>
+          <div class="field"><label for="a-note">Note, se servono</label><input id="a-note" name="note" maxlength="300"></div>
+        </div>
+        <input class="trappola" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="consent-wrap"><label class="consent"><input type="checkbox" name="privacy" required aria-describedby="e-a-priv"> <span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</span></label><span class="error" id="e-a-priv">Serve il consenso per fissare l’appuntamento.</span></div>
+        <p class="riepilogo" aria-live="polite"></p>
+        <div class="submit">
+          <button class="btn" type="submit" value="whatsapp" data-richiesta>{ic('wa')} Chiedete su WhatsApp</button>
+          <button class="btn btn--linea" type="submit" value="email" data-richiesta>{ic('mail')} Chiedete via email</button>
+          <button class="btn" type="submit" value="agenda" data-diretta hidden>Prenotate</button>
+          <small data-richiesta>Si apre il messaggio già scritto: inviatelo e vi confermiamo l’orario.</small>
         </div>
       </form>
     </div>
@@ -345,7 +389,7 @@ LOCAL_BUSINESS = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeGoodsStore","name":"Euroceramiche","slogan":"Progettare insieme","telephone":"+39 0933 953210","email":"infoeuroceramiche@gmail.com","vatID":"IT01619090853","image":"assets/img/hero.webp",
 "address":{"@type":"PostalAddress","streetAddress":"Via Paolo VI, 27","addressLocality":"Niscemi","postalCode":"93015","addressRegion":"CL","addressCountry":"IT"},
 "areaServed":["Niscemi","Gela"],"legalName":"Euroceramiche di Di Giovanni Donatella","vatID":"IT01619090853","sameAs":["https://www.instagram.com/euroceramicheniscemi/","https://www.facebook.com/profile.php?id=100091264630040","https://www.tiktok.com/@euroceramiche"],
-"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"15:00","closes":"19:00"}]}
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"15:00","closes":"20:00"}]}
 </script>
 '''
 
@@ -406,7 +450,8 @@ def home():
   <section class="section marchi">
     <div class="wrap">
       <h2>I marchi che trattiamo.</h2>
-      <p class="lead" data-reveal>Ceramiche, arredo bagno e rubinetteria di produttori affermati.</p>
+      <p class="lead" data-reveal>Ceramiche, arredo bagno e rubinetteria di produttori affermati. Venite a toccarli con mano.</p>
+      <a class="btn" href="contatti.html#appuntamento" data-reveal>Prenotate una visita {ic("arrow")}</a>
     </div>
     <div class="giostra">{anello(tutti[:12], 0)}{anello(tutti[12:], 1)}</div>
   </section>
@@ -447,7 +492,7 @@ def chi_siamo():
                 split('Ascoltare, proporre, mostrare.',
                       elenco(['Partiamo dal vostro spazio e dalle vostre abitudini, non dal catalogo.', 'Vi proponiamo poche soluzioni, ben ragionate, tra i marchi che trattiamo.', 'Vi mostriamo il risultato con un rendering 3D prima di decidere.', 'Consegniamo a domicilio e restiamo disponibili anche dopo.']),
                       esa('campioni.webp', 'Mani che confrontano campioni di marmo', 1400, 934, '58% 50%'), rev=True))
-            + cta_band('Venite a trovarci.', 'Lo showroom è in Via Paolo VI, 27 a Niscemi, aperto dal lunedì al sabato.', 'contatti.html', 'Orari e contatti') + quote_form() + FOOTER)
+            + cta_band('Venite a trovarci.', 'Lo showroom è in Via Paolo VI, 27 a Niscemi, aperto dal lunedì al sabato.', 'contatti.html#appuntamento', 'Prenotate una visita') + quote_form() + FOOTER)
 
 def arredo_bagno():
     return (head('Arredo bagno a Niscemi e Gela — Euroceramiche', 'Arredo bagno a Niscemi: mobili, lavabi, specchiere, box doccia, vasche, idromassaggio e accessori. Palombini, Royo, Blue Life, Vica, Eban e altri marchi.')
@@ -528,7 +573,7 @@ def servizi():
 def contatti():
     days = [(1, 'Lunedì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (2, 'Martedì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'),
             (3, 'Mercoledì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (4, 'Giovedì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'),
-            (5, 'Venerdì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (6, 'Sabato', '08:00-13:00,15:00-19:00', '8:00–13:00<br>15:00–19:00'), (0, 'Domenica', '', 'Chiuso')]
+            (5, 'Venerdì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (6, 'Sabato', '08:30-13:00,15:00-20:00', '8:30–13:00<br>15:00–20:00'), (0, 'Domenica', '', 'Chiuso')]
     rows = ''.join(f'<tr data-day="{d}" data-hours="{h}"><th scope="row">{n}</th><td>{t}</td></tr>' for d, n, h, t in days)
     return (head('Contatti e orari — Euroceramiche, Via Paolo VI 27, Niscemi', 'Euroceramiche, Via Paolo VI 27, 93015 Niscemi (CL). Tel. 0933 953210, cell. 320 3513244, infoeuroceramiche@gmail.com. Orari e preventivo gratuito.', LOCAL_BUSINESS)
             + header('contatti.html')
@@ -542,7 +587,7 @@ def contatti():
         <div class="channels">
           <a href="tel:+390933953210" data-tel="phone">{ic('phone')} +39 0933 953210</a>
           <a href="tel:+393203513244" data-tel="mobile">{ic('phone')} +39 320 351 3244</a>
-          <a href="https://wa.me/393203513244" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener">{ic('wa')} Scrivici su WhatsApp</a>
+          <a href="https://wa.me/393919113023" data-wa="Buongiorno, vorrei qualche informazione." target="_blank" rel="noopener">{ic('wa')} Scrivici su WhatsApp</a>
           <a href="mailto:infoeuroceramiche@gmail.com" data-mail>{ic('mail')} infoeuroceramiche@gmail.com</a>
           {''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}: {t}">{ic(i)} {t}</a>' for i, n, u, t in SOCIAL)}
         </div>
@@ -560,7 +605,7 @@ def contatti():
       </div>
     </div>
   </section>
-''' + recensioni(chiaro=True) + quote_form() + FOOTER)
+''' + appuntamento() + recensioni(chiaro=True) + quote_form() + FOOTER)
 
 def privacy():
     return (head('Privacy e cookie — Euroceramiche', 'Informativa privacy e cookie di Euroceramiche, Niscemi.')
@@ -572,6 +617,8 @@ def privacy():
       <p>Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 27 — 93015 Niscemi (CL), P.IVA 01619090853. Email: infoeuroceramiche@gmail.com · Tel. +39 0933 953210.</p>
       <h2>Quali dati e perché</h2>
       <p>Solo i dati che ci inviate voi tramite il modulo, WhatsApp, telefono o email (nome, telefono, comune, informazioni sul progetto), usati esclusivamente per rispondere alla richiesta e preparare il preventivo (art. 6.1.b GDPR).</p>
+      <h2>Appuntamenti</h2>
+      <p>Per fissare una visita usiamo nome, telefono, giorno, ora e le note che scrivete, solo per organizzare l'incontro (art. 6.1.b GDPR).</p>
       <h2>Recensioni</h2>
       <p>Se ci inviate una recensione e date il consenso, pubblichiamo sul sito testo, voto, nome e comune (art. 6.1.a GDPR). Potete chiederci di toglierla in qualsiasi momento. Il pulsante per Google porta fuori dal sito: lì vale l'informativa di Google.</p>
       <h2>Come vengono trasmessi</h2>

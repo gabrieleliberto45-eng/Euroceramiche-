@@ -425,6 +425,35 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .dati div { display: grid; gap: 2px; }
 .dati dt { font-size: .95rem; color: var(--inchiostro-2); }
 .dati dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* appuntamenti */
+.agenda fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.agenda [hidden] { display: none; }
+.agenda-scelta { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(24px, 3vw, 44px); }
+.mese { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.mese b { font: 400 1.3rem/1.2 var(--display); }
+.agenda button:not(.btn) { border: 0; background: none; color: inherit; font: 500 1rem/1 var(--font); cursor: pointer; }
+.mese button { display: grid; place-items: center; width: 44px; height: 44px; }
+.mese button svg { width: 20px; height: 20px; }
+.mese button[data-mese="-1"] svg { transform: scaleX(-1); }
+.agenda .mese button:disabled { opacity: .25; cursor: default; }
+.settimana, .giorni { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.settimana { padding-block: 6px; font-size: .9rem; color: var(--inchiostro-2); }
+.giorni button, .ore button { min-height: 44px; padding: 0; border-radius: var(--radius); font-variant-numeric: tabular-nums; transition: background-color .2s, color .2s; }
+.agenda .giorni button:not(:disabled), .agenda .ore button { background: var(--travertino); font-weight: 600; }
+.agenda .giorni button:disabled { color: #8a8375; cursor: default; }
+.agenda .giorni button[aria-pressed="true"], .agenda .ore button[aria-pressed="true"] { background: var(--blu); color: var(--calacatta); }
+@media (hover: hover) and (pointer: fine) { .agenda .giorni button:not(:disabled):not([aria-pressed="true"]):hover, .agenda .ore button:not([aria-pressed="true"]):hover { background: var(--travertino-2); } }
+.ore { display: grid; gap: 10px; align-content: start; margin-top: 8px; }
+.ore p { font-size: .95rem; color: var(--inchiostro-2); }
+.ore div { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.field[aria-invalid="true"] > .error { display: block; }
+.riepilogo { font: 400 1.4rem/1.25 var(--display); }
+.riepilogo:empty { display: none; }
+.trappola { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.agenda-fatto { display: grid; gap: 16px; padding-block: clamp(20px, 5vw, 60px); outline: none; }
+.agenda-fatto h3 { font: 400 clamp(1.7rem, 4vw, 2.4rem)/1.15 var(--display); }
+.marchi .btn { margin-top: 28px; }
+@media (max-width: 700px) { .agenda-scelta { grid-template-columns: minmax(0, 1fr); } }
 .footer-legal { margin-top: clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: .92rem; color: var(--nebbia); }
 @media (min-width: 761px) { .footer-legal { padding-right: 72px; } }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }

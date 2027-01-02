@@ -39,6 +39,8 @@ archivio/                     versioni precedenti (scura cinematografica, chiara
   Se cambia `bagno.webp`, rilanciare `python3 tools/materiali.py` per rifare il disegno.
 - Recensioni: il pulsante apre le stelle della scheda Google (`CONFIG.googleRecensioni` in `assets/js/site.js`), il modulo arriva via WhatsApp o email. Quelle da mostrare si aggiungono a `RECENSIONI` in `tools/build.py`:
   solo vere, tutte, non solo le migliori.
+- Appuntamenti: giorni, ore, ferie e preavviso in `CONFIG.appuntamenti` di `assets/js/site.js`. Senza agenda il modulo manda una
+  richiesta da confermare; con `agenda` (istruzioni in `tools/agenda-google.gs`) prenota in Google Calendar e nasconde le ore occupate.
 - Cartellino con codice QR per lo showroom: `python3 tools/cartellino.py` (PDF A5 e PNG in `cartellino/`), da rifare quando si
   imposta `CONFIG.googleRecensioni`.
 - Definizione: il viaggio parte con le superfici leggere e, a sipario alzato, le sostituisce con quelle piene

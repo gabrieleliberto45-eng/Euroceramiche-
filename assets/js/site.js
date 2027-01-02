@@ -3,13 +3,20 @@
    CONFIG: l'unico punto da modificare con i dati del negozio.
    ========================================================================== */
 const CONFIG = {
-  whatsapp: '393203513244',              // cellulare usato per WhatsApp (verificare)
+  whatsapp: '393919113023',              // cellulare usato per WhatsApp
   phone: '+39 0933 953210',
   mobile: '+39 320 351 3244',
   email: 'infoeuroceramiche@gmail.com',
   mapsQuery: 'Euroceramiche, Via Paolo VI 27, 93015 Niscemi CL',
   googleScheda: 'ChIJN63tCegGERMRN8OJNcPewUs',      // codice (Place ID) della scheda Google "Euro Ceramiche - Di Giovanni Donatella"
   googleRecensioni: 'https://search.google.com/local/writereview?placeid=ChIJN63tCegGERMRN8OJNcPewUs',  // apre subito le stelle
+  appuntamenti: {
+    fasce: ['09:00-13:00', '15:00-20:00'],   // ore prenotabili nei giorni di apertura
+    giorni: [1, 2, 3, 4, 5, 6],              // 1 = lunedì … 6 = sabato. Le feste nazionali sono escluse da sole
+    durata: 60, preavvisoOre: 12, giorniAvanti: 45,
+    chiusure: [],                            // ferie e giorni pieni: '2027-08-09' oppure '2027-08-09 2027-08-22'
+    agenda: ''                               // URL dell'agenda Google (vedi tools/agenda-google.gs): le ore occupate spariscono e si prenota davvero
+  },
   formEndpoint: ''                       // opzionale: URL Formspree/Netlify per ricevere anche i dati via POST
 };
 
@@ -71,7 +78,7 @@ const CONFIG = {
     update(); setInterval(update, 60000);
   } else {
     // pagine senza tabella: stato calcolato con gli orari standard del negozio
-    const std = { 1: [[480, 780], [900, 1200]], 2: [[480, 780], [900, 1200]], 3: [[480, 780], [900, 1200]], 4: [[480, 780], [900, 1200]], 5: [[480, 780], [900, 1200]], 6: [[480, 780], [900, 1140]], 0: [] };
+    const std = { 1: [[480, 780], [900, 1200]], 2: [[480, 780], [900, 1200]], 3: [[480, 780], [900, 1200]], 4: [[480, 780], [900, 1200]], 5: [[480, 780], [900, 1200]], 6: [[510, 780], [900, 1200]], 0: [] };
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
     const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min = +p.hour * 60 + +p.minute;
     const open = (std[day] || []).some(([a, b]) => min >= a && min < b);
@@ -465,20 +472,86 @@ const CONFIG = {
     });
   });
 
+  // controllo dei campi: campi = [[elemento, regola], …]; restituisce true se è tutto a posto
+  const controlli = (form, campi) => {
+    const prova = ([el, vale]) => { const ok = vale(el); el.setAttribute('aria-invalid', !ok); return ok; };
+    const rivedi = () => campi.forEach(c => { if (c[0].getAttribute('aria-invalid') === 'true') prova(c); });
+    form.addEventListener('input', rivedi);
+    return { rivedi, tutto: () => { const bad = campi.filter(c => !prova(c)); if (bad.length) { (bad[0][0].matches('fieldset') ? $('button:not(:disabled)', bad[0][0]) || bad[0][0] : bad[0][0]).focus(); say('Controllate i campi segnati in rosso.'); } return !bad.length; } };
+  };
+
   /* Recensione: arriva al negozio come messaggio, si pubblica a mano in tools/build.py (RECENSIONI) */
   $$('form[data-review-form]').forEach(form => {
-    const campi = [[form.querySelector('[name=voto]'), () => !!new FormData(form).get('voto')], [form.elements.testo, el => el.value.trim().length > 2], [form.elements.nome, el => el.value.trim().length > 1], [form.elements.privacy, el => el.checked]];
-    const prova = ([el, vale]) => { const ok = vale(el); el.setAttribute('aria-invalid', !ok); return ok; };
-    form.addEventListener('input', () => campi.forEach(c => { if (c[0].getAttribute('aria-invalid') === 'true') prova(c); }));
+    const c = controlli(form, [[form.querySelector('[name=voto]'), () => !!new FormData(form).get('voto')], [form.elements.testo, el => el.value.trim().length > 2], [form.elements.nome, el => el.value.trim().length > 1], [form.elements.privacy, el => el.checked]]);
     form.addEventListener('submit', e => {
-      e.preventDefault();
-      const bad = campi.filter(c => !prova(c));
-      if (bad.length) { bad[0][0].focus(); say('Controllate i campi segnati in rosso.'); return; }
+      e.preventDefault(); if (!c.tutto()) return;
       const d = new FormData(form), v = +d.get('voto'), t = k => String(d.get(k) || '').trim();
       const msg = `Buongiorno, vi lascio una recensione per il sito.\n\nVoto: ${'★'.repeat(v)}${'☆'.repeat(5 - v)} (${v} su 5)\nNome: ${t('nome')}${t('comune') ? '\nComune: ' + t('comune') : ''}\n\n${t('testo')}\n\nPotete pubblicarla sul sito con nome e comune.`;
       if (e.submitter?.value === 'email') location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Recensione dal sito')}&body=${encodeURIComponent(msg)}`;
       else window.open(wa(msg), '_blank', 'noopener');
       say('Grazie: inviate il messaggio e la vostra recensione ci arriva.');
     });
+  });
+
+  /* Appuntamenti. Date e ore sono sempre quelle di Niscemi, scritte 'AAAA-MM-GG HH:MM': si confrontano come testo */
+  $$('form[data-agenda]').forEach(form => {
+    const A = CONFIG.appuntamenti, due = n => String(n).padStart(2, '0'), hm = m => due(Math.floor(m / 60)) + ':' + due(m % 60), min = t => +t.slice(0, 2) * 60 + +t.slice(3);
+    const D = s => new Date(s + 'T12:00:00Z'), iso = d => d.toISOString().slice(0, 10), piu = (s, n) => iso(new Date(+D(s) + n * 864e5));
+    const roma = ms => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`; };
+    const dice = (s, o) => new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', ...o }).format(D(s)), esteso = s => dice(s, { weekday: 'long', day: 'numeric', month: 'long' }), su = t => t[0].toUpperCase() + t.slice(1);
+    const pasquetta = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), l = (32 + 2 * e + 2 * i - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return piu(`${y}-${due(Math.floor(n / 31))}-${due(n % 31 + 1)}`, 1); };
+    const FESTE = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
+    const oggi = roma(Date.now()).slice(0, 10), ultimo = piu(oggi, A.giorniAvanti), prima = () => roma(Date.now() + A.preavvisoOre * 36e5);
+    const scelta = $('[data-giorni]', form), orari = $('[data-ore]', form), nomeMese = $('.mese b', form), griglia = $('.giorni', form), ore = $('.ore', form), riepilogo = $('.riepilogo', form);
+    let occupati = [], diretta = false, giorno = '', ora = '', mese = oggi.slice(0, 7);
+
+    const libere = s => {
+      if (s < oggi || s > ultimo || !A.giorni.includes(D(s).getUTCDay()) || FESTE.includes(s.slice(5)) || s === pasquetta(+s.slice(0, 4))) return [];
+      if (A.chiusure.some(c => { const [a, b = a] = c.split(' '); return s >= a && s <= b; })) return [];
+      const v = []; A.fasce.forEach(f => { const [a, b] = f.split('-').map(min); for (let m = a; m + A.durata <= b; m += A.durata) v.push(m); });
+      return v.filter(m => { const i = `${s} ${hm(m)}`, f = `${s} ${hm(m + A.durata)}`; return i > prima() && !occupati.some(([a, b]) => i < b && f > a); }).map(hm);
+    };
+    const mostraGiorni = () => {
+      const primo = mese + '-01', vuoti = (D(primo).getUTCDay() + 6) % 7; nomeMese.textContent = su(dice(primo, { month: 'long', year: 'numeric' })); griglia.textContent = '';
+      for (let i = 0, s = primo; s.slice(0, 7) === mese; s = piu(s, 1), i++) { const b = document.createElement('button'), n = libere(s).length; b.type = 'button'; b.textContent = +s.slice(8); b.disabled = !n; b.dataset.giorno = s; b.setAttribute('aria-label', esteso(s) + (n ? '' : ', non disponibile')); b.setAttribute('aria-pressed', s === giorno); if (!i) b.style.gridColumnStart = vuoti + 1; griglia.append(b); }
+      $('[data-mese="-1"]', form).disabled = mese <= oggi.slice(0, 7); $('[data-mese="1"]', form).disabled = mese >= ultimo.slice(0, 7);
+    };
+    const mostraOre = () => {
+      ore.textContent = ''; const v = giorno ? libere(giorno) : [];
+      if (!v.length) { const p = document.createElement('p'); p.textContent = 'Scegliete prima un giorno.'; ore.append(p); }
+      [['Mattina', v.filter(t => t < '13:00')], ['Pomeriggio', v.filter(t => t >= '13:00')]].forEach(([t, l]) => { if (!l.length) return; const p = document.createElement('p'), g = document.createElement('div'); p.textContent = t; l.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.dataset.ora = x; b.setAttribute('aria-pressed', x === ora); g.append(b); }); ore.append(p, g); });
+      riepilogo.textContent = giorno && ora ? `${su(esteso(giorno))} alle ${ora}` : '';
+    };
+    const modo = () => { $$('[data-richiesta]', form).forEach(e => e.hidden = diretta); $$('[data-diretta]', form).forEach(e => e.hidden = !diretta); };
+    const ridisegna = () => { if (giorno && !libere(giorno).includes(ora)) ora = ''; if (giorno && !libere(giorno).length) giorno = ''; mostraGiorni(); mostraOre(); };
+    const primoLibero = () => { for (let s = oggi; s <= ultimo; s = piu(s, 1)) if (libere(s).length) { mese = s.slice(0, 7); break; } };
+    const leggiAgenda = async () => { const r = await fetch(A.agenda, { signal: AbortSignal.timeout?.(12000) }); const j = await r.json(); if (!Array.isArray(j.occupati)) throw 0; occupati = j.occupati; };
+
+    const c = controlli(form, [[scelta, () => !!giorno], [orari, () => !!ora], [form.elements.nome, el => el.value.trim().length > 1], [form.elements.telefono, el => /^[0-9+ ]{6,}$/.test(el.value.trim())], [form.elements.privacy, el => el.checked]]);
+    form.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.mese) { const d = D(mese + '-01'); d.setUTCMonth(d.getUTCMonth() + +b.dataset.mese); mese = iso(d).slice(0, 7); mostraGiorni(); }
+      if (b.dataset.giorno) { giorno = b.dataset.giorno; ora = ''; $$('button', griglia).forEach(x => x.setAttribute('aria-pressed', x === b)); mostraOre(); c.rivedi(); }
+      if (b.dataset.ora) { ora = b.dataset.ora; $$('button', ore).forEach(x => x.setAttribute('aria-pressed', x === b)); riepilogo.textContent = `${su(esteso(giorno))} alle ${ora}`; c.rivedi(); }
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (!c.tutto()) return;
+      const d = new FormData(form), t = k => String(d.get(k) || '').trim(), quando = `${esteso(giorno)} ${giorno.slice(0, 4)}, ore ${ora}`;
+      if (!diretta) {
+        const msg = `Buongiorno, vorrei un appuntamento in showroom.\n\nQuando: ${quando}\nNome: ${t('nome')}\nTelefono: ${t('telefono')}\nPer: ${t('argomento')}${t('note') ? '\nNote: ' + t('note') : ''}\n\nMi confermate l'orario?`;
+        if (e.submitter?.value === 'email') location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Appuntamento: ' + quando)}&body=${encodeURIComponent(msg)}`;
+        else window.open(wa(msg), '_blank', 'noopener');
+        say('Inviate il messaggio: vi confermiamo l’orario al più presto.'); return;
+      }
+      const b = $('[data-diretta]', form); b.disabled = true; b.textContent = 'Un momento…'; let esito = 'errore';
+      try { esito = (await (await fetch(A.agenda, { method: 'POST', body: JSON.stringify({ quando: `${giorno} ${ora}`, nome: t('nome'), telefono: t('telefono'), argomento: t('argomento'), note: t('note'), sito: t('sito') }) })).json()).esito; } catch {}
+      b.disabled = false; b.textContent = 'Prenotate';
+      if (esito === 'ok') { const f = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'); f.className = 'agenda-fatto'; f.tabIndex = -1; h.textContent = `Vi aspettiamo ${esteso(giorno)} alle ${ora}.`; p.textContent = `In Via Paolo VI, 27 a Niscemi. Se cambiate programma, chiamate lo ${CONFIG.phone}.`; f.append(h, p); form.replaceChildren(f); f.focus(); return; }
+      if (esito === 'troppi') return say('Con questo numero ci sono già due appuntamenti: chiamateci per spostarli.');
+      if (esito === 'occupato') { try { await leggiAgenda(); } catch {} occupati.push([`${giorno} ${ora}`, `${giorno} ${hm(min(ora) + A.durata)}`]); ridisegna(); return say('Quell’ora è appena stata presa: sceglietene un’altra.'); }
+      diretta = false; modo(); say('L’agenda non risponde: mandateci la richiesta su WhatsApp.');
+    });
+    primoLibero(); ridisegna();
+    if (A.agenda) leggiAgenda().then(() => { diretta = true; modo(); if (!giorno) primoLibero(); ridisegna(); }).catch(() => {});
   });
 })();
