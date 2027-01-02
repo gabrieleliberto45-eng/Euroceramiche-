@@ -86,7 +86,7 @@ dei prodotti, stanza degli abbinamenti, sfondo del modulo. Le versioni precedent
 ## Dati reali (fonte: sito attuale euroceramiche-niscemi.it, ottobre 2026)
 
 - **Ragione sociale**: Euroceramiche di Di Giovanni Donatella · P.IVA 01619090853
-- **Indirizzo**: Via Paolo VI, 23 — 93015 Niscemi (CL)
+- **Indirizzo**: Via Paolo VI, 27 — 93015 Niscemi (CL)
   (la pagina "Servizi" del vecchio sito indica lo showroom al n. 27: da verificare)
 - **Telefono**: +39 0933 953210 · **Cellulare/WhatsApp**: +39 320 351 3244
 - **Email**: infoeuroceramiche@gmail.com · **Instagram**: @euroceramicheniscemi

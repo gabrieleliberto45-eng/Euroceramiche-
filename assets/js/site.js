@@ -7,7 +7,7 @@ const CONFIG = {
   phone: '+39 0933 953210',
   mobile: '+39 320 351 3244',
   email: 'infoeuroceramiche@gmail.com',
-  mapsQuery: 'Euroceramiche, Via Paolo VI 23, 93015 Niscemi CL',
+  mapsQuery: 'Euroceramiche, Via Paolo VI 27, 93015 Niscemi CL',
   googleScheda: 'ChIJN63tCegGERMRN8OJNcPewUs',      // codice (Place ID) della scheda Google "Euro Ceramiche - Di Giovanni Donatella"
   googleRecensioni: 'https://search.google.com/local/writereview?placeid=ChIJN63tCegGERMRN8OJNcPewUs',  // apre subito le stelle
   formEndpoint: ''                       // opzionale: URL Formspree/Netlify per ricevere anche i dati via POST

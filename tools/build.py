@@ -155,7 +155,7 @@ FOOTER = f'''</main>
       <div>
         <h2>Contatti</h2>
         <ul>
-          <li><a href="contatti.html">Via Paolo VI, 23, Niscemi (CL)</a></li>
+          <li><a href="contatti.html">Via Paolo VI, 27, Niscemi (CL)</a></li>
           <li><a href="tel:+390933953210" data-tel="phone">+39 0933 953210</a></li>
           <li><a href="tel:+393203513244" data-tel="mobile">+39 320 351 3244</a></li>
           <li><a href="mailto:infoeuroceramiche@gmail.com" data-mail>infoeuroceramiche@gmail.com</a></li>
@@ -166,7 +166,7 @@ FOOTER = f'''</main>
   <p class="insegna" aria-hidden="true">EUROCERAMICHE</p>
   <div class="wrap">
     <div class="footer-legal">
-      <span>© <span data-year>2026</span> Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 23, 93015 Niscemi (CL), P.IVA 01619090853</span>
+      <span>© <span data-year>2026</span> Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 27, 93015 Niscemi (CL), P.IVA 01619090853</span>
       <span>Foto: Pexels</span>
       <a href="privacy.html">Privacy e cookie</a>
     </div>
@@ -343,7 +343,7 @@ def cantiere(link=True):
 
 LOCAL_BUSINESS = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeGoodsStore","name":"Euroceramiche","slogan":"Progettare insieme","telephone":"+39 0933 953210","email":"infoeuroceramiche@gmail.com","vatID":"IT01619090853","image":"assets/img/hero.webp",
-"address":{"@type":"PostalAddress","streetAddress":"Via Paolo VI, 23","addressLocality":"Niscemi","postalCode":"93015","addressRegion":"CL","addressCountry":"IT"},
+"address":{"@type":"PostalAddress","streetAddress":"Via Paolo VI, 27","addressLocality":"Niscemi","postalCode":"93015","addressRegion":"CL","addressCountry":"IT"},
 "areaServed":["Niscemi","Gela"],"legalName":"Euroceramiche di Di Giovanni Donatella","vatID":"IT01619090853","sameAs":["https://www.instagram.com/euroceramicheniscemi/","https://www.facebook.com/profile.php?id=100091264630040","https://www.tiktok.com/@euroceramiche"],
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"15:00","closes":"19:00"}]}
 </script>
@@ -447,7 +447,7 @@ def chi_siamo():
                 split('Ascoltare, proporre, mostrare.',
                       elenco(['Partiamo dal vostro spazio e dalle vostre abitudini, non dal catalogo.', 'Vi proponiamo poche soluzioni, ben ragionate, tra i marchi che trattiamo.', 'Vi mostriamo il risultato con un rendering 3D prima di decidere.', 'Consegniamo a domicilio e restiamo disponibili anche dopo.']),
                       esa('campioni.webp', 'Mani che confrontano campioni di marmo', 1400, 934, '58% 50%'), rev=True))
-            + cta_band('Venite a trovarci.', 'Lo showroom è in Via Paolo VI, 23 a Niscemi, aperto dal lunedì al sabato.', 'contatti.html', 'Orari e contatti') + quote_form() + FOOTER)
+            + cta_band('Venite a trovarci.', 'Lo showroom è in Via Paolo VI, 27 a Niscemi, aperto dal lunedì al sabato.', 'contatti.html', 'Orari e contatti') + quote_form() + FOOTER)
 
 def arredo_bagno():
     return (head('Arredo bagno a Niscemi e Gela — Euroceramiche', 'Arredo bagno a Niscemi: mobili, lavabi, specchiere, box doccia, vasche, idromassaggio e accessori. Palombini, Royo, Blue Life, Vica, Eban e altri marchi.')
@@ -530,7 +530,7 @@ def contatti():
             (3, 'Mercoledì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (4, 'Giovedì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'),
             (5, 'Venerdì', '08:00-13:00,15:00-20:00', '8:00–13:00<br>15:00–20:00'), (6, 'Sabato', '08:00-13:00,15:00-19:00', '8:00–13:00<br>15:00–19:00'), (0, 'Domenica', '', 'Chiuso')]
     rows = ''.join(f'<tr data-day="{d}" data-hours="{h}"><th scope="row">{n}</th><td>{t}</td></tr>' for d, n, h, t in days)
-    return (head('Contatti e orari — Euroceramiche, Via Paolo VI 23, Niscemi', 'Euroceramiche, Via Paolo VI 23, 93015 Niscemi (CL). Tel. 0933 953210, cell. 320 3513244, infoeuroceramiche@gmail.com. Orari e preventivo gratuito.', LOCAL_BUSINESS)
+    return (head('Contatti e orari — Euroceramiche, Via Paolo VI 27, Niscemi', 'Euroceramiche, Via Paolo VI 27, 93015 Niscemi (CL). Tel. 0933 953210, cell. 320 3513244, infoeuroceramiche@gmail.com. Orari e preventivo gratuito.', LOCAL_BUSINESS)
             + header('contatti.html')
             + page_head('Contatti', 'Parliamo della vostra casa.',
                         'Venite in showroom, chiamateci o scriveteci: più dettagli ci date sul progetto, più precisa sarà la nostra risposta.', scena='paese')
@@ -538,7 +538,7 @@ def contatti():
     <div class="wrap contact">
       <div class="info" data-reveal>
         <span class="status" data-status><i></i><span>Orari showroom</span></span>
-        <address>Euroceramiche<br>Via Paolo VI, 23<br>93015 Niscemi (CL)</address>
+        <address>Euroceramiche<br>Via Paolo VI, 27<br>93015 Niscemi (CL)</address>
         <div class="channels">
           <a href="tel:+390933953210" data-tel="phone">{ic('phone')} +39 0933 953210</a>
           <a href="tel:+393203513244" data-tel="mobile">{ic('phone')} +39 320 351 3244</a>
@@ -548,7 +548,7 @@ def contatti():
         </div>
         <dl class="dati">
           <div><dt>Ragione sociale</dt><dd>Euroceramiche di Di Giovanni Donatella</dd></div>
-          <div><dt>Sede</dt><dd>Via Paolo VI, 23, 93015 Niscemi (CL)</dd></div>
+          <div><dt>Sede</dt><dd>Via Paolo VI, 27, 93015 Niscemi (CL)</dd></div>
           <div><dt>Partita IVA</dt><dd>01619090853</dd></div>
         </dl>
       </div>
@@ -556,7 +556,7 @@ def contatti():
         <h2>Orari di apertura</h2>
         <!-- Orari: unica fonte di verità per lo stato "aperto ora". Formato: HH:MM-HH:MM separati da virgola. -->
         <table class="hours" aria-label="Orari di apertura">{rows}</table>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Euroceramiche%2C+Via+Paolo+VI+23%2C+93015+Niscemi+CL&destination_place_id=ChIJN63tCegGERMRN8OJNcPewUs" data-maps target="_blank" rel="noopener">{ic('pin')} Indicazioni stradali</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Euroceramiche%2C+Via+Paolo+VI+27%2C+93015+Niscemi+CL&destination_place_id=ChIJN63tCegGERMRN8OJNcPewUs" data-maps target="_blank" rel="noopener">{ic('pin')} Indicazioni stradali</a>
       </div>
     </div>
   </section>
@@ -569,7 +569,7 @@ def privacy():
             + '''  <section class="section su-chiaro" data-tessere>
     <div class="wrap prose legale" style="max-width:760px">
       <h2>Titolare del trattamento</h2>
-      <p>Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 23 — 93015 Niscemi (CL), P.IVA 01619090853. Email: infoeuroceramiche@gmail.com · Tel. +39 0933 953210.</p>
+      <p>Euroceramiche di Di Giovanni Donatella, Via Paolo VI, 27 — 93015 Niscemi (CL), P.IVA 01619090853. Email: infoeuroceramiche@gmail.com · Tel. +39 0933 953210.</p>
       <h2>Quali dati e perché</h2>
       <p>Solo i dati che ci inviate voi tramite il modulo, WhatsApp, telefono o email (nome, telefono, comune, informazioni sul progetto), usati esclusivamente per rispondere alla richiesta e preparare il preventivo (art. 6.1.b GDPR).</p>
       <h2>Recensioni</h2>
