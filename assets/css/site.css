@@ -415,6 +415,16 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .insegna { width: 100%; margin-top: clamp(56px, 8vw, 110px); font-size: 11.9vw; line-height: .8; font-family: var(--display); letter-spacing: -.03em; text-align: center; white-space: nowrap; color: var(--blu-2); }
 .insegna span { display: inline-block; }
 .fx .insegna span { transform: translateY(calc((1 - var(--f, 1)) * (60% + var(--k) * 14%))); opacity: var(--f, 1); }
+.social { display: flex; gap: 10px; margin-top: 28px; }
+.footer .social a { display: grid; place-items: center; width: 52px; height: 60px; min-height: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--blu-2); color: var(--calacatta); transition: background-color .3s, color .3s; }
+.social svg { width: 23px; height: 23px; }
+.footer .social a:focus-visible { outline: none; background: var(--ottone); color: var(--notte); }
+.footer .social a:active { background: var(--ottone); color: var(--notte); }
+@media (hover: hover) and (pointer: fine) { .footer .social a:hover { background: var(--ottone); color: var(--notte); } }
+.dati { display: grid; gap: 14px; margin: 36px 0 0; }
+.dati div { display: grid; gap: 2px; }
+.dati dt { font-size: .95rem; color: var(--inchiostro-2); }
+.dati dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 .footer-legal { margin-top: clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: .92rem; color: var(--nebbia); }
 @media (min-width: 761px) { .footer-legal { padding-right: 72px; } }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
