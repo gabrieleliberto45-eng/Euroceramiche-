@@ -355,7 +355,6 @@ const CONFIG = {
   /* ---------- Pavimento a cubi animato: una luce lenta passa sulle facce ---------- */
   $$('.con-cubi').forEach(sez => {
     const c = document.createElement('canvas'); c.className = 'cubi'; c.setAttribute('aria-hidden', 'true'); sez.prepend(c);
-    const fondo = getComputedStyle(sez).backgroundColor, trasp = fondo.replace('rgb(', 'rgba(').replace(')', ', 0)');
     let visibile = false, id = 0, ultimo = 0, px = -9999, py = -9999, mx = 0, my = 0, celle = [], chiave = '';
     const disegna = (t, intero) => {
       const { x, w, h } = fit(c, small() ? 1.25 : 1.5), R = clamp(w / 15, 46, 96);
@@ -372,7 +371,8 @@ const CONFIG = {
           x.fillStyle = `rgb(${[[14, 30, 60], [11, 25, 51], [10, 23, 51]][f].map((v, i) => Math.round(v + k * [38, 43, 52][i])).join()})`; x.fill(); x.strokeStyle = `rgba(207,169,104,${(.07 + l * .22).toFixed(3)})`; x.lineWidth = 1; x.stroke();
         });
       }
-      const g = x.createLinearGradient(0, h * .72, 0, h); g.addColorStop(0, trasp); g.addColorStop(1, fondo); x.fillStyle = g; x.fillRect(0, h * .72, w, h * .28); x.restore();
+      const g = x.createLinearGradient(0, h * .72, 0, h); const fondo = getComputedStyle(sez).backgroundColor.match(/[\d.]+/g).slice(0, 3).join(); g.addColorStop(0, `rgba(${fondo},0)`); g.addColorStop(1, `rgb(${fondo})`);   // letto qui: all'avvio i colori possono non esserci ancora
+      x.fillStyle = g; x.fillRect(0, h * .72, w, h * .28); x.restore();
     };
     const loop = t => { if (t - ultimo > (small() ? 62 : 32)) { ultimo = t; disegna(t); } id = visibile ? requestAnimationFrame(loop) : 0; };
     new IntersectionObserver(en => { visibile = en[0].isIntersecting; if (reduce) { disegna(2600, true); } else if (visibile && !id) id = requestAnimationFrame(loop); }).observe(sez);
@@ -384,11 +384,11 @@ const CONFIG = {
   if (!reduce) {
     $$('[data-tessere]').forEach(sez => {
       const c = document.createElement('canvas'); c.className = 'tessere'; c.setAttribute('aria-hidden', 'true'); sez.prepend(c);
-      let celle, chiave = ''; const colore = getComputedStyle(sez).backgroundColor;
+      let celle, chiave = '';
       scena(c, s => (scrollY + innerHeight - s.top) / (innerHeight * .62 + s.h), p => {
         const { x, w, h } = fit(c, 1.5), R = clamp(w / 17, 30, 84);
         if (chiave !== w + 'x' + h) { chiave = w + 'x' + h; celle = reticolo(w, h + R, R).map(e => { const y = h - e.y; return { ...e, y, q: clamp(e.y / h), k: caso(e.r + 3, e.c) }; }); }
-        x.clearRect(0, 0, w, h); x.fillStyle = colore; x.beginPath();
+        x.clearRect(0, 0, w, h); x.fillStyle = getComputedStyle(sez).backgroundColor; x.beginPath();
         for (const e of celle) { const pieno = clamp(1.32 - e.q * 1.12 - e.k * .3), r = pieno < .32 ? 0 : R * 1.03 * pieno * inOut(clamp((p * 1.5 - e.q * .5 - e.k * .22) / .6)); if (r > .5) esagono(x, e.x, e.y, r); }
         x.fill();
       });
