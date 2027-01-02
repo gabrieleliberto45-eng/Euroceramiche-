@@ -49,6 +49,12 @@ const CONFIG = {
   btn?.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
   nav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   /* Home, dalla home: riporta all'inizio del viaggio senza ricaricare la pagina */
+  // htmlpreview.github.io riscrive male i link verso una sezione di un'altra pagina: qui tornano giusti (sul sito vero non serve)
+  if (location.hostname === 'htmlpreview.github.io') {
+    $$('a[data-pagina]').forEach(a => { a.href = location.origin + location.pathname + location.search.replace(/[^/]*$/, a.dataset.pagina) + a.hash; });
+    const meta = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (meta) { const t = [500, 1500, 3000].map(ms => setTimeout(() => meta.scrollIntoView({ behavior: 'instant' }), ms)); ['touchstart', 'wheel', 'keydown'].forEach(e => addEventListener(e, () => t.forEach(clearTimeout), { once: true, passive: true })); }
+  }
   if ($('.viaggio')) $$('a[href$="index.html"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce || root.classList.contains('tre') ? 'instant' : 'smooth' }); }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav?.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
   matchMedia('(min-width: 1181px)').addEventListener('change', () => setMenu(false));

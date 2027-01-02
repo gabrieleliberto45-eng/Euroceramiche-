@@ -4,6 +4,7 @@
 Uso:  python3 tools/build.py        (dalla cartella principale del repository)
 Le pagine HTML generate vanno pubblicate così come sono: nessun build lato server.
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -640,5 +641,6 @@ if __name__ == '__main__':
         html = fn()
         if 'data-scena' not in html and 'class="viaggio"' not in html:   # niente 3D dove non serve
             html = ''.join(l for l in html.splitlines(True) if 'assets/js/viaggio.js' not in l)
+        html = re.sub(r'href="([a-z-]+\.html)(#[a-z-]+)"', r'href="\1\2" data-pagina="\1"', html)   # serve solo all'anteprima, vedi site.js
         (ROOT / name).write_text(html, encoding='utf-8')
         print('scritto', name)
