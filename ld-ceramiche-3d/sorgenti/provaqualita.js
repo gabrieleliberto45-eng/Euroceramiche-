@@ -1,0 +1,8 @@
+// la risoluzione torna piena da fermi: node provaqualita.js <telefono|computer>
+const {chromium,devices}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const S=__dirname+'/site',MT={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',webp:'image/webp',jpg:'image/jpeg'};
+(async()=>{const srv=http.createServer((q,r)=>fs.readFile(path.join(S,q.url==='/'?'index.html':q.url.split('?')[0]),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[q.url.split('.').pop()]||'text/html'});r.end(d)})).listen(0);
+const tel=process.argv[2]==='telefono';const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),c=await b.newContext(tel?{viewport:{width:240,height:400},deviceScaleFactor:3,isMobile:true,hasTouch:true}:{viewport:{width:480,height:320}}),g=await c.newPage(),er=[];g.on('pageerror',e=>er.push(e.message));
+await g.goto(`http://127.0.0.1:${srv.address().port}/`);await g.waitForFunction(()=>document.documentElement.classList.contains('tre'),null,{timeout:60000});
+const q=async n=>console.log(n,JSON.stringify(await g.evaluate(()=>__ld.qualita())));await q('avvio');
+await g.evaluate(()=>document.querySelector('header [data-guida]').click());for(let i=0;i<5;i++){await g.waitForTimeout(4000);await q('in moto')}await g.evaluate(()=>document.querySelector('header [data-guida]').click());
+for(let i=0;i<3;i++){await g.waitForTimeout(3000);await q('fermo')}await g.screenshot({path:__dirname+`/s/q_${process.argv[2]}.png`});console.log('errori',er);await b.close();srv.close()})();

@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel=stylesheet>
+<style>body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;color:#f6efe2;text-align:center}.a{position:absolute;left:0;right:0;opacity:0}.a span{display:inline-block}
+.sh{text-shadow:0 2px 26px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45)}</style>
+<div class=a id=sc style="top:0;height:1000px;background:linear-gradient(rgba(10,7,4,.72),rgba(10,7,4,.62) 40%,rgba(10,7,4,.28) 66%,rgba(10,7,4,0))"></div><div class="a sh" id=p1 style="top:330px;font:600 36px Montserrat;letter-spacing:18px;text-indent:18px">EUROCERAMICHE</div><div class="a sh" id=p2 style="top:392px;font:italic 500 62px Cormorant;color:#f1d3a0">presenta</div>
+<div class="a sh" id=t1 style="top:270px;font:500 128px/1 Cormorant;letter-spacing:10px;white-space:nowrap"></div><div class="a sh" id=t2 style="top:425px;font:italic 500 60px Cormorant;color:#f1d3a0">gres porcellanato effetto marmo</div>
+<div class="a sh" id=s1 style="top:290px;font:600 42px Montserrat;letter-spacing:7px">60 × 120 CM &nbsp;·&nbsp; 10 MM</div><div class="a sh" id=s2 style="top:366px;font:600 42px Montserrat;letter-spacing:7px;color:#f1d3a0">RETTIFICATO &nbsp;·&nbsp; LUCIDO</div>
+<div class=a id=lg style="top:470px"><svg width=820 height=560 viewBox="0 0 820 560"><g fill=none stroke="#f6efe2" stroke-width=6 stroke-linejoin=round stroke-linecap=round><path d="M410 24 492 66V160L410 206 328 160V66Z"/><path d="M328 66 410 110 492 66M410 110V206"/></g>
+<text x=410 y=318 text-anchor=middle fill="#f6efe2" font-family="EB Garamond" font-size=86 letter-spacing=1>EUROCERAMICHE</text><text x=410 y=380 text-anchor=middle fill="#f6efe2" font-family="EB Garamond" font-size=48>progettare insieme...</text><g fill="#d9a93c" id=st></g></svg></div>
+<div class=a id=e1 style="top:1070px;font:400 74px/1 Cormorant;letter-spacing:14px;text-indent:14px">BLACK GOLD</div><div class=a id=e2 style="top:1190px;font:italic 500 74px Cormorant;color:#f1d3a0">Render 3D gratuito</div><div class=a id=e3 style="top:1316px;font:500 30px Montserrat;letter-spacing:10px;text-indent:10px">SHOWROOM &nbsp;·&nbsp; NISCEMI</div>
+<script>
+const $=i=>document.getElementById(i),P=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo=x=>1-(1-x)**3;
+function star(x,y,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;p+=(i?'L':'M')+(x+q*Math.cos(a))+' '+(y+q*Math.sin(a))}return `<path d="${p}Z"/>`}
+$('st').innerHTML=star(345,446,26)+star(410,438,34)+star(475,446,26);
+$('t1').innerHTML=[...'BLACK GOLD'].map(c=>`<span>${c==' '?'&nbsp;':c}</span>`).join('');
+function f(id,t,a,b,dy=24,d=.7){const i=eo(P(t,a,a+d)),o=b?1-P(t,b-.5,b):1;$(id).style.opacity=i*o;$(id).style.transform=`translateY(${(1-i)*dy}px)`;$(id).style.filter=i<1?`blur(${(1-i)*8}px)`:'none'}
+window.frameAt=t=>{$('sc').style.opacity=P(t,7,7.8)*(1-P(t,13.4,13.9));f('p1',t,.6,3.1);f('p2',t,1.0,3.1);$('t1').style.opacity=1-P(t,10.2,10.7);[...$('t1').children].forEach((s,i)=>{const q=eo(P(t,7.2+i*.07,8.0+i*.07));s.style.opacity=q;s.style.transform=`translateY(${(1-q)*46}px)`;s.style.filter=q<1?`blur(${(1-q)*10}px)`:'none'});
+f('t2',t,8.1,10.7);f('s1',t,11.0,13.9);f('s2',t,11.35,13.9);f('lg',t,14.5,0,30,1);f('e1',t,15.1);f('e2',t,15.45);f('e3',t,15.8)};
+document.fonts.load('40px "EB Garamond"').then(()=>Promise.all(['400 40px Cormorant','italic 400 40px Cormorant','italic 500 40px Cormorant','500 40px Montserrat'].map(x=>document.fonts.load(x)))).then(()=>window.ready=1)
+</script>
